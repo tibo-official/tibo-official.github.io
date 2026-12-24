@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tibo Data Tools — Polymarket Auditing &amp; Structured B2B Data Feeds</title>
+  <meta name="description" content="Read-only Polymarket microstructure auditing CLI and sample-first structured B2B web data feeds (ATS hiring signals &amp; Google Ads Transparency), settled in non-custodial USDC/USDT.">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #111722;
+      --bg-card: #131a26;
+      --bg-code: #0d121a;
+      --border: #232d3f;
+      --border-strong: #324159;
+      --text: #e6edf3;
+      --text-muted: #9aa7b8;
+      --text-dim: #738296;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-family: var(--font-mono);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.2vw, 40px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      max-width: 780px;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #08101a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #08101a;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #1a2333;
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .hero-specs span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-specs code {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* Pricing Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      background: var(--bg-code);
+    }
+
+    .tag-open {
+      color: var(--green);
+      border-color: rgba(63, 185, 80, 0.35);
+      background: var(--green-soft);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .price-row {
+      margin: 6px 0 14px;
+      padding: 10px 12px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .price-main {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .spec-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .spec-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 7px;
+    }
+
+    .spec-list li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .spec-list code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg-code);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Workflow Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(88, 166, 255, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Settlement Addresses */
+    .address-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .address-card {
+      display: grid;
+      grid-template-columns: minmax(190px, 230px) 1fr auto;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .chain-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chain-name {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chain-assets {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .addr-code {
+      display: block;
+      padding: 9px 12px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .copy-btn {
+      min-width: 92px;
+      padding: 9px 14px;
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #1a2333;
+      border-color: var(--accent);
+    }
+
+    .copy-btn[data-copied="true"] {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .settlement-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .settlement-note strong {
+      color: var(--text);
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .contact-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .contact-box p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .site-footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 880px) {
+      .cards-grid,
+      .steps-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .address-card {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .copy-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 44px 0 36px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>tibo-official</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#offerings">Offerings</a>
+        <a href="#workflow">Sample-First</a>
+        <a href="#settlement">Settlement</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <strong>READ-ONLY</strong>
+          <span>Zero private keys &middot; Sample-first &middot; Non-custodial USDC/USDT</span>
+        </div>
+        <h1>Tibo Data Tools</h1>
+        <p class="hero-sub">
+          Read-only Polymarket microstructure auditing and structured B2B web data feeds.
+          Inspect a free verified sample against your real targets before paying anything.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:tibo95271@gmail.com?subject=Sample%20Request%20-%20Tibo%20Data%20Tools">Email Scope for Free Sample</a>
+          <a class="btn btn-secondary" href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">GitHub: polyedge-audit</a>
+        </div>
+        <div class="hero-specs">
+          <span>Output: <code>JSONL + CSV + SHA256SUMS.txt</code></span>
+          <span>Payment: <code>USDC / USDT (Base, Polygon, Arbitrum, Solana, Tron)</code></span>
+          <span>Mode: <code>Public read-only endpoints only</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="offerings">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">01 / Tooling &amp; Batch Pricing</p>
+          <h2>Open-Source CLI &amp; Structured Data Deliveries</h2>
+          <p class="section-desc">
+            Transparent flat pricing settled on-chain in USDC or USDT. No SaaS lock-in, no fiat onboarding, and no unverified estimates.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="tag tag-open">MIT CLI + Batch Audits</span>
+              <span class="tag">Polymarket</span>
+            </div>
+            <h3>polyedge-audit &amp; Batch Audits</h3>
+            <div class="price-row">
+              <span class="price-main">Free CLI &middot; Batches from $49</span>
+              <span class="price-sub">$49 (25 wallets) &middot; $99 (100 wallets) USDC/USDT</span>
+            </div>
+            <p>
+              Read-only Python CLI for screening leaderboard wallets and measuring live CLOB L2 execution friction, plus custom batch audit deliveries.
+            </p>
+            <ul class="spec-list">
+              <li>Flags <code>SPLIT</code>/<code>MERGE</code>/<code>CONVERSION</code> arb noise, two-sided MM, and sub-180s scalping.</li>
+              <li>Normalizes CLOB <code>/book</code> depth and walks <code>$500</code> / <code>$2,000</code> notional VWAP slippage + CLOB V2 dynamic taker fees.</li>
+              <li>Free sample: run the open-source CLI yourself or request 3 wallets + 2 books audited free.</li>
+              <li>Zero private keys, zero order placement, zero custody.</li>
+            </ul>
+            <div class="card-footer">
+              <a href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">github.com/tibo-official/polyedge-audit</a>
+              <a href="mailto:tibo95271@gmail.com?subject=Polymarket%20Batch%20Audit%20Scope">Request Audit &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">21-Field Schema</span>
+              <span class="tag">ATS Hiring Signals</span>
+            </div>
+            <h3>Public ATS Snapshots &amp; Diffs</h3>
+            <div class="price-row">
+              <span class="price-main">From $75 USDC/USDT</span>
+              <span class="price-sub">$75 (10 cos) &middot; $129 (25) &middot; $199 (50) &middot; $149/mo diff</span>
+            </div>
+            <p>
+              Pure-HTTP extraction across public Greenhouse, Lever, Ashby, and Workday job boards with deterministic SHA-256 change tracking.
+            </p>
+            <ul class="spec-list">
+              <li>Unified 21-field schema: title, department, team, location, remote flag, compensation, URLs, and UTC timestamps.</li>
+              <li>Per-record <code>content_hash</code> tracks <code>new</code>, <code>updated</code>, and <code>closed</code> roles without re-paying for unchanged listings.</li>
+              <li>Free sample: up to 20 live rows from 1–2 target companies before payment.</li>
+              <li>Workday uses fast list mode by default; full Workday detail enrichment is quoted separately due to upstream rate limits.</li>
+            </ul>
+            <div class="card-footer">
+              <span>JSONL + CSV + SHA-256</span>
+              <a href="mailto:tibo95271@gmail.com?subject=ATS%20Hiring%20Signals%20Sample%20Request">Request 20-Row Sample &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">16-Field Schema</span>
+              <span class="tag">Ad Intelligence</span>
+            </div>
+            <h3>Google Ads Transparency Feeds</h3>
+            <div class="price-row">
+              <span class="price-main">From $79 USDC/USDT</span>
+              <span class="price-sub">$79 (10 domains) &middot; $199 (30) &middot; $149/mo biweekly diff</span>
+            </div>
+            <p>
+              Structured creative snapshots and recurring diffs from public Google Ads Transparency Center disclosures by domain or advertiser ID.
+            </p>
+            <ul class="spec-list">
+              <li>Normalized 16-field schema: <code>advertiser_id</code>, <code>creative_id</code>, format (<code>TEXT</code>/<code>IMAGE</code>/<code>VIDEO</code>), region, first/last shown UTC, preview &amp; image URLs.</li>
+              <li>Deterministic <code>content_hash</code> highlights newly launched and updated creatives across runs.</li>
+              <li>Free sample: verified rows for 1–2 target domains before payment.</li>
+              <li>Public Transparency Center disclosures only (does not include private spend, CTR, or keyword bids).</li>
+            </ul>
+            <div class="card-footer">
+              <span>JSONL + CSV + SHA-256</span>
+              <a href="mailto:tibo95271@gmail.com?subject=Google%20Ads%20Transparency%20Sample%20Request">Request Sample &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">02 / Workflow</p>
+          <h2>How Ordering Works (Sample-First, Zero-KYC)</h2>
+          <p class="section-desc">
+            Verify data freshness, schema fit, and target coverage on real rows before sending a single cent.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <span class="step-num">STEP 01</span>
+            <h3>Send Target Scope</h3>
+            <p>
+              Email target Polymarket wallets, company ATS domains, or advertiser domains + desired output format to
+              <a href="mailto:tibo95271@gmail.com">tibo95271@gmail.com</a>
+              (or open an issue on <a href="https://github.com/tibo-official/polyedge-audit/issues" target="_blank" rel="noopener noreferrer">polyedge-audit</a>).
+            </p>
+          </div>
+
+          <div class="step">
+            <span class="step-num">STEP 02</span>
+            <h3>Inspect Free Verified Sample</h3>
+            <p>
+              Receive a free 20-row verified sample (or 3 wallets + 2 books for Polymarket audits) run against your actual targets so you can validate schema and freshness upfront.
+            </p>
+          </div>
+
+          <div class="step">
+            <span class="step-num">STEP 03</span>
+            <h3>Settle On-Chain &amp; Receive Manifest</h3>
+            <p>
+              Send USDC or USDT directly to a public non-custodial address below and reply with your <code>tx_hash</code>. Full JSONL/CSV plus <code>SHA256SUMS.txt</code> ships after finality.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settlement">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">03 / Non-Custodial Settlement</p>
+          <h2>Public Receive-Only Stablecoin Addresses</h2>
+          <p class="section-desc">
+            Direct on-chain USDC/USDT settlement with zero KYC and zero third-party payment processors. Confirm network and asset before sending.
+          </p>
+        </div>
+
+        <div class="address-list">
+          <div class="address-card">
+            <div class="chain-meta">
+              <span class="chain-name">EVM</span>
+              <span class="chain-assets">Base / Polygon / Arbitrum &mdash; USDC or USDT</span>
+            </div>
+            <code class="addr-code" id="addr-evm">0x2eaa97FDddE72Fd968Ae9cbF997125e24c559f6f</code>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-target="addr-evm"
+              aria-label="Copy EVM settlement address"
+            >Copy</button>
+          </div>
+
+          <div class="address-card">
+            <div class="chain-meta">
+              <span class="chain-name">Solana</span>
+              <span class="chain-assets">Solana Mainnet &mdash; USDC (SPL)</span>
+            </div>
+            <code class="addr-code" id="addr-sol">BujnGMzqQNJYpW1mbWNTWt2w5iGmjfY3vF8uPUb3k5nV</code>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-target="addr-sol"
+              aria-label="Copy Solana settlement address"
+            >Copy</button>
+          </div>
+
+          <div class="address-card">
+            <div class="chain-meta">
+              <span class="chain-name">Tron</span>
+              <span class="chain-assets">Tron Mainnet &mdash; USDT (TRC-20)</span>
+            </div>
+            <code class="addr-code" id="addr-tron">TUnUxgSNweKzVW678T9E42wRiaFNRXuuAe</code>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-target="addr-tron"
+              aria-label="Copy Tron settlement address"
+            >Copy</button>
+          </div>
+        </div>
+
+        <div class="settlement-note">
+          <strong>Verification protocol:</strong> Always lock scope and review your free sample via email before sending funds.
+          After transfer, email your <code>tx_hash</code> and chosen network so payment can be verified on public RPCs and matched to your delivery.
+          No fiat rails (Stripe/PayPal/wire).
+        </div>
+        <div id="copy-status" class="sr-only" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">04 / Contact &amp; Boundaries</p>
+          <h2>Direct Channels &amp; Operational Scope</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Contact</h3>
+            <p>Send target lists, schema questions, or custom read-only audit requests directly.</p>
+            <div class="contact-links">
+              <a href="mailto:tibo95271@gmail.com">Email: tibo95271@gmail.com</a>
+              <a href="https://github.com/tibo-official" target="_blank" rel="noopener noreferrer">GitHub: github.com/tibo-official</a>
+              <a href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">Repo: github.com/tibo-official/polyedge-audit</a>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h3>Strict Technical Boundaries</h3>
+            <p>
+              All tools and deliveries are strictly read-only over publicly accessible endpoints. We never request private keys,
+              API trading secrets, or wallet custody, never place orders, and never bypass CAPTCHAs or authenticated login walls.
+              Honest HTTP status receipts are reported when any target endpoint is unavailable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tibo Data Tools &mdash; Read-only data engineering &amp; microstructure auditing.</span>
+      <span>Independent tooling; not affiliated with hosted copy-trading services.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById("copy-status");
+      var buttons = document.querySelectorAll(".copy-btn[data-copy-target]");
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function markCopied(btn, ok) {
+        var original = btn.getAttribute("data-label") || "Copy";
+        btn.setAttribute("data-label", original);
+        if (ok) {
+          btn.textContent = "Copied";
+          btn.setAttribute("data-copied", "true");
+          if (statusEl) {
+            statusEl.textContent = "Address copied to clipboard.";
+          }
+        } else {
+          btn.textContent = "Select";
+          if (statusEl) {
+            statusEl.textContent = "Copy failed. Please select the address manually.";
+          }
+        }
+        window.clearTimeout(btn._copyTimer);
+        btn._copyTimer = window.setTimeout(function () {
+          btn.textContent = original;
+          btn.removeAttribute("data-copied");
+        }, 1800);
+      }
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function (event) {
+          var btn = event.currentTarget;
+          var targetId = btn.getAttribute("data-copy-target");
+          var targetEl = document.getElementById(targetId);
+          if (!targetEl) {
+            return;
+          }
+          var text = targetEl.textContent.trim();
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(
+              function () {
+                markCopied(btn, true);
+              },
+              function () {
+                markCopied(btn, fallbackCopy(text));
+              }
+            );
+          } else {
+            markCopied(btn, fallbackCopy(text));
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
