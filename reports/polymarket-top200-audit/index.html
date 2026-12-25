@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polymarket Top-200 Wallet Conservation Audit &middot; Tibo Data Tools</title>
+  <meta name="description" content="Monthly PnL Top-200 Polymarket wallets replayed through a fail-closed share-conservation ledger on the activity_pre_fee_nominal basis, plus a 30-book $500.00 CLOB slippage snapshot.">
+  <style>
+    :root {
+      --bg: #0b0f14; --bg-elev: #111722; --bg-card: #131a26; --bg-code: #0d121a; --border: #232d3f;
+      --border-strong: #324159; --text: #e6edf3; --text-muted: #9aa7b8; --text-dim: #738296; --accent: #58a6ff;
+      --accent-hover: #79b8ff; --accent-soft: rgba(88, 166, 255, 0.12); --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14); --amber: #d29922; --amber-soft: rgba(210, 153, 34, 0.14);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 20, 0.92);
+      border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--font-mono);
+      font-size: 14px; font-weight: 600; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); }
+    .hero { padding: 52px 0 40px; border-bottom: 1px solid var(--border); }
+    .eyebrow { display: inline-flex; gap: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--bg-elev); color: var(--text-muted); font-family: var(--font-mono); font-size: 12px;
+      margin-bottom: 18px; }
+    .eyebrow strong { color: var(--green); }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 21px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .hero-sub { margin: 0 0 24px; color: var(--text-muted); max-width: 760px; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; padding: 9px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600;
+      font-family: var(--font-mono); border: 1px solid var(--border-strong); background: var(--bg-elev);
+      color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #08101a; }
+    section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .section-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin: 0 0 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .kpi-value { display: block; font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text); }
+    .kpi-label { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    ul.findings, ul.method { margin: 0; padding-left: 18px; color: var(--text-muted); }
+    ul.findings li, ul.method li { margin-bottom: 8px; }
+    code, pre { font-family: var(--font-mono); font-size: 12.5px; }
+    code { background: var(--bg-code); padding: 1px 4px; border-radius: 3px; color: var(--text); }
+    pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px; padding: 14px;
+      overflow-x: auto; color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--bg-elev); color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;
+      font-weight: 600; white-space: nowrap; }
+    td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+    .note { margin-top: 14px; padding: 12px 16px; background: var(--bg-code); border: 1px solid var(--border);
+      border-left: 3px solid var(--green); border-radius: 6px; font-size: 13px; color: var(--text-muted); }
+    .downloads { columns: 2; padding-left: 18px; font-family: var(--font-mono); font-size: 13px; }
+    .site-footer { padding: 26px 0 40px; color: var(--text-dim); font-size: 12px; font-family: var(--font-mono); }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .downloads { columns: 1; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span>tibo-official</span></a>
+      <nav class="nav-links" aria-label="Report"><a href="#findings">Findings</a><a href="#method">Method</a><a href="#data">Data</a><a href="#verify">Verify</a><a href="/">Storefront</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow"><strong>PUBLISHED &middot; VERIFIED LIVE</strong><span>Snapshot 2026-12-25T12:29:19Z &middot; pure-stdlib recompute bundle</span></div>
+        <h1>Polymarket Top-200 Wallet Conservation Audit</h1>
+        <p class="hero-sub">Monthly PnL Top-200 Polymarket wallets replayed through a fail-closed share-conservation ledger on the <code>activity_pre_fee_nominal</code> basis, plus a 30-book <code>$500.00</code> CLOB slippage snapshot.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="bundle/recompute.py" download>Download recompute.py</a>
+          <a class="btn" href="bundle/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+          <a class="btn" href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit">GitHub mirror</a>
+          <a class="btn" href="mailto:tibo95271@gmail.com?subject=Scope%20request%20-%20polymarket-top200-audit">Email scope request</a>
+          <a class="btn" href="/">&larr; Storefront</a>
+        </div>
+      </div>
+    </section>
+<section id="findings"><div class="container"><p class="section-label">Findings</p><h2>Executive findings</h2><div class="kpi-grid"><div class="kpi"><span class="kpi-value">200</span><span class="kpi-label">wallets audited (of 200)</span></div><div class="kpi"><span class="kpi-value">14</span><span class="kpi-label">conservation-ok wallets</span></div><div class="kpi"><span class="kpi-value">8</span><span class="kpi-label">copy-eligible wallets</span></div><div class="kpi"><span class="kpi-value">76,391</span><span class="kpi-label">activity events replayed</span></div><div class="kpi"><span class="kpi-value">512</span><span class="kpi-label">CONVERSION events fail-closed</span></div><div class="kpi"><span class="kpi-value">100.0%</span><span class="kpi-label">median fee-rate known coverage</span></div><div class="kpi"><span class="kpi-value">364.94</span><span class="kpi-label">median $500 slippage (bps)</span></div><div class="kpi"><span class="kpi-value">30/30</span><span class="kpi-label">books fully filling $500</span></div></div><ul class="findings" style="margin-top:18px"><li>200 of 200 leaderboard wallets were fetched; 14 (7.0%) keep conservation-unknown conditions at or below 20% and 186 are excluded.</li><li>8 wallets pass every copy-eligibility screen (directional trades, arb noise, two-sided market making, hold time, conservation, historical edge).</li><li>512 CONVERSION events across 18 wallets were fail-closed into the conservation-unknown set.</li><li>Aggregate pre-fee nominal realized PnL over conservation-ok wallets (realized closed trades plus settlements where available; not limited to markets with confirmed resolution metadata): $762,475.61 on $3,516,835.30 of buys; the conservative fee drag upper bound is $204,460.78.</li><li>A $500.00 market buy across 30 active books: median slippage 364.94 bps vs best ask (p75 2,496.08, p90 5,310.49, max 39,449.22); 30 books fill completely.</li><li>Most common disqualifier: <code>CONSERVATION_UNKNOWN_GT_20PCT</code> (186 wallets).</li></ul></div></section>
+<section id="method"><div class="container"><p class="section-label">Method</p><h2>Methodology &amp; boundaries</h2><ul class="method"><li>Metric basis <code>activity_pre_fee_nominal</code>: <code>/v2/activity</code> TRADE rows carry no separate fee field, and a trade is admitted only when <code>usdc_size == round(size * price, 6)</code>, so every PnL number is pre-fee nominal. In this snapshot many fee-enabled trades do not satisfy that identity: their <code>usdc_size</code> is consistent with an embedded taker fee of <code>rate &times; p &times; (1 - p) &times; size</code>. Those trades are not guessed at; they are fail-closed as <code>TRADE_USDC_MISMATCH</code> (4,713 wallet-condition occurrences moved to the conservation-unknown set).</li><li>Fees are disclosed separately: conditions without a known Gamma fee rate use a <code>0.05</code> upper bound; known-rate coverage median 100.0%, mean 85.4% (5,681 conditions with a known rate).</li><li>Every <code>CONVERSION</code> (cross-condition neg-risk conversion) puts its condition in the conservation-unknown set (fail closed); wallets above 20% unknown are excluded from aggregates.</li><li><code>/positions</code> returns HTTP 410 (deprecated) and is never called; activity comes from <code>/v2/activity</code> cursor pagination (<code>pagination.has_more</code> + <code>next_cursor</code>), at most 4 pages of 100 events per wallet.</li><li>Resolutions: <code>condition-resolutions.jsonl.gz</code> (&lt; 5 MiB) holds 5,681 Gamma conditions, 4,726 resolved with an exact binary payout vector; non-market-maker resolution coverage 87.9% (5,681 of 6,465 conditions).</li><li>Slippage: exact-Decimal walk of the ask side of 30 active CLOB books for a $500.00 buy; fees shown as an upper bound (rate &times; filled notional).</li><li>Collection limits: 16 workers, 12.0 req/s token bucket, 15,000 request / 120.0 minute hard caps; 4,596 requests used.</li></ul></div></section>
+<section id="data"><div class="container"><p class="section-label">Data</p><h2>Wallet and order-book tables</h2><h3>Top conservation-ok wallets by pre-fee nominal realized PnL</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Wallet</th><th>User</th><th>Conserved cond.</th><th>Unknown</th><th>Pre-fee PnL</th><th>ROI</th><th>Fee cov.</th><th>Eligible</th></tr></thead><tbody><tr><td class="num">101</td><td>0x<wbr>ee00ba&hellip;cea1</td><td>S-Works</td><td class="num">40</td><td class="num">16.7%</td><td class="num">$295,793.66</td><td class="num">17.36%</td><td class="num">100.0%</td><td>yes</td></tr>
+<tr><td class="num">105</td><td>0x<wbr>d29312&hellip;d683</td><td>Kyn008</td><td class="num">51</td><td class="num">12.1%</td><td class="num">$201,758.36</td><td class="num">45.70%</td><td class="num">100.0%</td><td>no</td></tr>
+<tr><td class="num">152</td><td>0x<wbr>d776f0&hellip;ffeb</td><td>bomber</td><td class="num">13</td><td class="num">7.1%</td><td class="num">$124,961.71</td><td class="num">179.45%</td><td class="num">100.0%</td><td>no</td></tr>
+<tr><td class="num">190</td><td>0x<wbr>97cc0c&hellip;475b</td><td>misterblobby</td><td class="num">120</td><td class="num">3.2%</td><td class="num">$83,805.45</td><td class="num">40.05%</td><td class="num">100.0%</td><td>yes</td></tr>
+<tr><td class="num">177</td><td>0x<wbr>9501d3&hellip;1840</td><td>Amber-Socket</td><td class="num">206</td><td class="num">8.4%</td><td class="num">$75,599.33</td><td class="num">28.63%</td><td class="num">0.0%</td><td>yes</td></tr>
+<tr><td class="num">154</td><td>0x<wbr>396a57&hellip;483e</td><td>helloworld6767</td><td class="num">228</td><td class="num">8.4%</td><td class="num">$47,787.40</td><td class="num">53.36%</td><td class="num">0.0%</td><td>yes</td></tr>
+<tr><td class="num">128</td><td>0x<wbr>72638c&hellip;0851</td><td>soforth</td><td class="num">82</td><td class="num">12.8%</td><td class="num">$14,266.49</td><td class="num">25.62%</td><td class="num">100.0%</td><td>yes</td></tr>
+<tr><td class="num">135</td><td>0x<wbr>b4d250&hellip;ce99</td><td>soonand</td><td class="num">22</td><td class="num">15.4%</td><td class="num">$10,627.96</td><td class="num">14.87%</td><td class="num">100.0%</td><td>no</td></tr>
+<tr><td class="num">169</td><td>0x<wbr>26cf4a&hellip;c612</td><td>technician2</td><td class="num">227</td><td class="num">17.8%</td><td class="num">$6,557.01</td><td class="num">23.20%</td><td class="num">0.0%</td><td>yes</td></tr>
+<tr><td class="num">91</td><td>0x<wbr>91c363&hellip;409f</td><td>0x91c363acd95bb150d4fd28912737eaf6125b409f</td><td class="num">0</td><td class="num">0.0%</td><td class="num">$0.00</td><td class="num">&ndash;</td><td class="num">0.0%</td><td>no</td></tr></tbody></table></div><h3 style="margin-top:22px">Copy-eligible wallets</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Wallet</th><th>User</th><th>Pre-fee PnL</th><th>Realized cond.</th><th>Fee cov.</th></tr></thead><tbody><tr><td class="num">101</td><td>0x<wbr>ee00ba&hellip;cea1</td><td>S-Works</td><td class="num">$295,793.66</td><td class="num">40</td><td class="num">100.0%</td></tr>
+<tr><td class="num">190</td><td>0x<wbr>97cc0c&hellip;475b</td><td>misterblobby</td><td class="num">$83,805.45</td><td class="num">120</td><td class="num">100.0%</td></tr>
+<tr><td class="num">177</td><td>0x<wbr>9501d3&hellip;1840</td><td>Amber-Socket</td><td class="num">$75,599.33</td><td class="num">122</td><td class="num">0.0%</td></tr>
+<tr><td class="num">154</td><td>0x<wbr>396a57&hellip;483e</td><td>helloworld6767</td><td class="num">$47,787.40</td><td class="num">131</td><td class="num">0.0%</td></tr>
+<tr><td class="num">128</td><td>0x<wbr>72638c&hellip;0851</td><td>soforth</td><td class="num">$14,266.49</td><td class="num">76</td><td class="num">100.0%</td></tr>
+<tr><td class="num">169</td><td>0x<wbr>26cf4a&hellip;c612</td><td>technician2</td><td class="num">$6,557.01</td><td class="num">72</td><td class="num">0.0%</td></tr>
+<tr><td class="num">162</td><td>0x<wbr>ef2a8c&hellip;25c5</td><td>jup11</td><td class="num">-$38.27</td><td class="num">21</td><td class="num">100.0%</td></tr>
+<tr><td class="num">176</td><td>0x<wbr>885ffd&hellip;8ed9</td><td>forecastication4</td><td class="num">-$24,221.50</td><td class="num">146</td><td class="num">100.0%</td></tr></tbody></table></div><h3 style="margin-top:22px">Disqualification reasons</h3><div class="table-wrap"><table><thead><tr><th>Reason</th><th>Wallets</th></tr></thead><tbody><tr><td><code>CONSERVATION_UNKNOWN_GT_20PCT</code></td><td class="num">186</td></tr>
+<tr><td><code>INSUFFICIENT_CLOSED_POSITIONS_FOR_EDGE</code></td><td class="num">174</td></tr>
+<tr><td><code>TWO_SIDED_MARKET_MAKER</code></td><td class="num">28</td></tr>
+<tr><td><code>ARB_SPLIT_MERGE_CONVERSION_NOISE</code></td><td class="num">14</td></tr>
+<tr><td><code>INSUFFICIENT_HISTORICAL_EDGE</code></td><td class="num">10</td></tr>
+<tr><td><code>INSUFFICIENT_DIRECTIONAL_TRADES</code></td><td class="num">9</td></tr>
+<tr><td><code>HFT_SCALPER_HOLD_UNDER_180S</code></td><td class="num">2</td></tr></tbody></table></div><h3 style="margin-top:22px">Conservation-unknown condition reasons</h3><div class="table-wrap"><table><thead><tr><th>Reason</th><th>Wallet-condition occurrences</th></tr></thead><tbody><tr><td><code>REDEEM_WITHOUT_ACQUISITION</code></td><td class="num">8,543</td></tr>
+<tr><td><code>TRADE_USDC_MISMATCH</code></td><td class="num">4,713</td></tr>
+<tr><td><code>PRE_WINDOW_INVENTORY</code></td><td class="num">3,786</td></tr>
+<tr><td><code>UNKNOWN_EVENT_TYPE</code></td><td class="num">205</td></tr>
+<tr><td><code>CONVERSION_CROSS_CONDITION</code></td><td class="num">197</td></tr>
+<tr><td><code>EXCESS_OR_PRE_WINDOW_REDEEM</code></td><td class="num">65</td></tr>
+<tr><td><code>SPLIT_MERGE_PARTIAL_OPEN</code></td><td class="num">36</td></tr></tbody></table></div><h3 style="margin-top:22px">$500 buy slippage across 30 active books</h3><div class="table-wrap"><table><thead><tr><th>#</th><th>Market</th><th>Best ask</th><th>Spread bps</th><th>Ask depth</th><th>VWAP</th><th>Slip bps</th><th>Filled</th><th>Full</th><th>Fee rate</th></tr></thead><tbody><tr><td class="num">1</td><td>Will Variational launch a token by December 31, 2026?</td><td class="num">0.003000</td><td class="num">4,000.00</td><td class="num">$494,307.16</td><td class="num">0.007143</td><td class="num">13,808.77</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">2</td><td>Trump out as President before 2027?</td><td class="num">0.003000</td><td class="num">4,000.00</td><td class="num">$1,845,314.55</td><td class="num">0.003020</td><td class="num">65.65</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">3</td><td>Dota 2: RISE vs LEGION - Game 2 Winner</td><td class="num">0.001000</td><td class="num">&ndash;</td><td class="num">$793,671.69</td><td class="num">0.004202</td><td class="num">32,020.48</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">4</td><td>Will Satoshi move any Bitcoin in 2026?</td><td class="num">0.012000</td><td class="num">869.57</td><td class="num">$716,965.35</td><td class="num">0.014995</td><td class="num">2,496.08</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">5</td><td>Will the Iranian regime fall before 2027?</td><td class="num">0.004000</td><td class="num">6,666.67</td><td class="num">$8,150,248.15</td><td class="num">0.004272</td><td class="num">679.24</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">6</td><td>Will Bitcoin dip to $40,000 by December 31, 2026?</td><td class="num">0.030000</td><td class="num">689.66</td><td class="num">$788,848.18</td><td class="num">0.031180</td><td class="num">393.35</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">7</td><td>Will the US confirm that aliens exist before 2027?</td><td class="num">0.002000</td><td class="num">6,666.67</td><td class="num">$3,136,753.93</td><td class="num">0.002068</td><td class="num">340.76</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">8</td><td>Will the Fed increase interest rates by 25 bps after the January 2027 meeting?</td><td class="num">0.890000</td><td class="num">112.99</td><td class="num">$7,114,916.99</td><td class="num">0.890000</td><td class="num">-0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">9</td><td>Strait of Hormuz traffic returns to normal by December 31?</td><td class="num">0.003000</td><td class="num">4,000.00</td><td class="num">$11,719,825.18</td><td class="num">0.004593</td><td class="num">5,310.49</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">10</td><td>Will the U.S. invade Iran before 2027?</td><td class="num">0.005000</td><td class="num">2,222.22</td><td class="num">$1,940,272.97</td><td class="num">0.005000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">11</td><td>Russia military action against an EU country by December 31, 2026?</td><td class="num">0.041000</td><td class="num">500.00</td><td class="num">$447,356.99</td><td class="num">0.048753</td><td class="num">1,890.86</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">12</td><td>Will Jean-Luc Mélenchon win the 2027 French presidential election?</td><td class="num">0.110000</td><td class="num">952.38</td><td class="num">$2,979,109.51</td><td class="num">0.110000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">13</td><td>Jensen Huang announced resignation or removal again by December 31, 2026?</td><td class="num">0.006000</td><td class="num">1,818.18</td><td class="num">$417,837.22</td><td class="num">0.007412</td><td class="num">2,353.96</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">14</td><td>Variational FDV above $100M one day after launch?</td><td class="num">0.991000</td><td class="num">20.20</td><td class="num">$104,209.91</td><td class="num">0.991703</td><td class="num">7.10</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">15</td><td>US strike on Cuba by December 31?</td><td class="num">0.087000</td><td class="num">591.72</td><td class="num">$509,294.97</td><td class="num">0.090385</td><td class="num">389.12</td><td class="num">$500.00</td><td>true</td><td class="num">0.000000</td></tr>
+<tr><td class="num">16</td><td>M15 Monastir: Kylian Collignon vs Pyotr Nesterov</td><td class="num">0.028000</td><td class="num">1,960.78</td><td class="num">$534,899.52</td><td class="num">0.040505</td><td class="num">4,466.14</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">17</td><td>76ers vs. Lakers</td><td class="num">0.510000</td><td class="num">198.02</td><td class="num">$453,272.27</td><td class="num">0.510000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">18</td><td>Will Nicolás Maduro be the leader of Venezuela end of 2026?</td><td class="num">0.991000</td><td class="num">20.20</td><td class="num">$210,258.86</td><td class="num">0.991000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">19</td><td>Will Anthropic have the best AI model at the end of December 2026?</td><td class="num">0.024000</td><td class="num">4,615.38</td><td class="num">$915,494.85</td><td class="num">0.035856</td><td class="num">4,939.91</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">20</td><td>Will Bitcoin reach $52,500 in December?</td><td class="num">0.530000</td><td class="num">190.48</td><td class="num">$123,916.32</td><td class="num">0.530000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">21</td><td>Will the price of Bitcoin be above $52,000 on December 25?</td><td class="num">0.050000</td><td class="num">1,052.63</td><td class="num">$489,768.55</td><td class="num">0.061963</td><td class="num">2,392.62</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">22</td><td>Will the price of Bitcoin be above $48,000 on December 25?</td><td class="num">0.984000</td><td class="num">30.53</td><td class="num">$12,142.68</td><td class="num">0.984609</td><td class="num">6.19</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">23</td><td>Will Bitcoin reach $60,000 in December?</td><td class="num">0.043000</td><td class="num">975.61</td><td class="num">$2,146,866.83</td><td class="num">0.051124</td><td class="num">1,889.38</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">24</td><td>Spurs vs. Knicks</td><td class="num">0.660000</td><td class="num">152.67</td><td class="num">$643,106.37</td><td class="num">0.660000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">25</td><td>Will Bitcoin dip to $35,000 by December 31, 2026?</td><td class="num">0.009000</td><td class="num">1,176.47</td><td class="num">$811,999.92</td><td class="num">0.012154</td><td class="num">3,504.40</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">26</td><td>Will Elon Musk post 420-439 tweets from December 18 to December 25, 2026?</td><td class="num">0.036000</td><td class="num">1,492.54</td><td class="num">$497,324.55</td><td class="num">0.178017</td><td class="num">39,449.22</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">27</td><td>Will Bitcoin reach $55,000 by December 31, 2026?</td><td class="num">0.218000</td><td class="num">138.57</td><td class="num">$500,848.43</td><td class="num">0.220287</td><td class="num">104.90</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">28</td><td>Will the price of Bitcoin be above $50,000 on December 25?</td><td class="num">0.671000</td><td class="num">165.29</td><td class="num">$87,211.63</td><td class="num">0.673049</td><td class="num">30.54</td><td class="num">$500.00</td><td>true</td><td class="num">0.010000</td></tr>
+<tr><td class="num">29</td><td>Spread: Bills (-3.5)</td><td class="num">0.460000</td><td class="num">219.78</td><td class="num">$667,318.16</td><td class="num">0.460000</td><td class="num">0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr>
+<tr><td class="num">30</td><td>Will Marine Le Pen win the 2027 French presidential election?</td><td class="num">0.499000</td><td class="num">20.06</td><td class="num">$23,948,943.06</td><td class="num">0.499000</td><td class="num">-0.00</td><td class="num">$500.00</td><td>true</td><td class="num">0.050000</td></tr></tbody></table></div></div></section>
+    <section id="verify"><div class="container"><p class="section-label">Verify</p><h2>Download &amp; recompute offline</h2>
+<ul class="downloads"><li><a href="bundle/README.md" download>README.md</a> <span>(2.3 KiB)</span></li>
+<li><a href="bundle/SHA256SUMS.txt" download>SHA256SUMS.txt</a> <span>(1.4 KiB)</span></li>
+<li><a href="bundle/activities_top200_part00.jsonl.gz" download>activities_top200_part00.jsonl.gz</a> <span>(501.1 KiB)</span></li>
+<li><a href="bundle/activities_top200_part01.jsonl.gz" download>activities_top200_part01.jsonl.gz</a> <span>(541.9 KiB)</span></li>
+<li><a href="bundle/activities_top200_part02.jsonl.gz" download>activities_top200_part02.jsonl.gz</a> <span>(405.9 KiB)</span></li>
+<li><a href="bundle/activities_top200_part03.jsonl.gz" download>activities_top200_part03.jsonl.gz</a> <span>(470.2 KiB)</span></li>
+<li><a href="bundle/activities_top200_part04.jsonl.gz" download>activities_top200_part04.jsonl.gz</a> <span>(424.1 KiB)</span></li>
+<li><a href="bundle/activities_top200_part05.jsonl.gz" download>activities_top200_part05.jsonl.gz</a> <span>(110.3 KiB)</span></li>
+<li><a href="bundle/condition-resolutions.jsonl.gz" download>condition-resolutions.jsonl.gz</a> <span>(459.5 KiB)</span></li>
+<li><a href="bundle/expected_slippage_30.csv" download>expected_slippage_30.csv</a> <span>(10.4 KiB)</span></li>
+<li><a href="bundle/expected_summary.json" download>expected_summary.json</a> <span>(12.5 KiB)</span></li>
+<li><a href="bundle/expected_wallets.csv" download>expected_wallets.csv</a> <span>(65.6 KiB)</span></li>
+<li><a href="bundle/fee_rates.json" download>fee_rates.json</a> <span>(710.0 KiB)</span></li>
+<li><a href="bundle/leaderboard_top200.json" download>leaderboard_top200.json</a> <span>(42.3 KiB)</span></li>
+<li><a href="bundle/orderbooks_30.jsonl.gz" download>orderbooks_30.jsonl.gz</a> <span>(23.8 KiB)</span></li>
+<li><a href="bundle/polyedge_stdlib_core.py" download>polyedge_stdlib_core.py</a> <span>(51.7 KiB)</span></li>
+<li><a href="bundle/recompute.py" download>recompute.py</a> <span>(27.6 KiB)</span></li></ul>
+        <p>GitHub mirror: <a href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit">https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit</a></p>
+        <pre><code># zero third-party dependencies, no network
+cd bundle   # or the GitHub mirror folder
+python3 -I recompute.py
+# prints {"ok": true, "diff_count": 0, "sha256_ok": true, ...} and exits 0; any 1-byte change exits 1</code></pre>
+      <div class="note">Need the same audit on your own wallet list, company list or domains? <a href="mailto:tibo95271@gmail.com?subject=Scope%20request%20-%20polymarket-top200-audit">Email tibo95271@gmail.com</a> with the scope; samples and a quote come back by email.</div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container">Tibo Data Tools &mdash; read-only public data, zero private keys. <a href="/">Back to storefront</a></div></footer>
+</body>
+</html>

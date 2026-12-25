@@ -1,0 +1,214 @@
+{
+  "ads_pagination_disclosure": {
+    "companies_any_ads_truncated": 15,
+    "companies_domain_truncated": 10,
+    "companies_reverse_truncated": 10,
+    "creative_totals_basis": "observed_lower_bound",
+    "max_domain_pages": 3,
+    "max_reverse_pages_per_advertiser": 2,
+    "note": "Creative searches stop at a page cap. When a cap is reached (domain_truncated / reverse_truncated) the creative counts for that company are observed lower bounds. Truncation cannot negate a positive detection (ACTIVE_DOMAIN_ADS / ENTITY_ADS_ONLY_UNBOUND stay valid), but it blocks ZERO_ADS_VERIFIED and NO_ADVERTISER_ENTITY_FOUND, which then fall to INCOMPLETE_VERIFICATION. ZERO_ADS_VERIFIED covers every matched advertiser ID returned by a bounded name search; it does not prove exhaustive legal-entity discovery.",
+    "page_size": 40,
+    "truncated_status_counts": {
+      "ACTIVE_DOMAIN_ADS": 14,
+      "ENTITY_ADS_ONLY_UNBOUND": 1,
+      "INCOMPLETE_VERIFICATION": 0,
+      "NO_ADVERTISER_ENTITY_FOUND": 0,
+      "ZERO_ADS_VERIFIED": 0
+    }
+  },
+  "ads_verification_status_counts": {
+    "ACTIVE_DOMAIN_ADS": 53,
+    "ENTITY_ADS_ONLY_UNBOUND": 3,
+    "INCOMPLETE_VERIFICATION": 0,
+    "NO_ADVERTISER_ENTITY_FOUND": 9,
+    "ZERO_ADS_VERIFIED": 5
+  },
+  "ats_duplicates_removed_total": 0,
+  "ats_jobs_raw_total": 1640,
+  "ats_platform_counts": {
+    "ashby": 55,
+    "greenhouse": 11,
+    "lever": 4
+  },
+  "binding_log": {
+    "bound": 70,
+    "candidates_checked": 169,
+    "errors": [],
+    "reasons": {
+      "no_board_found": 75,
+      "ssrf_refused": 2,
+      "unverified_slug_collision": 22
+    },
+    "ssrf_refused": [
+      {
+        "detail": "scheme 'http' not allowed",
+        "slug": "magic"
+      },
+      {
+        "detail": "scheme 'http' not allowed",
+        "slug": "hackerrank"
+      }
+    ],
+    "unverified_slug_collisions": [
+      {
+        "detail": "greenhouse:gusto",
+        "slug": "gusto"
+      },
+      {
+        "detail": "greenhouse:faire",
+        "slug": "faire"
+      },
+      {
+        "detail": "greenhouse:checkr",
+        "slug": "checkr"
+      },
+      {
+        "detail": "ashby:hightouch",
+        "slug": "hightouch"
+      },
+      {
+        "detail": "greenhouse:scaleai",
+        "slug": "scale-ai"
+      },
+      {
+        "detail": "ashby:skydropx",
+        "slug": "skydropx"
+      },
+      {
+        "detail": "lever:marqvision",
+        "slug": "marqvision"
+      },
+      {
+        "detail": "greenhouse:colabsoftware",
+        "slug": "colab"
+      },
+      {
+        "detail": "ashby:voize",
+        "slug": "voize"
+      },
+      {
+        "detail": "greenhouse:usergems",
+        "slug": "usergems"
+      },
+      {
+        "detail": "ashby:airbyte",
+        "slug": "airbyte"
+      },
+      {
+        "detail": "ashby:broccoli",
+        "slug": "broccoli-ai"
+      },
+      {
+        "detail": "ashby:lio",
+        "slug": "lio"
+      },
+      {
+        "detail": "ashby:wonderly",
+        "slug": "wonderly"
+      },
+      {
+        "detail": "ashby:atomic",
+        "slug": "atomic"
+      },
+      {
+        "detail": "ashby:golinks",
+        "slug": "golinks"
+      },
+      {
+        "detail": "ashby:langdock",
+        "slug": "langdock"
+      },
+      {
+        "detail": "ashby:runtrellis",
+        "slug": "trellis-ai"
+      },
+      {
+        "detail": "ashby:realitydefender",
+        "slug": "reality-defender"
+      },
+      {
+        "detail": "greenhouse:agency",
+        "slug": "agency"
+      },
+      {
+        "detail": "ashby:boostly",
+        "slug": "boostly"
+      },
+      {
+        "detail": "greenhouse:glide,lever:glide,ashby:glide",
+        "slug": "glide"
+      }
+    ]
+  },
+  "binding_method_counts": {
+    "board_domain_match": 14,
+    "website_outlink": 56
+  },
+  "bundle_schema": 1,
+  "c_complete_us_7d_creatives_total": 1261,
+  "collection_limits": {
+    "ads_rps": 2.5,
+    "concurrency": 8,
+    "max_ads_pages": 3,
+    "max_jobs_per_company": 1000,
+    "max_minutes": 120.0,
+    "max_requests": 15000,
+    "max_reverse_pages": 2,
+    "mode": "live",
+    "requests_used": 1271,
+    "rps": 8.0,
+    "ssrf_refusals": 2,
+    "transient_retries": 40
+  },
+  "companies_ats_truncated": 0,
+  "companies_with_c_complete_ads": 53,
+  "field14_excluded_total": 0,
+  "geo_id": 2840,
+  "median_open_roles": 14.5,
+  "open_roles_total": 1640,
+  "quadrant_counts": {
+    "Q1_SCALE_PUSH": 29,
+    "Q2_ORGANIC_HIRING": 6,
+    "Q3_DEMAND_GEN_LEAN": 24,
+    "Q4_QUIET_MODE": 11
+  },
+  "region": "US",
+  "report_slug": "ai-saas-signals-2026q4",
+  "reverse_lookup": {
+    "advertisers_fetched_ok": 45,
+    "companies": 70,
+    "companies_reverse_truncated": 10,
+    "companies_with_matched_entities": 39,
+    "matched_advertisers": 45,
+    "reverse_field14_non_null": 0,
+    "reverse_us_7d_creatives": 629
+  },
+  "seed_selection_rule": "first verified ATS-bound candidates in (-team_size, slug) order; binding = website_outlink_to_board OR board_domain_matches_company",
+  "seed_size": 70,
+  "seed_version": "d2b_seed_v1",
+  "snapshot_date": "2026-12-25",
+  "window": {
+    "days": 7,
+    "end": "2026-12-25",
+    "start": "2026-12-19"
+  },
+  "yc_candidates_count": 261,
+  "yc_fetched_at": "2026-12-25T12:45:48Z",
+  "yc_filter": {
+    "ai_regex": "\\b(ai|artificial intelligence|llm|llms|machine learning|ml|genai|agentic|copilot|rag|gpt)\\b",
+    "ai_regex_fields": [
+      "name",
+      "one_liner",
+      "long_description",
+      "tags",
+      "subindustry",
+      "industries"
+    ],
+    "ai_regex_flags": "IGNORECASE",
+    "industry": "B2B",
+    "status": "Active",
+    "team_size_min": 25
+  },
+  "yc_source": "https://yc-oss.github.io/api/companies/all.json",
+  "yc_source_total_companies": 6425
+}

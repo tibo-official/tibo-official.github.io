@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI SaaS Signals 2026 Q4: Hiring vs. Paid Demand &middot; Tibo Data Tools</title>
+  <meta name="description" content="70 YC B2B AI companies (team &amp;ge; 25) joined across SSRF-verified 4-ATS hiring boards and US 7-day Google Ads Transparency creatives under strict field &quot;14&quot; domain binding.">
+  <style>
+    :root {
+      --bg: #0b0f14; --bg-elev: #111722; --bg-card: #131a26; --bg-code: #0d121a; --border: #232d3f;
+      --border-strong: #324159; --text: #e6edf3; --text-muted: #9aa7b8; --text-dim: #738296; --accent: #58a6ff;
+      --accent-hover: #79b8ff; --accent-soft: rgba(88, 166, 255, 0.12); --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14); --amber: #d29922; --amber-soft: rgba(210, 153, 34, 0.14);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 20, 0.92);
+      border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--font-mono);
+      font-size: 14px; font-weight: 600; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); }
+    .hero { padding: 52px 0 40px; border-bottom: 1px solid var(--border); }
+    .eyebrow { display: inline-flex; gap: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--bg-elev); color: var(--text-muted); font-family: var(--font-mono); font-size: 12px;
+      margin-bottom: 18px; }
+    .eyebrow strong { color: var(--green); }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 21px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .hero-sub { margin: 0 0 24px; color: var(--text-muted); max-width: 760px; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; padding: 9px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600;
+      font-family: var(--font-mono); border: 1px solid var(--border-strong); background: var(--bg-elev);
+      color: var(--text); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #08101a; }
+    section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .section-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin: 0 0 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .kpi-value { display: block; font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text); }
+    .kpi-label { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    ul.findings, ul.method { margin: 0; padding-left: 18px; color: var(--text-muted); }
+    ul.findings li, ul.method li { margin-bottom: 8px; }
+    code, pre { font-family: var(--font-mono); font-size: 12.5px; }
+    code { background: var(--bg-code); padding: 1px 4px; border-radius: 3px; color: var(--text); }
+    pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px; padding: 14px;
+      overflow-x: auto; color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--bg-elev); color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px;
+      font-weight: 600; white-space: nowrap; }
+    td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+    .note { margin-top: 14px; padding: 12px 16px; background: var(--bg-code); border: 1px solid var(--border);
+      border-left: 3px solid var(--green); border-radius: 6px; font-size: 13px; color: var(--text-muted); }
+    .downloads { columns: 2; padding-left: 18px; font-family: var(--font-mono); font-size: 13px; }
+    .site-footer { padding: 26px 0 40px; color: var(--text-dim); font-size: 12px; font-family: var(--font-mono); }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .downloads { columns: 1; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span>tibo-official</span></a>
+      <nav class="nav-links" aria-label="Report"><a href="#findings">Findings</a><a href="#method">Method</a><a href="#data">Data</a><a href="#verify">Verify</a><a href="/">Storefront</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow"><strong>PUBLISHED &middot; VERIFIED LIVE</strong><span>Snapshot 2026-12-25 &middot; pure-stdlib recompute bundle</span></div>
+        <h1>AI SaaS Signals 2026 Q4: Hiring vs. Paid Demand</h1>
+        <p class="hero-sub">70 YC B2B AI companies (team &ge; 25) joined across SSRF-verified 4-ATS hiring boards and US 7-day Google Ads Transparency creatives under strict field <code>"14"</code> domain binding.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="bundle/recompute.py" download>Download recompute.py</a>
+          <a class="btn" href="bundle/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+          <a class="btn" href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4">GitHub mirror</a>
+          <a class="btn" href="mailto:tibo95271@gmail.com?subject=Scope%20request%20-%20ai-saas-signals-2026q4">Email scope request</a>
+          <a class="btn" href="/">&larr; Storefront</a>
+        </div>
+      </div>
+    </section>
+<section id="findings"><div class="container"><p class="section-label">Findings</p><h2>Executive findings</h2><div class="kpi-grid"><div class="kpi"><span class="kpi-value">261</span><span class="kpi-label">YC B2B AI candidates</span></div><div class="kpi"><span class="kpi-value">70</span><span class="kpi-label">pinned ATS-bound companies</span></div><div class="kpi"><span class="kpi-value">1,640</span><span class="kpi-label">open roles (deduped)</span></div><div class="kpi"><span class="kpi-value">14.5</span><span class="kpi-label">median open roles</span></div><div class="kpi"><span class="kpi-value">53</span><span class="kpi-label">companies with C_complete ads</span></div><div class="kpi"><span class="kpi-value">1,261</span><span class="kpi-label">C_complete US 7d creatives (observed, lower bound)</span></div><div class="kpi"><span class="kpi-value">5</span><span class="kpi-label">ZERO_ADS_VERIFIED</span></div><div class="kpi"><span class="kpi-value">3</span><span class="kpi-label">entity-only ads (separate)</span></div></div><ul class="findings" style="margin-top:18px"><li>261 yc-oss companies pass the Active / B2B / team_size &ge; 25 / AI-regex filter; the first 70 with a verified website-to-hiring-board binding form the pinned <code>d2b_seed_v1.json</code> sample.</li><li>The seed lists 1,640 open roles after dedup (0 duplicates removed); median open roles per company: 14.5.</li><li>53 of 70 companies ran domain-bound (field <code>"14"</code>) US creatives between 2026-12-19 and 2026-12-25 (1,261 creatives in <code>C_complete</code>; 0 domain-query creatives excluded on field 14).</li><li>Quadrants: Q1 scale push 29 &middot; Q2 organic hiring 6 &middot; Q3 demand-gen lean 24 &middot; Q4 quiet mode 11.</li><li>Legal-entity reverse lookup (disclosed separately): 5 ZERO_ADS_VERIFIED, 3 ENTITY_ADS_ONLY_UNBOUND, 9 NO_ADVERTISER_ENTITY_FOUND, 0 INCOMPLETE_VERIFICATION.</li><li>Pagination: 15 companies reached a creative page cap (10 domain searches, 10 reverse lookups; 40 per page, 3 domain pages, 2 pages per advertiser), so creative totals are observed lower bounds. All capped companies already had a positive detection (14 ACTIVE_DOMAIN_ADS, 1 ENTITY_ADS_ONLY_UNBOUND); no zero-ads result depends on a capped search.</li></ul></div></section>
+<section id="method"><div class="container"><p class="section-label">Method</p><h2>Methodology &amp; boundaries</h2><ul class="method"><li>Candidate pool: yc-oss <code>all.json</code> (6,425 companies) filtered to <code>status == "Active"</code>, <code>industry == "B2B"</code>, <code>team_size &ge; 25</code> and the word-boundary regex <code>\b(ai|artificial intelligence|llm|llms|machine learning|ml|genai|agentic|copilot|rag|gpt)\b</code> (case-insensitive) &rarr; 261 companies.</li><li>Every website request runs through <code>SafePublicHTTPSConnection</code>: all resolved IPs must be global public addresses (loopback / private / link-local are refused), with pinned-IP dialing and no ambient proxy.</li><li>4-ATS binding rule (Greenhouse / Lever / Ashby / Workday): <code>website_outlink_to_board</code> (56) OR <code>board_domain_matches_company</code> (14); probed slugs without domain evidence are rejected as collisions.</li><li>Jobs dedup: <code>raw_job_id is None</code> falls back to the canonical job URL; <code>0</code> / <code>"0"</code> stay real IDs.</li><li>Seed: the first 70 verified companies in <code>(-team_size, slug)</code> order are pinned in <code>d2b_seed_v1.json</code> so re-runs reuse the exact sample.</li><li>Google Ads Transparency, US (geo 2840), window 2026-12-19..2026-12-25: only <code>SearchCreatives(domain)</code> creatives whose field <code>"14"</code> equals the company domain or a subdomain enter <code>C_complete</code>; <code>advertiser_id</code> reverse lookups return field 14 = None and are disclosed separately.</li><li><code>ZERO_ADS_VERIFIED</code> requires 0 <code>C_complete</code> creatives, error-free and uncapped domain and entity searches, &ge; 1 matched advertiser ID, every matched advertiser ID fetched, and 0 reverse-lookup creatives. Advertiser matching uses a bounded name search (top 10 results), so it covers every matched advertiser ID but does not prove exhaustive legal-entity discovery.</li><li>Creative searches stop at a page cap. When a cap is reached (domain_truncated / reverse_truncated) the creative counts for that company are observed lower bounds. Truncation cannot negate a positive detection (ACTIVE_DOMAIN_ADS / ENTITY_ADS_ONLY_UNBOUND stay valid), but it blocks ZERO_ADS_VERIFIED and NO_ADVERTISER_ENTITY_FOUND, which then fall to INCOMPLETE_VERIFICATION. ZERO_ADS_VERIFIED covers every matched advertiser ID returned by a bounded name search; it does not prove exhaustive legal-entity discovery.</li><li>Quadrants split on <code>open_roles &ge; median_open_roles</code> (14.5) and <code>C_complete</code> 7d creatives &gt; 0. Collection limits: 8 workers, 8.0 req/s web, 2.5 req/s ads, 1,271 requests used.</li></ul></div></section>
+<section id="data"><div class="container"><p class="section-label">Data</p><h2>Quadrants, reverse lookup and company table</h2><h3>4-quadrant breakdown (C_complete basis)</h3><div class="table-wrap"><table><thead><tr><th>Quadrant</th><th>Rule</th><th>Companies</th><th>Representatives</th></tr></thead><tbody><tr><td><code>Q1_SCALE_PUSH</code></td><td><code>open_roles &gt;= median_open_roles AND c_complete_us_7d_creatives &gt; 0</code></td><td class="num">29</td><td>Vanta, Ironclad, Numeral, Juicebox, Deepgram</td></tr>
+<tr><td><code>Q2_ORGANIC_HIRING</code></td><td><code>open_roles &gt;= median_open_roles AND c_complete_us_7d_creatives == 0</code></td><td class="num">6</td><td>Roboflow, Prolific, Within, Focal Systems, Warp</td></tr>
+<tr><td><code>Q3_DEMAND_GEN_LEAN</code></td><td><code>open_roles &lt; median_open_roles AND c_complete_us_7d_creatives &gt; 0</code></td><td class="num">24</td><td>Oneleet, Superside, PostHog, Pylon, Salt Security</td></tr>
+<tr><td><code>Q4_QUIET_MODE</code></td><td><code>open_roles &lt; median_open_roles AND c_complete_us_7d_creatives == 0</code></td><td class="num">11</td><td>Salient, Bland AI, telli, Humaans, Emi Labs</td></tr></tbody></table></div><h3 style="margin-top:22px">Representative companies per quadrant</h3><div class="table-wrap"><table><thead><tr><th>Q</th><th>Company</th><th>Domain</th><th>Open roles</th><th>C_complete 7d</th><th>Ads status</th></tr></thead><tbody><tr><td>Q1</td><td>Vanta</td><td>vanta.com</td><td class="num">37</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q1</td><td>Ironclad</td><td>ironcladapp.com</td><td class="num">27</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q1</td><td>Numeral</td><td>numeral.com</td><td class="num">17</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q1</td><td>Juicebox</td><td>juicebox.ai</td><td class="num">40</td><td class="num">83+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q1</td><td>Deepgram</td><td>deepgram.com</td><td class="num">36</td><td class="num">70+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q2</td><td>Roboflow</td><td>roboflow.com</td><td class="num">38</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Q2</td><td>Prolific</td><td>prolific.com</td><td class="num">37</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Q2</td><td>Within</td><td>within.ai</td><td class="num">22</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Q2</td><td>Focal Systems</td><td>focal.systems</td><td class="num">21</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Q2</td><td>Warp</td><td>warp.co</td><td class="num">18</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Q3</td><td>Oneleet</td><td>oneleet.com</td><td class="num">10</td><td class="num">69</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q3</td><td>Superside</td><td>superside.com</td><td class="num">11</td><td class="num">56</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q3</td><td>PostHog</td><td>posthog.com</td><td class="num">6</td><td class="num">46+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q3</td><td>Pylon</td><td>usepylon.com</td><td class="num">11</td><td class="num">32+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q3</td><td>Salt Security</td><td>salt.security</td><td class="num">12</td><td class="num">31+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Q4</td><td>Salient</td><td>trysalient.com</td><td class="num">14</td><td class="num">0</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td></tr>
+<tr><td>Q4</td><td>Bland AI</td><td>bland.com</td><td class="num">14</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Q4</td><td>telli</td><td>telli.com</td><td class="num">14</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Q4</td><td>Humaans</td><td>humaans.io</td><td class="num">12</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Q4</td><td>Emi Labs</td><td>emilabs.ai</td><td class="num">9</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr></tbody></table></div><h3 style="margin-top:22px">Legal-entity reverse lookup (separate disclosure, never in C_complete)</h3><div class="note">Only SearchCreatives(domain=...) creatives whose field &quot;14&quot; equals the company domain (or a subdomain) enter C_complete. SearchCreatives(advertiser_id=...) reverse lookups return field &quot;14&quot; = None, so they are disclosed here separately and never mixed into C_complete or the quadrants.</div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Domain</th><th>Entities returned</th><th>Matched advertiser IDs</th><th>Fetched OK</th><th>Reverse 7d creatives</th><th>Status</th></tr></thead><tbody><tr><td>Podium</td><td>podium.com</td><td class="num">10</td><td>AR11911271697220632577</td><td class="num">1</td><td class="num">11</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Legora</td><td>legora.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Superside</td><td>superside.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Ironclad</td><td>ironcladapp.com</td><td class="num">10</td><td>AR03195809040953245697, AR11520327487422726145</td><td class="num">2</td><td class="num">80+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Vanta</td><td>vanta.com</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Veriff</td><td>veriff.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Canary Technologies</td><td>canarytechnologies.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Simetrik</td><td>simetrik.com</td><td class="num">1</td><td>AR13632760843622940673</td><td class="num">1</td><td class="num">8</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Tennr</td><td>tennr.com</td><td class="num">1</td><td>AR15751850522958626817</td><td class="num">1</td><td class="num">25</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Sendbird</td><td>sendbird.com</td><td class="num">2</td><td>AR01148309259486756865, AR09262204768913195009</td><td class="num">2</td><td class="num">16+</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td></tr>
+<tr><td>Deepgram</td><td>deepgram.com</td><td class="num">1</td><td>AR03988225275795079169</td><td class="num">1</td><td class="num">70+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Teleport</td><td>goteleport.com</td><td class="num">4</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Fieldguide</td><td>fieldguide.com</td><td class="num">4</td><td>AR09814272572286566401</td><td class="num">1</td><td class="num">8</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Rescale</td><td>rescale.com</td><td class="num">1</td><td>AR17905628531430260737</td><td class="num">1</td><td class="num">13</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Observe.AI</td><td>observe.ai</td><td class="num">1</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Salt Security</td><td>salt.security</td><td class="num">1</td><td>AR11745408581464227841</td><td class="num">1</td><td class="num">31+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Campfire</td><td>campfire.ai</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Postscript</td><td>postscript.io</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Prolific</td><td>prolific.com</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Focal Systems</td><td>focal.systems</td><td class="num">1</td><td>AR10815207253146075137</td><td class="num">1</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Ambient.ai</td><td>ambient.ai</td><td class="num">2</td><td>AR10577387930349731841</td><td class="num">1</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Encord</td><td>encord.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Gigs</td><td>gigs.com</td><td class="num">8</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Mashgin</td><td>mashgin.com</td><td class="num">1</td><td>AR13975666230762143745</td><td class="num">1</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>PostHog</td><td>posthog.com</td><td class="num">1</td><td>AR09373539710024024065</td><td class="num">1</td><td class="num">46+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Roboflow</td><td>roboflow.com</td><td class="num">1</td><td>AR15531968589908148225</td><td class="num">1</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Taktile</td><td>taktile.com</td><td class="num">1</td><td>AR14413253733855002625</td><td class="num">1</td><td class="num">1</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Close</td><td>close.com</td><td class="num">10</td><td>AR16710454762063003649</td><td class="num">1</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Juicebox</td><td>juicebox.ai</td><td class="num">3</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Numeral</td><td>numeral.com</td><td class="num">1</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Within</td><td>within.ai</td><td class="num">10</td><td>AR03063736314110148609</td><td class="num">1</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Abacum</td><td>abacum.ai</td><td class="num">1</td><td>AR12436577164235636737</td><td class="num">1</td><td class="num">14</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Outset</td><td>outset.ai</td><td class="num">9</td><td>AR12394857672988426241, AR17530650098051055617</td><td class="num">2</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Pylon</td><td>usepylon.com</td><td class="num">6</td><td>AR07081156939337433089, AR08519883572323024897</td><td class="num">2</td><td class="num">22+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>RADAR</td><td>goradar.com</td><td class="num">10</td><td>AR00921215853007994881, AR02559635933859151873</td><td class="num">2</td><td class="num">34</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td></tr>
+<tr><td>Complif</td><td>complif.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Fleek</td><td>joinfleek.com</td><td class="num">4</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Conveo</td><td>conveo.ai</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Salient</td><td>trysalient.com</td><td class="num">9</td><td>AR12860461703019626497</td><td class="num">1</td><td class="num">3</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td></tr>
+<tr><td>Avoca</td><td>avoca.ai</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Double</td><td>doublehq.com</td><td class="num">10</td><td>AR11050642997942157313</td><td class="num">1</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>HappyRobot</td><td>happyrobot.ai</td><td class="num">1</td><td>AR05261977507657154561</td><td class="num">1</td><td class="num">13</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Warp</td><td>warp.co</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Exa</td><td>exa.ai</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Oneleet</td><td>oneleet.com</td><td class="num">1</td><td>AR12722191561706700801</td><td class="num">1</td><td class="num">69+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Tavus</td><td>tavus.io</td><td class="num">2</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Popl</td><td>popl.co</td><td class="num">10</td><td>AR02387051288773787649</td><td class="num">1</td><td class="num">21+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Solve Intelligence</td><td>solveintelligence.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>AssemblyAI</td><td>assemblyai.com</td><td class="num">1</td><td>AR09118612372846542849</td><td class="num">1</td><td class="num">20+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Bland AI</td><td>bland.com</td><td class="num">1</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Confido</td><td>confidotech.com</td><td class="num">3</td><td>AR16806210336372817921</td><td class="num">1</td><td class="num">4</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Prosper</td><td>getprosper.ai</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Flagright</td><td>flagright.com</td><td class="num">1</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Glimpse</td><td>tryglimpse.com</td><td class="num">10</td><td>AR16652962561766981633</td><td class="num">1</td><td class="num">80+</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>LiveFlow</td><td>liveflow.com</td><td class="num">1</td><td>AR01128523496205320193</td><td class="num">1</td><td class="num">4</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Agave</td><td>useagave.com</td><td class="num">10</td><td>AR10314335726228996097</td><td class="num">1</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>Artisan</td><td>artisan.co</td><td class="num">10</td><td>AR04198638197527281665</td><td class="num">1</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Emi Labs</td><td>emilabs.ai</td><td class="num">1</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Luminai</td><td>luminai.com</td><td class="num">6</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Retell AI</td><td>retellai.com</td><td class="num">1</td><td>AR11699682744723308545</td><td class="num">1</td><td class="num">15</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Vapi</td><td>vapi.ai</td><td class="num">3</td><td>AR02777978258572967937</td><td class="num">1</td><td class="num">13</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Humaans</td><td>humaans.io</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Firecrawl</td><td>firecrawl.dev</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Aurelian</td><td>aurelian.com</td><td class="num">10</td><td>AR13736526016543719425</td><td class="num">1</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Garage</td><td>shopgarage.com</td><td class="num">10</td><td>AR12117281427070910465</td><td class="num">1</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>telli</td><td>telli.com</td><td class="num">10</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td></tr>
+<tr><td>Gumloop</td><td>gumloop.com</td><td class="num">0</td><td>none</td><td class="num">0</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Pirros</td><td>pirros.com</td><td class="num">1</td><td>AR07022010016991281153</td><td class="num">1</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td></tr>
+<tr><td>General Legal</td><td>general.legal</td><td class="num">2</td><td>AR05069771227170603009</td><td class="num">1</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr>
+<tr><td>Tailor</td><td>tailor.tech</td><td class="num">10</td><td>AR10033197887271206913, AR12103539361379778561</td><td class="num">2</td><td class="num">0</td><td><code>ACTIVE_DOMAIN_ADS</code></td></tr></tbody></table></div><p class="muted">A trailing <code>+</code> marks a count that reached the page cap and is an observed lower bound.</p><h3 style="margin-top:22px">All 70 pinned companies</h3><div class="table-wrap"><table><thead><tr><th>#</th><th>Company</th><th>Domain</th><th>Team</th><th>ATS</th><th>Binding</th><th>Open roles</th><th>C_complete 7d</th><th>Ads status</th><th>Q</th></tr></thead><tbody><tr><td class="num">1</td><td>Podium</td><td>podium.com</td><td class="num">1000</td><td>greenhouse</td><td>website_outlink</td><td class="num">72</td><td class="num">19</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">2</td><td>Legora</td><td>legora.com</td><td class="num">900</td><td>ashby</td><td>board_domain_match</td><td class="num">320</td><td class="num">51+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">3</td><td>Superside</td><td>superside.com</td><td class="num">750</td><td>lever</td><td>board_domain_match</td><td class="num">11</td><td class="num">56</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">4</td><td>Ironclad</td><td>ironcladapp.com</td><td class="num">700</td><td>ashby</td><td>website_outlink</td><td class="num">27</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">5</td><td>Vanta</td><td>vanta.com</td><td class="num">700</td><td>ashby</td><td>board_domain_match</td><td class="num">37</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">6</td><td>Veriff</td><td>veriff.com</td><td class="num">600</td><td>greenhouse</td><td>board_domain_match</td><td class="num">6</td><td class="num">12</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">7</td><td>Canary Technologies</td><td>canarytechnologies.com</td><td class="num">450</td><td>lever</td><td>website_outlink</td><td class="num">11</td><td class="num">4</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">8</td><td>Simetrik</td><td>simetrik.com</td><td class="num">350</td><td>ashby</td><td>website_outlink</td><td class="num">7</td><td class="num">8</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">9</td><td>Tennr</td><td>tennr.com</td><td class="num">302</td><td>ashby</td><td>website_outlink</td><td class="num">29</td><td class="num">25</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">10</td><td>Sendbird</td><td>sendbird.com</td><td class="num">300</td><td>greenhouse</td><td>board_domain_match</td><td class="num">4</td><td class="num">0</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">11</td><td>Deepgram</td><td>deepgram.com</td><td class="num">280</td><td>ashby</td><td>website_outlink</td><td class="num">36</td><td class="num">70+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">12</td><td>Teleport</td><td>goteleport.com</td><td class="num">255</td><td>ashby</td><td>website_outlink</td><td class="num">31</td><td class="num">14</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">13</td><td>Fieldguide</td><td>fieldguide.com</td><td class="num">250</td><td>ashby</td><td>website_outlink</td><td class="num">30</td><td class="num">8</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">14</td><td>Rescale</td><td>rescale.com</td><td class="num">250</td><td>ashby</td><td>website_outlink</td><td class="num">22</td><td class="num">13</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">15</td><td>Observe.AI</td><td>observe.ai</td><td class="num">240</td><td>greenhouse</td><td>website_outlink</td><td class="num">6</td><td class="num">5</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">16</td><td>Salt Security</td><td>salt.security</td><td class="num">200</td><td>greenhouse</td><td>website_outlink</td><td class="num">12</td><td class="num">31+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">17</td><td>Campfire</td><td>campfire.ai</td><td class="num">190</td><td>ashby</td><td>website_outlink</td><td class="num">41</td><td class="num">36+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">18</td><td>Postscript</td><td>postscript.io</td><td class="num">180</td><td>greenhouse</td><td>website_outlink</td><td class="num">6</td><td class="num">3</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">19</td><td>Prolific</td><td>prolific.com</td><td class="num">180</td><td>greenhouse</td><td>website_outlink</td><td class="num">37</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q2</td></tr>
+<tr><td class="num">20</td><td>Focal Systems</td><td>focal.systems</td><td class="num">170</td><td>greenhouse</td><td>website_outlink</td><td class="num">21</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td><td>Q2</td></tr>
+<tr><td class="num">21</td><td>Ambient.ai</td><td>ambient.ai</td><td class="num">150</td><td>ashby</td><td>website_outlink</td><td class="num">23</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">22</td><td>Encord</td><td>encord.com</td><td class="num">150</td><td>ashby</td><td>board_domain_match</td><td class="num">33</td><td class="num">12</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">23</td><td>Gigs</td><td>gigs.com</td><td class="num">150</td><td>ashby</td><td>website_outlink</td><td class="num">20</td><td class="num">10</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">24</td><td>Mashgin</td><td>mashgin.com</td><td class="num">150</td><td>lever</td><td>website_outlink</td><td class="num">8</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">25</td><td>PostHog</td><td>posthog.com</td><td class="num">150</td><td>ashby</td><td>board_domain_match</td><td class="num">6</td><td class="num">46+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">26</td><td>Roboflow</td><td>roboflow.com</td><td class="num">150</td><td>ashby</td><td>website_outlink</td><td class="num">38</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td><td>Q2</td></tr>
+<tr><td class="num">27</td><td>Taktile</td><td>taktile.com</td><td class="num">150</td><td>ashby</td><td>website_outlink</td><td class="num">46</td><td class="num">1</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">28</td><td>Close</td><td>close.com</td><td class="num">130</td><td>ashby</td><td>website_outlink</td><td class="num">1</td><td class="num">17</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">29</td><td>Juicebox</td><td>juicebox.ai</td><td class="num">130</td><td>ashby</td><td>board_domain_match</td><td class="num">40</td><td class="num">83+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">30</td><td>Numeral</td><td>numeral.com</td><td class="num">130</td><td>ashby</td><td>website_outlink</td><td class="num">17</td><td class="num">120+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">31</td><td>Within</td><td>within.ai</td><td class="num">128</td><td>ashby</td><td>website_outlink</td><td class="num">22</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td><td>Q2</td></tr>
+<tr><td class="num">32</td><td>Abacum</td><td>abacum.ai</td><td class="num">125</td><td>ashby</td><td>website_outlink</td><td class="num">16</td><td class="num">14</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">33</td><td>Outset</td><td>outset.ai</td><td class="num">120</td><td>ashby</td><td>website_outlink</td><td class="num">31</td><td class="num">17</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">34</td><td>Pylon</td><td>usepylon.com</td><td class="num">120</td><td>ashby</td><td>website_outlink</td><td class="num">11</td><td class="num">32+</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">35</td><td>RADAR</td><td>goradar.com</td><td class="num">120</td><td>greenhouse</td><td>website_outlink</td><td class="num">4</td><td class="num">0</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">36</td><td>Complif</td><td>complif.com</td><td class="num">100</td><td>ashby</td><td>board_domain_match</td><td class="num">7</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">37</td><td>Fleek</td><td>joinfleek.com</td><td class="num">100</td><td>ashby</td><td>website_outlink</td><td class="num">10</td><td class="num">6</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">38</td><td>Conveo</td><td>conveo.ai</td><td class="num">90</td><td>ashby</td><td>website_outlink</td><td class="num">35</td><td class="num">10</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">39</td><td>Salient</td><td>trysalient.com</td><td class="num">90</td><td>ashby</td><td>website_outlink</td><td class="num">14</td><td class="num">0</td><td><code>ENTITY_ADS_ONLY_UNBOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">40</td><td>Avoca</td><td>avoca.ai</td><td class="num">85</td><td>ashby</td><td>website_outlink</td><td class="num">8</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">41</td><td>Double</td><td>doublehq.com</td><td class="num">80</td><td>ashby</td><td>website_outlink</td><td class="num">10</td><td class="num">7</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">42</td><td>HappyRobot</td><td>happyrobot.ai</td><td class="num">80</td><td>ashby</td><td>website_outlink</td><td class="num">43</td><td class="num">13</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">43</td><td>Warp</td><td>warp.co</td><td class="num">80</td><td>ashby</td><td>website_outlink</td><td class="num">18</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q2</td></tr>
+<tr><td class="num">44</td><td>Exa</td><td>exa.ai</td><td class="num">75</td><td>ashby</td><td>website_outlink</td><td class="num">68</td><td class="num">26</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">45</td><td>Oneleet</td><td>oneleet.com</td><td class="num">75</td><td>ashby</td><td>website_outlink</td><td class="num">10</td><td class="num">69</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">46</td><td>Tavus</td><td>tavus.io</td><td class="num">75</td><td>ashby</td><td>website_outlink</td><td class="num">19</td><td class="num">3</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">47</td><td>Popl</td><td>popl.co</td><td class="num">70</td><td>ashby</td><td>website_outlink</td><td class="num">6</td><td class="num">21</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">48</td><td>Solve Intelligence</td><td>solveintelligence.com</td><td class="num">70</td><td>ashby</td><td>website_outlink</td><td class="num">20</td><td class="num">29</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">49</td><td>AssemblyAI</td><td>assemblyai.com</td><td class="num">65</td><td>greenhouse</td><td>website_outlink</td><td class="num">22</td><td class="num">20</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">50</td><td>Bland AI</td><td>bland.com</td><td class="num">65</td><td>ashby</td><td>website_outlink</td><td class="num">14</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">51</td><td>Confido</td><td>confidotech.com</td><td class="num">65</td><td>ashby</td><td>website_outlink</td><td class="num">35</td><td class="num">4</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">52</td><td>Prosper</td><td>getprosper.ai</td><td class="num">60</td><td>ashby</td><td>website_outlink</td><td class="num">20</td><td class="num">21</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">53</td><td>Flagright</td><td>flagright.com</td><td class="num">58</td><td>ashby</td><td>website_outlink</td><td class="num">6</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">54</td><td>Glimpse</td><td>tryglimpse.com</td><td class="num">52</td><td>ashby</td><td>website_outlink</td><td class="num">3</td><td class="num">3</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">55</td><td>LiveFlow</td><td>liveflow.com</td><td class="num">51</td><td>ashby</td><td>website_outlink</td><td class="num">1</td><td class="num">4</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">56</td><td>Agave</td><td>useagave.com</td><td class="num">50</td><td>ashby</td><td>website_outlink</td><td class="num">7</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td><td>Q4</td></tr>
+<tr><td class="num">57</td><td>Artisan</td><td>artisan.co</td><td class="num">50</td><td>ashby</td><td>board_domain_match</td><td class="num">4</td><td class="num">6</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">58</td><td>Emi Labs</td><td>emilabs.ai</td><td class="num">50</td><td>lever</td><td>website_outlink</td><td class="num">9</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">59</td><td>Luminai</td><td>luminai.com</td><td class="num">50</td><td>ashby</td><td>website_outlink</td><td class="num">15</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q2</td></tr>
+<tr><td class="num">60</td><td>Retell AI</td><td>retellai.com</td><td class="num">50</td><td>ashby</td><td>website_outlink</td><td class="num">5</td><td class="num">15</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">61</td><td>Vapi</td><td>vapi.ai</td><td class="num">50</td><td>ashby</td><td>website_outlink</td><td class="num">4</td><td class="num">15</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">62</td><td>Humaans</td><td>humaans.io</td><td class="num">48</td><td>ashby</td><td>website_outlink</td><td class="num">12</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">63</td><td>Firecrawl</td><td>firecrawl.dev</td><td class="num">46</td><td>ashby</td><td>website_outlink</td><td class="num">13</td><td class="num">11</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">64</td><td>Aurelian</td><td>aurelian.com</td><td class="num">45</td><td>ashby</td><td>board_domain_match</td><td class="num">7</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">65</td><td>Garage</td><td>shopgarage.com</td><td class="num">45</td><td>ashby</td><td>website_outlink</td><td class="num">16</td><td class="num">14</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">66</td><td>telli</td><td>telli.com</td><td class="num">45</td><td>ashby</td><td>board_domain_match</td><td class="num">14</td><td class="num">0</td><td><code>NO_ADVERTISER_ENTITY_FOUND</code></td><td>Q4</td></tr>
+<tr><td class="num">67</td><td>Gumloop</td><td>gumloop.com</td><td class="num">44</td><td>ashby</td><td>board_domain_match</td><td class="num">9</td><td class="num">5</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q3</td></tr>
+<tr><td class="num">68</td><td>Pirros</td><td>pirros.com</td><td class="num">44</td><td>ashby</td><td>website_outlink</td><td class="num">2</td><td class="num">0</td><td><code>ZERO_ADS_VERIFIED</code></td><td>Q4</td></tr>
+<tr><td class="num">69</td><td>General Legal</td><td>general.legal</td><td class="num">40</td><td>greenhouse</td><td>website_outlink</td><td class="num">18</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr>
+<tr><td class="num">70</td><td>Tailor</td><td>tailor.tech</td><td class="num">40</td><td>ashby</td><td>board_domain_match</td><td class="num">54</td><td class="num">2</td><td><code>ACTIVE_DOMAIN_ADS</code></td><td>Q1</td></tr></tbody></table></div></div></section>
+    <section id="verify"><div class="container"><p class="section-label">Verify</p><h2>Download &amp; recompute offline</h2>
+<ul class="downloads"><li><a href="bundle/README.md" download>README.md</a> <span>(3.6 KiB)</span></li>
+<li><a href="bundle/SHA256SUMS.txt" download>SHA256SUMS.txt</a> <span>(1.0 KiB)</span></li>
+<li><a href="bundle/ads_domain_raw_70.jsonl.gz" download>ads_domain_raw_70.jsonl.gz</a> <span>(106.8 KiB)</span></li>
+<li><a href="bundle/ads_entity_reverse_70.jsonl.gz" download>ads_entity_reverse_70.jsonl.gz</a> <span>(58.0 KiB)</span></li>
+<li><a href="bundle/ats_raw_70.jsonl.gz" download>ats_raw_70.jsonl.gz</a> <span>(80.9 KiB)</span></li>
+<li><a href="bundle/d2b_seed_v1.json" download>d2b_seed_v1.json</a> <span>(31.8 KiB)</span></li>
+<li><a href="bundle/expected_companies_70.csv" download>expected_companies_70.csv</a> <span>(11.1 KiB)</span></li>
+<li><a href="bundle/expected_quadrants.json" download>expected_quadrants.json</a> <span>(25.0 KiB)</span></li>
+<li><a href="bundle/expected_reverse_disclosure.json" download>expected_reverse_disclosure.json</a> <span>(39.1 KiB)</span></li>
+<li><a href="bundle/expected_summary.json" download>expected_summary.json</a> <span>(5.5 KiB)</span></li>
+<li><a href="bundle/recompute.py" download>recompute.py</a> <span>(35.6 KiB)</span></li>
+<li><a href="bundle/yc_candidates_261.json.gz" download>yc_candidates_261.json.gz</a> <span>(75.3 KiB)</span></li></ul>
+        <p>GitHub mirror: <a href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4">https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4</a></p>
+        <pre><code># zero third-party dependencies, no network
+cd bundle   # or the GitHub mirror folder
+python3 -I recompute.py
+# prints {"ok": true, "diff_count": 0, "sha256_ok": true, ...} and exits 0; any 1-byte change exits 1</code></pre>
+      <div class="note">Need the same audit on your own wallet list, company list or domains? <a href="mailto:tibo95271@gmail.com?subject=Scope%20request%20-%20ai-saas-signals-2026q4">Email tibo95271@gmail.com</a> with the scope; samples and a quote come back by email.</div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container">Tibo Data Tools &mdash; read-only public data, zero private keys. <a href="/">Back to storefront</a></div></footer>
+</body>
+</html>

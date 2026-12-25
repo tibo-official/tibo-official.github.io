@@ -1,0 +1,71 @@
+seed_rank,slug,name,domain,team_size,ats_platform,ats_slug,binding_method,ats_jobs_raw,ats_duplicates_removed,open_roles,ats_jobs_truncated,domain_fetch_ok,c_complete_us_7d_creatives,c_complete_us_creatives_seen,domain_truncated,field14_excluded,domain_undated_creatives,entity_search_ok,advertisers_returned,matched_advertisers,advertisers_fetched_ok,reverse_us_7d_creatives,reverse_truncated,ads_verification_status,quadrant
+1,podium,Podium,podium.com,1000,greenhouse,podium81,website_outlink,72,0,72,false,true,19,66,false,0,0,true,10,1,1,11,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+2,legora,Legora,legora.com,900,ashby,legora,board_domain_match,320,0,320,false,true,51,120,true,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+3,superside,Superside,superside.com,750,lever,superside,board_domain_match,11,0,11,false,true,56,105,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+4,ironclad,Ironclad,ironcladapp.com,700,ashby,ironcladhq,website_outlink,27,0,27,false,true,120,120,true,0,0,true,10,2,2,80,true,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+5,vanta,Vanta,vanta.com,700,ashby,vanta,board_domain_match,37,0,37,false,true,120,120,true,0,0,true,10,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+6,veriff,Veriff,veriff.com,600,greenhouse,veriff,board_domain_match,6,0,6,false,true,12,115,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+7,canary-technologies,Canary Technologies,canarytechnologies.com,450,lever,canarytechnologies,website_outlink,11,0,11,false,true,4,12,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+8,simetrik,Simetrik,simetrik.com,350,ashby,simetrik,website_outlink,7,0,7,false,true,8,14,false,0,0,true,1,1,1,8,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+9,tennr,Tennr,tennr.com,302,ashby,tennr,website_outlink,29,0,29,false,true,25,56,false,0,0,true,1,1,1,25,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+10,sendbird,Sendbird,sendbird.com,300,greenhouse,sendbird,board_domain_match,4,0,4,false,true,0,30,false,0,0,true,2,2,2,16,true,ENTITY_ADS_ONLY_UNBOUND,Q4_QUIET_MODE
+11,deepgram,Deepgram,deepgram.com,280,ashby,Deepgram,website_outlink,36,0,36,false,true,70,120,true,0,0,true,1,1,1,70,true,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+12,teleport,Teleport,goteleport.com,255,ashby,goteleport,website_outlink,31,0,31,false,true,14,90,false,0,0,true,4,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+13,fieldguide,Fieldguide,fieldguide.com,250,ashby,fieldguide,website_outlink,30,0,30,false,true,8,16,false,0,0,true,4,1,1,8,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+14,rescale,Rescale,rescale.com,250,ashby,rescale,website_outlink,22,0,22,false,true,13,24,false,0,0,true,1,1,1,13,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+15,observe-ai,Observe.AI,observe.ai,240,greenhouse,observeai,website_outlink,6,0,6,false,true,5,11,false,0,0,true,1,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+16,salt-security,Salt Security,salt.security,200,greenhouse,saltsecurity,website_outlink,12,0,12,false,true,31,120,true,0,0,true,1,1,1,31,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+17,campfire-2,Campfire,campfire.ai,190,ashby,campfire,website_outlink,41,0,41,false,true,36,120,true,0,0,true,10,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+18,postscript,Postscript,postscript.io,180,greenhouse,postscript,website_outlink,6,0,6,false,true,3,3,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+19,prolific,Prolific,prolific.com,180,greenhouse,prolific,website_outlink,37,0,37,false,true,0,17,false,0,0,true,10,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q2_ORGANIC_HIRING
+20,focal-systems,Focal Systems,focal.systems,170,greenhouse,focalsystems,website_outlink,21,0,21,false,true,0,1,false,0,0,true,1,1,1,0,false,ZERO_ADS_VERIFIED,Q2_ORGANIC_HIRING
+21,ambient-ai,Ambient.ai,ambient.ai,150,ashby,ambient.ai,website_outlink,23,0,23,false,true,2,9,false,0,0,true,2,1,1,2,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+22,encord,Encord,encord.com,150,ashby,encord,board_domain_match,33,0,33,false,true,12,94,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+23,gigs,Gigs,gigs.com,150,ashby,gigs,website_outlink,20,0,20,false,true,10,13,false,0,0,true,8,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+24,mashgin,Mashgin,mashgin.com,150,lever,mashgin,website_outlink,8,0,8,false,true,2,6,false,0,0,true,1,1,1,2,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+25,posthog,PostHog,posthog.com,150,ashby,posthog,board_domain_match,6,0,6,false,true,46,120,true,0,0,true,1,1,1,46,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+26,roboflow,Roboflow,roboflow.com,150,ashby,roboflow,website_outlink,38,0,38,false,true,0,62,false,0,0,true,1,1,1,0,false,ZERO_ADS_VERIFIED,Q2_ORGANIC_HIRING
+27,taktile,Taktile,taktile.com,150,ashby,taktile,website_outlink,46,0,46,false,true,1,9,false,0,0,true,1,1,1,1,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+28,close,Close,close.com,130,ashby,close,website_outlink,1,0,1,false,true,17,118,false,0,0,true,10,1,1,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+29,juicebox,Juicebox,juicebox.ai,130,ashby,juicebox,board_domain_match,40,0,40,false,true,83,120,true,0,0,true,3,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+30,numeral,Numeral,numeral.com,130,ashby,numeral,website_outlink,17,0,17,false,true,120,120,true,0,0,true,1,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+31,within,Within,within.ai,128,ashby,within.ai,website_outlink,22,0,22,false,true,0,3,false,0,0,true,10,1,1,0,false,ZERO_ADS_VERIFIED,Q2_ORGANIC_HIRING
+32,abacum,Abacum,abacum.ai,125,ashby,abacum,website_outlink,16,0,16,false,true,14,47,false,0,0,true,1,1,1,14,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+33,outset,Outset,outset.ai,120,ashby,outset,website_outlink,31,0,31,false,true,17,42,false,0,0,true,9,2,2,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+34,pylon-2,Pylon,usepylon.com,120,ashby,pylon-labs,website_outlink,11,0,11,false,true,32,120,true,0,0,true,6,2,2,22,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+35,radar,RADAR,goradar.com,120,greenhouse,radar,website_outlink,4,0,4,false,true,0,0,false,0,0,true,10,2,2,34,false,ENTITY_ADS_ONLY_UNBOUND,Q4_QUIET_MODE
+36,complif,Complif,complif.com,100,ashby,complif,board_domain_match,7,0,7,false,true,0,1,false,0,0,true,0,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+37,fleek,Fleek,joinfleek.com,100,ashby,fleek,website_outlink,10,0,10,false,true,6,10,false,0,0,true,4,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+38,conveo,Conveo,conveo.ai,90,ashby,conveo,website_outlink,35,0,35,false,true,10,107,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+39,salient,Salient,trysalient.com,90,ashby,salient,website_outlink,14,0,14,false,true,0,7,false,0,0,true,9,1,1,3,false,ENTITY_ADS_ONLY_UNBOUND,Q4_QUIET_MODE
+40,avoca,Avoca,avoca.ai,85,ashby,avoca,website_outlink,8,0,8,false,true,2,43,false,0,0,true,10,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+41,doublehq,Double,doublehq.com,80,ashby,double,website_outlink,10,0,10,false,true,7,18,false,0,0,true,10,1,1,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+42,happyrobot,HappyRobot,happyrobot.ai,80,ashby,happyrobot.ai,website_outlink,43,0,43,false,true,13,32,false,0,0,true,1,1,1,13,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+43,warp,Warp,warp.co,80,ashby,warp,website_outlink,18,0,18,false,true,0,6,false,0,0,true,10,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q2_ORGANIC_HIRING
+44,exa,Exa,exa.ai,75,ashby,exa,website_outlink,68,0,68,false,true,26,43,false,0,0,true,10,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+45,oneleet,Oneleet,oneleet.com,75,ashby,oneleet,website_outlink,10,0,10,false,true,69,104,false,0,0,true,1,1,1,69,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+46,tavus,Tavus,tavus.io,75,ashby,tavus,website_outlink,19,0,19,false,true,3,51,false,0,0,true,2,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+47,popl,Popl,popl.co,70,ashby,popl,website_outlink,6,0,6,false,true,21,88,false,0,0,true,10,1,1,21,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+48,solve-intelligence,Solve Intelligence,solveintelligence.com,70,ashby,solveintelligence,website_outlink,20,0,20,false,true,29,49,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+49,assemblyai,AssemblyAI,assemblyai.com,65,greenhouse,assemblyai,website_outlink,22,0,22,false,true,20,95,false,0,0,true,1,1,1,20,true,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+50,bland-ai,Bland AI,bland.com,65,ashby,bland,website_outlink,14,0,14,false,true,0,0,false,0,0,true,1,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+51,confido,Confido,confidotech.com,65,ashby,confido,website_outlink,35,0,35,false,true,4,9,false,0,0,true,3,1,1,4,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+52,prosper,Prosper,getprosper.ai,60,ashby,prosper-ai,website_outlink,20,0,20,false,true,21,34,false,0,0,true,10,0,0,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+53,flagright,Flagright,flagright.com,58,ashby,flagright.com,website_outlink,6,0,6,false,true,0,8,false,0,0,true,1,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+54,glimpse-2,Glimpse,tryglimpse.com,52,ashby,glimpse,website_outlink,3,0,3,false,true,3,9,false,0,0,true,10,1,1,80,true,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+55,liveflow,LiveFlow,liveflow.com,51,ashby,liveflow,website_outlink,1,0,1,false,true,4,40,false,0,0,true,1,1,1,4,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+56,agave,Agave,useagave.com,50,ashby,Agave,website_outlink,7,0,7,false,true,0,0,false,0,0,true,10,1,1,0,false,ZERO_ADS_VERIFIED,Q4_QUIET_MODE
+57,artisan,Artisan,artisan.co,50,ashby,artisan,board_domain_match,4,0,4,false,true,6,23,false,0,0,true,10,1,1,2,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+58,emi-labs,Emi Labs,emilabs.ai,50,lever,emilabs,website_outlink,9,0,9,false,true,0,0,false,0,0,true,1,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+59,luminai,Luminai,luminai.com,50,ashby,luminai,website_outlink,15,0,15,false,true,0,0,false,0,0,true,6,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q2_ORGANIC_HIRING
+60,retell-ai,Retell AI,retellai.com,50,ashby,retell-ai,website_outlink,5,0,5,false,true,15,57,false,0,0,true,1,1,1,15,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+61,vapi,Vapi,vapi.ai,50,ashby,vapi,website_outlink,4,0,4,false,true,15,79,false,0,0,true,3,1,1,13,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+62,humaans,Humaans,humaans.io,48,ashby,humaans,website_outlink,12,0,12,false,true,0,0,false,0,0,true,0,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+63,firecrawl,Firecrawl,firecrawl.dev,46,ashby,firecrawl,website_outlink,13,0,13,false,true,11,33,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+64,aurelian,Aurelian,aurelian.com,45,ashby,aurelian,board_domain_match,7,0,7,false,true,2,6,false,0,0,true,10,1,1,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+65,garage-2,Garage,shopgarage.com,45,ashby,garage,website_outlink,16,0,16,false,true,14,47,false,0,0,true,10,1,1,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+66,telli,telli,telli.com,45,ashby,telli,board_domain_match,14,0,14,false,true,0,3,false,0,0,true,10,0,0,0,false,NO_ADVERTISER_ENTITY_FOUND,Q4_QUIET_MODE
+67,gumloop,Gumloop,gumloop.com,44,ashby,gumloop,board_domain_match,9,0,9,false,true,5,57,false,0,0,true,0,0,0,0,false,ACTIVE_DOMAIN_ADS,Q3_DEMAND_GEN_LEAN
+68,pirros,Pirros,pirros.com,44,ashby,pirros,website_outlink,2,0,2,false,true,0,34,false,0,0,true,1,1,1,0,false,ZERO_ADS_VERIFIED,Q4_QUIET_MODE
+69,general-legal,General Legal,general.legal,40,greenhouse,generallegalllp,website_outlink,18,0,18,false,true,2,30,false,0,0,true,2,1,1,2,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH
+70,tailor,Tailor,tailor.tech,40,ashby,tailor,board_domain_match,54,0,54,false,true,2,11,false,0,0,true,10,2,2,0,false,ACTIVE_DOMAIN_ADS,Q1_SCALE_PUSH

@@ -1,0 +1,1186 @@
+{
+  "binding_log": {
+    "bound": 70,
+    "candidates_checked": 169,
+    "errors": [],
+    "reasons": {
+      "no_board_found": 75,
+      "ssrf_refused": 2,
+      "unverified_slug_collision": 22
+    },
+    "ssrf_refused": [
+      {
+        "detail": "scheme 'http' not allowed",
+        "slug": "magic"
+      },
+      {
+        "detail": "scheme 'http' not allowed",
+        "slug": "hackerrank"
+      }
+    ],
+    "unverified_slug_collisions": [
+      {
+        "detail": "greenhouse:gusto",
+        "slug": "gusto"
+      },
+      {
+        "detail": "greenhouse:faire",
+        "slug": "faire"
+      },
+      {
+        "detail": "greenhouse:checkr",
+        "slug": "checkr"
+      },
+      {
+        "detail": "ashby:hightouch",
+        "slug": "hightouch"
+      },
+      {
+        "detail": "greenhouse:scaleai",
+        "slug": "scale-ai"
+      },
+      {
+        "detail": "ashby:skydropx",
+        "slug": "skydropx"
+      },
+      {
+        "detail": "lever:marqvision",
+        "slug": "marqvision"
+      },
+      {
+        "detail": "greenhouse:colabsoftware",
+        "slug": "colab"
+      },
+      {
+        "detail": "ashby:voize",
+        "slug": "voize"
+      },
+      {
+        "detail": "greenhouse:usergems",
+        "slug": "usergems"
+      },
+      {
+        "detail": "ashby:airbyte",
+        "slug": "airbyte"
+      },
+      {
+        "detail": "ashby:broccoli",
+        "slug": "broccoli-ai"
+      },
+      {
+        "detail": "ashby:lio",
+        "slug": "lio"
+      },
+      {
+        "detail": "ashby:wonderly",
+        "slug": "wonderly"
+      },
+      {
+        "detail": "ashby:atomic",
+        "slug": "atomic"
+      },
+      {
+        "detail": "ashby:golinks",
+        "slug": "golinks"
+      },
+      {
+        "detail": "ashby:langdock",
+        "slug": "langdock"
+      },
+      {
+        "detail": "ashby:runtrellis",
+        "slug": "trellis-ai"
+      },
+      {
+        "detail": "ashby:realitydefender",
+        "slug": "reality-defender"
+      },
+      {
+        "detail": "greenhouse:agency",
+        "slug": "agency"
+      },
+      {
+        "detail": "ashby:boostly",
+        "slug": "boostly"
+      },
+      {
+        "detail": "greenhouse:glide,lever:glide,ashby:glide",
+        "slug": "glide"
+      }
+    ]
+  },
+  "collection_limits": {
+    "ads_rps": 2.5,
+    "concurrency": 8,
+    "max_ads_pages": 3,
+    "max_jobs_per_company": 1000,
+    "max_minutes": 120.0,
+    "max_requests": 15000,
+    "max_reverse_pages": 2,
+    "mode": "live",
+    "requests_used": 1271,
+    "rps": 8.0,
+    "ssrf_refusals": 2,
+    "transient_retries": 40
+  },
+  "companies": [
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "podium81",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "podium81"
+      },
+      "binding_evidence": "https://podium.com/careers -> https://job-boards.greenhouse.io/podium81",
+      "binding_method": "website_outlink",
+      "domain": "podium.com",
+      "name": "Podium",
+      "seed_rank": 1,
+      "slug": "podium",
+      "team_size": 1000
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "legora",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "legora"
+      },
+      "binding_evidence": "ashby:legora board content references legora.com",
+      "binding_method": "board_domain_match",
+      "domain": "legora.com",
+      "name": "Legora",
+      "seed_rank": 2,
+      "slug": "legora",
+      "team_size": 900
+    },
+    {
+      "ats_platform": "lever",
+      "ats_slug": "superside",
+      "ats_target": {
+        "kind": "lever",
+        "slug": "superside"
+      },
+      "binding_evidence": "lever:superside board content references superside.com",
+      "binding_method": "board_domain_match",
+      "domain": "superside.com",
+      "name": "Superside",
+      "seed_rank": 3,
+      "slug": "superside",
+      "team_size": 750
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "ironcladhq",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "ironcladhq"
+      },
+      "binding_evidence": "https://ironcladapp.com/careers -> https://jobs.ashbyhq.com/ironcladhq",
+      "binding_method": "website_outlink",
+      "domain": "ironcladapp.com",
+      "name": "Ironclad",
+      "seed_rank": 4,
+      "slug": "ironclad",
+      "team_size": 700
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "vanta",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "vanta"
+      },
+      "binding_evidence": "ashby:vanta board content references www.vanta.com",
+      "binding_method": "board_domain_match",
+      "domain": "vanta.com",
+      "name": "Vanta",
+      "seed_rank": 5,
+      "slug": "vanta",
+      "team_size": 700
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "veriff",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "veriff"
+      },
+      "binding_evidence": "greenhouse:veriff job_url host www.veriff.com",
+      "binding_method": "board_domain_match",
+      "domain": "veriff.com",
+      "name": "Veriff",
+      "seed_rank": 6,
+      "slug": "veriff",
+      "team_size": 600
+    },
+    {
+      "ats_platform": "lever",
+      "ats_slug": "canarytechnologies",
+      "ats_target": {
+        "kind": "lever",
+        "slug": "canarytechnologies"
+      },
+      "binding_evidence": "https://canarytechnologies.com/jobs -> https://jobs.lever.co/canarytechnologies",
+      "binding_method": "website_outlink",
+      "domain": "canarytechnologies.com",
+      "name": "Canary Technologies",
+      "seed_rank": 7,
+      "slug": "canary-technologies",
+      "team_size": 450
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "simetrik",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "simetrik"
+      },
+      "binding_evidence": "https://simetrik.com/careers -> https://jobs.ashbyhq.com/simetrik",
+      "binding_method": "website_outlink",
+      "domain": "simetrik.com",
+      "name": "Simetrik",
+      "seed_rank": 8,
+      "slug": "simetrik",
+      "team_size": 350
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "tennr",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "tennr"
+      },
+      "binding_evidence": "https://tennr.com/careers -> https://jobs.ashbyhq.com/tennr",
+      "binding_method": "website_outlink",
+      "domain": "tennr.com",
+      "name": "Tennr",
+      "seed_rank": 9,
+      "slug": "tennr",
+      "team_size": 302
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "sendbird",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "sendbird"
+      },
+      "binding_evidence": "greenhouse:sendbird job_url host sendbird.com",
+      "binding_method": "board_domain_match",
+      "domain": "sendbird.com",
+      "name": "Sendbird",
+      "seed_rank": 10,
+      "slug": "sendbird",
+      "team_size": 300
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "Deepgram",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "Deepgram"
+      },
+      "binding_evidence": "https://deepgram.com/careers -> https://jobs.ashbyhq.com/Deepgram",
+      "binding_method": "website_outlink",
+      "domain": "deepgram.com",
+      "name": "Deepgram",
+      "seed_rank": 11,
+      "slug": "deepgram",
+      "team_size": 280
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "goteleport",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "goteleport"
+      },
+      "binding_evidence": "https://goteleport.com/careers -> https://jobs.ashbyhq.com/goteleport",
+      "binding_method": "website_outlink",
+      "domain": "goteleport.com",
+      "name": "Teleport",
+      "seed_rank": 12,
+      "slug": "teleport",
+      "team_size": 255
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "fieldguide",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "fieldguide"
+      },
+      "binding_evidence": "https://fieldguide.com/careers -> https://jobs.ashbyhq.com/fieldguide",
+      "binding_method": "website_outlink",
+      "domain": "fieldguide.com",
+      "name": "Fieldguide",
+      "seed_rank": 13,
+      "slug": "fieldguide",
+      "team_size": 250
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "rescale",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "rescale"
+      },
+      "binding_evidence": "https://rescale.com/careers -> https://jobs.ashbyhq.com/rescale",
+      "binding_method": "website_outlink",
+      "domain": "rescale.com",
+      "name": "Rescale",
+      "seed_rank": 14,
+      "slug": "rescale",
+      "team_size": 250
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "observeai",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "observeai"
+      },
+      "binding_evidence": "https://observe.ai/careers -> https://boards.greenhouse.io/embed/job_board/js?for=observeai",
+      "binding_method": "website_outlink",
+      "domain": "observe.ai",
+      "name": "Observe.AI",
+      "seed_rank": 15,
+      "slug": "observe-ai",
+      "team_size": 240
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "saltsecurity",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "saltsecurity"
+      },
+      "binding_evidence": "https://salt.security/careers -> https://boards.greenhouse.io/embed/job_board/js?for=saltsecurity",
+      "binding_method": "website_outlink",
+      "domain": "salt.security",
+      "name": "Salt Security",
+      "seed_rank": 16,
+      "slug": "salt-security",
+      "team_size": 200
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "campfire",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "campfire"
+      },
+      "binding_evidence": "https://campfire.ai/careers -> https://jobs.ashbyhq.com/campfire",
+      "binding_method": "website_outlink",
+      "domain": "campfire.ai",
+      "name": "Campfire",
+      "seed_rank": 17,
+      "slug": "campfire-2",
+      "team_size": 190
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "postscript",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "postscript"
+      },
+      "binding_evidence": "https://postscript.io/careers -> https://boards.greenhouse.io/embed/job_board/js?for=postscript",
+      "binding_method": "website_outlink",
+      "domain": "postscript.io",
+      "name": "Postscript",
+      "seed_rank": 18,
+      "slug": "postscript",
+      "team_size": 180
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "prolific",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "prolific"
+      },
+      "binding_evidence": "https://prolific.com/careers -> https://job-boards.greenhouse.io/prolific",
+      "binding_method": "website_outlink",
+      "domain": "prolific.com",
+      "name": "Prolific",
+      "seed_rank": 19,
+      "slug": "prolific",
+      "team_size": 180
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "focalsystems",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "focalsystems"
+      },
+      "binding_evidence": "https://focal.systems/careers -> https://boards.greenhouse.io/embed/job_board/js?for=focalsystems",
+      "binding_method": "website_outlink",
+      "domain": "focal.systems",
+      "name": "Focal Systems",
+      "seed_rank": 20,
+      "slug": "focal-systems",
+      "team_size": 170
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "ambient.ai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "ambient.ai"
+      },
+      "binding_evidence": "https://ambient.ai/careers -> https://jobs.ashbyhq.com/ambient.ai",
+      "binding_method": "website_outlink",
+      "domain": "ambient.ai",
+      "name": "Ambient.ai",
+      "seed_rank": 21,
+      "slug": "ambient-ai",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "encord",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "encord"
+      },
+      "binding_evidence": "ashby:encord board content references encord.com",
+      "binding_method": "board_domain_match",
+      "domain": "encord.com",
+      "name": "Encord",
+      "seed_rank": 22,
+      "slug": "encord",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "gigs",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "gigs"
+      },
+      "binding_evidence": "https://gigs.com/careers -> https://jobs.ashbyhq.com/gigs",
+      "binding_method": "website_outlink",
+      "domain": "gigs.com",
+      "name": "Gigs",
+      "seed_rank": 23,
+      "slug": "gigs",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "lever",
+      "ats_slug": "mashgin",
+      "ats_target": {
+        "kind": "lever",
+        "slug": "mashgin"
+      },
+      "binding_evidence": "https://mashgin.com/careers -> https://jobs.lever.co/mashgin",
+      "binding_method": "website_outlink",
+      "domain": "mashgin.com",
+      "name": "Mashgin",
+      "seed_rank": 24,
+      "slug": "mashgin",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "posthog",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "posthog"
+      },
+      "binding_evidence": "ashby:posthog board content references posthog.com",
+      "binding_method": "board_domain_match",
+      "domain": "posthog.com",
+      "name": "PostHog",
+      "seed_rank": 25,
+      "slug": "posthog",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "roboflow",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "roboflow"
+      },
+      "binding_evidence": "https://roboflow.com/careers -> https://jobs.ashbyhq.com/roboflow",
+      "binding_method": "website_outlink",
+      "domain": "roboflow.com",
+      "name": "Roboflow",
+      "seed_rank": 26,
+      "slug": "roboflow",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "taktile",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "taktile"
+      },
+      "binding_evidence": "https://taktile.com/careers -> https://jobs.ashbyhq.com/taktile",
+      "binding_method": "website_outlink",
+      "domain": "taktile.com",
+      "name": "Taktile",
+      "seed_rank": 27,
+      "slug": "taktile",
+      "team_size": 150
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "close",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "close"
+      },
+      "binding_evidence": "https://close.com/careers -> https://jobs.ashbyhq.com/close",
+      "binding_method": "website_outlink",
+      "domain": "close.com",
+      "name": "Close",
+      "seed_rank": 28,
+      "slug": "close",
+      "team_size": 130
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "juicebox",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "juicebox"
+      },
+      "binding_evidence": "ashby:juicebox board content references juicebox.ai",
+      "binding_method": "board_domain_match",
+      "domain": "juicebox.ai",
+      "name": "Juicebox",
+      "seed_rank": 29,
+      "slug": "juicebox",
+      "team_size": 130
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "numeral",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "numeral"
+      },
+      "binding_evidence": "https://numeral.com/careers -> https://jobs.ashbyhq.com/numeral",
+      "binding_method": "website_outlink",
+      "domain": "numeral.com",
+      "name": "Numeral",
+      "seed_rank": 30,
+      "slug": "numeral",
+      "team_size": 130
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "within.ai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "within.ai"
+      },
+      "binding_evidence": "https://within.ai/careers -> https://jobs.ashbyhq.com/within.ai",
+      "binding_method": "website_outlink",
+      "domain": "within.ai",
+      "name": "Within",
+      "seed_rank": 31,
+      "slug": "within",
+      "team_size": 128
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "abacum",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "abacum"
+      },
+      "binding_evidence": "https://abacum.ai/careers -> https://jobs.ashbyhq.com/abacum",
+      "binding_method": "website_outlink",
+      "domain": "abacum.ai",
+      "name": "Abacum",
+      "seed_rank": 32,
+      "slug": "abacum",
+      "team_size": 125
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "outset",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "outset"
+      },
+      "binding_evidence": "https://outset.ai/ -> https://jobs.ashbyhq.com/outset",
+      "binding_method": "website_outlink",
+      "domain": "outset.ai",
+      "name": "Outset",
+      "seed_rank": 33,
+      "slug": "outset",
+      "team_size": 120
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "pylon-labs",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "pylon-labs"
+      },
+      "binding_evidence": "https://usepylon.com/careers -> https://jobs.ashbyhq.com/pylon-labs",
+      "binding_method": "website_outlink",
+      "domain": "usepylon.com",
+      "name": "Pylon",
+      "seed_rank": 34,
+      "slug": "pylon-2",
+      "team_size": 120
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "radar",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "radar"
+      },
+      "binding_evidence": "https://goradar.com/jobs -> https://job-boards.greenhouse.io/embed/job_board?for=radar",
+      "binding_method": "website_outlink",
+      "domain": "goradar.com",
+      "name": "RADAR",
+      "seed_rank": 35,
+      "slug": "radar",
+      "team_size": 120
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "complif",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "complif"
+      },
+      "binding_evidence": "ashby:complif board content references www.complif.com",
+      "binding_method": "board_domain_match",
+      "domain": "complif.com",
+      "name": "Complif",
+      "seed_rank": 36,
+      "slug": "complif",
+      "team_size": 100
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "fleek",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "fleek"
+      },
+      "binding_evidence": "https://joinfleek.com/careers -> https://jobs.ashbyhq.com/fleek",
+      "binding_method": "website_outlink",
+      "domain": "joinfleek.com",
+      "name": "Fleek",
+      "seed_rank": 37,
+      "slug": "fleek",
+      "team_size": 100
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "conveo",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "conveo"
+      },
+      "binding_evidence": "https://conveo.ai/careers -> https://jobs.ashbyhq.com/conveo",
+      "binding_method": "website_outlink",
+      "domain": "conveo.ai",
+      "name": "Conveo",
+      "seed_rank": 38,
+      "slug": "conveo",
+      "team_size": 90
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "salient",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "salient"
+      },
+      "binding_evidence": "https://trysalient.com/ -> https://jobs.ashbyhq.com/salient",
+      "binding_method": "website_outlink",
+      "domain": "trysalient.com",
+      "name": "Salient",
+      "seed_rank": 39,
+      "slug": "salient",
+      "team_size": 90
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "avoca",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "avoca"
+      },
+      "binding_evidence": "https://avoca.ai/careers -> https://jobs.ashbyhq.com/avoca",
+      "binding_method": "website_outlink",
+      "domain": "avoca.ai",
+      "name": "Avoca",
+      "seed_rank": 40,
+      "slug": "avoca",
+      "team_size": 85
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "double",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "double"
+      },
+      "binding_evidence": "https://doublehq.com/ -> https://jobs.ashbyhq.com/double",
+      "binding_method": "website_outlink",
+      "domain": "doublehq.com",
+      "name": "Double",
+      "seed_rank": 41,
+      "slug": "doublehq",
+      "team_size": 80
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "happyrobot.ai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "happyrobot.ai"
+      },
+      "binding_evidence": "https://happyrobot.ai/careers -> https://jobs.ashbyhq.com/happyrobot.ai",
+      "binding_method": "website_outlink",
+      "domain": "happyrobot.ai",
+      "name": "HappyRobot",
+      "seed_rank": 42,
+      "slug": "happyrobot",
+      "team_size": 80
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "warp",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "warp"
+      },
+      "binding_evidence": "https://warp.co/careers -> https://jobs.ashbyhq.com/warp",
+      "binding_method": "website_outlink",
+      "domain": "warp.co",
+      "name": "Warp",
+      "seed_rank": 43,
+      "slug": "warp",
+      "team_size": 80
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "exa",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "exa"
+      },
+      "binding_evidence": "https://exa.ai/careers -> https://jobs.ashbyhq.com/exa",
+      "binding_method": "website_outlink",
+      "domain": "exa.ai",
+      "name": "Exa",
+      "seed_rank": 44,
+      "slug": "exa",
+      "team_size": 75
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "oneleet",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "oneleet"
+      },
+      "binding_evidence": "https://oneleet.com/ -> https://jobs.ashbyhq.com/oneleet",
+      "binding_method": "website_outlink",
+      "domain": "oneleet.com",
+      "name": "Oneleet",
+      "seed_rank": 45,
+      "slug": "oneleet",
+      "team_size": 75
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "tavus",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "tavus"
+      },
+      "binding_evidence": "https://tavus.io/careers -> https://jobs.ashbyhq.com/tavus",
+      "binding_method": "website_outlink",
+      "domain": "tavus.io",
+      "name": "Tavus",
+      "seed_rank": 46,
+      "slug": "tavus",
+      "team_size": 75
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "popl",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "popl"
+      },
+      "binding_evidence": "https://popl.co/ -> https://jobs.ashbyhq.com/popl",
+      "binding_method": "website_outlink",
+      "domain": "popl.co",
+      "name": "Popl",
+      "seed_rank": 47,
+      "slug": "popl",
+      "team_size": 70
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "solveintelligence",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "solveintelligence"
+      },
+      "binding_evidence": "https://solveintelligence.com/careers -> https://jobs.ashbyhq.com/solveintelligence",
+      "binding_method": "website_outlink",
+      "domain": "solveintelligence.com",
+      "name": "Solve Intelligence",
+      "seed_rank": 48,
+      "slug": "solve-intelligence",
+      "team_size": 70
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "assemblyai",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "assemblyai"
+      },
+      "binding_evidence": "https://assemblyai.com/careers -> https://job-boards.greenhouse.io/assemblyai/jobs/4747340005",
+      "binding_method": "website_outlink",
+      "domain": "assemblyai.com",
+      "name": "AssemblyAI",
+      "seed_rank": 49,
+      "slug": "assemblyai",
+      "team_size": 65
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "bland",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "bland"
+      },
+      "binding_evidence": "https://bland.com/careers -> https://jobs.ashbyhq.com/bland",
+      "binding_method": "website_outlink",
+      "domain": "bland.com",
+      "name": "Bland AI",
+      "seed_rank": 50,
+      "slug": "bland-ai",
+      "team_size": 65
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "confido",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "confido"
+      },
+      "binding_evidence": "https://confidotech.com/careers -> https://jobs.ashbyhq.com/confido",
+      "binding_method": "website_outlink",
+      "domain": "confidotech.com",
+      "name": "Confido",
+      "seed_rank": 51,
+      "slug": "confido",
+      "team_size": 65
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "prosper-ai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "prosper-ai"
+      },
+      "binding_evidence": "https://getprosper.ai/careers -> https://jobs.ashbyhq.com/prosper-ai",
+      "binding_method": "website_outlink",
+      "domain": "getprosper.ai",
+      "name": "Prosper",
+      "seed_rank": 52,
+      "slug": "prosper",
+      "team_size": 60
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "flagright.com",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "flagright.com"
+      },
+      "binding_evidence": "https://flagright.com/jobs -> https://jobs.ashbyhq.com/flagright.com",
+      "binding_method": "website_outlink",
+      "domain": "flagright.com",
+      "name": "Flagright",
+      "seed_rank": 53,
+      "slug": "flagright",
+      "team_size": 58
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "glimpse",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "glimpse"
+      },
+      "binding_evidence": "https://tryglimpse.com/ -> https://jobs.ashbyhq.com/glimpse",
+      "binding_method": "website_outlink",
+      "domain": "tryglimpse.com",
+      "name": "Glimpse",
+      "seed_rank": 54,
+      "slug": "glimpse-2",
+      "team_size": 52
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "liveflow",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "liveflow"
+      },
+      "binding_evidence": "https://liveflow.com/careers -> https://jobs.ashbyhq.com/liveflow",
+      "binding_method": "website_outlink",
+      "domain": "liveflow.com",
+      "name": "LiveFlow",
+      "seed_rank": 55,
+      "slug": "liveflow",
+      "team_size": 51
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "Agave",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "Agave"
+      },
+      "binding_evidence": "https://useagave.com/careers -> https://jobs.ashbyhq.com/Agave",
+      "binding_method": "website_outlink",
+      "domain": "useagave.com",
+      "name": "Agave",
+      "seed_rank": 56,
+      "slug": "agave",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "artisan",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "artisan"
+      },
+      "binding_evidence": "ashby:artisan board content references artisan.co",
+      "binding_method": "board_domain_match",
+      "domain": "artisan.co",
+      "name": "Artisan",
+      "seed_rank": 57,
+      "slug": "artisan",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "lever",
+      "ats_slug": "emilabs",
+      "ats_target": {
+        "kind": "lever",
+        "slug": "emilabs"
+      },
+      "binding_evidence": "https://emilabs.ai/careers -> https://jobs.lever.co/emilabs",
+      "binding_method": "website_outlink",
+      "domain": "emilabs.ai",
+      "name": "Emi Labs",
+      "seed_rank": 58,
+      "slug": "emi-labs",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "luminai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "luminai"
+      },
+      "binding_evidence": "https://luminai.com/careers -> https://jobs.ashbyhq.com/luminai",
+      "binding_method": "website_outlink",
+      "domain": "luminai.com",
+      "name": "Luminai",
+      "seed_rank": 59,
+      "slug": "luminai",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "retell-ai",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "retell-ai"
+      },
+      "binding_evidence": "https://retellai.com/careers -> https://jobs.ashbyhq.com/retell-ai",
+      "binding_method": "website_outlink",
+      "domain": "retellai.com",
+      "name": "Retell AI",
+      "seed_rank": 60,
+      "slug": "retell-ai",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "vapi",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "vapi"
+      },
+      "binding_evidence": "https://vapi.ai/careers -> https://jobs.ashbyhq.com/vapi",
+      "binding_method": "website_outlink",
+      "domain": "vapi.ai",
+      "name": "Vapi",
+      "seed_rank": 61,
+      "slug": "vapi",
+      "team_size": 50
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "humaans",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "humaans"
+      },
+      "binding_evidence": "https://humaans.io/careers -> https://jobs.ashbyhq.com/humaans",
+      "binding_method": "website_outlink",
+      "domain": "humaans.io",
+      "name": "Humaans",
+      "seed_rank": 62,
+      "slug": "humaans",
+      "team_size": 48
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "firecrawl",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "firecrawl"
+      },
+      "binding_evidence": "https://firecrawl.dev/careers -> https://jobs.ashbyhq.com/firecrawl",
+      "binding_method": "website_outlink",
+      "domain": "firecrawl.dev",
+      "name": "Firecrawl",
+      "seed_rank": 63,
+      "slug": "firecrawl",
+      "team_size": 46
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "aurelian",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "aurelian"
+      },
+      "binding_evidence": "ashby:aurelian board content references www.aurelian.com",
+      "binding_method": "board_domain_match",
+      "domain": "aurelian.com",
+      "name": "Aurelian",
+      "seed_rank": 64,
+      "slug": "aurelian",
+      "team_size": 45
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "garage",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "garage"
+      },
+      "binding_evidence": "https://shopgarage.com/careers -> https://jobs.ashbyhq.com/garage",
+      "binding_method": "website_outlink",
+      "domain": "shopgarage.com",
+      "name": "Garage",
+      "seed_rank": 65,
+      "slug": "garage-2",
+      "team_size": 45
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "telli",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "telli"
+      },
+      "binding_evidence": "ashby:telli board content references principles.telli.com",
+      "binding_method": "board_domain_match",
+      "domain": "telli.com",
+      "name": "telli",
+      "seed_rank": 66,
+      "slug": "telli",
+      "team_size": 45
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "gumloop",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "gumloop"
+      },
+      "binding_evidence": "ashby:gumloop board content references www.gumloop.com",
+      "binding_method": "board_domain_match",
+      "domain": "gumloop.com",
+      "name": "Gumloop",
+      "seed_rank": 67,
+      "slug": "gumloop",
+      "team_size": 44
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "pirros",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "pirros"
+      },
+      "binding_evidence": "https://pirros.com/careers -> https://jobs.ashbyhq.com/pirros",
+      "binding_method": "website_outlink",
+      "domain": "pirros.com",
+      "name": "Pirros",
+      "seed_rank": 68,
+      "slug": "pirros",
+      "team_size": 44
+    },
+    {
+      "ats_platform": "greenhouse",
+      "ats_slug": "generallegalllp",
+      "ats_target": {
+        "kind": "greenhouse",
+        "slug": "generallegalllp"
+      },
+      "binding_evidence": "https://general.legal/careers -> https://job-boards.greenhouse.io/generallegalllp/jobs/4279797009",
+      "binding_method": "website_outlink",
+      "domain": "general.legal",
+      "name": "General Legal",
+      "seed_rank": 69,
+      "slug": "general-legal",
+      "team_size": 40
+    },
+    {
+      "ats_platform": "ashby",
+      "ats_slug": "tailor",
+      "ats_target": {
+        "kind": "ashby",
+        "slug": "tailor"
+      },
+      "binding_evidence": "ashby:tailor board content references engineering.tailor.tech",
+      "binding_method": "board_domain_match",
+      "domain": "tailor.tech",
+      "name": "Tailor",
+      "seed_rank": 70,
+      "slug": "tailor",
+      "team_size": 40
+    }
+  ],
+  "geo_id": 2840,
+  "region": "US",
+  "report_slug": "ai-saas-signals-2026q4",
+  "seed_size": 70,
+  "seed_version": "d2b_seed_v1",
+  "selection_rule": "first verified ATS-bound candidates in (-team_size, slug) order; binding = website_outlink_to_board OR board_domain_matches_company",
+  "snapshot_date": "2026-12-25",
+  "window_days": 7
+}

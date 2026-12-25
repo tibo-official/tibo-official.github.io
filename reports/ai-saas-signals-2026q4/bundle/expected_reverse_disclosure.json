@@ -1,0 +1,1368 @@
+{
+  "companies": [
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 19,
+      "domain": "podium.com",
+      "entity_query": "Podium",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR11911271697220632577",
+          "name": "Podium Corporation, Inc."
+        }
+      ],
+      "name": "Podium",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 11,
+      "seed_rank": 1,
+      "slug": "podium"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 51,
+      "domain": "legora.com",
+      "entity_query": "Legora",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Legora",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 2,
+      "slug": "legora"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 56,
+      "domain": "superside.com",
+      "entity_query": "Superside",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Superside",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 3,
+      "slug": "superside"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 120,
+      "domain": "ironcladapp.com",
+      "entity_query": "Ironclad",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR03195809040953245697",
+          "name": "Ironclad Company"
+        },
+        {
+          "advertiser_id": "AR11520327487422726145",
+          "name": "IRONCLAD, INC."
+        }
+      ],
+      "name": "Ironclad",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 80,
+      "seed_rank": 4,
+      "slug": "ironclad"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 120,
+      "domain": "vanta.com",
+      "entity_query": "Vanta",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Vanta",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 5,
+      "slug": "vanta"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 12,
+      "domain": "veriff.com",
+      "entity_query": "Veriff",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Veriff",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 6,
+      "slug": "veriff"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 4,
+      "domain": "canarytechnologies.com",
+      "entity_query": "Canary Technologies",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Canary Technologies",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 7,
+      "slug": "canary-technologies"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 8,
+      "domain": "simetrik.com",
+      "entity_query": "Simetrik",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR13632760843622940673",
+          "name": "Simetrik Inc."
+        }
+      ],
+      "name": "Simetrik",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 8,
+      "seed_rank": 8,
+      "slug": "simetrik"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 25,
+      "domain": "tennr.com",
+      "entity_query": "Tennr",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR15751850522958626817",
+          "name": "Tennr"
+        }
+      ],
+      "name": "Tennr",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 25,
+      "seed_rank": 9,
+      "slug": "tennr"
+    },
+    {
+      "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 2,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "sendbird.com",
+      "entity_query": "Sendbird",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR01148309259486756865",
+          "name": "SendBird, Inc"
+        },
+        {
+          "advertiser_id": "AR09262204768913195009",
+          "name": "Sendbird, Inc."
+        }
+      ],
+      "name": "Sendbird",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 16,
+      "seed_rank": 10,
+      "slug": "sendbird"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 70,
+      "domain": "deepgram.com",
+      "entity_query": "Deepgram",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR03988225275795079169",
+          "name": "DEEPGRAM, INC."
+        }
+      ],
+      "name": "Deepgram",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 70,
+      "seed_rank": 11,
+      "slug": "deepgram"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 4,
+      "c_complete_us_7d_creatives": 14,
+      "domain": "goteleport.com",
+      "entity_query": "Teleport",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Teleport",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 12,
+      "slug": "teleport"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 4,
+      "c_complete_us_7d_creatives": 8,
+      "domain": "fieldguide.com",
+      "entity_query": "Fieldguide",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR09814272572286566401",
+          "name": "Fieldguide Inc."
+        }
+      ],
+      "name": "Fieldguide",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 8,
+      "seed_rank": 13,
+      "slug": "fieldguide"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 13,
+      "domain": "rescale.com",
+      "entity_query": "Rescale",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR17905628531430260737",
+          "name": "Rescale, Inc."
+        }
+      ],
+      "name": "Rescale",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 13,
+      "seed_rank": 14,
+      "slug": "rescale"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 5,
+      "domain": "observe.ai",
+      "entity_query": "Observe.AI",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Observe.AI",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 15,
+      "slug": "observe-ai"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 31,
+      "domain": "salt.security",
+      "entity_query": "Salt Security",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR11745408581464227841",
+          "name": "Salt Security, Inc."
+        }
+      ],
+      "name": "Salt Security",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 31,
+      "seed_rank": 16,
+      "slug": "salt-security"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 36,
+      "domain": "campfire.ai",
+      "entity_query": "Campfire",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Campfire",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 17,
+      "slug": "campfire-2"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 3,
+      "domain": "postscript.io",
+      "entity_query": "Postscript",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Postscript",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 18,
+      "slug": "postscript"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "prolific.com",
+      "entity_query": "Prolific",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Prolific",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 19,
+      "slug": "prolific"
+    },
+    {
+      "ads_verification_status": "ZERO_ADS_VERIFIED",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "focal.systems",
+      "entity_query": "Focal Systems",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR10815207253146075137",
+          "name": "Focal Systems"
+        }
+      ],
+      "name": "Focal Systems",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 20,
+      "slug": "focal-systems"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 2,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "ambient.ai",
+      "entity_query": "Ambient.ai",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR10577387930349731841",
+          "name": "AMBIENT AI, INC."
+        }
+      ],
+      "name": "Ambient.ai",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 2,
+      "seed_rank": 21,
+      "slug": "ambient-ai"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 12,
+      "domain": "encord.com",
+      "entity_query": "Encord",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Encord",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 22,
+      "slug": "encord"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 8,
+      "c_complete_us_7d_creatives": 10,
+      "domain": "gigs.com",
+      "entity_query": "Gigs",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Gigs",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 23,
+      "slug": "gigs"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "mashgin.com",
+      "entity_query": "Mashgin",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR13975666230762143745",
+          "name": "Mashgin, Inc."
+        }
+      ],
+      "name": "Mashgin",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 2,
+      "seed_rank": 24,
+      "slug": "mashgin"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 46,
+      "domain": "posthog.com",
+      "entity_query": "PostHog",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR09373539710024024065",
+          "name": "PostHog Inc."
+        }
+      ],
+      "name": "PostHog",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 46,
+      "seed_rank": 25,
+      "slug": "posthog"
+    },
+    {
+      "ads_verification_status": "ZERO_ADS_VERIFIED",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "roboflow.com",
+      "entity_query": "Roboflow",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR15531968589908148225",
+          "name": "Roboflow, Inc."
+        }
+      ],
+      "name": "Roboflow",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 26,
+      "slug": "roboflow"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 1,
+      "domain": "taktile.com",
+      "entity_query": "Taktile",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR14413253733855002625",
+          "name": "Taktile, LLC"
+        }
+      ],
+      "name": "Taktile",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 1,
+      "seed_rank": 27,
+      "slug": "taktile"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 17,
+      "domain": "close.com",
+      "entity_query": "Close",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR16710454762063003649",
+          "name": "CLOSE LLC"
+        }
+      ],
+      "name": "Close",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 28,
+      "slug": "close"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 3,
+      "c_complete_us_7d_creatives": 83,
+      "domain": "juicebox.ai",
+      "entity_query": "Juicebox",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Juicebox",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 29,
+      "slug": "juicebox"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 120,
+      "domain": "numeral.com",
+      "entity_query": "Numeral",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Numeral",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 30,
+      "slug": "numeral"
+    },
+    {
+      "ads_verification_status": "ZERO_ADS_VERIFIED",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "within.ai",
+      "entity_query": "Within",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR03063736314110148609",
+          "name": "Within"
+        }
+      ],
+      "name": "Within",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 31,
+      "slug": "within"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 14,
+      "domain": "abacum.ai",
+      "entity_query": "Abacum",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR12436577164235636737",
+          "name": "Abacum INC"
+        }
+      ],
+      "name": "Abacum",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 14,
+      "seed_rank": 32,
+      "slug": "abacum"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 9,
+      "c_complete_us_7d_creatives": 17,
+      "domain": "outset.ai",
+      "entity_query": "Outset",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR12394857672988426241",
+          "name": "Outset, Inc"
+        },
+        {
+          "advertiser_id": "AR17530650098051055617",
+          "name": "OUTSET LLC"
+        }
+      ],
+      "name": "Outset",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 33,
+      "slug": "outset"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 6,
+      "c_complete_us_7d_creatives": 32,
+      "domain": "usepylon.com",
+      "entity_query": "Pylon",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR07081156939337433089",
+          "name": "PYLON INC"
+        },
+        {
+          "advertiser_id": "AR08519883572323024897",
+          "name": "Pylon Labs, INC"
+        }
+      ],
+      "name": "Pylon",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 22,
+      "seed_rank": 34,
+      "slug": "pylon-2"
+    },
+    {
+      "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "goradar.com",
+      "entity_query": "RADAR",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR00921215853007994881",
+          "name": "Radar Labs Inc"
+        },
+        {
+          "advertiser_id": "AR02559635933859151873",
+          "name": "Radar LLC"
+        }
+      ],
+      "name": "RADAR",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 34,
+      "seed_rank": 35,
+      "slug": "radar"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "complif.com",
+      "entity_query": "Complif",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Complif",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 36,
+      "slug": "complif"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 4,
+      "c_complete_us_7d_creatives": 6,
+      "domain": "joinfleek.com",
+      "entity_query": "Fleek",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Fleek",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 37,
+      "slug": "fleek"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 10,
+      "domain": "conveo.ai",
+      "entity_query": "Conveo",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Conveo",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 38,
+      "slug": "conveo"
+    },
+    {
+      "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 9,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "trysalient.com",
+      "entity_query": "Salient",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR12860461703019626497",
+          "name": "Salient Systems"
+        }
+      ],
+      "name": "Salient",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 3,
+      "seed_rank": 39,
+      "slug": "salient"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "avoca.ai",
+      "entity_query": "Avoca",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Avoca",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 40,
+      "slug": "avoca"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 7,
+      "domain": "doublehq.com",
+      "entity_query": "Double",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR11050642997942157313",
+          "name": "Double Inc"
+        }
+      ],
+      "name": "Double",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 41,
+      "slug": "doublehq"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 13,
+      "domain": "happyrobot.ai",
+      "entity_query": "HappyRobot",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR05261977507657154561",
+          "name": "HappyRobot Inc."
+        }
+      ],
+      "name": "HappyRobot",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 13,
+      "seed_rank": 42,
+      "slug": "happyrobot"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "warp.co",
+      "entity_query": "Warp",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Warp",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 43,
+      "slug": "warp"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 26,
+      "domain": "exa.ai",
+      "entity_query": "Exa",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Exa",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 44,
+      "slug": "exa"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 69,
+      "domain": "oneleet.com",
+      "entity_query": "Oneleet",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR12722191561706700801",
+          "name": "Oneleet, Inc."
+        }
+      ],
+      "name": "Oneleet",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 69,
+      "seed_rank": 45,
+      "slug": "oneleet"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 2,
+      "c_complete_us_7d_creatives": 3,
+      "domain": "tavus.io",
+      "entity_query": "Tavus",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Tavus",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 46,
+      "slug": "tavus"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 21,
+      "domain": "popl.co",
+      "entity_query": "Popl",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR02387051288773787649",
+          "name": "Popl Co"
+        }
+      ],
+      "name": "Popl",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 21,
+      "seed_rank": 47,
+      "slug": "popl"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 29,
+      "domain": "solveintelligence.com",
+      "entity_query": "Solve Intelligence",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Solve Intelligence",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 48,
+      "slug": "solve-intelligence"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 20,
+      "domain": "assemblyai.com",
+      "entity_query": "AssemblyAI",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR09118612372846542849",
+          "name": "ASSEMBLYAI INC"
+        }
+      ],
+      "name": "AssemblyAI",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 20,
+      "seed_rank": 49,
+      "slug": "assemblyai"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "bland.com",
+      "entity_query": "Bland AI",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Bland AI",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 50,
+      "slug": "bland-ai"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 3,
+      "c_complete_us_7d_creatives": 4,
+      "domain": "confidotech.com",
+      "entity_query": "Confido",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR16806210336372817921",
+          "name": "Confido Inc"
+        }
+      ],
+      "name": "Confido",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 4,
+      "seed_rank": 51,
+      "slug": "confido"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 21,
+      "domain": "getprosper.ai",
+      "entity_query": "Prosper",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Prosper",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 52,
+      "slug": "prosper"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "flagright.com",
+      "entity_query": "Flagright",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Flagright",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 53,
+      "slug": "flagright"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 3,
+      "domain": "tryglimpse.com",
+      "entity_query": "Glimpse",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR16652962561766981633",
+          "name": "GLIMPSE LLC"
+        }
+      ],
+      "name": "Glimpse",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": true,
+      "reverse_us_7d_creatives": 80,
+      "seed_rank": 54,
+      "slug": "glimpse-2"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 4,
+      "domain": "liveflow.com",
+      "entity_query": "LiveFlow",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR01128523496205320193",
+          "name": "LiveFlow Inc."
+        }
+      ],
+      "name": "LiveFlow",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 4,
+      "seed_rank": 55,
+      "slug": "liveflow"
+    },
+    {
+      "ads_verification_status": "ZERO_ADS_VERIFIED",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "useagave.com",
+      "entity_query": "Agave",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR10314335726228996097",
+          "name": "AGAVE"
+        }
+      ],
+      "name": "Agave",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 56,
+      "slug": "agave"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 6,
+      "domain": "artisan.co",
+      "entity_query": "Artisan",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR04198638197527281665",
+          "name": "Artisan & Co."
+        }
+      ],
+      "name": "Artisan",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 2,
+      "seed_rank": 57,
+      "slug": "artisan"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "emilabs.ai",
+      "entity_query": "Emi Labs",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Emi Labs",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 58,
+      "slug": "emi-labs"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 6,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "luminai.com",
+      "entity_query": "Luminai",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Luminai",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 59,
+      "slug": "luminai"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 15,
+      "domain": "retellai.com",
+      "entity_query": "Retell AI",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR11699682744723308545",
+          "name": "Retell AI"
+        }
+      ],
+      "name": "Retell AI",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 15,
+      "seed_rank": 60,
+      "slug": "retell-ai"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 3,
+      "c_complete_us_7d_creatives": 15,
+      "domain": "vapi.ai",
+      "entity_query": "Vapi",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR02777978258572967937",
+          "name": "Vapi Inc."
+        }
+      ],
+      "name": "Vapi",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 13,
+      "seed_rank": 61,
+      "slug": "vapi"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "humaans.io",
+      "entity_query": "Humaans",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Humaans",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 62,
+      "slug": "humaans"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 11,
+      "domain": "firecrawl.dev",
+      "entity_query": "Firecrawl",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Firecrawl",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 63,
+      "slug": "firecrawl"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "aurelian.com",
+      "entity_query": "Aurelian",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR13736526016543719425",
+          "name": "AURELIAN, LLC"
+        }
+      ],
+      "name": "Aurelian",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 64,
+      "slug": "aurelian"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 14,
+      "domain": "shopgarage.com",
+      "entity_query": "Garage",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR12117281427070910465",
+          "name": "GARAGE"
+        }
+      ],
+      "name": "Garage",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 65,
+      "slug": "garage-2"
+    },
+    {
+      "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "telli.com",
+      "entity_query": "telli",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "telli",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 66,
+      "slug": "telli"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 0,
+      "advertisers_returned": 0,
+      "c_complete_us_7d_creatives": 5,
+      "domain": "gumloop.com",
+      "entity_query": "Gumloop",
+      "entity_search_ok": true,
+      "matched_advertisers": [],
+      "name": "Gumloop",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 67,
+      "slug": "gumloop"
+    },
+    {
+      "ads_verification_status": "ZERO_ADS_VERIFIED",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 1,
+      "c_complete_us_7d_creatives": 0,
+      "domain": "pirros.com",
+      "entity_query": "Pirros",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR07022010016991281153",
+          "name": "Pirros"
+        }
+      ],
+      "name": "Pirros",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 68,
+      "slug": "pirros"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 1,
+      "advertisers_returned": 2,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "general.legal",
+      "entity_query": "General Legal",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR05069771227170603009",
+          "name": "General Legal, Inc."
+        }
+      ],
+      "name": "General Legal",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 2,
+      "seed_rank": 69,
+      "slug": "general-legal"
+    },
+    {
+      "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+      "advertisers_fetched_ok": 2,
+      "advertisers_returned": 10,
+      "c_complete_us_7d_creatives": 2,
+      "domain": "tailor.tech",
+      "entity_query": "Tailor",
+      "entity_search_ok": true,
+      "matched_advertisers": [
+        {
+          "advertiser_id": "AR10033197887271206913",
+          "name": "TAILOR, INC"
+        },
+        {
+          "advertiser_id": "AR12103539361379778561",
+          "name": "Tailor"
+        }
+      ],
+      "name": "Tailor",
+      "reverse_field14_non_null": 0,
+      "reverse_truncated": false,
+      "reverse_us_7d_creatives": 0,
+      "seed_rank": 70,
+      "slug": "tailor"
+    }
+  ],
+  "geo_id": 2840,
+  "note": "Only SearchCreatives(domain=...) creatives whose field \"14\" equals the company domain (or a subdomain) enter C_complete. SearchCreatives(advertiser_id=...) reverse lookups return field \"14\" = None, so they are disclosed here separately and never mixed into C_complete or the quadrants.",
+  "region": "US",
+  "report_slug": "ai-saas-signals-2026q4",
+  "status_counts": {
+    "ACTIVE_DOMAIN_ADS": 53,
+    "ENTITY_ADS_ONLY_UNBOUND": 3,
+    "INCOMPLETE_VERIFICATION": 0,
+    "NO_ADVERTISER_ENTITY_FOUND": 9,
+    "ZERO_ADS_VERIFIED": 5
+  },
+  "totals": {
+    "advertisers_fetched_ok": 45,
+    "companies": 70,
+    "companies_reverse_truncated": 10,
+    "companies_with_matched_entities": 39,
+    "matched_advertisers": 45,
+    "reverse_field14_non_null": 0,
+    "reverse_us_7d_creatives": 629
+  },
+  "window": {
+    "days": 7,
+    "end": "2026-12-25",
+    "start": "2026-12-19"
+  }
+}

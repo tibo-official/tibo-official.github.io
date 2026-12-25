@@ -1,0 +1,854 @@
+{
+  "basis": "C_complete (field \"14\" domain-bound, US, 7-day window)",
+  "median_open_roles": 14.5,
+  "quadrants": {
+    "Q1_SCALE_PUSH": {
+      "companies": [
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 19,
+          "domain": "podium.com",
+          "name": "Podium",
+          "open_roles": 72,
+          "seed_rank": 1,
+          "slug": "podium"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 51,
+          "domain": "legora.com",
+          "name": "Legora",
+          "open_roles": 320,
+          "seed_rank": 2,
+          "slug": "legora"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "ironcladapp.com",
+          "name": "Ironclad",
+          "open_roles": 27,
+          "seed_rank": 4,
+          "slug": "ironclad"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "vanta.com",
+          "name": "Vanta",
+          "open_roles": 37,
+          "seed_rank": 5,
+          "slug": "vanta"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 25,
+          "domain": "tennr.com",
+          "name": "Tennr",
+          "open_roles": 29,
+          "seed_rank": 9,
+          "slug": "tennr"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 70,
+          "domain": "deepgram.com",
+          "name": "Deepgram",
+          "open_roles": 36,
+          "seed_rank": 11,
+          "slug": "deepgram"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 14,
+          "domain": "goteleport.com",
+          "name": "Teleport",
+          "open_roles": 31,
+          "seed_rank": 12,
+          "slug": "teleport"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 8,
+          "domain": "fieldguide.com",
+          "name": "Fieldguide",
+          "open_roles": 30,
+          "seed_rank": 13,
+          "slug": "fieldguide"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 13,
+          "domain": "rescale.com",
+          "name": "Rescale",
+          "open_roles": 22,
+          "seed_rank": 14,
+          "slug": "rescale"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 36,
+          "domain": "campfire.ai",
+          "name": "Campfire",
+          "open_roles": 41,
+          "seed_rank": 17,
+          "slug": "campfire-2"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "ambient.ai",
+          "name": "Ambient.ai",
+          "open_roles": 23,
+          "seed_rank": 21,
+          "slug": "ambient-ai"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 12,
+          "domain": "encord.com",
+          "name": "Encord",
+          "open_roles": 33,
+          "seed_rank": 22,
+          "slug": "encord"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 10,
+          "domain": "gigs.com",
+          "name": "Gigs",
+          "open_roles": 20,
+          "seed_rank": 23,
+          "slug": "gigs"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 1,
+          "domain": "taktile.com",
+          "name": "Taktile",
+          "open_roles": 46,
+          "seed_rank": 27,
+          "slug": "taktile"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 83,
+          "domain": "juicebox.ai",
+          "name": "Juicebox",
+          "open_roles": 40,
+          "seed_rank": 29,
+          "slug": "juicebox"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "numeral.com",
+          "name": "Numeral",
+          "open_roles": 17,
+          "seed_rank": 30,
+          "slug": "numeral"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 14,
+          "domain": "abacum.ai",
+          "name": "Abacum",
+          "open_roles": 16,
+          "seed_rank": 32,
+          "slug": "abacum"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 17,
+          "domain": "outset.ai",
+          "name": "Outset",
+          "open_roles": 31,
+          "seed_rank": 33,
+          "slug": "outset"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 10,
+          "domain": "conveo.ai",
+          "name": "Conveo",
+          "open_roles": 35,
+          "seed_rank": 38,
+          "slug": "conveo"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 13,
+          "domain": "happyrobot.ai",
+          "name": "HappyRobot",
+          "open_roles": 43,
+          "seed_rank": 42,
+          "slug": "happyrobot"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 26,
+          "domain": "exa.ai",
+          "name": "Exa",
+          "open_roles": 68,
+          "seed_rank": 44,
+          "slug": "exa"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 3,
+          "domain": "tavus.io",
+          "name": "Tavus",
+          "open_roles": 19,
+          "seed_rank": 46,
+          "slug": "tavus"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 29,
+          "domain": "solveintelligence.com",
+          "name": "Solve Intelligence",
+          "open_roles": 20,
+          "seed_rank": 48,
+          "slug": "solve-intelligence"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 20,
+          "domain": "assemblyai.com",
+          "name": "AssemblyAI",
+          "open_roles": 22,
+          "seed_rank": 49,
+          "slug": "assemblyai"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 4,
+          "domain": "confidotech.com",
+          "name": "Confido",
+          "open_roles": 35,
+          "seed_rank": 51,
+          "slug": "confido"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 21,
+          "domain": "getprosper.ai",
+          "name": "Prosper",
+          "open_roles": 20,
+          "seed_rank": 52,
+          "slug": "prosper"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 14,
+          "domain": "shopgarage.com",
+          "name": "Garage",
+          "open_roles": 16,
+          "seed_rank": 65,
+          "slug": "garage-2"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "general.legal",
+          "name": "General Legal",
+          "open_roles": 18,
+          "seed_rank": 69,
+          "slug": "general-legal"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "tailor.tech",
+          "name": "Tailor",
+          "open_roles": 54,
+          "seed_rank": 70,
+          "slug": "tailor"
+        }
+      ],
+      "count": 29,
+      "representatives": [
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "vanta.com",
+          "name": "Vanta",
+          "open_roles": 37,
+          "seed_rank": 5,
+          "slug": "vanta"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "ironcladapp.com",
+          "name": "Ironclad",
+          "open_roles": 27,
+          "seed_rank": 4,
+          "slug": "ironclad"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 120,
+          "domain": "numeral.com",
+          "name": "Numeral",
+          "open_roles": 17,
+          "seed_rank": 30,
+          "slug": "numeral"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 83,
+          "domain": "juicebox.ai",
+          "name": "Juicebox",
+          "open_roles": 40,
+          "seed_rank": 29,
+          "slug": "juicebox"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 70,
+          "domain": "deepgram.com",
+          "name": "Deepgram",
+          "open_roles": 36,
+          "seed_rank": 11,
+          "slug": "deepgram"
+        }
+      ],
+      "rule": "open_roles >= median_open_roles AND c_complete_us_7d_creatives > 0"
+    },
+    "Q2_ORGANIC_HIRING": {
+      "companies": [
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "prolific.com",
+          "name": "Prolific",
+          "open_roles": 37,
+          "seed_rank": 19,
+          "slug": "prolific"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "focal.systems",
+          "name": "Focal Systems",
+          "open_roles": 21,
+          "seed_rank": 20,
+          "slug": "focal-systems"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "roboflow.com",
+          "name": "Roboflow",
+          "open_roles": 38,
+          "seed_rank": 26,
+          "slug": "roboflow"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "within.ai",
+          "name": "Within",
+          "open_roles": 22,
+          "seed_rank": 31,
+          "slug": "within"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "warp.co",
+          "name": "Warp",
+          "open_roles": 18,
+          "seed_rank": 43,
+          "slug": "warp"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "luminai.com",
+          "name": "Luminai",
+          "open_roles": 15,
+          "seed_rank": 59,
+          "slug": "luminai"
+        }
+      ],
+      "count": 6,
+      "representatives": [
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "roboflow.com",
+          "name": "Roboflow",
+          "open_roles": 38,
+          "seed_rank": 26,
+          "slug": "roboflow"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "prolific.com",
+          "name": "Prolific",
+          "open_roles": 37,
+          "seed_rank": 19,
+          "slug": "prolific"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "within.ai",
+          "name": "Within",
+          "open_roles": 22,
+          "seed_rank": 31,
+          "slug": "within"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "focal.systems",
+          "name": "Focal Systems",
+          "open_roles": 21,
+          "seed_rank": 20,
+          "slug": "focal-systems"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "warp.co",
+          "name": "Warp",
+          "open_roles": 18,
+          "seed_rank": 43,
+          "slug": "warp"
+        }
+      ],
+      "rule": "open_roles >= median_open_roles AND c_complete_us_7d_creatives == 0"
+    },
+    "Q3_DEMAND_GEN_LEAN": {
+      "companies": [
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 56,
+          "domain": "superside.com",
+          "name": "Superside",
+          "open_roles": 11,
+          "seed_rank": 3,
+          "slug": "superside"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 12,
+          "domain": "veriff.com",
+          "name": "Veriff",
+          "open_roles": 6,
+          "seed_rank": 6,
+          "slug": "veriff"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 4,
+          "domain": "canarytechnologies.com",
+          "name": "Canary Technologies",
+          "open_roles": 11,
+          "seed_rank": 7,
+          "slug": "canary-technologies"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 8,
+          "domain": "simetrik.com",
+          "name": "Simetrik",
+          "open_roles": 7,
+          "seed_rank": 8,
+          "slug": "simetrik"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 5,
+          "domain": "observe.ai",
+          "name": "Observe.AI",
+          "open_roles": 6,
+          "seed_rank": 15,
+          "slug": "observe-ai"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 31,
+          "domain": "salt.security",
+          "name": "Salt Security",
+          "open_roles": 12,
+          "seed_rank": 16,
+          "slug": "salt-security"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 3,
+          "domain": "postscript.io",
+          "name": "Postscript",
+          "open_roles": 6,
+          "seed_rank": 18,
+          "slug": "postscript"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "mashgin.com",
+          "name": "Mashgin",
+          "open_roles": 8,
+          "seed_rank": 24,
+          "slug": "mashgin"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 46,
+          "domain": "posthog.com",
+          "name": "PostHog",
+          "open_roles": 6,
+          "seed_rank": 25,
+          "slug": "posthog"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 17,
+          "domain": "close.com",
+          "name": "Close",
+          "open_roles": 1,
+          "seed_rank": 28,
+          "slug": "close"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 32,
+          "domain": "usepylon.com",
+          "name": "Pylon",
+          "open_roles": 11,
+          "seed_rank": 34,
+          "slug": "pylon-2"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 6,
+          "domain": "joinfleek.com",
+          "name": "Fleek",
+          "open_roles": 10,
+          "seed_rank": 37,
+          "slug": "fleek"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "avoca.ai",
+          "name": "Avoca",
+          "open_roles": 8,
+          "seed_rank": 40,
+          "slug": "avoca"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 7,
+          "domain": "doublehq.com",
+          "name": "Double",
+          "open_roles": 10,
+          "seed_rank": 41,
+          "slug": "doublehq"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 69,
+          "domain": "oneleet.com",
+          "name": "Oneleet",
+          "open_roles": 10,
+          "seed_rank": 45,
+          "slug": "oneleet"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 21,
+          "domain": "popl.co",
+          "name": "Popl",
+          "open_roles": 6,
+          "seed_rank": 47,
+          "slug": "popl"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 3,
+          "domain": "tryglimpse.com",
+          "name": "Glimpse",
+          "open_roles": 3,
+          "seed_rank": 54,
+          "slug": "glimpse-2"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 4,
+          "domain": "liveflow.com",
+          "name": "LiveFlow",
+          "open_roles": 1,
+          "seed_rank": 55,
+          "slug": "liveflow"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 6,
+          "domain": "artisan.co",
+          "name": "Artisan",
+          "open_roles": 4,
+          "seed_rank": 57,
+          "slug": "artisan"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 15,
+          "domain": "retellai.com",
+          "name": "Retell AI",
+          "open_roles": 5,
+          "seed_rank": 60,
+          "slug": "retell-ai"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 15,
+          "domain": "vapi.ai",
+          "name": "Vapi",
+          "open_roles": 4,
+          "seed_rank": 61,
+          "slug": "vapi"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 11,
+          "domain": "firecrawl.dev",
+          "name": "Firecrawl",
+          "open_roles": 13,
+          "seed_rank": 63,
+          "slug": "firecrawl"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 2,
+          "domain": "aurelian.com",
+          "name": "Aurelian",
+          "open_roles": 7,
+          "seed_rank": 64,
+          "slug": "aurelian"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 5,
+          "domain": "gumloop.com",
+          "name": "Gumloop",
+          "open_roles": 9,
+          "seed_rank": 67,
+          "slug": "gumloop"
+        }
+      ],
+      "count": 24,
+      "representatives": [
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 69,
+          "domain": "oneleet.com",
+          "name": "Oneleet",
+          "open_roles": 10,
+          "seed_rank": 45,
+          "slug": "oneleet"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 56,
+          "domain": "superside.com",
+          "name": "Superside",
+          "open_roles": 11,
+          "seed_rank": 3,
+          "slug": "superside"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 46,
+          "domain": "posthog.com",
+          "name": "PostHog",
+          "open_roles": 6,
+          "seed_rank": 25,
+          "slug": "posthog"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 32,
+          "domain": "usepylon.com",
+          "name": "Pylon",
+          "open_roles": 11,
+          "seed_rank": 34,
+          "slug": "pylon-2"
+        },
+        {
+          "ads_verification_status": "ACTIVE_DOMAIN_ADS",
+          "c_complete_us_7d_creatives": 31,
+          "domain": "salt.security",
+          "name": "Salt Security",
+          "open_roles": 12,
+          "seed_rank": 16,
+          "slug": "salt-security"
+        }
+      ],
+      "rule": "open_roles < median_open_roles AND c_complete_us_7d_creatives > 0"
+    },
+    "Q4_QUIET_MODE": {
+      "companies": [
+        {
+          "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "sendbird.com",
+          "name": "Sendbird",
+          "open_roles": 4,
+          "seed_rank": 10,
+          "slug": "sendbird"
+        },
+        {
+          "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "goradar.com",
+          "name": "RADAR",
+          "open_roles": 4,
+          "seed_rank": 35,
+          "slug": "radar"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "complif.com",
+          "name": "Complif",
+          "open_roles": 7,
+          "seed_rank": 36,
+          "slug": "complif"
+        },
+        {
+          "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "trysalient.com",
+          "name": "Salient",
+          "open_roles": 14,
+          "seed_rank": 39,
+          "slug": "salient"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "bland.com",
+          "name": "Bland AI",
+          "open_roles": 14,
+          "seed_rank": 50,
+          "slug": "bland-ai"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "flagright.com",
+          "name": "Flagright",
+          "open_roles": 6,
+          "seed_rank": 53,
+          "slug": "flagright"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "useagave.com",
+          "name": "Agave",
+          "open_roles": 7,
+          "seed_rank": 56,
+          "slug": "agave"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "emilabs.ai",
+          "name": "Emi Labs",
+          "open_roles": 9,
+          "seed_rank": 58,
+          "slug": "emi-labs"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "humaans.io",
+          "name": "Humaans",
+          "open_roles": 12,
+          "seed_rank": 62,
+          "slug": "humaans"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "telli.com",
+          "name": "telli",
+          "open_roles": 14,
+          "seed_rank": 66,
+          "slug": "telli"
+        },
+        {
+          "ads_verification_status": "ZERO_ADS_VERIFIED",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "pirros.com",
+          "name": "Pirros",
+          "open_roles": 2,
+          "seed_rank": 68,
+          "slug": "pirros"
+        }
+      ],
+      "count": 11,
+      "representatives": [
+        {
+          "ads_verification_status": "ENTITY_ADS_ONLY_UNBOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "trysalient.com",
+          "name": "Salient",
+          "open_roles": 14,
+          "seed_rank": 39,
+          "slug": "salient"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "bland.com",
+          "name": "Bland AI",
+          "open_roles": 14,
+          "seed_rank": 50,
+          "slug": "bland-ai"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "telli.com",
+          "name": "telli",
+          "open_roles": 14,
+          "seed_rank": 66,
+          "slug": "telli"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "humaans.io",
+          "name": "Humaans",
+          "open_roles": 12,
+          "seed_rank": 62,
+          "slug": "humaans"
+        },
+        {
+          "ads_verification_status": "NO_ADVERTISER_ENTITY_FOUND",
+          "c_complete_us_7d_creatives": 0,
+          "domain": "emilabs.ai",
+          "name": "Emi Labs",
+          "open_roles": 9,
+          "seed_rank": 58,
+          "slug": "emi-labs"
+        }
+      ],
+      "rule": "open_roles < median_open_roles AND c_complete_us_7d_creatives == 0"
+    }
+  },
+  "report_slug": "ai-saas-signals-2026q4",
+  "window": {
+    "days": 7,
+    "end": "2026-12-25",
+    "start": "2026-12-19"
+  }
+}
