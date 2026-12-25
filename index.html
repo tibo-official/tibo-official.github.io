@@ -559,6 +559,7 @@
         <a href="#catalog">SKUs</a>
         <a href="#samples">Samples</a>
         <a href="#reports">Reports</a>
+        <a href="#coverage">1.2k Coverage</a>
         <a href="#settlement">Ordering</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -784,10 +785,75 @@
       </div>
     </section>
 
+    <section id="coverage">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">04 / Precomputed Instant-Sample Catalog (2026-12-26 Snapshot)</p>
+          <h2>1,205 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
+          <p class="section-desc">
+            Emailing a target list that intersects our pre-indexed read-only catalog produces a validated, sanitized
+            15-row CSV preview directly from verified public snapshots, alongside live refreshes for newly requested targets.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="tag tag-open">1,020 Wallets Audited</span>
+              <span class="tag">8 Leaderboards</span>
+            </div>
+            <h3>Polymarket Multi-Board Pool</h3>
+            <p>
+              Distinct wallets audited across <code>day</code>, <code>week</code>, <code>month</code>, and <code>all</code>
+              Data API v2 boards (<code>PNL</code> &amp; <code>VOLUME</code> cursor-paginated):
+            </p>
+            <ul class="spec-list">
+              <li><strong>89 / 1,020 (8.73%)</strong> pass pre-fee cash-flow conservation without unresolved <code>CONVERSION</code> gaps.</li>
+              <li><strong>23 / 1,020 (2.25%)</strong> pass all six directional copy-eligibility checks (4.6&times; larger pool than <code>month:PNL</code> Top-200 alone).</li>
+              <li>Highest copy-eligible density on <code>week:PNL</code> (<strong>14 / 344</strong>, 4.07%) vs <code>all:PNL</code> (<strong>6 / 305</strong>, 1.97%).</li>
+              <li>Higher conservation rate on volume boards: <code>week:VOLUME</code> <strong>51 / 374</strong> (13.64%) and <code>month:VOLUME</code> <strong>45 / 385</strong> (11.69%).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag tag-open">153 Verified Companies</span>
+              <span class="tag">3,334 Open Roles</span>
+            </div>
+            <h3>First-Party Bound ATS Pool</h3>
+            <p>
+              B2B &amp; AI engineering job boards bound strictly via first-party HTML link attributes or job-URL domain ownership (<code>evidence_version = 4</code>):
+            </p>
+            <ul class="spec-list">
+              <li>Zero unverified slug-collision guesses: bare slug matches without first-party domain proof fail closed.</li>
+              <li>Normalized 15-column postings across Ashby, Greenhouse, and Lever with SHA-256 <code>content_hash</code>.</li>
+              <li>Includes high-volume engineering boards (e.g. <code>stripe.com</code>, <code>flexport.com</code>, <code>fivetran.com</code>, <code>exa.ai</code>, <code>deepgram.com</code>, <code>roboflow.com</code>).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag tag-open">70 Probed Domains</span>
+              <span class="tag">3,297 US Creatives</span>
+            </div>
+            <h3>Domain-Bound Ads Pool</h3>
+            <p>
+              Public Google Ads Transparency Center snapshots with strict RPC field <code>"14"</code> target-domain verification:
+            </p>
+            <ul class="spec-list">
+              <li><strong>64 active B2B SaaS domains</strong> with verified domain-bound creatives; zero-ad domains explicitly recorded.</li>
+              <li>Includes active creative sets across <code>vanta.com</code>, <code>posthog.com</code>, <code>ironcladapp.com</code>, <code>deepgram.com</code>, <code>close.com</code>, <code>veriff.com</code>, and <code>assemblyai.com</code>.</li>
+              <li>Entity-level reverse lookups kept strictly separate from primary domain rows.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="settlement">
       <div class="container">
         <div class="section-head">
-          <p class="section-label">04 / Scope-First Ordering &amp; Point-to-Point Settlement</p>
+          <p class="section-label">05 / Scope-First Ordering &amp; Point-to-Point Settlement</p>
           <h2>No Public Static Wallet Reuse &middot; No Automated Checkout Daemon</h2>
           <p class="section-desc">
             Verify data structure with our public samples first, then email your target list so coverage, edge cases,
@@ -837,7 +903,7 @@
     <section id="contact">
       <div class="container">
         <div class="section-head">
-          <p class="section-label">05 / Direct Channels &amp; Operational Boundaries</p>
+          <p class="section-label">06 / Direct Channels &amp; Operational Boundaries</p>
           <h2>Contact &amp; Verification</h2>
         </div>
 
