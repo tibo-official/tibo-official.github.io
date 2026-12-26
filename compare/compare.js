@@ -13,7 +13,7 @@
     'POLY-AUDIT-50': 'POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)',
     'ATS-SNAPSHOT-25': 'ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)',
     'ADS-RADAR-25': 'ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)',
-    'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)',
+    'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)',
     'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)'
   };
   var SAFE_SAMPLE_PATH_RE = /^\.\.\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;

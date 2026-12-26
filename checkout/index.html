@@ -31,11 +31,23 @@
     .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
     pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.82rem; user-select: all; }
     .status { min-height: 1.5em; font-weight: 600; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   </style>
 </head>
 <body>
   <main id="checkout">
-    <p><a href="../index.html">← Back to the storefront</a></p>
+    <nav class="topnav" id="microapp-nav" aria-label="Storefront apps">
+      <a href="/">Storefront Explorer</a>
+      <a href="/simulator/">Copy-Decay Simulator</a>
+      <a href="/b2b-radar/">B2B Stealth Radar</a>
+      <a href="/verify/">Verify Before You Pay</a>
+      <a href="/compare/">Build-vs-Buy ROI</a>
+      <a href="/schema/">Open Schema &amp; SQL Hub</a>
+      <a href="/checkout/" aria-current="page">Self-Serve Checkout</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
     <h1>Self-Serve Checkout</h1>
     <p class="muted">Pick a slice, preview 12 verified rows in your browser, download them as CSV or JSON, then
       request the full delivery with one click. No login, no account, nothing to type.

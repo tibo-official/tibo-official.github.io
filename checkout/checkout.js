@@ -8,7 +8,7 @@
   var ISSUE_BASE = "https://github.com/tibo-official/polyedge-audit/issues/new";
   var ISSUE_TEMPLATE = "sample-quote-request.yml";
   var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
-  var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)"};
+  var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)"};
   var PAGE_URL = "https://tibo-official.github.io/checkout/";
   var DEEP_LINK_LINE = 'Deep link: ';
   var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';

@@ -13,19 +13,33 @@
     'POLY-AUDIT-50': 'POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)',
     'ATS-SNAPSHOT-25': 'ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)',
     'ADS-RADAR-25': 'ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)',
-    'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)',
+    'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)',
     'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)'
   };
+  var SAFE_SAMPLE_REL_RE = /^\.\.\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
+  var SAFE_SAMPLE_URL_RE = /^https:\/\/tibo-official\.github\.io\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
   var DIM_LABEL = {
     sector: 'Sector',
     cohort: 'Cohort',
     platform: 'ATS platform',
-    quadrant: 'GTM quadrant'
+    quadrant: 'GTM quadrant',
+    catalog: 'Catalog scope'
   };
-  var TICKET_RE = /^INQ-SELF-(?:POLY-AUDIT-50|ATS-SNAPSHOT-25|B2B-INTENT-25)-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
+  var TICKET_RE = /^INQ-SELF-(?:POLY-AUDIT-50|ATS-SNAPSHOT-25|ADS-RADAR-25|B2B-INTENT-25|B2B-INTENT-MATRIX)-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   function enc(v) { return encodeURIComponent(String(v)); }
+
+  function isAllowedSamplePath(href) {
+    if (typeof href !== 'string') { return false; }
+    if (SAFE_SAMPLE_REL_RE.test(href)) { return href.indexOf('..', 2) === -1; }
+    if (SAFE_SAMPLE_URL_RE.test(href)) { return href.indexOf('..') === -1; }
+    return false;
+  }
+
+  function safeSampleHref(href) {
+    return isAllowedSamplePath(href) ? href : null;
+  }
 
   function subjectSafe(text) {
     var out = String(text).replace(/google ads/gi, 'US Paid Search Ads');
@@ -54,7 +68,9 @@
     lines.push('Catalog snapshot (UTC): ' + snapshot);
     lines.push('Preview seen: ' + slice.row_count + ' of ' + slice.matched_total +
       ' verified rows (rows sha256 ' + slice.rows_sha256.slice(0, 16) + ')');
-    lines.push('Deep link: https://tibo-official.github.io/checkout/' + slice.checkout_hash);
+    lines.push('Deep link: ' + (slice.checkout_hash
+      ? ('https://tibo-official.github.io/checkout/' + slice.checkout_hash)
+      : ('https://tibo-official.github.io/schema/#schema=sku:' + slice.sku + ';target:duckdb;slice:' + slice.id)));
     lines.push(slice.row_count > 0
       ? 'Request: please quote the full slice delivery for this ticket.'
       : 'Request: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.');
@@ -78,7 +94,10 @@
   }
 
   function buildLinks(skuCode, slice, snapshot) {
-    if (!slice || !has(ISSUE_SKU_FOR, skuCode) || !TICKET_RE.test(slice.ticket_request_id)) {
+    if (!slice || !has(ISSUE_SKU_FOR, skuCode) || slice.sku !== skuCode || !TICKET_RE.test(slice.ticket_request_id)) {
+      return null;
+    }
+    if (slice.ticket_request_id.indexOf('INQ-SELF-' + skuCode + '-') !== 0) {
       return null;
     }
     var body = buildRequestText(slice, snapshot);
@@ -87,7 +106,7 @@
     var mailto = 'mailto:' + CONTACT_EMAIL + '?subject=' + enc(subject) + '&body=' + enc(body);
     var issue = ISSUE_BASE + '?template=' + enc(ISSUE_TEMPLATE) + '&title=' + enc(title) +
       '&sku=' + enc(ISSUE_SKU_FOR[skuCode]) + '&targets=' + enc(body);
-    var checkout = CHECKOUT_BASE + slice.checkout_hash;
+    var checkout = slice.checkout_hash ? (CHECKOUT_BASE + slice.checkout_hash) : CHECKOUT_BASE;
     return { body: body, subject: subject, title: title, mailto: mailto, issue: issue, checkout: checkout };
   }
 
@@ -126,6 +145,8 @@
     ISSUE_BASE: ISSUE_BASE,
     ISSUE_TEMPLATE: ISSUE_TEMPLATE,
     ISSUE_SKU_FOR: ISSUE_SKU_FOR,
+    isAllowedSamplePath: isAllowedSamplePath,
+    safeSampleHref: safeSampleHref,
     subjectSafe: subjectSafe,
     buildRequestText: buildRequestText,
     buildLinks: buildLinks,
@@ -221,7 +242,11 @@
     }));
     $('slice-select').value = slice.id;
 
-    $('sku-summary').textContent = sku.summary + ' Flat price: $' + sku.price_usd + ' (up to ' + sku.max_targets + ' ' + sku.target_unit + ').';
+    var scopeTxt = (sku.code === 'B2B-INTENT-MATRIX' && sku.verified_catalog_domains)
+      ? ('full ' + sku.verified_catalog_domains + '-domain verified matrix (' +
+        sku.public_listed_domains + ' publicly listed; validator cap ' + sku.max_targets + ')')
+      : ('up to ' + sku.max_targets + ' ' + sku.target_unit);
+    $('sku-summary').textContent = sku.summary + ' Flat price: $' + sku.price_usd + ' (' + scopeTxt + ').';
     $('kpi-paid-cols').textContent = sku.deep_columns.length
       ? (sku.delivery_column_count + ' core / ' + sku.total_column_count + ' deep')
       : String(sku.delivery_column_count);
@@ -233,8 +258,15 @@
     $('snippet-desc').textContent = target.description;
     $('code-output').textContent = sku.snippets[target.id] || '';
     $('btn-copy-code').textContent = 'Copy ' + target.label;
-    $('sample-csv-cta').setAttribute('href', sku.sample_csv_url);
-    $('sample-csv-cta').textContent = 'Open Live Sample CSV (' + sku.sample_csv_name + ')';
+    var safeCsvHref = safeSampleHref(sku.sample_csv_url) || safeSampleHref(sku.sample_csv_path);
+    var sampleCta = $('sample-csv-cta');
+    if (safeCsvHref) {
+      sampleCta.setAttribute('href', safeCsvHref);
+      sampleCta.textContent = 'Open Live Sample CSV (' + safeCsvHref.split('/').pop() + ')';
+    } else {
+      sampleCta.removeAttribute('href');
+      sampleCta.textContent = 'Live Sample CSV unavailable';
+    }
 
     $('sample-csv-meta').textContent = sku.sample_csv_name + ' (' + sku.sample_csv_column_count + ' exact CSV header columns, ' +
       sku.sample_csv_rows + ' rows, sha256 ' + sku.sample_csv_sha256.slice(0, 16) + ')';

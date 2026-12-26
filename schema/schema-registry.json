@@ -287,7 +287,7 @@
       "name": "sample-slices.json",
       "rel_path": "../checkout/sample-slices.json",
       "row_count": 31,
-      "sha256": "e4f2769abebfc36043aabe31c24cf7f2da990e7f9576193dde88a4350a5e6a65",
+      "sha256": "09f026519b409994a1b5546eebd6f89012cd1f1b05ec23d27453844449093a20",
       "skus": [
         "POLY-AUDIT-50",
         "ATS-SNAPSHOT-25",
@@ -1167,26 +1167,27 @@
       "total_column_count": 15
     },
     {
-      "checkout_slice_column_count": 12,
+      "checkout_slice_column_count": 13,
       "checkout_slice_columns": [
-        "company_domain",
-        "gtm_quadrant",
-        "ats_platform",
-        "open_roles_count",
-        "remote_roles_count",
-        "remote_ratio",
-        "engineering_roles_sampled",
-        "gtm_roles_sampled",
-        "ads_probed",
-        "ads_domain_bound_creatives",
-        "combined_intent_score",
-        "roles_per_ad_creative"
+        "target_domain",
+        "matched_domain_f14",
+        "advertiser_id",
+        "advertiser_name",
+        "advertiser_region",
+        "creative_id",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "preview_url",
+        "transparency_url",
+        "content_hash",
+        "scraped_at"
       ],
       "code": "ADS-RADAR-25",
       "columns": [
         {
           "description": "Requested lowercase public target domain.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "target_domain",
@@ -1196,7 +1197,7 @@
         },
         {
           "description": "Strict bare DNS value from Google Ads Transparency RPC field \"14\" matching target or subdomain.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "matched_domain_f14",
@@ -1206,7 +1207,7 @@
         },
         {
           "description": "Public Transparency Center advertiser ID (prefix AR).",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "advertiser_id",
@@ -1216,7 +1217,7 @@
         },
         {
           "description": "Verified legal/public advertiser name.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "advertiser_name",
@@ -1226,7 +1227,7 @@
         },
         {
           "description": "ISO region code (e.g. US) or ALL.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "advertiser_region",
@@ -1236,7 +1237,7 @@
         },
         {
           "description": "Public creative identifier (prefix CR).",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "creative_id",
@@ -1246,7 +1247,7 @@
         },
         {
           "description": "Normalized format enum (TEXT, IMAGE, VIDEO, etc.).",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "creative_format",
@@ -1256,7 +1257,7 @@
         },
         {
           "description": "ISO-8601 UTC first-shown timestamp.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "first_shown_iso",
@@ -1266,7 +1267,7 @@
         },
         {
           "description": "ISO-8601 UTC last-shown timestamp.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "last_shown_iso",
@@ -1276,7 +1277,7 @@
         },
         {
           "description": "Public creative preview / transparency asset URL.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "preview_url",
@@ -1286,7 +1287,7 @@
         },
         {
           "description": "Canonical Google Ads Transparency Center creative URL.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "transparency_url",
@@ -1296,7 +1297,7 @@
         },
         {
           "description": "64-hex SHA-256 digest of stable creative fields (scraped_at excluded).",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string (64-hex)",
           "name": "content_hash",
@@ -1306,7 +1307,7 @@
         },
         {
           "description": "ISO-8601 UTC snapshot capture timestamp.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "scraped_at",
@@ -1316,7 +1317,7 @@
         }
       ],
       "deep_columns": [],
-      "default_slice_id": "b2b-intent-25:quadrant:paid_ads_no_ats",
+      "default_slice_id": "ads-radar-25:catalog:field14_active",
       "delivery_column_count": 13,
       "issue_sku_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)",
       "max_targets": 25,
@@ -1347,8 +1348,7 @@
       "sample_csv_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
       "sample_csv_url": "https://tibo-official.github.io/samples/ads-radar-25-sample.csv",
       "slice_ids": [
-        "b2b-intent-25:quadrant:paid_ads_no_ats",
-        "b2b-intent-25:quadrant:dual_blitzscaler"
+        "ads-radar-25:catalog:field14_active"
       ],
       "snippets": {
         "duckdb": "-- ADS-RADAR-25 Live Remote HTTP Query via DuckDB httpfs (snapshot 2026-12-26T12:34:22Z)\n-- Public CSV: https://tibo-official.github.io/samples/ads-radar-25-sample.csv (13 cols, 20 rows)\nINSTALL httpfs; LOAD httpfs;\n\nSELECT\n  target_domain,\n  matched_domain_f14,\n  advertiser_name,\n  creative_format,\n  COUNT(*) AS creatives,\n  MAX(last_shown_iso) AS latest_shown_iso\nFROM read_csv_auto('https://tibo-official.github.io/samples/ads-radar-25-sample.csv')\nWHERE matched_domain_f14 = target_domain\n   OR ends_with(matched_domain_f14, '.' || target_domain)\nGROUP BY target_domain, matched_domain_f14, advertiser_name, creative_format\nORDER BY creatives DESC, target_domain ASC;\n\n-- Paid 13-column data.jsonl (after extracting ads-radar-25-\u003cinquiry-id\u003e.tar.gz):\nSELECT target_domain, advertiser_id, advertiser_name, creative_id, creative_format, last_shown_iso, content_hash\nFROM read_json_auto('data.jsonl')\nORDER BY target_domain, last_shown_iso DESC;",
@@ -1359,7 +1359,7 @@
       "summary": "Google Ads Transparency Center domain pack strictly bound on RPC field \"14\" domain match (C_complete only).",
       "table_name": "ads_radar_25",
       "target_unit": "domains",
-      "ticket_note": "Uses verified active paid-ads checkout ticket INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-* for instant automated routing while preselecting ADS-RADAR-25 in the GitHub Issue Form.",
+      "ticket_note": "Uses router-registered native catalog ticket INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA (matching /verify/ and /compare/) so selected SKU, subject, body, ticket, and Issue Form preselection agree 100%.",
       "title": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains \u00b7 13 cols)",
       "total_column_count": 13
     },
@@ -1605,7 +1605,7 @@
       "deep_columns": [],
       "default_slice_id": "b2b-intent-25:quadrant:dual_blitzscaler",
       "delivery_column_count": 22,
-      "issue_sku_option": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)",
+      "issue_sku_option": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)",
       "max_targets": 25,
       "price_usd": 59,
       "primary_key": [
@@ -1653,26 +1653,23 @@
       "total_column_count": 22
     },
     {
-      "checkout_slice_column_count": 12,
+      "checkout_slice_column_count": 9,
       "checkout_slice_columns": [
-        "company_domain",
-        "gtm_quadrant",
+        "domain",
+        "in_ats_pool",
         "ats_platform",
+        "ats_binding_method",
         "open_roles_count",
         "remote_roles_count",
-        "remote_ratio",
-        "engineering_roles_sampled",
-        "gtm_roles_sampled",
-        "ads_probed",
-        "ads_domain_bound_creatives",
-        "combined_intent_score",
-        "roles_per_ad_creative"
+        "in_ads_pool",
+        "ads_active",
+        "ads_domain_bound_creatives"
       ],
       "code": "B2B-INTENT-MATRIX",
       "columns": [
         {
           "description": "Normalized lowercase company DNS domain (join key across ATS \u0026 Ads pools).",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "string",
           "name": "company_domain",
@@ -1682,7 +1679,7 @@
         },
         {
           "description": "One of dual_blitzscaler, stealth_hiring_zero_ads, hiring_ads_unprobed, paid_ads_no_ats, quiet_verified.",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "string",
           "name": "gtm_quadrant",
@@ -1722,7 +1719,7 @@
         },
         {
           "description": "Strong proof method (website_board_link, job_url_domain, etc.); weak matches fail closed.",
-          "in_checkout_slice": false,
+          "in_checkout_slice": true,
           "in_sample_csv": true,
           "json_type": "string",
           "name": "ats_binding_method",
@@ -1752,7 +1749,7 @@
         },
         {
           "description": "round(remote_roles_count / open_roles_count, 4) (0.0 when no open roles).",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "number",
           "name": "remote_ratio",
@@ -1762,7 +1759,7 @@
         },
         {
           "description": "Engineering keyword match count over stored job sample (title, department, team).",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "integer",
           "name": "engineering_roles_sampled",
@@ -1772,7 +1769,7 @@
         },
         {
           "description": "GTM/sales/marketing keyword match count over stored job sample.",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "integer",
           "name": "gtm_roles_sampled",
@@ -1812,7 +1809,7 @@
         },
         {
           "description": "True iff domain was probed against Google Ads Transparency Center.",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "boolean",
           "name": "ads_probed",
@@ -1852,7 +1849,7 @@
         },
         {
           "description": "open_roles_count + (ads_domain_bound_creatives or 0).",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "integer",
           "name": "combined_intent_score",
@@ -1862,7 +1859,7 @@
         },
         {
           "description": "round(open_roles_count / ads_domain_bound_creatives, 4) (null without active creatives).",
-          "in_checkout_slice": true,
+          "in_checkout_slice": false,
           "in_sample_csv": false,
           "json_type": "number | null",
           "name": "roles_per_ad_creative",
@@ -1892,14 +1889,15 @@
         }
       ],
       "deep_columns": [],
-      "default_slice_id": "b2b-intent-25:quadrant:dual_blitzscaler",
+      "default_slice_id": "b2b-intent-matrix:catalog:all_quadrants",
       "delivery_column_count": 22,
       "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)",
-      "max_targets": 872,
+      "max_targets": 1000,
       "price_usd": 149,
       "primary_key": [
         "company_domain"
       ],
+      "public_listed_domains": 871,
       "sample_csv_column_count": 9,
       "sample_csv_columns": [
         "domain",
@@ -1918,15 +1916,7 @@
       "sample_csv_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
       "sample_csv_url": "https://tibo-official.github.io/samples/b2b-verified-coverage.csv",
       "slice_ids": [
-        "b2b-intent-25:quadrant:dual_blitzscaler",
-        "b2b-intent-25:platform:ashby",
-        "b2b-intent-25:platform:greenhouse",
-        "b2b-intent-25:platform:lever",
-        "b2b-intent-25:platform:workday",
-        "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
-        "b2b-intent-25:quadrant:hiring_ads_unprobed",
-        "b2b-intent-25:quadrant:paid_ads_no_ats",
-        "b2b-intent-25:quadrant:quiet_verified"
+        "b2b-intent-matrix:catalog:all_quadrants"
       ],
       "snippets": {
         "duckdb": "-- B2B-INTENT-MATRIX Full 872-Domain Live HTTP Query via DuckDB httpfs (snapshot 2026-12-26T12:34:22Z)\n-- Public Coverage CSV: https://tibo-official.github.io/samples/b2b-verified-coverage.csv (9 cols, 872 verified domains)\nINSTALL httpfs; LOAD httpfs;\n\nSELECT\n  in_ats_pool,\n  in_ads_pool,\n  ads_active,\n  COUNT(*) AS domains,\n  SUM(open_roles_count) AS total_open_roles,\n  SUM(remote_roles_count) AS total_remote_roles,\n  SUM(ads_domain_bound_creatives) AS total_f14_creatives\nFROM read_csv_auto('https://tibo-official.github.io/samples/b2b-verified-coverage.csv')\nGROUP BY in_ats_pool, in_ads_pool, ads_active\nORDER BY domains DESC;\n\n-- Paid 22-column full matrix data.jsonl (after extracting b2b-intent-matrix-\u003cinquiry-id\u003e.tar.gz):\nSELECT gtm_quadrant, COUNT(*) AS domains, SUM(open_roles_count) AS roles, SUM(COALESCE(ads_domain_bound_creatives, 0)) AS f14_ads\nFROM read_json_auto('data.jsonl')\nGROUP BY gtm_quadrant\nORDER BY domains DESC;",
@@ -1937,12 +1927,43 @@
       "summary": "Full 872-domain verified B2B GTM intent matrix (871 publicly listed + 1 privacy-withheld) joining strict v4 ATS boards and field \"14\" Google Ads creatives with per-row row_sha256.",
       "table_name": "b2b_intent_matrix",
       "target_unit": "domains",
-      "ticket_note": "Uses verified dual-blitzscaler checkout ticket INQ-SELF-B2B-INTENT-25-GTM-DUAL-* for instant automated routing while preselecting B2B-INTENT-MATRIX ($149 flat) in the GitHub Issue Form.",
+      "ticket_note": "Uses router-registered native catalog ticket INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2 (matching /verify/ and /compare/) so selected SKU, subject, body, ticket, and Issue Form preselection agree 100%.",
       "title": "B2B-INTENT-MATRIX ($149 flat \u00b7 full 872-domain matrix \u00b7 22 cols)",
-      "total_column_count": 22
+      "total_column_count": 22,
+      "verified_catalog_domains": 872
     }
   ],
   "slices": {
+    "ads-radar-25:catalog:field14_active": {
+      "checkout_hash": "",
+      "cohort_marker": null,
+      "columns": [
+        "target_domain",
+        "matched_domain_f14",
+        "advertiser_id",
+        "advertiser_name",
+        "advertiser_region",
+        "creative_id",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "preview_url",
+        "transparency_url",
+        "content_hash",
+        "scraped_at"
+      ],
+      "dimension": "catalog",
+      "id": "ads-radar-25:catalog:field14_active",
+      "label": "Field \"14\" domain-bound US creatives (454 active / 768 probed)",
+      "matched_total": 454,
+      "row_count": 20,
+      "rows_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
+      "scope": "ADS-F14",
+      "sku": "ADS-RADAR-25",
+      "source": "catalog",
+      "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
+      "value": "field14_active"
+    },
     "ats-snapshot-25:platform:ashby": {
       "checkout_hash": "#checkout=ats-snapshot-25:platform:ashby",
       "cohort_marker": null,
@@ -1968,6 +1989,7 @@
       "rows_sha256": "47cd7ce955b9421de8ac4bc7b8ea01b242337ce16169478fe54915c7f08abde2",
       "scope": "ATS-ASHBY",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8",
       "value": "ashby"
     },
@@ -1996,6 +2018,7 @@
       "rows_sha256": "5da7a79acc5aab8207e7c038dc4e3d14b6a0fcaff2445fff99b14dfc483ada1c",
       "scope": "ATS-GREENHOUSE",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673",
       "value": "greenhouse"
     },
@@ -2024,6 +2047,7 @@
       "rows_sha256": "15e31318a306cafa8b4109a1dc3589fbb50a939e8119482617f36da42d33e0ee",
       "scope": "ATS-LEVER",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051",
       "value": "lever"
     },
@@ -2052,6 +2076,7 @@
       "rows_sha256": "254ae4abe7648fef0bd83af62251be23c08664777b1d8c79389ad3765927a1f6",
       "scope": "ATS-WORKDAY",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3",
       "value": "workday"
     },
@@ -2080,6 +2105,7 @@
       "rows_sha256": "20eb354d92ed548fa3d22a7132044102b9dbb00f3dfb04f173126e076e37d8d4",
       "scope": "GTM-DUAL",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174",
       "value": "dual_blitzscaler"
     },
@@ -2108,6 +2134,7 @@
       "rows_sha256": "dcfe22e9353c379e698f4f92507b0036882682e5088fddabd6ce42525e24d76f",
       "scope": "GTM-UNPROBED",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31",
       "value": "hiring_ads_unprobed"
     },
@@ -2136,6 +2163,7 @@
       "rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
       "scope": "GTM-ADSONLY",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934",
       "value": "paid_ads_no_ats"
     },
@@ -2164,6 +2192,7 @@
       "rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
       "scope": "GTM-QUIET",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150",
       "value": "quiet_verified"
     },
@@ -2192,6 +2221,7 @@
       "rows_sha256": "d05eb3603623d9d4f53e10040c1075b362ec0531f7c5017f58721f62b022093e",
       "scope": "GTM-STEALTH",
       "sku": "ATS-SNAPSHOT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A",
       "value": "stealth_hiring_zero_ads"
     },
@@ -2220,6 +2250,7 @@
       "rows_sha256": "4f4b6442a965ad5c137f7080b42119a700c6e050863ab6c129fa4b93f5ee5f6d",
       "scope": "ATS-ASHBY",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02",
       "value": "ashby"
     },
@@ -2248,6 +2279,7 @@
       "rows_sha256": "586daac3200ab376de799ad32dbbbf171ffa5d14b310fbc7fc07e5029e0f9ed8",
       "scope": "ATS-GREENHOUSE",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B",
       "value": "greenhouse"
     },
@@ -2276,6 +2308,7 @@
       "rows_sha256": "edfff4418c7c40977a2639d970dd6a08996dc6c9becfd8c1f6cd66ac5c798b23",
       "scope": "ATS-LEVER",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F",
       "value": "lever"
     },
@@ -2304,6 +2337,7 @@
       "rows_sha256": "ffaa73430104b967f9c0254c33f9645d43a9c1aff845435271447b1ff489b3fe",
       "scope": "ATS-WORKDAY",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33",
       "value": "workday"
     },
@@ -2332,6 +2366,7 @@
       "rows_sha256": "f6493aa5410762c42f27b36a7b650d3e09453f6f24c0cdae8dc263fc2afa3f56",
       "scope": "GTM-DUAL",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6",
       "value": "dual_blitzscaler"
     },
@@ -2360,6 +2395,7 @@
       "rows_sha256": "2087b33f3d6334831ea59d294c048424b6ee39d83f354a24f3338579bbdc2fed",
       "scope": "GTM-UNPROBED",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37",
       "value": "hiring_ads_unprobed"
     },
@@ -2388,6 +2424,7 @@
       "rows_sha256": "95e9e828c8964cc1272b36f9f5361e69d763fcb35234d9e940d1f16b67f8dc9f",
       "scope": "GTM-ADSONLY",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99",
       "value": "paid_ads_no_ats"
     },
@@ -2416,6 +2453,7 @@
       "rows_sha256": "d5dbe1b7bb659f8ffba38e54363fd0ee2a905c7519b0c116f6e2fe88e28e3c4a",
       "scope": "GTM-QUIET",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB",
       "value": "quiet_verified"
     },
@@ -2444,8 +2482,35 @@
       "rows_sha256": "8082cc27fe59a6fc7b43f05e8362feded92b65b50b6f0e7e53576640bab82424",
       "scope": "GTM-STEALTH",
       "sku": "B2B-INTENT-25",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F",
       "value": "stealth_hiring_zero_ads"
+    },
+    "b2b-intent-matrix:catalog:all_quadrants": {
+      "checkout_hash": "",
+      "cohort_marker": null,
+      "columns": [
+        "domain",
+        "in_ats_pool",
+        "ats_platform",
+        "ats_binding_method",
+        "open_roles_count",
+        "remote_roles_count",
+        "in_ads_pool",
+        "ads_active",
+        "ads_domain_bound_creatives"
+      ],
+      "dimension": "catalog",
+      "id": "b2b-intent-matrix:catalog:all_quadrants",
+      "label": "Full 872-domain verified B2B GTM matrix (871 publicly listed + 1 privacy-withheld)",
+      "matched_total": 872,
+      "row_count": 871,
+      "rows_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
+      "scope": "GTM-ALL",
+      "sku": "B2B-INTENT-MATRIX",
+      "source": "catalog",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2",
+      "value": "all_quadrants"
     },
     "poly-audit-50:cohort:latency_100ms_fragile": {
       "checkout_hash": "#checkout=poly-audit-50:cohort:latency_100ms_fragile",
@@ -2472,6 +2537,7 @@
       "rows_sha256": "6f9abe67623858d9a1ec50562d74ee2aadabc6b730b16f4c6a0904e11b484bc4",
       "scope": "COH-100MS",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019",
       "value": "latency_100ms_fragile"
     },
@@ -2500,6 +2566,7 @@
       "rows_sha256": "d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0",
       "scope": "COH-2S",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C",
       "value": "latency_2s_resilient"
     },
@@ -2528,6 +2595,7 @@
       "rows_sha256": "abbe9680aacd18881c0907a7a8865e9b73144e13e896f5e30abee958b2c13043",
       "scope": "COH-500MS",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A",
       "value": "latency_500ms_only"
     },
@@ -2556,6 +2624,7 @@
       "rows_sha256": "6366f0f37a070012a28bb84f35fcbcef8c5435adf5cf17d67b8f1892bcb47a4c",
       "scope": "COH-FEE",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B",
       "value": "trap_fee_illusion"
     },
@@ -2584,6 +2653,7 @@
       "rows_sha256": "925f66e3a321da29cb060122633ec20121def5b103d272ac9a50a6308175d34f",
       "scope": "COH-MMWASH",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D",
       "value": "trap_mm_arb_wash"
     },
@@ -2612,6 +2682,7 @@
       "rows_sha256": "213d70bdb726215a310e959075247716cac2d62b8ca969e69ea911fc3c50d7e0",
       "scope": "COH-REBATE",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC",
       "value": "trap_rebate_farmer"
     },
@@ -2640,6 +2711,7 @@
       "rows_sha256": "b8ca79194c4be293cf973d0827f0e0ebd83e49e03fbe7511ac1784dc40ea011c",
       "scope": "SEC-CRYPTO",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552",
       "value": "crypto"
     },
@@ -2668,6 +2740,7 @@
       "rows_sha256": "71701f96618b6e51d378dd3123f605f9aa052171f0be9da98c17deeaf0869ca3",
       "scope": "SEC-CULTURE",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F",
       "value": "culture"
     },
@@ -2696,6 +2769,7 @@
       "rows_sha256": "7ea9cfafbe59d48fe896c2d3746bd6c2f3b84984ac7d1d67f92f0795db1d66e2",
       "scope": "SEC-MACRO",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3",
       "value": "macro"
     },
@@ -2724,6 +2798,7 @@
       "rows_sha256": "290132f100c3d339ab8d3dd35d8d79d60dd59c1e5b045670fa54e0fd74178dc7",
       "scope": "SEC-MULTI",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC",
       "value": "multi_sector"
     },
@@ -2752,6 +2827,7 @@
       "rows_sha256": "7ea2f659c11be605ae047351aff67d46b86ddb6413e6f27ceb5afc730f10dc89",
       "scope": "SEC-POLITICS",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626",
       "value": "politics"
     },
@@ -2780,6 +2856,7 @@
       "rows_sha256": "f8c27d20d69637596784d128ce3720e3e1c7581547850d8e1613f3dd008a29a6",
       "scope": "SEC-SPORTS",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65",
       "value": "sports"
     },
@@ -2808,6 +2885,7 @@
       "rows_sha256": "125a1c799ccd87d5c504e57d300f39761879ac436376f04d37673c938538fb79",
       "scope": "SEC-TECHAI",
       "sku": "POLY-AUDIT-50",
+      "source": "checkout",
       "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D",
       "value": "tech_ai"
     }

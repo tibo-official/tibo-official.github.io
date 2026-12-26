@@ -9,7 +9,7 @@
   var SUBJECT_ADS_PHRASE = 'US Paid Search Ads';
   var TICKET_PREFIX = 'INQ-RADAR-';
   var STATE_KEYS = ['q', 'p', 'v', 'r', 's', 'k'];
-  var ISSUE_SKU_OPTIONS = {"ADS-RADAR-25": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)", "B2B-INTENT-MATRIX": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"};
+  var ISSUE_SKU_OPTIONS = {"ADS-RADAR-25": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)", "B2B-INTENT-MATRIX": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"};
   var BAD_PERCENT_RE = /%(?![0-9a-fA-F]{2})/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 

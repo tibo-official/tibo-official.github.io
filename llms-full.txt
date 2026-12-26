@@ -34,7 +34,7 @@
 | `catalog-coverage` | https://tibo-official.github.io/samples/catalog-coverage.json | Aggregate 11,088-target pool counts, 8-board Polymarket conservation metrics, and HTTP 200 CSV sample SHA-256 digests |
 | `verify-spec` | https://tibo-official.github.io/verify/verify-spec.json | Complete delivery column schemas for all 5 SKUs, 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs |
 | `compare-scenarios` | https://tibo-official.github.io/compare/compare-scenarios.json | 4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, and 5 flat-rate packs |
-| `schema-registry` | https://tibo-official.github.io/schema/schema-registry.json | Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 7 live public feeds, and 31 verified checkout slices |
+| `schema-registry` | https://tibo-official.github.io/schema/schema-registry.json | Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 7 live public feeds, and 33 verified checkout slices |
 | `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog of all 5 SKUs, 31 slices, schemas, and prefilled order links |
 
 ## 2. Five Fixed-Price USDC/USDT SKUs & Exact Column Schemas
@@ -45,7 +45,7 @@
 | `ATS-SNAPSHOT-25` | `$39` USDC/USDT | 25 companies | 15 | https://tibo-official.github.io/samples/ats-snapshot-25-sample.csv |
 | `ADS-RADAR-25` | `$59` USDC/USDT | 25 domains | 13 | https://tibo-official.github.io/samples/ads-radar-25-sample.csv |
 | `B2B-INTENT-25` | `$59` USDC/USDT | 25 domains | 22 | https://tibo-official.github.io/samples/b2b-verified-coverage.csv |
-| `B2B-INTENT-MATRIX` | `$149` USDC/USDT | Full 872 verified domains | 22 | https://tibo-official.github.io/samples/b2b-verified-coverage.csv |
+| `B2B-INTENT-MATRIX` | `$149` USDC/USDT | Full 872 verified domains (cap 1000) | 22 | https://tibo-official.github.io/samples/b2b-verified-coverage.csv |
 
 ### SKU `POLY-AUDIT-50` — $49 Flat USDC/USDT
 
@@ -183,7 +183,7 @@
 - **Title:** B2B-INTENT-25 ($59 flat · up to 25 domains · 22 cols)
 - **Summary:** Dual ATS hiring x Google Ads Transparency GTM intent slice (up to 25 verified domains across 5 quadrants).
 - **Target Limit:** Up to `25` domains per flat pack.
-- **GitHub Issue Dropdown Option:** `B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)`
+- **GitHub Issue Dropdown Option:** `B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)`
 - **Public Sample CSV:** https://tibo-official.github.io/samples/b2b-verified-coverage.csv (SHA-256: `df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7`)
 - **Default Checkout / Verify Link:** https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler
 
@@ -220,7 +220,7 @@
 
 - **Title:** B2B-INTENT-MATRIX ($149 flat · full 872-domain matrix · 22 cols)
 - **Summary:** Full 872-domain verified B2B GTM intent matrix (871 publicly listed + 1 privacy-withheld) joining strict v4 ATS boards and field "14" Google Ads creatives with per-row row_sha256.
-- **Target Scope:** Full `872`-domain verified matrix (`871` publicly listed + `1` privacy-withheld) per flat pack.
+- **Target Scope:** Full `872`-domain verified matrix (`871` publicly listed + `1` privacy-withheld; validator cap `max_targets: 1000`) per flat pack.
 - **GitHub Issue Dropdown Option:** `B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)`
 - **Public Sample CSV:** https://tibo-official.github.io/samples/b2b-verified-coverage.csv (SHA-256: `df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7`)
 - **Default Checkout / Verify Link:** https://tibo-official.github.io/verify/#verify=sku:B2B-INTENT-MATRIX
@@ -356,7 +356,7 @@ Privacy: reply by email only; no GitHub account or handle needed.
   - `POLY-AUDIT-50 ($49 flat — up to 50 Polymarket wallets, 32-col CSV + JSONL)`
   - `ATS-SNAPSHOT-25 ($39 flat — up to 25 company job boards, 15-col CSV + JSONL)`
   - `ADS-RADAR-25 ($59 flat — up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)`
-  - `B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)`
+  - `B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)`
   - `B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)`
 - **Public Visibility Boundary:** GitHub Issues are world-readable. Never post confidential target domains, private wallets, private keys, or signing secrets in an Issue; use private email to `tibo95271@gmail.com` for any private scope or private tx-hash handoff.
 
