@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Verify Before You Pay — Zero-Trust Sample, Schema &amp; Settlement Inspector</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 64px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    h1 { font-size: 1.65rem; margin: 0 0 6px; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    h3 { font-size: 0.98rem; margin: 14px 0 6px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .stats strong { font-size: 1.08rem; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+    select, button, .cta { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    select { width: 100%; }
+    button, .cta { cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+    .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: var(--card); white-space: nowrap; }
+    .tree { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+    .tree li { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 0.86rem; }
+    .tree code, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
+    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; margin: 4px 0 8px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.78rem; font-weight: 700; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; margin: 6px 0 0; }
+    .status { min-height: 1.4em; font-weight: 600; color: var(--ok); margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <main id="verify-app">
+    <nav class="topnav" aria-label="Storefront apps">
+      <a href="../">Storefront</a>
+      <a href="../simulator/">Copy-Decay Simulator</a>
+      <a href="../b2b-radar/">B2B Stealth Radar</a>
+      <a href="./" aria-current="page">Verify Before You Pay</a>
+      <a href="../checkout/">Self-Serve Checkout</a>
+    </nav>
+
+    <h1>Verify Before You Pay</h1>
+    <p class="muted">Independently verify live upstream math, slice SHA-256 checksums, exact 5-file paid
+      <code>.tar.gz</code> schemas, and non-custodial 5-chain USDC/USDT settlement before requesting a quote.
+      Zero login, zero wallet connect, zero private keys. Catalog snapshot:
+      <strong>2026-12-26T12:34:22Z</strong> · <strong>11,088</strong> verified sellable targets ·
+      <strong>31</strong> precomputed checkout slices across <strong>5</strong> SKUs.</p>
+    <ul class="stats" aria-label="Verified catalog facts">
+      <li><strong>977 / 10,216</strong> Polymarket conservation-ok</li>
+      <li><strong>154 / 573 (26.88%)</strong> pre-fee winners flip negative after fees</li>
+      <li><strong>105 / 129 (81.40%)</strong> 2s copy survivors outside Top-200</li>
+      <li><strong>412</strong> strict v4 ATS boards (<strong>13,598</strong> roles)</li>
+      <li><strong>454 / 768</strong> Field "14" active Ads domains (<strong>308</strong> dual-covered)</li>
+    </ul>
+
+    <section class="card" aria-labelledby="pick-h">
+      <h2 id="pick-h">1. Select SKU &amp; Verified Slice</h2>
+      <div class="pickers">
+        <div>
+          <label for="sku-select">Product SKU (5 flat-rate packs)</label>
+          <select id="sku-select">
+            <option value="POLY-AUDIT-50" selected>POLY-AUDIT-50 ($49 flat · up to 50 wallets · 32 core / 52 deep cols)</option>
+            <option value="ATS-SNAPSHOT-25">ATS-SNAPSHOT-25 ($39 flat · up to 25 companies · 15 cols)</option>
+            <option value="ADS-RADAR-25">ADS-RADAR-25 ($59 flat · up to 25 domains · 13 cols)</option>
+            <option value="B2B-INTENT-25">B2B-INTENT-25 ($59 flat · up to 25 domains · 22 cols)</option>
+            <option value="B2B-INTENT-MATRIX">B2B-INTENT-MATRIX ($149 flat · up to 500 domains · 22 cols)</option>
+          </select>
+        </div>
+        <div>
+          <label for="slice-select">Precomputed Slice / Catalog Scope</label>
+          <select id="slice-select">
+            <option value="poly-audit-50:cohort:latency_2s_resilient" selected>Latency: edge survives 2s copy delay (12/128)</option>
+            <option value="poly-audit-50:cohort:latency_500ms_only">Latency: survives 500ms, decays by 2s (0/0)</option>
+            <option value="poly-audit-50:cohort:latency_100ms_fragile">Latency: edge gone by 500ms (12/19)</option>
+            <option value="poly-audit-50:cohort:trap_fee_illusion">Trap: fee illusion (profit only pre-fee) (12/149)</option>
+            <option value="poly-audit-50:cohort:trap_rebate_farmer">Trap: maker-rebate farmer (12/126)</option>
+            <option value="poly-audit-50:cohort:trap_mm_arb_wash">Trap: two-sided MM / arb / wash volume (12/555)</option>
+            <option value="poly-audit-50:sector:politics">Politics (12/84)</option>
+            <option value="poly-audit-50:sector:macro">Macro / Fed (11/11)</option>
+            <option value="poly-audit-50:sector:crypto">Crypto (12/306)</option>
+            <option value="poly-audit-50:sector:sports">Sports (12/359)</option>
+            <option value="poly-audit-50:sector:tech_ai">Tech &amp; AI (12/15)</option>
+            <option value="poly-audit-50:sector:culture">Culture (5/5)</option>
+            <option value="poly-audit-50:sector:multi_sector">Multi-Sector (12/14)</option>
+          </select>
+        </div>
+      </div>
+      <p id="sku-summary" class="muted">Polymarket wallet share-conservation &amp; post-fee copy-decay audit (activity_pre_fee_nominal core + 20 deep decay metrics). Flat price: $49 (up to 50 wallets).</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Verification panels">
+      <button type="button" id="tab-spot" role="tab" aria-selected="true" aria-controls="panel-spot">15-Line Independent Spot-Check Command</button>
+      <button type="button" id="tab-bundle" role="tab" aria-selected="false" aria-controls="panel-bundle">Exact Paid .tar.gz Delivery Bundle Inspector</button>
+    </div>
+
+    <section class="card" id="panel-spot" role="tabpanel" aria-labelledby="tab-spot">
+      <h2>2A. 15-Line Independent Spot-Check Command</h2>
+      <p class="muted">Run read-only stdlib Python / <code>curl</code> checks against live public upstream APIs and verify the exact SHA-256 digest of the selected preview slice.</p>
+      <h3 id="spot-title">Verify Polymarket /v2/activity Share-Conservation &amp; 5% Fee-Flip Math (15-Line Stdlib Python)</h3>
+      <pre id="spot-cmd">python3 -c '
+import json, sys, urllib.request
+wallet = sys.argv[1].lower()  # pass any public Polymarket proxy address
+url = f"https://data-api.polymarket.com/v2/activity?user={wallet}&amp;limit=100"
+rows = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
+events = rows["data"] if isinstance(rows, dict) else rows
+conversions = sum(1 for e in events if str(e.get("type", "")).upper() == "CONVERSION")
+trades = [e for e in events if str(e.get("type", "")).upper() == "TRADE"]
+mismatches = sum(
+    1 for t in trades
+    if round(float(t.get("usdcSize", t.get("usdc_size", -1))), 6) != round(float(t["size"]) * float(t["price"]), 6)
+)
+notional = sum(float(t["size"]) * float(t["price"]) for t in trades)
+upper_fee_drag = round(notional * 0.05, 2)  # 5% conservative cap when fee_rate is undisclosed
+print(f"events={len(events)} trades={len(trades)} conversions={conversions} usdc_mismatches={mismatches} upper_fee_drag_usd={upper_fee_drag}")
+' &lt;PUBLIC_POLYMARKET_WALLET&gt;</pre>
+      <div class="actions">
+        <button type="button" id="btn-copy-spot" class="primary">Copy 15-Line Spot-Check</button>
+        <a id="sample-csv-link" class="cta" href="../samples/poly-audit-50-sample.csv">Download Public CSV Sample (poly-audit-50-sample.csv)</a>
+      </div>
+
+      <h3>SHA-256 Checksum Verification for Selected Slice</h3>
+      <p class="muted">Coverage: <strong id="slice-coverage">12 preview / 128 matched (COH-2S)</strong> · Expected SHA-256: <code id="slice-digest">d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0</code></p>
+      <pre id="checksum-cmd">curl -fsSL https://tibo-official.github.io/checkout/sample-slices.json | python3 -c '
+import hashlib, json, sys
+doc = json.load(sys.stdin)
+s = doc["slices"]["poly-audit-50:cohort:latency_2s_resilient"]
+payload = json.dumps({"columns": s["columns"], "rows": s["rows"]}, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+got = hashlib.sha256(payload).hexdigest()
+print(s["id"], s["ticket_request_id"], len(s["rows"]), s["matched_total"], got)
+assert got == "d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0" and got == s["rows_sha256"]
+print("OK: exact SHA-256 match")
+'</pre>
+      <div class="actions">
+        <button type="button" id="btn-copy-checksum">Copy SHA-256 Check Command</button>
+      </div>
+    </section>
+
+    <section class="card" id="panel-bundle" role="tabpanel" aria-labelledby="tab-bundle" hidden>
+      <h2>2B. Exact Paid <code>.tar.gz</code> Delivery Bundle Inspector</h2>
+      <p class="muted">Deterministic USTAR <code>.tar.gz</code> (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644, cap 14.5 MiB) scanned offline with <code>release-shield</code> (<code>status=CLEAN, findings=0</code>) prior to delivery.</p>
+      <h3>5-File Archive Tree</h3>
+      <ul class="tree">
+        <li><code>data.csv</code> — RFC 4180 CSV with leading = + - @ TAB CR LF formula neutralization</li>
+        <li><code>data.jsonl</code> — Strict RFC 8259 JSON Lines (allow_nan=False) in identical column order</li>
+        <li><code>summary.json</code> — Sorted-key metadata: scope, row counts, fail-closed exclusions, quote_sha256</li>
+        <li><code>METHODOLOGY.md</code> — Pinned snapshot UTC, metric basis, exclusion gates, read-only notice</li>
+        <li><code>SHA256SUMS.txt</code> — POSIX sha256sum digests for data.csv, data.jsonl, summary.json, METHODOLOGY.md</li>
+      </ul>
+      <pre id="bundle-cmd">sha256sum &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz
+tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUMS.txt</pre>
+      <div class="actions">
+        <button type="button" id="btn-copy-bundle">Copy Archive Verification Command</button>
+      </div>
+
+      <h3>Column-by-Column Schema &amp; Types</h3>
+      <p id="schema-meta" class="muted">POLY-AUDIT-50: 32 core delivery columns + 20 Deep Edition columns (52 total) · flat $49 (up to 50 wallets).</p>
+      <div class="table-wrap">
+        <table id="schema-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Tier</th><th scope="col">Definition</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>wallet</code></td><td>string</td><td>Core</td><td>Lowercase 42-char Polymarket proxy wallet (pseudonymized in public previews).</td></tr>
+            <tr><td>2</td><td><code>user_name</code></td><td>string</td><td>Core</td><td>Sequential pseudonym (trader_001, ...) in paid delivery; third-party handles omitted.</td></tr>
+            <tr><td>3</td><td><code>leaderboard_rank</code></td><td>int|null</td><td>Core</td><td>Best observed leaderboard rank integer (null if unranked).</td></tr>
+            <tr><td>4</td><td><code>reported_pnl_usd</code></td><td>float|null</td><td>Core</td><td>Headline leaderboard PnL reported by Polymarket Data API (USD).</td></tr>
+            <tr><td>5</td><td><code>reported_volume_usd</code></td><td>float|null</td><td>Core</td><td>Headline leaderboard trading volume reported by Data API (USD).</td></tr>
+            <tr><td>6</td><td><code>metric_basis</code></td><td>string</td><td>Core</td><td>Pinned constant activity_pre_fee_nominal.</td></tr>
+            <tr><td>7</td><td><code>pages_fetched</code></td><td>int</td><td>Core</td><td>Cursor-paginated /v2/activity pages fetched (100 events/page).</td></tr>
+            <tr><td>8</td><td><code>total_events</code></td><td>int</td><td>Core</td><td>Total /v2/activity events replayed for this wallet.</td></tr>
+            <tr><td>9</td><td><code>trade_events</code></td><td>int</td><td>Core</td><td>Count of TRADE events.</td></tr>
+            <tr><td>10</td><td><code>split_events</code></td><td>int</td><td>Core</td><td>Count of SPLIT events.</td></tr>
+            <tr><td>11</td><td><code>merge_events</code></td><td>int</td><td>Core</td><td>Count of MERGE events.</td></tr>
+            <tr><td>12</td><td><code>conversion_events</code></td><td>int</td><td>Core</td><td>Count of neg-risk CONVERSION events (fail-closed into conservation-unknown).</td></tr>
+            <tr><td>13</td><td><code>redeem_events</code></td><td>int</td><td>Core</td><td>Count of REDEEM events.</td></tr>
+            <tr><td>14</td><td><code>reward_events</code></td><td>int</td><td>Core</td><td>Count of REWARD / MAKER_REBATE / TAKER_REBATE / YIELD events.</td></tr>
+            <tr><td>15</td><td><code>arb_noise_ratio</code></td><td>float</td><td>Core</td><td>Share of non-directional split/merge/conversion events over non-reward activity.</td></tr>
+            <tr><td>16</td><td><code>unique_traded_conditions</code></td><td>int</td><td>Core</td><td>Distinct market conditionId count traded in window.</td></tr>
+            <tr><td>17</td><td><code>two_sided_conditions</code></td><td>int</td><td>Core</td><td>Conditions with both outcomes or rapid two-sided flips within 4h.</td></tr>
+            <tr><td>18</td><td><code>two_sided_condition_ratio</code></td><td>float</td><td>Core</td><td>two_sided_conditions / unique_traded_conditions (disqualified if &gt; 0.25).</td></tr>
+            <tr><td>19</td><td><code>conserved_conditions</code></td><td>int</td><td>Core</td><td>Conditions passing chronological exact-Decimal share conservation.</td></tr>
+            <tr><td>20</td><td><code>conservation_unknown_conditions</code></td><td>int</td><td>Core</td><td>Conditions fail-closed due to pre-window deficit, CONVERSION, or malformed event.</td></tr>
+            <tr><td>21</td><td><code>conservation_unknown_ratio</code></td><td>float</td><td>Core</td><td>unknown / accounted conditions (wallets &gt; 0.20 excluded from clean rows).</td></tr>
+            <tr><td>22</td><td><code>resolved_conserved_conditions</code></td><td>int</td><td>Core</td><td>Conserved conditions with verified resolution payout or full closure.</td></tr>
+            <tr><td>23</td><td><code>winning_conserved_conditions</code></td><td>int</td><td>Core</td><td>Resolved conserved conditions with positive realized PnL.</td></tr>
+            <tr><td>24</td><td><code>median_hold_seconds</code></td><td>float|null</td><td>Core</td><td>Median holding duration in seconds across closed positions (disqualified if &lt; 180s).</td></tr>
+            <tr><td>25</td><td><code>nominal_buy_usd</code></td><td>float</td><td>Core</td><td>Exact Decimal pre-fee acquisition cost across conserved conditions.</td></tr>
+            <tr><td>26</td><td><code>nominal_realized_out_usd</code></td><td>float</td><td>Core</td><td>Exact Decimal pre-fee realized proceeds (sell + merge + redeem + settlement).</td></tr>
+            <tr><td>27</td><td><code>nominal_pre_fee_realized_pnl_usd</code></td><td>float</td><td>Core</td><td>nominal_realized_out_usd - nominal_buy_usd on conserved conditions only.</td></tr>
+            <tr><td>28</td><td><code>nominal_pre_fee_roi_pct</code></td><td>float|null</td><td>Core</td><td>Pre-fee realized ROI percentage over nominal_buy_usd.</td></tr>
+            <tr><td>29</td><td><code>fee_rate_known_coverage</code></td><td>float</td><td>Core</td><td>Fraction of traded notional with known market fee rate (0.0..1.0).</td></tr>
+            <tr><td>30</td><td><code>conservative_fee_drag_upper_usd</code></td><td>float</td><td>Core</td><td>Upper-bound taker fee drag (undisclosed rates capped conservatively at 5%).</td></tr>
+            <tr><td>31</td><td><code>copy_eligible</code></td><td>bool</td><td>Core</td><td>True iff all 6 directional copy-eligibility gates pass.</td></tr>
+            <tr><td>32</td><td><code>disqualification_reasons</code></td><td>string</td><td>Core</td><td>Pipe-delimited reason codes when copy_eligible is false.</td></tr>
+            <tr><td>33</td><td><code>net_win_rate_pct</code></td><td>float|null</td><td>Deep (+20)</td><td>Post-fee realized win rate percentage on closed conserved conditions.</td></tr>
+            <tr><td>34</td><td><code>post_fee_net_pnl_usd</code></td><td>float</td><td>Deep (+20)</td><td>nominal_pre_fee_realized_pnl_usd - conservative_fee_drag_upper_usd.</td></tr>
+            <tr><td>35</td><td><code>post_fee_roi_pct</code></td><td>float|null</td><td>Deep (+20)</td><td>Post-fee net ROI percentage over nominal_buy_usd.</td></tr>
+            <tr><td>36</td><td><code>fee_drag_to_gross_pnl_ratio</code></td><td>float|null</td><td>Deep (+20)</td><td>Ratio of conservative fee drag to gross pre-fee realized PnL.</td></tr>
+            <tr><td>37</td><td><code>fee_illusion_flag</code></td><td>int(0|1)</td><td>Deep (+20)</td><td>1 iff nominal_pre_fee_realized_pnl_usd &gt; 0 and post_fee_net_pnl_usd &lt;= 0.</td></tr>
+            <tr><td>38</td><td><code>reward_event_share</code></td><td>float</td><td>Deep (+20)</td><td>Share of reward/rebate events over total activity events.</td></tr>
+            <tr><td>39</td><td><code>maker_rebate_dependency_score</code></td><td>float</td><td>Deep (+20)</td><td>Score measuring maker-rebate dependency relative to directional edge.</td></tr>
+            <tr><td>40</td><td><code>maker_rebate_dependent_flag</code></td><td>int(0|1)</td><td>Deep (+20)</td><td>1 iff wallet relies on maker rebates (taker copy inherits fees, not rebates).</td></tr>
+            <tr><td>41</td><td><code>taker_directional_alpha_score</code></td><td>float</td><td>Deep (+20)</td><td>Composite directional taker alpha score after fee drag.</td></tr>
+            <tr><td>42</td><td><code>copy_pnl_100ms_usd</code></td><td>float</td><td>Deep (+20)</td><td>Simulated post-fee copy PnL at 100ms execution delay (USD).</td></tr>
+            <tr><td>43</td><td><code>copy_pnl_500ms_usd</code></td><td>float</td><td>Deep (+20)</td><td>Simulated post-fee copy PnL at 500ms execution delay (USD).</td></tr>
+            <tr><td>44</td><td><code>copy_pnl_2000ms_usd</code></td><td>float</td><td>Deep (+20)</td><td>Simulated post-fee copy PnL at 2000ms (2s) execution delay (USD).</td></tr>
+            <tr><td>45</td><td><code>edge_half_life_ms</code></td><td>float|null</td><td>Deep (+20)</td><td>Estimated millisecond half-life of copyable directional edge.</td></tr>
+            <tr><td>46</td><td><code>survives_500ms_copy</code></td><td>int(0|1)</td><td>Deep (+20)</td><td>1 iff copy_eligible, non-wash, and copy_pnl_500ms_usd &gt; 0.</td></tr>
+            <tr><td>47</td><td><code>survives_2000ms_copy</code></td><td>int(0|1)</td><td>Deep (+20)</td><td>1 iff survives_500ms_copy and copy_pnl_2000ms_usd &gt; 0.</td></tr>
+            <tr><td>48</td><td><code>primary_sector</code></td><td>string</td><td>Deep (+20)</td><td>Primary market sector (sports, crypto, politics, macro, tech_ai, culture, multi_sector).</td></tr>
+            <tr><td>49</td><td><code>sector_hhi</code></td><td>float|null</td><td>Deep (+20)</td><td>Herfindahl-Hirschman sector concentration index (0.0..1.0).</td></tr>
+            <tr><td>50</td><td><code>wash_offset_score</code></td><td>float</td><td>Deep (+20)</td><td>Offsetting rapid buy/sell wash-trading anomaly score.</td></tr>
+            <tr><td>51</td><td><code>wash_anomaly_flag</code></td><td>int(0|1)</td><td>Deep (+20)</td><td>1 iff wash-trading anomaly threshold is tripped.</td></tr>
+            <tr><td>52</td><td><code>deep_tier</code></td><td>string</td><td>Deep (+20)</td><td>Deterministic cohort tier (tier_a_2s_resilient .. conservation_excluded).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Non-Custodial 5-Chain USDC / USDT Tx-Hash Settlement SLA</h3>
+      <p><span class="pill">Zero Wallet Connect · Zero Approvals · Never Shares Private Keys</span></p>
+      <p class="muted">Under 5 minutes deterministic auto-reply with 10-15 row sanitized CSV sample + SHA-256 + private quote. Each <code>(network, tx_hash)</code> is bound once in an atomic SQLite ledger (<code>fulfilled_txs</code>); penny-salted integer micro-unit quotes (e.g. <code>49.00xxxx USDC</code>) prevent cross-order collision. Automated 5-file <code>.tar.gz</code> delivery upon on-chain finality (2-10 confirmations or finalized slot).</p>
+      <div class="table-wrap">
+        <table id="rails-table">
+          <thead><tr><th scope="col">Network</th><th scope="col">Chain ID / Family</th><th scope="col">Pinned Official Assets (Masked)</th><th scope="col">On-Chain Finality Gate</th></tr></thead>
+          <tbody>
+            <tr><td>Base (default)</td><td>8453 (evm)</td><td>USDC (0x8335...2913, 6dp) | USDT (0xfde4...9bb2, 6dp)</td><td>2 confirmations + 2-RPC operator quorum (mainnet.base.org &amp; base-rpc.publicnode.com)</td></tr>
+            <tr><td>Arbitrum</td><td>42161 (evm)</td><td>USDC (0xaf88...5831, 6dp) | USDT (0xFd08...Cbb9, 6dp)</td><td>2 confirmations (arb1.arbitrum.io/rpc)</td></tr>
+            <tr><td>Polygon</td><td>137 (evm)</td><td>USDC (0x3c49...3359, 6dp) | USDT (0xc213...8e8F, 6dp)</td><td>10 confirmations (native USDC / USDT only; bridged USDC.e rejected)</td></tr>
+            <tr><td>Solana</td><td>solana</td><td>USDC (EPjFWd...Dt1v, 6dp)</td><td>finalized commitment via getTransaction (postTokenBalances - preTokenBalances)</td></tr>
+            <tr><td>Tron</td><td>tron</td><td>USDT (TR7NHq...Lj6t, 6dp)</td><td>solidified/irreversible block via walletsolidity/gettransactioninfobyid</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="conv-h">
+      <h2 id="conv-h">3. Request Free 10-Row Sample or Quote (Zero Login)</h2>
+      <p class="ticket" id="ticket-id">INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</p>
+      <div class="actions">
+        <a id="cta-mail" class="cta primary" href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">1-Click Private Email 10-Row Sample (&lt;5m Auto-Reply)</a>
+        <a id="cta-checkout" class="cta" href="../checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient">Open in Self-Serve Checkout (/checkout/)</a>
+        <a id="cta-issue" class="cta" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Public GitHub Sample &amp; Quote Issue</a>
+        <button type="button" id="btn-copy-request">Copy Request Text</button>
+      </div>
+      <p id="cta-issue-sku" class="muted">Issue Form SKU preselection: POLY-AUDIT-50 ($49 flat — up to 50 Polymarket wallets, 32-col CSV + JSONL)</p>
+      <p class="muted">Private email goes to <strong>tibo95271@gmail.com</strong> with zero GitHub handle exposed. Official full token contract &amp; receive address are pinned inside your private quote reply.</p>
+      <p id="verify-status" class="status" role="status" aria-live="polite"></p>
+      <pre id="request-text">Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C
+SKU: POLY-AUDIT-50
+Scope: Cohort = Latency: edge survives 2s copy delay (poly-audit-50:cohort:latency_2s_resilient)
+Cohort marker: cohort_2000ms
+Catalog snapshot (UTC): 2026-12-26T12:34:22Z
+Preview seen: 12 of 128 verified rows (rows sha256 d0704fd6f4a31664)
+Deep link: #checkout=poly-audit-50:cohort:latency_2s_resilient
+Request: please quote the full slice delivery for this ticket.
+Privacy: reply by email only; no GitHub account or handle needed.</pre>
+    </section>
+
+    <noscript><p>Interactive SKU switching uses JavaScript. All machine-readable verification specs are published in <a href="verify-spec.json">verify-spec.json</a>.</p></noscript>
+  </main>
+  <script src="verify.js" defer></script>
+</body>
+</html>
