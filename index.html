@@ -584,6 +584,14 @@
     .explorer-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
     .explorer-quick-actions .btn { cursor: pointer; }
     .explorer-action-status { font-family: var(--font-mono); font-size: 12px; color: var(--green); white-space: pre-wrap; margin: 0 0 10px; }
+    .explorer-pub-toggle { cursor: pointer; }
+    .explorer-pub-toggle[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .explorer-pub-toggle[disabled] { opacity: 0.45; cursor: not-allowed; }
+    .microapp-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 10px; }
+    .microapp-nav a { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 10px; }
+    .microapp-nav a:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+    .microapp-nav a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 640px) { .microapp-nav { flex-wrap: nowrap; overflow-x: auto; } .microapp-nav a { white-space: nowrap; } }
     /* explorer:end */
   </style>
 </head>
@@ -604,6 +612,16 @@
         <a href="#contact">Contact</a>
       </nav>
     </div>
+    <nav class="container microapp-nav" id="microapp-nav" aria-label="Storefront apps">
+      <a href="/" aria-current="page">Storefront Explorer</a>
+      <a href="/simulator/">Copy-Decay Simulator</a>
+      <a href="/b2b-radar/">B2B Stealth Radar</a>
+      <a href="/verify/">Verify Before You Pay</a>
+      <a href="/compare/">Build-vs-Buy ROI</a>
+      <a href="/schema/">Open Schema &amp; SQL Hub</a>
+      <a href="/checkout/">Self-Serve Checkout</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -1046,6 +1064,7 @@
             </label>
           </div>
           <div class="explorer-ctas">
+            <button type="button" class="btn btn-secondary explorer-pub-toggle" id="explorer-pub-toggle" aria-pressed="false" disabled hidden>Public Issue Targets: Private — Click to Opt In</button>
             <a class="btn btn-primary" id="explorer-issue-link" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ATS-SNAPSHOT-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Acoreweave.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Aqualtrics.com%0Aairbnb.com%0Asierra.ai%0Afivetran.com%0Aredditinc.com%0Alegionhealth.com%0Afigma.com%0Aastranis.com%0Acohere.com%0Abaseten.co%0Afinnihealth.com%0Aasana.com%0Asonarsource.com&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">Request Instant Sample via GitHub Issue Form &rarr;</a>
             <a class="btn btn-secondary" id="explorer-mail-link" href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20coreweave.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20qualtrics.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20astranis.com%2C%20cohere.com%2C%20baseten.co%2C%20finnihealth.com%2C%20asana.com%2C%20sonarsource.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope for Point-to-Point USDC/USDT Quote &rarr;</a>
           </div>

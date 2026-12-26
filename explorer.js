@@ -2,7 +2,7 @@
    buttons, dropdowns, clickable rows and #explore=... deep links only. */
 (function () {
   'use strict';
-  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "checkout_path": "/checkout/", "cohort_markers": {"all": "cohort_all", "c2000": "cohort_2000ms", "c500": "cohort_500ms", "copy": "cohort_copy", "deep": "cohort_deep_201plus", "traps": "cohort_traps"}, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "csv_rows": 15, "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "market_skus": {"ads": "ADS-RADAR-25", "ats": "ATS-SNAPSHOT-25", "b2b": "ATS-SNAPSHOT-25", "poly": "POLY-AUDIT-50"}, "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
+  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "checkout_path": "/checkout/", "cohort_markers": {"all": "cohort_all", "c2000": "cohort_2000ms", "c500": "cohort_500ms", "copy": "cohort_copy", "deep": "cohort_deep_201plus", "traps": "cohort_traps"}, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "csv_rows": 15, "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "market_skus": {"ads": "ADS-RADAR-25", "ats": "ATS-SNAPSHOT-25", "b2b": "ATS-SNAPSHOT-25", "poly": "POLY-AUDIT-50"}, "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "private_targets_phrase": "custom targets private", "private_targets_text": "(custom target list kept private \u2014 sent only via Private Email / Copy Request Text)", "pub_toggle_off": "Public Issue Targets: Private \u2014 Click to Opt In", "pub_toggle_on": "Public Issue Targets: Shared \u2014 Click to Keep Private", "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
 
   function enc(v) { return encodeURIComponent(String(v)); }
   function find(list, key, val) {
@@ -34,14 +34,14 @@
     return typeof coh === 'string' && vals.indexOf(coh) >= 0 ? coh : 'cohort_all';
   }
 
-  function issueUrl(sku, targets, net, copyOnly, px, sec, coh) {
+  function issueUrl(sku, targets, net, copyOnly, px, sec, coh, privateTargets) {
     var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px), st = sectorTag(s.code, sec);
-    var ct = cohortTag(s.code, coh);
+    var ct = cohortTag(s.code, coh), priv = privateTargets === true;
     var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + (ct ? ct + ' \u00b7 ' : '') +
-                (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') +
-                (st ? 'sectors=' + st + ' \u00b7 ' : '') + targetPhrase(targets.length) + ' \u00b7 ' + n.label;
+                (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') + (st ? 'sectors=' + st + ' \u00b7 ' : '') +
+                (priv ? CFG.private_targets_phrase : targetPhrase(targets.length)) + ' \u00b7 ' + n.label;
     var parts = [['template', CFG.issue_template], ['title', title], ['sku', s.issue_option],
-                 ['targets', targets.join('\n')], ['network', n.issue_option]];
+                 ['targets', priv ? CFG.private_targets_text : targets.join('\n')], ['network', n.issue_option]];
     if (s.code === CFG.poly_sku) { parts.push(['copy_eligible', copyOnly ? CFG.copy_yes : CFG.copy_no]); }
     return CFG.issue_base + '?' + parts.map(function (p) { return p[0] + '=' + enc(p[1]); }).join('&');
   }
@@ -160,7 +160,7 @@
 
   function defaultState() {
     return {mode: 'b2b', g: 'all', sig: 'all', plat: 'all', sort: 'open', coh: 'all', psort: 'pre_pnl',
-            sku: CFG.ats_sku, net: CFG.networks[0].key, px: 'all', sec: 'all', sel: []};
+            sku: CFG.ats_sku, net: CFG.networks[0].key, px: 'all', sec: 'all', sel: [], pub: false};
   }
   var HASH_KEYS = [['m', 'mode'], ['g', 'g'], ['f', 'sig'], ['p', 'plat'], ['s', 'sort'], ['c', 'coh'],
                    ['q', 'psort'], ['k', 'sku'], ['n', 'net'], ['x', 'px'], ['sec', 'sec']];
@@ -221,9 +221,22 @@
     return st.mode === 'poly' && ['copy', 'c500', 'c2000', 'deep'].indexOf(st.coh) >= 0;
   }
   function orderCohort(st) { return st.mode === 'poly' ? st.coh : 'all'; }
+  function customScope(st) { return st.sku !== CFG.poly_sku && Array.isArray(st.sel) && st.sel.length > 0; }
+  function sameList(a, b) {
+    a = Array.isArray(a) ? a : [];
+    b = Array.isArray(b) ? b : [];
+    return a.length === b.length && a.every(function (v, i) { return v === b[i]; });
+  }
+  /* Why (codex #63 MEDIUM-02): public-target opt-in is per scope; any market / SKU / selection change resets it. */
+  function pubAfter(before, after) {
+    return !!before && after.pub === true && before.mode === after.mode && before.sku === after.sku &&
+      sameList(before.sel, after.sel);
+  }
   function orderLinks(rows, st) {
     var t = orderTargets(rows, st), c = copyOnly(st), coh = orderCohort(st);
-    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px, st.sec, coh),
+    var priv = customScope(st) && st.pub !== true;
+    return {targets: t, shared: customScope(st) && !priv, private_targets: priv,
+            issue: issueUrl(st.sku, priv ? [] : t, st.net, c, st.px, st.sec, coh, priv),
             mailto: mailtoUrl(st.sku, t, st.net, c, st.px, st.sec, coh),
             text: requestText(st.sku, t, st.net, c, st.px, st.sec, coh)};
   }
@@ -261,6 +274,7 @@
   var API = {issueUrl: issueUrl, mailtoUrl: mailtoUrl, requestText: requestText, cohortTag: cohortTag,
              csvExport: csvExport, filterB2B: filterB2B, filterPoly: filterPoly,
              parseHash: parseHash, encodeHash: encodeHash, orderLinks: orderLinks, defaultState: defaultState,
+             customScope: customScope, pubAfter: pubAfter,
              normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, sectorTag: sectorTag,
              sectorLabel: sectorLabel, trapNote: trapNote, config: CFG};
   if (typeof module === 'object' && module && module.exports) { module.exports = API; }
@@ -293,6 +307,7 @@
   function tierLabel(t) { return t === '1-200' ? '#1\u2013200' : (t === '201+' ? '#201+' : 'unranked'); }
 
   var DATA = null, ST = defaultState(), LIMIT = CFG.page_size, TOUCHED = false, DOMAINS = {}, PLATFORMS = [];
+  var PUB_SNAP = null;
 
   function setStatus(text) { byId('explorer-status').textContent = text; }
   function pressed(selector, attr, value) {
@@ -407,12 +422,21 @@
     if (sec) { scope += ' \u00b7 sector ' + sectorLabel(sec); }
     var coh = cohortTag(ST.sku, orderCohort(ST));
     if (coh) { scope += ' \u00b7 ' + coh; }
+    var custom = customScope(ST), tg = byId('explorer-pub-toggle');
+    tg.setAttribute('aria-pressed', links.shared ? 'true' : 'false');
+    tg.textContent = links.shared ? CFG.pub_toggle_on : CFG.pub_toggle_off;
+    tg.disabled = !custom;
+    var privacy = !custom ? '' : (links.shared ?
+      ' Public GitHub Issue lists your ' + links.targets.length + ' hand-picked targets (opted in for this scope).' :
+      ' Public GitHub Issue omits your hand-picked targets; only Private Email / Copy Request Text carry them.');
     byId('explorer-order-note').textContent = 'Scope: ' + ST.sku + ' \u00b7 ' + scope + ' \u00b7 ' +
-      netSpec(ST.net).label + '. Receive addresses are sent point-to-point inside your confirmed quote; ' +
-      'this page never shows one.';
+      netSpec(ST.net).label + '.' + privacy + ' Receive addresses are sent point-to-point inside your confirmed ' +
+      'quote; this page never shows one.';
   }
 
   function render() {
+    var reset = ST.pub === true && !pubAfter(PUB_SNAP, ST);
+    if (reset || ST.pub !== true) { ST.pub = false; PUB_SNAP = null; }
     pressed('[data-mode]', 'aria-selected', ST.mode);
     pressed('[data-group]', 'aria-pressed', ST.g);
     pressed('[data-cohort]', 'aria-pressed', ST.coh);
@@ -435,6 +459,7 @@
     byId('explorer-detail').hidden = true;
     renderBasket();
     renderOrder();
+    if (reset) { actionStatus('Scope changed: public GitHub Issue target sharing reset to private.'); }
     if (TOUCHED && window.history && typeof window.history.replaceState === 'function') {
       window.history.replaceState(null, '', encodeHash(ST));
     }
@@ -559,11 +584,21 @@
                  ' row' + (csv.rows === 1 ? '' : 's') + ' as ' + csv.filename + '.');
   }
 
+  function togglePub() {
+    ST.pub = customScope(ST) && ST.pub !== true;
+    PUB_SNAP = ST.pub ? {mode: ST.mode, sku: ST.sku, sel: ST.sel.slice()} : null;
+    render();
+    actionStatus(ST.pub ? 'Opted in: the public GitHub Issue now lists your ' + ST.sel.length +
+      ' hand-picked targets. Any scope change resets this to private.' :
+      'Hand-picked targets kept private: only Private Email / Copy Request Text carry them.');
+  }
+
   function onOrderClick(ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest('button') : null;
     if (!t || !DATA) { return; }
     if (t.id === 'explorer-copy-request-btn') { return copyRequest(); }
     if (t.id === 'explorer-download-csv-btn') { return downloadCsv(); }
+    if (t.id === 'explorer-pub-toggle') { return togglePub(); }
   }
 
   function applyHash() {
@@ -591,7 +626,7 @@
       plat.appendChild(o);
     });
     ['explorer-tabs', 'explorer-b2b-filterbar', 'explorer-order-filterbar', 'explorer-copy-request-btn',
-     'explorer-download-csv-btn'].forEach(function (id) { byId(id).hidden = false; });
+     'explorer-download-csv-btn', 'explorer-pub-toggle'].forEach(function (id) { byId(id).hidden = false; });
     app.setAttribute('data-explorer-state', 'live');
     app.addEventListener('click', onClick);
     app.addEventListener('change', onChange);

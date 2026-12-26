@@ -237,8 +237,8 @@
       "url": "https://tibo-official.github.io/samples/catalog-coverage.json"
     },
     {
-      "bytes": 106784,
-      "column_count": 13,
+      "bytes": 107584,
+      "column_count": 14,
       "columns": [
         "ats_platforms",
         "b2b_domains",
@@ -249,6 +249,7 @@
         "poly_prefix_buckets",
         "poly_profiles",
         "poly_profiles_listed",
+        "poly_trap_definitions",
         "schema_version",
         "snapshot_date",
         "snapshot_utc",
@@ -259,7 +260,7 @@
       "name": "instant-preview-index.json",
       "rel_path": "../samples/instant-preview-index.json",
       "row_count": 991,
-      "sha256": "9dc63fe8ce2aa4a12dfbeecc69d650f0947ef2b6147e1b041256c3513b5286be",
+      "sha256": "72f1c2a51a4a9cbbac4d78ce57a7fe38e49159a5a3a2a87f5ff2cdbc95603322",
       "skus": [
         "POLY-AUDIT-50",
         "ATS-SNAPSHOT-25",

@@ -349,6 +349,14 @@
       "url": "https://tibo-official.github.io/compare/"
     },
     {
+      "backing_feed": "https://tibo-official.github.io/schema/schema-registry.json",
+      "description": "Copy-ready DuckDB httpfs queries, PostgreSQL/SQLite CREATE TABLE DDL, JSON Schema Draft-2020-12 definitions, and Python Polars/stdlib loaders across all 5 SKUs (4 integration targets, 7 live public feeds).",
+      "id": "schema-ddl-hub",
+      "login_required": false,
+      "name": "Open Schema, SQL DDL & Live DuckDB/JSON Feed Hub",
+      "url": "https://tibo-official.github.io/schema/"
+    },
+    {
       "backing_feed": "https://tibo-official.github.io/checkout/sample-slices.json",
       "description": "In-browser 12-row CSV/JSON slice previewer across 31 precomputed slices with deterministic INQ-SELF-* scope tickets and 1-click private email quotes.",
       "id": "self-serve-checkout",
@@ -372,6 +380,7 @@
         "poly_prefix_buckets",
         "poly_profiles",
         "poly_profiles_listed",
+        "poly_trap_definitions",
         "schema_version",
         "snapshot_date",
         "snapshot_utc",
@@ -498,6 +507,24 @@
         "workflows"
       ],
       "url": "https://tibo-official.github.io/compare/compare-scenarios.json"
+    },
+    {
+      "id": "schema-registry",
+      "record_summary": "Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 7 live public feeds, and 31 verified checkout slices",
+      "snapshot_utc": "2026-12-26T12:34:22Z",
+      "top_level_keys": [
+        "bundle_members",
+        "catalog_totals",
+        "contact",
+        "defaults",
+        "feeds",
+        "integration_targets",
+        "schema_version",
+        "skus",
+        "slices",
+        "snapshot_utc"
+      ],
+      "url": "https://tibo-official.github.io/schema/schema-registry.json"
     }
   ],
   "ordering_protocol": {

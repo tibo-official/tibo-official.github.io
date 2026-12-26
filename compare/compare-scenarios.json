@@ -33,6 +33,7 @@
       "checkout": "https://tibo-official.github.io/checkout/",
       "compare": "https://tibo-official.github.io/compare/",
       "home": "https://tibo-official.github.io/",
+      "schema": "https://tibo-official.github.io/schema/",
       "simulator": "https://tibo-official.github.io/simulator/",
       "verify": "https://tibo-official.github.io/verify/"
     }
