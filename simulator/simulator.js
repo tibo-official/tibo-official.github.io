@@ -30,14 +30,25 @@
   }
   function formatHash(st) { return HASH_PREFIX + 's:' + st.s + ',b:' + st.b + ',l:' + st.l; }
   function cellOf(doc, s, b) { return doc.cells[s + '|' + b]; }
+  var PRIVATE_LABEL = 'Private Email Quote', PUBLIC_LABEL = 'Public GitHub Request';
+  var DEEP_201_BANDS = ['201+', '201-1000', '1001+'];
 
+  function cohortMarker(st) {
+    if (st.l >= 2000) return 'cohort_2000ms';
+    if (st.l >= 500) return 'cohort_500ms';
+    return DEEP_201_BANDS.indexOf(st.b) >= 0 ? 'cohort_deep_201plus' : 'cohort_copy';
+  }
+  function scopeLines(doc, st) {
+    return [
+      'SKU: ' + doc.contact.sku,
+      'Cohort marker: ' + cohortMarker(st),
+      'Simulator selection: sector=' + st.s + ' (' + labelOf(doc.sectors, st.s) + '), rank band=' + st.b + ' (' +
+        labelOf(doc.rank_bands, st.b) + '), copy latency=' + st.l + 'ms'
+    ];
+  }
   function quoteText(doc, st) {
     var c = cellOf(doc, st.s, st.b), lk = latKey(st.l);
-    return [
-      'Private quote request: ' + refOf(c, st.l),
-      'SKU: ' + doc.contact.sku + ' (copy-latency decay cohort slice)',
-      'Cohort: sector=' + st.s + ' (' + labelOf(doc.sectors, st.s) + '), rank band=' + st.b + ' (' +
-        labelOf(doc.rank_bands, st.b) + '), copy latency=' + st.l + 'ms',
+    return [PRIVATE_LABEL + ': ' + refOf(c, st.l)].concat(scopeLines(doc, st), [
       'Cohort size: ' + int(c.wallets) + ' wallets, ' + int(c.conservation_ok) + ' conservation-clean, ' +
         int(c.copy_gate) + ' copy-eligible (non-wash)',
       'Survivors at ' + st.l + 'ms: ' + int(c.survivors[lk]) + '/' + int(c.wallets) + ' (' +
@@ -49,12 +60,21 @@
       'Deep link: ' + doc.contact.page_url + formatHash(st),
       'Request: please quote the full anonymised wallet-level slice for this cohort.',
       'Privacy: reply by email only; no GitHub account or handle needed.'
-    ].join('\n');
+    ]).join('\n');
+  }
+  function publicIssueText(doc, st) {
+    var c = cellOf(doc, st.s, st.b);
+    return [PUBLIC_LABEL + ': ' + refOf(c, st.l)].concat(scopeLines(doc, st), [
+      'Catalog snapshot (UTC): ' + doc.snapshot_utc,
+      'Deep link: ' + doc.contact.page_url + formatHash(st),
+      'Public notice: this Issue is visible to everyone. Do not post email addresses, wallet addresses, ' +
+        'trader names or payment details here; use the Private Email Quote for anything private.'
+    ]).join('\n');
   }
   function ctaSubject(doc, st) {
     var c = cellOf(doc, st.s, st.b);
-    return refOf(c, st.l) + ' | Private quote | ' + doc.contact.sku + ' decay cohort ' + st.s +
-      ' / ' + st.b + ' @ ' + st.l + 'ms';
+    return refOf(c, st.l) + ' | ' + PRIVATE_LABEL + ' | ' + doc.contact.sku + ' ' + cohortMarker(st) +
+      ' | decay cohort ' + st.s + ' / ' + st.b + ' @ ' + st.l + 'ms';
   }
   function mailtoUrl(doc, st) {
     return 'mailto:' + doc.contact.email + '?subject=' + encodeURIComponent(ctaSubject(doc, st)) +
@@ -62,14 +82,15 @@
   }
   function issueUrl(doc, st) {
     var c = cellOf(doc, st.s, st.b);
-    var title = doc.contact.issue_title_prefix + refOf(c, st.l) + ' \u00b7 ' + doc.contact.sku +
-      ' \u00b7 decay cohort ' + st.s + ' / ' + st.b + ' @ ' + st.l + 'ms';
+    var title = doc.contact.issue_title_prefix + refOf(c, st.l) + ' \u00b7 ' + doc.contact.sku + ' \u00b7 ' +
+      cohortMarker(st) + ' \u00b7 ' + PUBLIC_LABEL + ' \u00b7 decay cohort ' + st.s + ' / ' + st.b + ' @ ' + st.l + 'ms';
     return doc.contact.issue_base + '?template=' + encodeURIComponent(doc.contact.issue_template) +
-      '&title=' + encodeURIComponent(title) + '&targets=' + encodeURIComponent(quoteText(doc, st));
+      '&title=' + encodeURIComponent(title) + '&sku=' + encodeURIComponent(doc.contact.issue_sku_option) +
+      '&targets=' + encodeURIComponent(publicIssueText(doc, st));
   }
 
-  var api = {parseHash: parseHash, formatHash: formatHash, quoteText: quoteText, mailtoUrl: mailtoUrl,
-             issueUrl: issueUrl, pct: pct, int: int, usd: usd};
+  var api = {parseHash: parseHash, formatHash: formatHash, quoteText: quoteText, publicIssueText: publicIssueText,
+             cohortMarker: cohortMarker, mailtoUrl: mailtoUrl, issueUrl: issueUrl, pct: pct, int: int, usd: usd};
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
   if (typeof document === 'undefined') return;
 
@@ -126,8 +147,11 @@
         pct(c.survival_pct_of_wallets[k]) + ' of ' + int(c.wallets), c.survival_pct_of_gate[k],
         x.ms === state.l, {l: x.ms});
     }));
-    fill('sim-pnl', c.usd_suppressed ? [el('p', 'note', 'Withheld: fewer than ' + doc.usd_min_copy_gate +
-      ' copy-eligible wallets in this cohort.')] : doc.latencies.map(function (x) {
+    fill('sim-pnl', c.usd_suppressed ? [el('p', 'note', c.usd_suppression === 'complementary' ?
+      'Withheld (complementary suppression): publishing this cohort\'s USD would let a smaller sibling cohort of ' +
+      'fewer than ' + doc.usd_min_copy_gate + ' wallets be recovered by subtraction.' :
+      'Withheld: fewer than ' + doc.usd_min_copy_gate + ' copy-eligible wallets in this cohort.')] :
+      doc.latencies.map(function (x) {
       var k = latKey(x.ms);
       return bar(latLabel(x.ms), usd(c.copy_pnl_usd[k]) + ' \u00b7 ' + pct(c.pnl_retention_pct[k]) + ' retained',
         c.pnl_retention_pct[k], x.ms === state.l, {l: x.ms});

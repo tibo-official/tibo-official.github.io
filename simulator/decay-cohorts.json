@@ -96,10 +96,10 @@
    },
    "pre_fee_winners": 66,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R1-200-L0-108051CB",
-    "request_id_ms100": "INQ-SIM-ALL-R1-200-L100-0F691C9D",
-    "request_id_ms2000": "INQ-SIM-ALL-R1-200-L2000-4F71E1BA",
-    "request_id_ms500": "INQ-SIM-ALL-R1-200-L500-44E9ACFC"
+    "request_id_ms0": "INQ-SIM-ALL-R1-200-L0-A819C8C1",
+    "request_id_ms100": "INQ-SIM-ALL-R1-200-L100-B7F08597",
+    "request_id_ms2000": "INQ-SIM-ALL-R1-200-L2000-F7E878B0",
+    "request_id_ms500": "INQ-SIM-ALL-R1-200-L500-FC7035F6"
    },
    "rebate_dependent": 126,
    "rebate_farmer_tier": 9,
@@ -129,6 +129,7 @@
     "ms500": 24
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 1149
   },
   "all|1-50": {
@@ -159,10 +160,10 @@
    },
    "pre_fee_winners": 6,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R1-50-L0-4A47F945",
-    "request_id_ms100": "INQ-SIM-ALL-R1-50-L100-157E8F06",
-    "request_id_ms2000": "INQ-SIM-ALL-R1-50-L2000-35DBDC6E",
-    "request_id_ms500": "INQ-SIM-ALL-R1-50-L500-5EFE3F67"
+    "request_id_ms0": "INQ-SIM-ALL-R1-50-L0-A673D2D3",
+    "request_id_ms100": "INQ-SIM-ALL-R1-50-L100-F94AA490",
+    "request_id_ms2000": "INQ-SIM-ALL-R1-50-L2000-D9EFF7F8",
+    "request_id_ms500": "INQ-SIM-ALL-R1-50-L500-B2CA14F1"
    },
    "rebate_dependent": 29,
    "rebate_farmer_tier": 2,
@@ -192,6 +193,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 311
   },
   "all|1001+": {
@@ -222,10 +224,10 @@
    },
    "pre_fee_winners": 330,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R1001P-L0-05C43CE6",
-    "request_id_ms100": "INQ-SIM-ALL-R1001P-L100-04C0D95F",
-    "request_id_ms2000": "INQ-SIM-ALL-R1001P-L2000-A4DD6333",
-    "request_id_ms500": "INQ-SIM-ALL-R1001P-L500-4F40693E"
+    "request_id_ms0": "INQ-SIM-ALL-R1001P-L0-05C4903E",
+    "request_id_ms100": "INQ-SIM-ALL-R1001P-L100-04C07587",
+    "request_id_ms2000": "INQ-SIM-ALL-R1001P-L2000-A4DDCFEB",
+    "request_id_ms500": "INQ-SIM-ALL-R1001P-L500-4F40C5E6"
    },
    "rebate_dependent": 950,
    "rebate_farmer_tier": 76,
@@ -255,6 +257,7 @@
     "ms500": 66
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 5946
   },
   "all|201+": {
@@ -285,10 +288,10 @@
    },
    "pre_fee_winners": 507,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R201P-L0-46100FA1",
-    "request_id_ms100": "INQ-SIM-ALL-R201P-L100-EF7F9405",
-    "request_id_ms2000": "INQ-SIM-ALL-R201P-L2000-9C0412A9",
-    "request_id_ms500": "INQ-SIM-ALL-R201P-L500-A4FF2464"
+    "request_id_ms0": "INQ-SIM-ALL-R201P-L0-425BDDB7",
+    "request_id_ms100": "INQ-SIM-ALL-R201P-L100-EB344613",
+    "request_id_ms2000": "INQ-SIM-ALL-R201P-L2000-984FC0BF",
+    "request_id_ms500": "INQ-SIM-ALL-R201P-L500-A0B4F672"
    },
    "rebate_dependent": 1405,
    "rebate_farmer_tier": 117,
@@ -318,6 +321,7 @@
     "ms500": 105
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 9067
   },
   "all|201-1000": {
@@ -348,10 +352,10 @@
    },
    "pre_fee_winners": 177,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R201-1000-L0-C47D8066",
-    "request_id_ms100": "INQ-SIM-ALL-R201-1000-L100-C3D839F1",
-    "request_id_ms2000": "INQ-SIM-ALL-R201-1000-L2000-9CE915D7",
-    "request_id_ms500": "INQ-SIM-ALL-R201-1000-L500-88588990"
+    "request_id_ms0": "INQ-SIM-ALL-R201-1000-L0-D8BBC994",
+    "request_id_ms100": "INQ-SIM-ALL-R201-1000-L100-DF1E7003",
+    "request_id_ms2000": "INQ-SIM-ALL-R201-1000-L2000-802F5C25",
+    "request_id_ms500": "INQ-SIM-ALL-R201-1000-L500-949EC062"
    },
    "rebate_dependent": 455,
    "rebate_farmer_tier": 41,
@@ -381,6 +385,7 @@
     "ms500": 39
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 3121
   },
   "all|51-200": {
@@ -411,10 +416,10 @@
    },
    "pre_fee_winners": 60,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-R51-200-L0-3CFE4728",
-    "request_id_ms100": "INQ-SIM-ALL-R51-200-L100-AE819C10",
-    "request_id_ms2000": "INQ-SIM-ALL-R51-200-L2000-1BC972A9",
-    "request_id_ms500": "INQ-SIM-ALL-R51-200-L500-E5012C71"
+    "request_id_ms0": "INQ-SIM-ALL-R51-200-L0-379898CB",
+    "request_id_ms100": "INQ-SIM-ALL-R51-200-L100-A5E743F3",
+    "request_id_ms2000": "INQ-SIM-ALL-R51-200-L2000-10AFAD4A",
+    "request_id_ms500": "INQ-SIM-ALL-R51-200-L500-EE67F392"
    },
    "rebate_dependent": 97,
    "rebate_farmer_tier": 7,
@@ -444,6 +449,7 @@
     "ms500": 21
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 838
   },
   "all|all": {
@@ -474,10 +480,10 @@
    },
    "pre_fee_winners": 573,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-ALL-L0-D68E7D84",
-    "request_id_ms100": "INQ-SIM-ALL-ALL-L100-7AD343F3",
-    "request_id_ms2000": "INQ-SIM-ALL-ALL-L2000-ADC2B4F2",
-    "request_id_ms500": "INQ-SIM-ALL-ALL-L500-3153F392"
+    "request_id_ms0": "INQ-SIM-ALL-ALL-L0-B8B95E16",
+    "request_id_ms100": "INQ-SIM-ALL-ALL-L100-14E46061",
+    "request_id_ms2000": "INQ-SIM-ALL-ALL-L2000-C3F59760",
+    "request_id_ms500": "INQ-SIM-ALL-ALL-L500-5F64D000"
    },
    "rebate_dependent": 1531,
    "rebate_farmer_tier": 126,
@@ -507,6 +513,7 @@
     "ms500": 129
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 10216
   },
   "all|unranked": {
@@ -537,10 +544,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-ALL-UNRANKED-L0-27D610AD",
-    "request_id_ms100": "INQ-SIM-ALL-UNRANKED-L100-D6643B20",
-    "request_id_ms2000": "INQ-SIM-ALL-UNRANKED-L2000-0E27527F",
-    "request_id_ms500": "INQ-SIM-ALL-UNRANKED-L500-9DE48B41"
+    "request_id_ms0": "INQ-SIM-ALL-UNRANKED-L0-745FAA56",
+    "request_id_ms100": "INQ-SIM-ALL-UNRANKED-L100-85ED81DB",
+    "request_id_ms2000": "INQ-SIM-ALL-UNRANKED-L2000-5DAEE884",
+    "request_id_ms500": "INQ-SIM-ALL-UNRANKED-L500-CE6D31BA"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -570,6 +577,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "crypto|1-200": {
@@ -577,10 +585,10 @@
    "copy_eligible": 4,
    "copy_gate": 4,
    "copy_pnl_usd": {
-    "ms0": -9218,
-    "ms100": -9238,
-    "ms2000": -9308,
-    "ms500": -9263
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 47.06,
    "fee_illusion_flips": 8,
@@ -600,10 +608,10 @@
    },
    "pre_fee_winners": 17,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R1-200-L0-7BB450F8",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R1-200-L100-D2F58CC8",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R1-200-L2000-B4B67D23",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R1-200-L500-99753CA9"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R1-200-L0-F8C6C2BB",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R1-200-L100-51871E8B",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R1-200-L2000-37C4EF60",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R1-200-L500-1A07AEEA"
    },
    "rebate_dependent": 37,
    "rebate_farmer_tier": 5,
@@ -632,7 +640,8 @@
     "ms2000": 1,
     "ms500": 1
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 249
   },
   "crypto|1-50": {
@@ -663,10 +672,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R1-50-L0-116F0021",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R1-50-L100-80EA2D5D",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R1-50-L2000-22731E05",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R1-50-L500-CB6A9D3C"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R1-50-L0-AD581AA2",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R1-50-L100-3CDD37DE",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R1-50-L2000-9E440486",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R1-50-L500-775D87BF"
    },
    "rebate_dependent": 7,
    "rebate_farmer_tier": 0,
@@ -696,6 +705,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 93
   },
   "crypto|1001+": {
@@ -726,10 +736,10 @@
    },
    "pre_fee_winners": 134,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R1001P-L0-B06265A5",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R1001P-L100-07CE117A",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R1001P-L2000-8188A7DA",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R1001P-L500-4C4EA11B"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R1001P-L0-678E47CB",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R1001P-L100-D0223314",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R1001P-L2000-566485B4",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R1001P-L500-9BA28375"
    },
    "rebate_dependent": 33,
    "rebate_farmer_tier": 7,
@@ -759,6 +769,7 @@
     "ms500": 20
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 355
   },
   "crypto|201+": {
@@ -789,10 +800,10 @@
    },
    "pre_fee_winners": 199,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R201P-L0-E064F345",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R201P-L100-87B733DE",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R201P-L2000-76F0D542",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R201P-L500-CC3783BF"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R201P-L0-B91DE256",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R201P-L100-DECE22CD",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R201P-L2000-2F89C451",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R201P-L500-954E92AC"
    },
    "rebate_dependent": 65,
    "rebate_farmer_tier": 22,
@@ -822,6 +833,7 @@
     "ms500": 22
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 521
   },
   "crypto|201-1000": {
@@ -852,10 +864,10 @@
    },
    "pre_fee_winners": 65,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R201-1000-L0-24A34943",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R201-1000-L100-DF0BD771",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R201-1000-L2000-48835325",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R201-1000-L500-948B6710"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R201-1000-L0-3B62BC5D",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R201-1000-L100-C0CA226F",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R201-1000-L2000-5742A63B",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R201-1000-L500-8B4A920E"
    },
    "rebate_dependent": 32,
    "rebate_farmer_tier": 15,
@@ -885,6 +897,7 @@
     "ms500": 2
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 166
   },
   "crypto|51-200": {
@@ -892,10 +905,10 @@
    "copy_eligible": 4,
    "copy_gate": 4,
    "copy_pnl_usd": {
-    "ms0": -9218,
-    "ms100": -9238,
-    "ms2000": -9308,
-    "ms500": -9263
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 47.06,
    "fee_illusion_flips": 8,
@@ -915,10 +928,10 @@
    },
    "pre_fee_winners": 17,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-R51-200-L0-C0F2FB88",
-    "request_id_ms100": "INQ-SIM-CRYPTO-R51-200-L100-F6EA4C4C",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-R51-200-L2000-D1567762",
-    "request_id_ms500": "INQ-SIM-CRYPTO-R51-200-L500-BD6AFC2D"
+    "request_id_ms0": "INQ-SIM-CRYPTO-R51-200-L0-B6463B5F",
+    "request_id_ms100": "INQ-SIM-CRYPTO-R51-200-L100-805E8C9B",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-R51-200-L2000-A7E2B7B5",
+    "request_id_ms500": "INQ-SIM-CRYPTO-R51-200-L500-CBDE3CFA"
    },
    "rebate_dependent": 30,
    "rebate_farmer_tier": 5,
@@ -947,7 +960,8 @@
     "ms2000": 1,
     "ms500": 1
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 156
   },
   "crypto|all": {
@@ -955,10 +969,10 @@
    "copy_eligible": 37,
    "copy_gate": 37,
    "copy_pnl_usd": {
-    "ms0": 346437,
-    "ms100": 346375,
-    "ms2000": 346160,
-    "ms500": 346298
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 34.72,
    "fee_illusion_flips": 75,
@@ -971,17 +985,17 @@
     "s2_60": 0
    },
    "pnl_retention_pct": {
-    "ms0": 100.0,
-    "ms100": 99.98,
-    "ms2000": 99.92,
-    "ms500": 99.96
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "pre_fee_winners": 216,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-ALL-L0-B26FE36B",
-    "request_id_ms100": "INQ-SIM-CRYPTO-ALL-L100-C38D7D6B",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-ALL-L2000-20087B3C",
-    "request_id_ms500": "INQ-SIM-CRYPTO-ALL-L500-880DCD0A"
+    "request_id_ms0": "INQ-SIM-CRYPTO-ALL-L0-9A24B446",
+    "request_id_ms100": "INQ-SIM-CRYPTO-ALL-L100-EBC62A46",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-ALL-L2000-08432C11",
+    "request_id_ms500": "INQ-SIM-CRYPTO-ALL-L500-A0469A27"
    },
    "rebate_dependent": 102,
    "rebate_farmer_tier": 27,
@@ -1010,7 +1024,8 @@
     "ms2000": 23,
     "ms500": 23
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 770
   },
   "crypto|unranked": {
@@ -1041,10 +1056,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CRYPTO-UNRANKED-L0-545FD4E6",
-    "request_id_ms100": "INQ-SIM-CRYPTO-UNRANKED-L100-59E0D8CE",
-    "request_id_ms2000": "INQ-SIM-CRYPTO-UNRANKED-L2000-491A19E3",
-    "request_id_ms500": "INQ-SIM-CRYPTO-UNRANKED-L500-126068AF"
+    "request_id_ms0": "INQ-SIM-CRYPTO-UNRANKED-L0-07D66E1D",
+    "request_id_ms100": "INQ-SIM-CRYPTO-UNRANKED-L100-0A696235",
+    "request_id_ms2000": "INQ-SIM-CRYPTO-UNRANKED-L2000-1A93A318",
+    "request_id_ms500": "INQ-SIM-CRYPTO-UNRANKED-L500-41E9D254"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1074,6 +1089,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "culture|1-200": {
@@ -1104,10 +1120,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R1-200-L0-3EB3DA9C",
-    "request_id_ms100": "INQ-SIM-CULTURE-R1-200-L100-1DA6FC98",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R1-200-L2000-9394967B",
-    "request_id_ms500": "INQ-SIM-CULTURE-R1-200-L500-56264CF9"
+    "request_id_ms0": "INQ-SIM-CULTURE-R1-200-L0-50F0DBDD",
+    "request_id_ms100": "INQ-SIM-CULTURE-R1-200-L100-73E5FDD9",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R1-200-L2000-FDD7973A",
+    "request_id_ms500": "INQ-SIM-CULTURE-R1-200-L500-38654DB8"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1137,6 +1153,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 20
   },
   "culture|1-50": {
@@ -1167,10 +1184,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R1-50-L0-507BEC26",
-    "request_id_ms100": "INQ-SIM-CULTURE-R1-50-L100-F0CD1941",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R1-50-L2000-9B1B115E",
-    "request_id_ms500": "INQ-SIM-CULTURE-R1-50-L500-BB4DA920"
+    "request_id_ms0": "INQ-SIM-CULTURE-R1-50-L0-6EC7CF9B",
+    "request_id_ms100": "INQ-SIM-CULTURE-R1-50-L100-CE713AFC",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R1-50-L2000-A5A732E3",
+    "request_id_ms500": "INQ-SIM-CULTURE-R1-50-L500-85F18A9D"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1200,6 +1217,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 4
   },
   "culture|1001+": {
@@ -1230,10 +1248,10 @@
    },
    "pre_fee_winners": 2,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R1001P-L0-6B818DD7",
-    "request_id_ms100": "INQ-SIM-CULTURE-R1001P-L100-5679033C",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R1001P-L2000-384E2E94",
-    "request_id_ms500": "INQ-SIM-CULTURE-R1001P-L500-1DF9B35D"
+    "request_id_ms0": "INQ-SIM-CULTURE-R1001P-L0-966F35DB",
+    "request_id_ms100": "INQ-SIM-CULTURE-R1001P-L100-AB97BB30",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R1001P-L2000-C5A09698",
+    "request_id_ms500": "INQ-SIM-CULTURE-R1001P-L500-E0170B51"
    },
    "rebate_dependent": 3,
    "rebate_farmer_tier": 0,
@@ -1263,6 +1281,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 18
   },
   "culture|201+": {
@@ -1293,10 +1312,10 @@
    },
    "pre_fee_winners": 3,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R201P-L0-C121CE99",
-    "request_id_ms100": "INQ-SIM-CULTURE-R201P-L100-97C1D619",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R201P-L2000-AFC90BC2",
-    "request_id_ms500": "INQ-SIM-CULTURE-R201P-L500-DC416678"
+    "request_id_ms0": "INQ-SIM-CULTURE-R201P-L0-91EDD984",
+    "request_id_ms100": "INQ-SIM-CULTURE-R201P-L100-C70DC104",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R201P-L2000-FF051CDF",
+    "request_id_ms500": "INQ-SIM-CULTURE-R201P-L500-8C8D7165"
    },
    "rebate_dependent": 3,
    "rebate_farmer_tier": 0,
@@ -1326,6 +1345,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 27
   },
   "culture|201-1000": {
@@ -1356,10 +1376,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R201-1000-L0-B20F07C2",
-    "request_id_ms100": "INQ-SIM-CULTURE-R201-1000-L100-E89048EC",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R201-1000-L2000-C4BC8F93",
-    "request_id_ms500": "INQ-SIM-CULTURE-R201-1000-L500-A310F88D"
+    "request_id_ms0": "INQ-SIM-CULTURE-R201-1000-L0-49B222A4",
+    "request_id_ms100": "INQ-SIM-CULTURE-R201-1000-L100-132D6D8A",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R201-1000-L2000-3F01AAF5",
+    "request_id_ms500": "INQ-SIM-CULTURE-R201-1000-L500-58ADDDEB"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1389,6 +1409,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 9
   },
   "culture|51-200": {
@@ -1419,10 +1440,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-R51-200-L0-6215575A",
-    "request_id_ms100": "INQ-SIM-CULTURE-R51-200-L100-753340D1",
-    "request_id_ms2000": "INQ-SIM-CULTURE-R51-200-L2000-5CBC8256",
-    "request_id_ms500": "INQ-SIM-CULTURE-R51-200-L500-3EB3F0B0"
+    "request_id_ms0": "INQ-SIM-CULTURE-R51-200-L0-FD6B8135",
+    "request_id_ms100": "INQ-SIM-CULTURE-R51-200-L100-EA4D96BE",
+    "request_id_ms2000": "INQ-SIM-CULTURE-R51-200-L2000-C3C25439",
+    "request_id_ms500": "INQ-SIM-CULTURE-R51-200-L500-A1CD26DF"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1452,6 +1473,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 16
   },
   "culture|all": {
@@ -1482,10 +1504,10 @@
    },
    "pre_fee_winners": 3,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-ALL-L0-2B6816AA",
-    "request_id_ms100": "INQ-SIM-CULTURE-ALL-L100-07DC7C04",
-    "request_id_ms2000": "INQ-SIM-CULTURE-ALL-L2000-A742BB20",
-    "request_id_ms500": "INQ-SIM-CULTURE-ALL-L500-4C5CCC65"
+    "request_id_ms0": "INQ-SIM-CULTURE-ALL-L0-139C4EF7",
+    "request_id_ms100": "INQ-SIM-CULTURE-ALL-L100-3F282459",
+    "request_id_ms2000": "INQ-SIM-CULTURE-ALL-L2000-9FB6E37D",
+    "request_id_ms500": "INQ-SIM-CULTURE-ALL-L500-74A89438"
    },
    "rebate_dependent": 3,
    "rebate_farmer_tier": 0,
@@ -1515,6 +1537,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 47
   },
   "culture|unranked": {
@@ -1545,10 +1568,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-CULTURE-UNRANKED-L0-8967E181",
-    "request_id_ms100": "INQ-SIM-CULTURE-UNRANKED-L100-25EF3CB5",
-    "request_id_ms2000": "INQ-SIM-CULTURE-UNRANKED-L2000-8EB1BEB3",
-    "request_id_ms500": "INQ-SIM-CULTURE-UNRANKED-L500-6E6F8CD4"
+    "request_id_ms0": "INQ-SIM-CULTURE-UNRANKED-L0-DAEE5B7A",
+    "request_id_ms100": "INQ-SIM-CULTURE-UNRANKED-L100-7666864E",
+    "request_id_ms2000": "INQ-SIM-CULTURE-UNRANKED-L2000-DD380448",
+    "request_id_ms500": "INQ-SIM-CULTURE-UNRANKED-L500-3DE6362F"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -1578,6 +1601,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "labelled|1-200": {
@@ -1608,10 +1632,10 @@
    },
    "pre_fee_winners": 64,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R1-200-L0-0B201944",
-    "request_id_ms100": "INQ-SIM-LBL-R1-200-L100-62A26150",
-    "request_id_ms2000": "INQ-SIM-LBL-R1-200-L2000-BEB7333A",
-    "request_id_ms500": "INQ-SIM-LBL-R1-200-L500-2922D131"
+    "request_id_ms0": "INQ-SIM-LBL-R1-200-L0-D412A2A0",
+    "request_id_ms100": "INQ-SIM-LBL-R1-200-L100-BD90DAB4",
+    "request_id_ms2000": "INQ-SIM-LBL-R1-200-L2000-618588DE",
+    "request_id_ms500": "INQ-SIM-LBL-R1-200-L500-F6106AD5"
    },
    "rebate_dependent": 112,
    "rebate_farmer_tier": 6,
@@ -1641,6 +1665,7 @@
     "ms500": 24
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 1061
   },
   "labelled|1-50": {
@@ -1671,10 +1696,10 @@
    },
    "pre_fee_winners": 6,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R1-50-L0-1642BB98",
-    "request_id_ms100": "INQ-SIM-LBL-R1-50-L100-FE0F1F9B",
-    "request_id_ms2000": "INQ-SIM-LBL-R1-50-L2000-DA03A837",
-    "request_id_ms500": "INQ-SIM-LBL-R1-50-L500-B58FAFFA"
+    "request_id_ms0": "INQ-SIM-LBL-R1-50-L0-6AC00E9D",
+    "request_id_ms100": "INQ-SIM-LBL-R1-50-L100-828DAA9E",
+    "request_id_ms2000": "INQ-SIM-LBL-R1-50-L2000-A6811D32",
+    "request_id_ms500": "INQ-SIM-LBL-R1-50-L500-C90D1AFF"
    },
    "rebate_dependent": 24,
    "rebate_farmer_tier": 0,
@@ -1704,6 +1729,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 289
   },
   "labelled|1001+": {
@@ -1711,10 +1737,10 @@
    "copy_eligible": 79,
    "copy_gate": 79,
    "copy_pnl_usd": {
-    "ms0": 902492,
-    "ms100": 902396,
-    "ms2000": 902062,
-    "ms500": 902277
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 25.97,
    "fee_illusion_flips": 80,
@@ -1727,17 +1753,17 @@
     "s2_60": 0
    },
    "pnl_retention_pct": {
-    "ms0": 100.0,
-    "ms100": 99.99,
-    "ms2000": 99.95,
-    "ms500": 99.98
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "pre_fee_winners": 308,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R1001P-L0-3FF5C941",
-    "request_id_ms100": "INQ-SIM-LBL-R1001P-L100-489A19BA",
-    "request_id_ms2000": "INQ-SIM-LBL-R1001P-L2000-748A0C9B",
-    "request_id_ms500": "INQ-SIM-LBL-R1001P-L500-031AA9DB"
+    "request_id_ms0": "INQ-SIM-LBL-R1001P-L0-05C2A768",
+    "request_id_ms100": "INQ-SIM-LBL-R1001P-L100-72AD7793",
+    "request_id_ms2000": "INQ-SIM-LBL-R1001P-L2000-4EBD62B2",
+    "request_id_ms500": "INQ-SIM-LBL-R1001P-L500-392DC7F2"
    },
    "rebate_dependent": 177,
    "rebate_farmer_tier": 31,
@@ -1766,7 +1792,8 @@
     "ms2000": 65,
     "ms500": 65
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 1156
   },
   "labelled|201+": {
@@ -1797,10 +1824,10 @@
    },
    "pre_fee_winners": 478,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R201P-L0-80BAB7D6",
-    "request_id_ms100": "INQ-SIM-LBL-R201P-L100-9EA1FE32",
-    "request_id_ms2000": "INQ-SIM-LBL-R201P-L2000-E9739C5A",
-    "request_id_ms500": "INQ-SIM-LBL-R201P-L500-D5214E53"
+    "request_id_ms0": "INQ-SIM-LBL-R201P-L0-D860D7FC",
+    "request_id_ms100": "INQ-SIM-LBL-R201P-L100-C67B9E18",
+    "request_id_ms2000": "INQ-SIM-LBL-R201P-L2000-B1A9FC70",
+    "request_id_ms500": "INQ-SIM-LBL-R201P-L500-8DFB2E79"
    },
    "rebate_dependent": 243,
    "rebate_farmer_tier": 53,
@@ -1830,6 +1857,7 @@
     "ms500": 102
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 1776
   },
   "labelled|201-1000": {
@@ -1837,10 +1865,10 @@
    "copy_eligible": 53,
    "copy_gate": 53,
    "copy_pnl_usd": {
-    "ms0": -126516,
-    "ms100": -126946,
-    "ms2000": -128437,
-    "ms500": -127476
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 30.59,
    "fee_illusion_flips": 52,
@@ -1860,10 +1888,10 @@
    },
    "pre_fee_winners": 170,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R201-1000-L0-2B3A3789",
-    "request_id_ms100": "INQ-SIM-LBL-R201-1000-L100-27D0ADA0",
-    "request_id_ms2000": "INQ-SIM-LBL-R201-1000-L2000-578D4312",
-    "request_id_ms500": "INQ-SIM-LBL-R201-1000-L500-6C501DC1"
+    "request_id_ms0": "INQ-SIM-LBL-R201-1000-L0-E1F52481",
+    "request_id_ms100": "INQ-SIM-LBL-R201-1000-L100-ED1FBEA8",
+    "request_id_ms2000": "INQ-SIM-LBL-R201-1000-L2000-9D42501A",
+    "request_id_ms500": "INQ-SIM-LBL-R201-1000-L500-A69F0EC9"
    },
    "rebate_dependent": 66,
    "rebate_farmer_tier": 22,
@@ -1892,7 +1920,8 @@
     "ms2000": 37,
     "ms500": 37
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 620
   },
   "labelled|51-200": {
@@ -1923,10 +1952,10 @@
    },
    "pre_fee_winners": 58,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-R51-200-L0-F37F1909",
-    "request_id_ms100": "INQ-SIM-LBL-R51-200-L100-F9A489B8",
-    "request_id_ms2000": "INQ-SIM-LBL-R51-200-L2000-441D5783",
-    "request_id_ms500": "INQ-SIM-LBL-R51-200-L500-B22439D9"
+    "request_id_ms0": "INQ-SIM-LBL-R51-200-L0-4375375F",
+    "request_id_ms100": "INQ-SIM-LBL-R51-200-L100-49AEA7EE",
+    "request_id_ms2000": "INQ-SIM-LBL-R51-200-L2000-F41779D5",
+    "request_id_ms500": "INQ-SIM-LBL-R51-200-L500-022E178F"
    },
    "rebate_dependent": 88,
    "rebate_farmer_tier": 6,
@@ -1956,6 +1985,7 @@
     "ms500": 21
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 772
   },
   "labelled|all": {
@@ -1986,10 +2016,10 @@
    },
    "pre_fee_winners": 542,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-ALL-L0-F35D8C6E",
-    "request_id_ms100": "INQ-SIM-LBL-ALL-L100-968EC967",
-    "request_id_ms2000": "INQ-SIM-LBL-ALL-L2000-335DEFE0",
-    "request_id_ms500": "INQ-SIM-LBL-ALL-L500-DD0E7906"
+    "request_id_ms0": "INQ-SIM-LBL-ALL-L0-19D8E52A",
+    "request_id_ms100": "INQ-SIM-LBL-ALL-L100-7C0BA023",
+    "request_id_ms2000": "INQ-SIM-LBL-ALL-L2000-D9D886A4",
+    "request_id_ms500": "INQ-SIM-LBL-ALL-L500-378B1042"
    },
    "rebate_dependent": 355,
    "rebate_farmer_tier": 59,
@@ -2019,6 +2049,7 @@
     "ms500": 126
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 2837
   },
   "labelled|unranked": {
@@ -2049,10 +2080,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-LBL-UNRANKED-L0-494F8277",
-    "request_id_ms100": "INQ-SIM-LBL-UNRANKED-L100-B3B28A44",
-    "request_id_ms2000": "INQ-SIM-LBL-UNRANKED-L2000-449D218F",
-    "request_id_ms500": "INQ-SIM-LBL-UNRANKED-L500-F8323A25"
+    "request_id_ms0": "INQ-SIM-LBL-UNRANKED-L0-1AC6388C",
+    "request_id_ms100": "INQ-SIM-LBL-UNRANKED-L100-E03B30BF",
+    "request_id_ms2000": "INQ-SIM-LBL-UNRANKED-L2000-17149B74",
+    "request_id_ms500": "INQ-SIM-LBL-UNRANKED-L500-ABBB80DE"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2082,6 +2113,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "macro|1-200": {
@@ -2112,10 +2144,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R1-200-L0-A6FA21F2",
-    "request_id_ms100": "INQ-SIM-MACRO-R1-200-L100-7D82D5FF",
-    "request_id_ms2000": "INQ-SIM-MACRO-R1-200-L2000-6F5C71AE",
-    "request_id_ms500": "INQ-SIM-MACRO-R1-200-L500-3602659E"
+    "request_id_ms0": "INQ-SIM-MACRO-R1-200-L0-7FDF192C",
+    "request_id_ms100": "INQ-SIM-MACRO-R1-200-L100-A4A7ED21",
+    "request_id_ms2000": "INQ-SIM-MACRO-R1-200-L2000-B6794970",
+    "request_id_ms500": "INQ-SIM-MACRO-R1-200-L500-EF275D40"
    },
    "rebate_dependent": 10,
    "rebate_farmer_tier": 0,
@@ -2145,6 +2177,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 29
   },
   "macro|1-50": {
@@ -2175,10 +2208,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R1-50-L0-82406DA2",
-    "request_id_ms100": "INQ-SIM-MACRO-R1-50-L100-2D8AF818",
-    "request_id_ms2000": "INQ-SIM-MACRO-R1-50-L2000-A394EBC3",
-    "request_id_ms500": "INQ-SIM-MACRO-R1-50-L500-660A4879"
+    "request_id_ms0": "INQ-SIM-MACRO-R1-50-L0-3BE60B88",
+    "request_id_ms100": "INQ-SIM-MACRO-R1-50-L100-942C9E32",
+    "request_id_ms2000": "INQ-SIM-MACRO-R1-50-L2000-1A328DE9",
+    "request_id_ms500": "INQ-SIM-MACRO-R1-50-L500-DFAC2E53"
    },
    "rebate_dependent": 2,
    "rebate_farmer_tier": 0,
@@ -2208,6 +2241,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 8
   },
   "macro|1001+": {
@@ -2238,10 +2272,10 @@
    },
    "pre_fee_winners": 2,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R1001P-L0-A10520B3",
-    "request_id_ms100": "INQ-SIM-MACRO-R1001P-L100-64907C51",
-    "request_id_ms2000": "INQ-SIM-MACRO-R1001P-L2000-964B9F4B",
-    "request_id_ms500": "INQ-SIM-MACRO-R1001P-L500-2F10CC30"
+    "request_id_ms0": "INQ-SIM-MACRO-R1001P-L0-4685CF83",
+    "request_id_ms100": "INQ-SIM-MACRO-R1001P-L100-83109361",
+    "request_id_ms2000": "INQ-SIM-MACRO-R1001P-L2000-71CB707B",
+    "request_id_ms500": "INQ-SIM-MACRO-R1001P-L500-C8902300"
    },
    "rebate_dependent": 8,
    "rebate_farmer_tier": 0,
@@ -2271,6 +2305,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 34
   },
   "macro|201+": {
@@ -2301,10 +2336,10 @@
    },
    "pre_fee_winners": 2,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R201P-L0-5F3E2142",
-    "request_id_ms100": "INQ-SIM-MACRO-R201P-L100-06A2591F",
-    "request_id_ms2000": "INQ-SIM-MACRO-R201P-L2000-DB629F00",
-    "request_id_ms500": "INQ-SIM-MACRO-R201P-L500-4D22E97E"
+    "request_id_ms0": "INQ-SIM-MACRO-R201P-L0-9F150215",
+    "request_id_ms100": "INQ-SIM-MACRO-R201P-L100-C6897A48",
+    "request_id_ms2000": "INQ-SIM-MACRO-R201P-L2000-1B49BC57",
+    "request_id_ms500": "INQ-SIM-MACRO-R201P-L500-8D09CA29"
    },
    "rebate_dependent": 9,
    "rebate_farmer_tier": 0,
@@ -2334,6 +2369,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 44
   },
   "macro|201-1000": {
@@ -2364,10 +2400,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R201-1000-L0-EED7A54F",
-    "request_id_ms100": "INQ-SIM-MACRO-R201-1000-L100-3B946B6E",
-    "request_id_ms2000": "INQ-SIM-MACRO-R201-1000-L2000-2DA7D260",
-    "request_id_ms500": "INQ-SIM-MACRO-R201-1000-L500-7014DB0F"
+    "request_id_ms0": "INQ-SIM-MACRO-R201-1000-L0-4B8311F6",
+    "request_id_ms100": "INQ-SIM-MACRO-R201-1000-L100-9EC0DFD7",
+    "request_id_ms2000": "INQ-SIM-MACRO-R201-1000-L2000-88F366D9",
+    "request_id_ms500": "INQ-SIM-MACRO-R201-1000-L500-D5406FB6"
    },
    "rebate_dependent": 1,
    "rebate_farmer_tier": 0,
@@ -2397,6 +2433,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 10
   },
   "macro|51-200": {
@@ -2427,10 +2464,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-R51-200-L0-F1CE0689",
-    "request_id_ms100": "INQ-SIM-MACRO-R51-200-L100-9FCCC474",
-    "request_id_ms2000": "INQ-SIM-MACRO-R51-200-L2000-93B0389D",
-    "request_id_ms500": "INQ-SIM-MACRO-R51-200-L500-D44C7415"
+    "request_id_ms0": "INQ-SIM-MACRO-R51-200-L0-35BDD37A",
+    "request_id_ms100": "INQ-SIM-MACRO-R51-200-L100-5BBF1187",
+    "request_id_ms2000": "INQ-SIM-MACRO-R51-200-L2000-57C3ED6E",
+    "request_id_ms500": "INQ-SIM-MACRO-R51-200-L500-103FA1E6"
    },
    "rebate_dependent": 8,
    "rebate_farmer_tier": 0,
@@ -2460,6 +2497,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 21
   },
   "macro|all": {
@@ -2490,10 +2528,10 @@
    },
    "pre_fee_winners": 3,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-ALL-L0-72BEF5F6",
-    "request_id_ms100": "INQ-SIM-MACRO-ALL-L100-22937611",
-    "request_id_ms2000": "INQ-SIM-MACRO-ALL-L2000-9FA878F8",
-    "request_id_ms500": "INQ-SIM-MACRO-ALL-L500-6913C670"
+    "request_id_ms0": "INQ-SIM-MACRO-ALL-L0-0E20E600",
+    "request_id_ms100": "INQ-SIM-MACRO-ALL-L100-5E0D65E7",
+    "request_id_ms2000": "INQ-SIM-MACRO-ALL-L2000-E3366B0E",
+    "request_id_ms500": "INQ-SIM-MACRO-ALL-L500-158DD586"
    },
    "rebate_dependent": 19,
    "rebate_farmer_tier": 0,
@@ -2523,6 +2561,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 73
   },
   "macro|unranked": {
@@ -2553,10 +2592,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MACRO-UNRANKED-L0-A9B45B46",
-    "request_id_ms100": "INQ-SIM-MACRO-UNRANKED-L100-8AE0077D",
-    "request_id_ms2000": "INQ-SIM-MACRO-UNRANKED-L2000-1BA1FB0A",
-    "request_id_ms500": "INQ-SIM-MACRO-UNRANKED-L500-C160B71C"
+    "request_id_ms0": "INQ-SIM-MACRO-UNRANKED-L0-FA3DE1BD",
+    "request_id_ms100": "INQ-SIM-MACRO-UNRANKED-L100-D969BD86",
+    "request_id_ms2000": "INQ-SIM-MACRO-UNRANKED-L2000-482841F1",
+    "request_id_ms500": "INQ-SIM-MACRO-UNRANKED-L500-92E90DE7"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2586,6 +2625,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "multi_sector|1-200": {
@@ -2616,10 +2656,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R1-200-L0-13ACBE52",
-    "request_id_ms100": "INQ-SIM-MULTI-R1-200-L100-D7D2710E",
-    "request_id_ms2000": "INQ-SIM-MULTI-R1-200-L2000-B765A8C0",
-    "request_id_ms500": "INQ-SIM-MULTI-R1-200-L500-9C52C16F"
+    "request_id_ms0": "INQ-SIM-MULTI-R1-200-L0-E64FF077",
+    "request_id_ms100": "INQ-SIM-MULTI-R1-200-L100-22313F2B",
+    "request_id_ms2000": "INQ-SIM-MULTI-R1-200-L2000-4286E6E5",
+    "request_id_ms500": "INQ-SIM-MULTI-R1-200-L500-69B18F4A"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2649,6 +2689,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 24
   },
   "multi_sector|1-50": {
@@ -2679,10 +2720,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R1-50-L0-8D063B7A",
-    "request_id_ms100": "INQ-SIM-MULTI-R1-50-L100-FE749113",
-    "request_id_ms2000": "INQ-SIM-MULTI-R1-50-L2000-1E70980E",
-    "request_id_ms500": "INQ-SIM-MULTI-R1-50-L500-B5F42172"
+    "request_id_ms0": "INQ-SIM-MULTI-R1-50-L0-B3BA18C7",
+    "request_id_ms100": "INQ-SIM-MULTI-R1-50-L100-C0C8B2AE",
+    "request_id_ms2000": "INQ-SIM-MULTI-R1-50-L2000-20CCBBB3",
+    "request_id_ms500": "INQ-SIM-MULTI-R1-50-L500-8B4802CF"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2712,6 +2753,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 4
   },
   "multi_sector|1001+": {
@@ -2742,10 +2784,10 @@
    },
    "pre_fee_winners": 6,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R1001P-L0-2781B3B2",
-    "request_id_ms100": "INQ-SIM-MULTI-R1001P-L100-FD12D401",
-    "request_id_ms2000": "INQ-SIM-MULTI-R1001P-L2000-7DA04A84",
-    "request_id_ms500": "INQ-SIM-MULTI-R1001P-L500-B6926460"
+    "request_id_ms0": "INQ-SIM-MULTI-R1001P-L0-FAB629D3",
+    "request_id_ms100": "INQ-SIM-MULTI-R1001P-L100-20254E60",
+    "request_id_ms2000": "INQ-SIM-MULTI-R1001P-L2000-A097D0E5",
+    "request_id_ms500": "INQ-SIM-MULTI-R1001P-L500-6BA5FE01"
    },
    "rebate_dependent": 12,
    "rebate_farmer_tier": 1,
@@ -2775,6 +2817,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 35
   },
   "multi_sector|201+": {
@@ -2805,10 +2848,10 @@
    },
    "pre_fee_winners": 7,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R201P-L0-240C18B1",
-    "request_id_ms100": "INQ-SIM-MULTI-R201P-L100-A1285F3F",
-    "request_id_ms2000": "INQ-SIM-MULTI-R201P-L2000-12F283E6",
-    "request_id_ms500": "INQ-SIM-MULTI-R201P-L500-EAA8EF5E"
+    "request_id_ms0": "INQ-SIM-MULTI-R201P-L0-2BF45A97",
+    "request_id_ms100": "INQ-SIM-MULTI-R201P-L100-AED01D19",
+    "request_id_ms2000": "INQ-SIM-MULTI-R201P-L2000-1D0AC1C0",
+    "request_id_ms500": "INQ-SIM-MULTI-R201P-L500-E550AD78"
    },
    "rebate_dependent": 12,
    "rebate_farmer_tier": 1,
@@ -2838,6 +2881,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 41
   },
   "multi_sector|201-1000": {
@@ -2868,10 +2912,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R201-1000-L0-1ACF3056",
-    "request_id_ms100": "INQ-SIM-MULTI-R201-1000-L100-7723F0E2",
-    "request_id_ms2000": "INQ-SIM-MULTI-R201-1000-L2000-39A06814",
-    "request_id_ms500": "INQ-SIM-MULTI-R201-1000-L500-3CA34083"
+    "request_id_ms0": "INQ-SIM-MULTI-R201-1000-L0-1535E013",
+    "request_id_ms100": "INQ-SIM-MULTI-R201-1000-L100-78D920A7",
+    "request_id_ms2000": "INQ-SIM-MULTI-R201-1000-L2000-365AB851",
+    "request_id_ms500": "INQ-SIM-MULTI-R201-1000-L500-335990C6"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2901,6 +2945,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 6
   },
   "multi_sector|51-200": {
@@ -2931,10 +2976,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-R51-200-L0-E570E92C",
-    "request_id_ms100": "INQ-SIM-MULTI-R51-200-L100-97014C88",
-    "request_id_ms2000": "INQ-SIM-MULTI-R51-200-L2000-FBBF57C9",
-    "request_id_ms500": "INQ-SIM-MULTI-R51-200-L500-DC81FCE9"
+    "request_id_ms0": "INQ-SIM-MULTI-R51-200-L0-47AE5B53",
+    "request_id_ms100": "INQ-SIM-MULTI-R51-200-L100-35DFFEF7",
+    "request_id_ms2000": "INQ-SIM-MULTI-R51-200-L2000-5961E5B6",
+    "request_id_ms500": "INQ-SIM-MULTI-R51-200-L500-7E5F4E96"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -2964,6 +3009,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 20
   },
   "multi_sector|all": {
@@ -2971,10 +3017,10 @@
    "copy_eligible": 3,
    "copy_gate": 3,
    "copy_pnl_usd": {
-    "ms0": -5672,
-    "ms100": -5674,
-    "ms2000": -5678,
-    "ms500": -5675
+    "ms0": null,
+    "ms100": null,
+    "ms2000": null,
+    "ms500": null
    },
    "fee_flip_rate_pct": 62.5,
    "fee_illusion_flips": 5,
@@ -2994,10 +3040,10 @@
    },
    "pre_fee_winners": 8,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-ALL-L0-A4050414",
-    "request_id_ms100": "INQ-SIM-MULTI-ALL-L100-9A1A9BDD",
-    "request_id_ms2000": "INQ-SIM-MULTI-ALL-L2000-563DB4A3",
-    "request_id_ms500": "INQ-SIM-MULTI-ALL-L500-D19A2BBC"
+    "request_id_ms0": "INQ-SIM-MULTI-ALL-L0-7E03E072",
+    "request_id_ms100": "INQ-SIM-MULTI-ALL-L100-401C7FBB",
+    "request_id_ms2000": "INQ-SIM-MULTI-ALL-L2000-8C3B50C5",
+    "request_id_ms500": "INQ-SIM-MULTI-ALL-L500-0B9CCFDA"
    },
    "rebate_dependent": 12,
    "rebate_farmer_tier": 1,
@@ -3026,7 +3072,8 @@
     "ms2000": 1,
     "ms500": 1
    },
-   "usd_suppressed": false,
+   "usd_suppressed": true,
+   "usd_suppression": "complementary",
    "wallets": 65
   },
   "multi_sector|unranked": {
@@ -3057,10 +3104,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-MULTI-UNRANKED-L0-E289DBFC",
-    "request_id_ms100": "INQ-SIM-MULTI-UNRANKED-L100-79728952",
-    "request_id_ms2000": "INQ-SIM-MULTI-UNRANKED-L2000-B08354DD",
-    "request_id_ms500": "INQ-SIM-MULTI-UNRANKED-L500-32F23933"
+    "request_id_ms0": "INQ-SIM-MULTI-UNRANKED-L0-B1006107",
+    "request_id_ms100": "INQ-SIM-MULTI-UNRANKED-L100-2AFB33A9",
+    "request_id_ms2000": "INQ-SIM-MULTI-UNRANKED-L2000-E30AEE26",
+    "request_id_ms500": "INQ-SIM-MULTI-UNRANKED-L500-617B83C8"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -3090,6 +3137,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "politics|1-200": {
@@ -3120,10 +3168,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R1-200-L0-937C9ECD",
-    "request_id_ms100": "INQ-SIM-POLITICS-R1-200-L100-23FA9684",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R1-200-L2000-0265B4CD",
-    "request_id_ms500": "INQ-SIM-POLITICS-R1-200-L500-687A26E5"
+    "request_id_ms0": "INQ-SIM-POLITICS-R1-200-L0-B278CBF4",
+    "request_id_ms100": "INQ-SIM-POLITICS-R1-200-L100-02FEC3BD",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R1-200-L2000-2361E1F4",
+    "request_id_ms500": "INQ-SIM-POLITICS-R1-200-L500-497E73DC"
    },
    "rebate_dependent": 27,
    "rebate_farmer_tier": 1,
@@ -3153,6 +3201,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 108
   },
   "politics|1-50": {
@@ -3183,10 +3232,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R1-50-L0-78367513",
-    "request_id_ms100": "INQ-SIM-POLITICS-R1-50-L100-425150F9",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R1-50-L2000-8ED4BE4F",
-    "request_id_ms500": "INQ-SIM-POLITICS-R1-50-L500-09D1E098"
+    "request_id_ms0": "INQ-SIM-POLITICS-R1-50-L0-2AA052D7",
+    "request_id_ms100": "INQ-SIM-POLITICS-R1-50-L100-10C7773D",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R1-50-L2000-DC42998B",
+    "request_id_ms500": "INQ-SIM-POLITICS-R1-50-L500-5B47C75C"
    },
    "rebate_dependent": 6,
    "rebate_farmer_tier": 0,
@@ -3216,6 +3265,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 27
   },
   "politics|1001+": {
@@ -3246,10 +3296,10 @@
    },
    "pre_fee_winners": 25,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R1001P-L0-820EDE43",
-    "request_id_ms100": "INQ-SIM-POLITICS-R1001P-L100-2C657EE5",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R1001P-L2000-EDFF1BE7",
-    "request_id_ms500": "INQ-SIM-POLITICS-R1001P-L500-67E5CE84"
+    "request_id_ms0": "INQ-SIM-POLITICS-R1001P-L0-272C746A",
+    "request_id_ms100": "INQ-SIM-POLITICS-R1001P-L100-8947D4CC",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R1001P-L2000-48DDB1CE",
+    "request_id_ms500": "INQ-SIM-POLITICS-R1001P-L500-C2C764AD"
    },
    "rebate_dependent": 55,
    "rebate_farmer_tier": 10,
@@ -3279,6 +3329,7 @@
     "ms500": 2
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 182
   },
   "politics|201+": {
@@ -3309,10 +3360,10 @@
    },
    "pre_fee_winners": 38,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R201P-L0-A685D39A",
-    "request_id_ms100": "INQ-SIM-POLITICS-R201P-L100-6AB41B97",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R201P-L2000-F5EF20E5",
-    "request_id_ms500": "INQ-SIM-POLITICS-R201P-L500-2134ABF6"
+    "request_id_ms0": "INQ-SIM-POLITICS-R201P-L0-988A319A",
+    "request_id_ms100": "INQ-SIM-POLITICS-R201P-L100-54BBF997",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R201P-L2000-CBE0C2E5",
+    "request_id_ms500": "INQ-SIM-POLITICS-R201P-L500-1F3B49F6"
    },
    "rebate_dependent": 71,
    "rebate_farmer_tier": 12,
@@ -3342,6 +3393,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 258
   },
   "politics|201-1000": {
@@ -3372,10 +3424,10 @@
    },
    "pre_fee_winners": 13,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R201-1000-L0-4A548761",
-    "request_id_ms100": "INQ-SIM-POLITICS-R201-1000-L100-0A881D9D",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R201-1000-L2000-628C18A3",
-    "request_id_ms500": "INQ-SIM-POLITICS-R201-1000-L500-4108ADFC"
+    "request_id_ms0": "INQ-SIM-POLITICS-R201-1000-L0-24853CF2",
+    "request_id_ms100": "INQ-SIM-POLITICS-R201-1000-L100-6459A60E",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R201-1000-L2000-0C5DA330",
+    "request_id_ms500": "INQ-SIM-POLITICS-R201-1000-L500-2FD9166F"
    },
    "rebate_dependent": 16,
    "rebate_farmer_tier": 2,
@@ -3405,6 +3457,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 76
   },
   "politics|51-200": {
@@ -3435,10 +3488,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-R51-200-L0-5E5E3C62",
-    "request_id_ms100": "INQ-SIM-POLITICS-R51-200-L100-418685EA",
-    "request_id_ms2000": "INQ-SIM-POLITICS-R51-200-L2000-5EA5A0D3",
-    "request_id_ms500": "INQ-SIM-POLITICS-R51-200-L500-0A06358B"
+    "request_id_ms0": "INQ-SIM-POLITICS-R51-200-L0-C4E51FB5",
+    "request_id_ms100": "INQ-SIM-POLITICS-R51-200-L100-DB3DA63D",
+    "request_id_ms2000": "INQ-SIM-POLITICS-R51-200-L2000-C41E8304",
+    "request_id_ms500": "INQ-SIM-POLITICS-R51-200-L500-90BD165C"
    },
    "rebate_dependent": 21,
    "rebate_farmer_tier": 1,
@@ -3468,6 +3521,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 81
   },
   "politics|all": {
@@ -3498,10 +3552,10 @@
    },
    "pre_fee_winners": 39,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-ALL-L0-076AC087",
-    "request_id_ms100": "INQ-SIM-POLITICS-ALL-L100-45BD91A8",
-    "request_id_ms2000": "INQ-SIM-POLITICS-ALL-L2000-D1E39E68",
-    "request_id_ms500": "INQ-SIM-POLITICS-ALL-L500-0E3D21C9"
+    "request_id_ms0": "INQ-SIM-POLITICS-ALL-L0-68B52863",
+    "request_id_ms100": "INQ-SIM-POLITICS-ALL-L100-2A62794C",
+    "request_id_ms2000": "INQ-SIM-POLITICS-ALL-L2000-BE3C768C",
+    "request_id_ms500": "INQ-SIM-POLITICS-ALL-L500-61E2C92D"
    },
    "rebate_dependent": 98,
    "rebate_farmer_tier": 13,
@@ -3531,6 +3585,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 366
   },
   "politics|unranked": {
@@ -3561,10 +3616,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-POLITICS-UNRANKED-L0-A85D821F",
-    "request_id_ms100": "INQ-SIM-POLITICS-UNRANKED-L100-1E968AF9",
-    "request_id_ms2000": "INQ-SIM-POLITICS-UNRANKED-L2000-F1E0CABE",
-    "request_id_ms500": "INQ-SIM-POLITICS-UNRANKED-L500-55163A98"
+    "request_id_ms0": "INQ-SIM-POLITICS-UNRANKED-L0-FBD438E4",
+    "request_id_ms100": "INQ-SIM-POLITICS-UNRANKED-L100-4D1F3002",
+    "request_id_ms2000": "INQ-SIM-POLITICS-UNRANKED-L2000-A2697045",
+    "request_id_ms500": "INQ-SIM-POLITICS-UNRANKED-L500-069F8063"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -3594,6 +3649,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "sports|1-200": {
@@ -3624,10 +3680,10 @@
    },
    "pre_fee_winners": 44,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R1-200-L0-519CFCC7",
-    "request_id_ms100": "INQ-SIM-SPORTS-R1-200-L100-0ED991F1",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R1-200-L2000-935C7FC1",
-    "request_id_ms500": "INQ-SIM-SPORTS-R1-200-L500-45592190"
+    "request_id_ms0": "INQ-SIM-SPORTS-R1-200-L0-77BB2D98",
+    "request_id_ms100": "INQ-SIM-SPORTS-R1-200-L100-28FE40AE",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R1-200-L2000-B57BAE9E",
+    "request_id_ms500": "INQ-SIM-SPORTS-R1-200-L500-637EF0CF"
    },
    "rebate_dependent": 35,
    "rebate_farmer_tier": 0,
@@ -3657,6 +3713,7 @@
     "ms500": 23
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 610
   },
   "sports|1-50": {
@@ -3687,10 +3744,10 @@
    },
    "pre_fee_winners": 6,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R1-50-L0-7FE864F0",
-    "request_id_ms100": "INQ-SIM-SPORTS-R1-50-L100-53FA1459",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R1-50-L2000-E330995E",
-    "request_id_ms500": "INQ-SIM-SPORTS-R1-50-L500-187AA438"
+    "request_id_ms0": "INQ-SIM-SPORTS-R1-50-L0-D194BE26",
+    "request_id_ms100": "INQ-SIM-SPORTS-R1-50-L100-FD86CE8F",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R1-50-L2000-4D4C4388",
+    "request_id_ms500": "INQ-SIM-SPORTS-R1-50-L500-B6067EEE"
    },
    "rebate_dependent": 8,
    "rebate_farmer_tier": 0,
@@ -3720,6 +3777,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 150
   },
   "sports|1001+": {
@@ -3750,10 +3808,10 @@
    },
    "pre_fee_winners": 135,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R1001P-L0-2CAE9265",
-    "request_id_ms100": "INQ-SIM-SPORTS-R1001P-L100-6D0657BC",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R1001P-L2000-1086FEC7",
-    "request_id_ms500": "INQ-SIM-SPORTS-R1001P-L500-2686E7DD"
+    "request_id_ms0": "INQ-SIM-SPORTS-R1001P-L0-429B90ED",
+    "request_id_ms100": "INQ-SIM-SPORTS-R1001P-L100-03335534",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R1001P-L2000-7EB3FC4F",
+    "request_id_ms500": "INQ-SIM-SPORTS-R1001P-L500-48B3E555"
    },
    "rebate_dependent": 55,
    "rebate_farmer_tier": 11,
@@ -3783,6 +3841,7 @@
     "ms500": 41
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 497
   },
   "sports|201+": {
@@ -3813,10 +3872,10 @@
    },
    "pre_fee_winners": 224,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R201P-L0-E1E82F16",
-    "request_id_ms100": "INQ-SIM-SPORTS-R201P-L100-3BACB258",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R201P-L2000-D8B8EA9B",
-    "request_id_ms500": "INQ-SIM-SPORTS-R201P-L500-702C0239"
+    "request_id_ms0": "INQ-SIM-SPORTS-R201P-L0-16CB2956",
+    "request_id_ms100": "INQ-SIM-SPORTS-R201P-L100-CC8FB418",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R201P-L2000-2F9BECDB",
+    "request_id_ms500": "INQ-SIM-SPORTS-R201P-L500-870F0479"
    },
    "rebate_dependent": 67,
    "rebate_farmer_tier": 12,
@@ -3846,6 +3905,7 @@
     "ms500": 75
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 823
   },
   "sports|201-1000": {
@@ -3876,10 +3936,10 @@
    },
    "pre_fee_winners": 89,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R201-1000-L0-A20C8A7A",
-    "request_id_ms100": "INQ-SIM-SPORTS-R201-1000-L100-A79A33EC",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R201-1000-L2000-0E930489",
-    "request_id_ms500": "INQ-SIM-SPORTS-R201-1000-L500-EC1A838D"
+    "request_id_ms0": "INQ-SIM-SPORTS-R201-1000-L0-6242F2B1",
+    "request_id_ms100": "INQ-SIM-SPORTS-R201-1000-L100-67D44B27",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R201-1000-L2000-CEDD7C42",
+    "request_id_ms500": "INQ-SIM-SPORTS-R201-1000-L500-2C54FB46"
    },
    "rebate_dependent": 12,
    "rebate_farmer_tier": 1,
@@ -3909,6 +3969,7 @@
     "ms500": 34
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 326
   },
   "sports|51-200": {
@@ -3939,10 +4000,10 @@
    },
    "pre_fee_winners": 38,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-R51-200-L0-78A0F799",
-    "request_id_ms100": "INQ-SIM-SPORTS-R51-200-L100-A72DE1D9",
-    "request_id_ms2000": "INQ-SIM-SPORTS-R51-200-L2000-916B17B4",
-    "request_id_ms500": "INQ-SIM-SPORTS-R51-200-L500-ECAD51B8"
+    "request_id_ms0": "INQ-SIM-SPORTS-R51-200-L0-B5590137",
+    "request_id_ms100": "INQ-SIM-SPORTS-R51-200-L100-6AD41777",
+    "request_id_ms2000": "INQ-SIM-SPORTS-R51-200-L2000-5C92E11A",
+    "request_id_ms500": "INQ-SIM-SPORTS-R51-200-L500-2154A716"
    },
    "rebate_dependent": 27,
    "rebate_farmer_tier": 0,
@@ -3972,6 +4033,7 @@
     "ms500": 20
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 460
   },
   "sports|all": {
@@ -4002,10 +4064,10 @@
    },
    "pre_fee_winners": 268,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-ALL-L0-F95E517F",
-    "request_id_ms100": "INQ-SIM-SPORTS-ALL-L100-A213068F",
-    "request_id_ms2000": "INQ-SIM-SPORTS-ALL-L2000-A5C10F81",
-    "request_id_ms500": "INQ-SIM-SPORTS-ALL-L500-E993B6EE"
+    "request_id_ms0": "INQ-SIM-SPORTS-ALL-L0-C5274F95",
+    "request_id_ms100": "INQ-SIM-SPORTS-ALL-L100-9E6A1865",
+    "request_id_ms2000": "INQ-SIM-SPORTS-ALL-L2000-99B8116B",
+    "request_id_ms500": "INQ-SIM-SPORTS-ALL-L500-D5EAA804"
    },
    "rebate_dependent": 102,
    "rebate_farmer_tier": 12,
@@ -4035,6 +4097,7 @@
     "ms500": 98
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 1433
   },
   "sports|unranked": {
@@ -4065,10 +4128,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-SPORTS-UNRANKED-L0-1FEB7218",
-    "request_id_ms100": "INQ-SIM-SPORTS-UNRANKED-L100-EC6A5994",
-    "request_id_ms2000": "INQ-SIM-SPORTS-UNRANKED-L2000-C2112B88",
-    "request_id_ms500": "INQ-SIM-SPORTS-UNRANKED-L500-A7EAE9F5"
+    "request_id_ms0": "INQ-SIM-SPORTS-UNRANKED-L0-4C62C8E3",
+    "request_id_ms100": "INQ-SIM-SPORTS-UNRANKED-L100-BFE3E36F",
+    "request_id_ms2000": "INQ-SIM-SPORTS-UNRANKED-L2000-91989173",
+    "request_id_ms500": "INQ-SIM-SPORTS-UNRANKED-L500-F463530E"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -4098,6 +4161,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "tech_ai|1-200": {
@@ -4128,10 +4192,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R1-200-L0-B3D352BE",
-    "request_id_ms100": "INQ-SIM-TECHAI-R1-200-L100-D6E9F10D",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R1-200-L2000-A27B455A",
-    "request_id_ms500": "INQ-SIM-TECHAI-R1-200-L500-9D69416C"
+    "request_id_ms0": "INQ-SIM-TECHAI-R1-200-L0-261008B5",
+    "request_id_ms100": "INQ-SIM-TECHAI-R1-200-L100-432AAB06",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R1-200-L2000-37B81F51",
+    "request_id_ms500": "INQ-SIM-TECHAI-R1-200-L500-08AA1B67"
    },
    "rebate_dependent": 3,
    "rebate_farmer_tier": 0,
@@ -4161,6 +4225,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 21
   },
   "tech_ai|1-50": {
@@ -4191,10 +4256,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R1-50-L0-20C08A3B",
-    "request_id_ms100": "INQ-SIM-TECHAI-R1-50-L100-C64DB1F3",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R1-50-L2000-02786EF2",
-    "request_id_ms500": "INQ-SIM-TECHAI-R1-50-L500-8DCD0192"
+    "request_id_ms0": "INQ-SIM-TECHAI-R1-50-L0-D3F35B19",
+    "request_id_ms100": "INQ-SIM-TECHAI-R1-50-L100-357E60D1",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R1-50-L2000-F14BBFD0",
+    "request_id_ms500": "INQ-SIM-TECHAI-R1-50-L500-7EFED0B0"
    },
    "rebate_dependent": 1,
    "rebate_farmer_tier": 0,
@@ -4224,6 +4289,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 3
   },
   "tech_ai|1001+": {
@@ -4254,10 +4320,10 @@
    },
    "pre_fee_winners": 4,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R1001P-L0-5599DCFC",
-    "request_id_ms100": "INQ-SIM-TECHAI-R1001P-L100-2E4ED7A0",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R1001P-L2000-BAD924BC",
-    "request_id_ms500": "INQ-SIM-TECHAI-R1001P-L500-65CE67C1"
+    "request_id_ms0": "INQ-SIM-TECHAI-R1001P-L0-950CA927",
+    "request_id_ms100": "INQ-SIM-TECHAI-R1001P-L100-EEDBA27B",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R1001P-L2000-7A4C5167",
+    "request_id_ms500": "INQ-SIM-TECHAI-R1001P-L500-A55B121A"
    },
    "rebate_dependent": 11,
    "rebate_farmer_tier": 2,
@@ -4287,6 +4353,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 35
   },
   "tech_ai|201+": {
@@ -4317,10 +4384,10 @@
    },
    "pre_fee_winners": 5,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R201P-L0-4832C625",
-    "request_id_ms100": "INQ-SIM-TECHAI-R201P-L100-58E9100A",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R201P-L2000-CF021ACF",
-    "request_id_ms500": "INQ-SIM-TECHAI-R201P-L500-1369A06B"
+    "request_id_ms0": "INQ-SIM-TECHAI-R201P-L0-B4449669",
+    "request_id_ms100": "INQ-SIM-TECHAI-R201P-L100-A49F4046",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R201P-L2000-33744A83",
+    "request_id_ms500": "INQ-SIM-TECHAI-R201P-L500-EF1FF027"
    },
    "rebate_dependent": 16,
    "rebate_farmer_tier": 6,
@@ -4350,6 +4417,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 62
   },
   "tech_ai|201-1000": {
@@ -4380,10 +4448,10 @@
    },
    "pre_fee_winners": 1,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R201-1000-L0-A7E92DE8",
-    "request_id_ms100": "INQ-SIM-TECHAI-R201-1000-L100-D042DB42",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R201-1000-L2000-F7540172",
-    "request_id_ms500": "INQ-SIM-TECHAI-R201-1000-L500-9BC26B23"
+    "request_id_ms0": "INQ-SIM-TECHAI-R201-1000-L0-F5D3EA1A",
+    "request_id_ms100": "INQ-SIM-TECHAI-R201-1000-L100-82781CB0",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R201-1000-L2000-A56EC680",
+    "request_id_ms500": "INQ-SIM-TECHAI-R201-1000-L500-C9F8ACD1"
    },
    "rebate_dependent": 5,
    "rebate_farmer_tier": 4,
@@ -4413,6 +4481,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 27
   },
   "tech_ai|51-200": {
@@ -4443,10 +4512,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-R51-200-L0-6C8C9C54",
-    "request_id_ms100": "INQ-SIM-TECHAI-R51-200-L100-2EE98275",
-    "request_id_ms2000": "INQ-SIM-TECHAI-R51-200-L2000-CB9097B9",
-    "request_id_ms500": "INQ-SIM-TECHAI-R51-200-L500-65693214"
+    "request_id_ms0": "INQ-SIM-TECHAI-R51-200-L0-E6F7EF09",
+    "request_id_ms100": "INQ-SIM-TECHAI-R51-200-L100-A492F128",
+    "request_id_ms2000": "INQ-SIM-TECHAI-R51-200-L2000-41EBE4E4",
+    "request_id_ms500": "INQ-SIM-TECHAI-R51-200-L500-EF124149"
    },
    "rebate_dependent": 2,
    "rebate_farmer_tier": 0,
@@ -4476,6 +4545,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 18
   },
   "tech_ai|all": {
@@ -4506,10 +4576,10 @@
    },
    "pre_fee_winners": 5,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-ALL-L0-AFF1F235",
-    "request_id_ms100": "INQ-SIM-TECHAI-ALL-L100-D1354E34",
-    "request_id_ms2000": "INQ-SIM-TECHAI-ALL-L2000-9867DBB9",
-    "request_id_ms500": "INQ-SIM-TECHAI-ALL-L500-9AB5FE55"
+    "request_id_ms0": "INQ-SIM-TECHAI-ALL-L0-27422A46",
+    "request_id_ms100": "INQ-SIM-TECHAI-ALL-L100-59869647",
+    "request_id_ms2000": "INQ-SIM-TECHAI-ALL-L2000-10D403CA",
+    "request_id_ms500": "INQ-SIM-TECHAI-ALL-L500-12062626"
    },
    "rebate_dependent": 19,
    "rebate_farmer_tier": 6,
@@ -4539,6 +4609,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 83
   },
   "tech_ai|unranked": {
@@ -4569,10 +4640,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-TECHAI-UNRANKED-L0-08A292E1",
-    "request_id_ms100": "INQ-SIM-TECHAI-UNRANKED-L100-891EF651",
-    "request_id_ms2000": "INQ-SIM-TECHAI-UNRANKED-L2000-297A6918",
-    "request_id_ms500": "INQ-SIM-TECHAI-UNRANKED-L500-C29E4630"
+    "request_id_ms0": "INQ-SIM-TECHAI-UNRANKED-L0-5B2B281A",
+    "request_id_ms100": "INQ-SIM-TECHAI-UNRANKED-L100-DA974CAA",
+    "request_id_ms2000": "INQ-SIM-TECHAI-UNRANKED-L2000-7AF3D3E3",
+    "request_id_ms500": "INQ-SIM-TECHAI-UNRANKED-L500-9117FCCB"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -4602,6 +4673,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   },
   "unclassified|1-200": {
@@ -4632,10 +4704,10 @@
    },
    "pre_fee_winners": 2,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R1-200-L0-854307B0",
-    "request_id_ms100": "INQ-SIM-UNLBL-R1-200-L100-4E110F1D",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R1-200-L2000-AE892B0B",
-    "request_id_ms500": "INQ-SIM-UNLBL-R1-200-L500-0591BF7C"
+    "request_id_ms0": "INQ-SIM-UNLBL-R1-200-L0-E1B475E8",
+    "request_id_ms100": "INQ-SIM-UNLBL-R1-200-L100-2AE67D45",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R1-200-L2000-CA7E5953",
+    "request_id_ms500": "INQ-SIM-UNLBL-R1-200-L500-6166CD24"
    },
    "rebate_dependent": 14,
    "rebate_farmer_tier": 3,
@@ -4665,6 +4737,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 88
   },
   "unclassified|1-50": {
@@ -4695,10 +4768,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R1-50-L0-391246A3",
-    "request_id_ms100": "INQ-SIM-UNLBL-R1-50-L100-665E2983",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R1-50-L2000-CCC0330B",
-    "request_id_ms500": "INQ-SIM-UNLBL-R1-50-L500-2DDE99E2"
+    "request_id_ms0": "INQ-SIM-UNLBL-R1-50-L0-6852601E",
+    "request_id_ms100": "INQ-SIM-UNLBL-R1-50-L100-371E0F3E",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R1-50-L2000-9D8015B6",
+    "request_id_ms500": "INQ-SIM-UNLBL-R1-50-L500-7C9EBF5F"
    },
    "rebate_dependent": 5,
    "rebate_farmer_tier": 2,
@@ -4728,6 +4801,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 22
   },
   "unclassified|1001+": {
@@ -4758,10 +4832,10 @@
    },
    "pre_fee_winners": 22,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R1001P-L0-629DCD7C",
-    "request_id_ms100": "INQ-SIM-UNLBL-R1001P-L100-B7226D3E",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R1001P-L2000-B7BF0E63",
-    "request_id_ms500": "INQ-SIM-UNLBL-R1001P-L500-FCA2DD5F"
+    "request_id_ms0": "INQ-SIM-UNLBL-R1001P-L0-26047DFB",
+    "request_id_ms100": "INQ-SIM-UNLBL-R1001P-L100-F3BBDDB9",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R1001P-L2000-F326BEE4",
+    "request_id_ms500": "INQ-SIM-UNLBL-R1001P-L500-B83B6DD8"
    },
    "rebate_dependent": 773,
    "rebate_farmer_tier": 45,
@@ -4791,6 +4865,7 @@
     "ms500": 1
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 4790
   },
   "unclassified|201+": {
@@ -4821,10 +4896,10 @@
    },
    "pre_fee_winners": 29,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R201P-L0-D613E0DD",
-    "request_id_ms100": "INQ-SIM-UNLBL-R201P-L100-7F09621A",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R201P-L2000-8649AD56",
-    "request_id_ms500": "INQ-SIM-UNLBL-R201P-L500-3489D27B"
+    "request_id_ms0": "INQ-SIM-UNLBL-R201P-L0-8F05114B",
+    "request_id_ms100": "INQ-SIM-UNLBL-R201P-L100-261F938C",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R201P-L2000-DF5F5CC0",
+    "request_id_ms500": "INQ-SIM-UNLBL-R201P-L500-6D9F23ED"
    },
    "rebate_dependent": 1162,
    "rebate_farmer_tier": 64,
@@ -4854,6 +4929,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 7291
   },
   "unclassified|201-1000": {
@@ -4884,10 +4960,10 @@
    },
    "pre_fee_winners": 7,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R201-1000-L0-8E02090B",
-    "request_id_ms100": "INQ-SIM-UNLBL-R201-1000-L100-E18BFD3D",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R201-1000-L2000-2651A36A",
-    "request_id_ms500": "INQ-SIM-UNLBL-R201-1000-L500-AA0B4D5C"
+    "request_id_ms0": "INQ-SIM-UNLBL-R201-1000-L0-0043942F",
+    "request_id_ms100": "INQ-SIM-UNLBL-R201-1000-L100-6FCA6019",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R201-1000-L2000-A8103E4E",
+    "request_id_ms500": "INQ-SIM-UNLBL-R201-1000-L500-244AD078"
    },
    "rebate_dependent": 389,
    "rebate_farmer_tier": 19,
@@ -4917,6 +4993,7 @@
     "ms500": 2
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 2501
   },
   "unclassified|51-200": {
@@ -4947,10 +5024,10 @@
    },
    "pre_fee_winners": 2,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-R51-200-L0-F2724F55",
-    "request_id_ms100": "INQ-SIM-UNLBL-R51-200-L100-4AB604BC",
-    "request_id_ms2000": "INQ-SIM-UNLBL-R51-200-L2000-AE806AE6",
-    "request_id_ms500": "INQ-SIM-UNLBL-R51-200-L500-0136B4DD"
+    "request_id_ms0": "INQ-SIM-UNLBL-R51-200-L0-F061C2F9",
+    "request_id_ms100": "INQ-SIM-UNLBL-R51-200-L100-48A58910",
+    "request_id_ms2000": "INQ-SIM-UNLBL-R51-200-L2000-AC93E74A",
+    "request_id_ms500": "INQ-SIM-UNLBL-R51-200-L500-03253971"
    },
    "rebate_dependent": 9,
    "rebate_farmer_tier": 1,
@@ -4980,6 +5057,7 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 66
   },
   "unclassified|all": {
@@ -5010,10 +5088,10 @@
    },
    "pre_fee_winners": 31,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-ALL-L0-9101306D",
-    "request_id_ms100": "INQ-SIM-UNLBL-ALL-L100-48456D1A",
-    "request_id_ms2000": "INQ-SIM-UNLBL-ALL-L2000-C1D49600",
-    "request_id_ms500": "INQ-SIM-UNLBL-ALL-L500-03C5DD7B"
+    "request_id_ms0": "INQ-SIM-UNLBL-ALL-L0-A311E380",
+    "request_id_ms100": "INQ-SIM-UNLBL-ALL-L100-7A55BEF7",
+    "request_id_ms2000": "INQ-SIM-UNLBL-ALL-L2000-F3C445ED",
+    "request_id_ms500": "INQ-SIM-UNLBL-ALL-L500-31D50E96"
    },
    "rebate_dependent": 1176,
    "rebate_farmer_tier": 67,
@@ -5043,6 +5121,7 @@
     "ms500": 3
    },
    "usd_suppressed": false,
+   "usd_suppression": null,
    "wallets": 7379
   },
   "unclassified|unranked": {
@@ -5073,10 +5152,10 @@
    },
    "pre_fee_winners": 0,
    "quote_request_ids": {
-    "request_id_ms0": "INQ-SIM-UNLBL-UNRANKED-L0-C743EC96",
-    "request_id_ms100": "INQ-SIM-UNLBL-UNRANKED-L100-5EDD8ABA",
-    "request_id_ms2000": "INQ-SIM-UNLBL-UNRANKED-L2000-1E759194",
-    "request_id_ms500": "INQ-SIM-UNLBL-UNRANKED-L500-155D3ADB"
+    "request_id_ms0": "INQ-SIM-UNLBL-UNRANKED-L0-94CA566D",
+    "request_id_ms100": "INQ-SIM-UNLBL-UNRANKED-L100-0D543041",
+    "request_id_ms2000": "INQ-SIM-UNLBL-UNRANKED-L2000-4DFC2B6F",
+    "request_id_ms500": "INQ-SIM-UNLBL-UNRANKED-L500-46D48020"
    },
    "rebate_dependent": 0,
    "rebate_farmer_tier": 0,
@@ -5106,12 +5185,14 @@
     "ms500": 0
    },
    "usd_suppressed": true,
+   "usd_suppression": "primary_lt3_wallets",
    "wallets": 0
   }
  },
  "contact": {
   "email": "tibo95271@gmail.com",
   "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new",
+  "issue_sku_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)",
   "issue_template": "sample-quote-request.yml",
   "issue_title_prefix": "[Sample & Quote]: ",
   "page_url": "https://tibo-official.github.io/simulator/",
@@ -5120,43 +5201,43 @@
  "csv": {
   "all": {
    "filename": "decay-cohorts-all-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nall,all,10216,977,169,129,129,129,129,1.26,1.26,1.26,1.26,100.0,4103179,4098586,99.89,154,573,26.88,1531,14.99,2026-12-26T12:34:22Z\nall,1-200,1149,103,34,24,24,24,24,2.09,2.09,2.09,2.09,18.6,2409218,2407673,99.94,21,66,31.82,126,10.97,2026-12-26T12:34:22Z\nall,201+,9067,874,135,105,105,105,105,1.16,1.16,1.16,1.16,81.4,1693962,1690914,99.82,133,507,26.23,1405,15.5,2026-12-26T12:34:22Z\nall,1-50,311,17,3,3,3,3,3,0.96,0.96,0.96,0.96,2.33,388895,388238,99.83,1,6,16.67,29,9.32,2026-12-26T12:34:22Z\nall,51-200,838,86,31,21,21,21,21,2.51,2.51,2.51,2.51,16.28,2020323,2019435,99.96,20,60,33.33,97,11.58,2026-12-26T12:34:22Z\nall,201-1000,3121,279,55,39,39,39,39,1.25,1.25,1.25,1.25,30.23,788868,786252,99.67,53,177,29.94,455,14.58,2026-12-26T12:34:22Z\nall,1001+,5946,595,80,66,66,66,66,1.11,1.11,1.11,1.11,51.16,905094,904662,99.95,80,330,24.24,950,15.98,2026-12-26T12:34:22Z\nall,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nall,all,10216,977,169,129,129,129,129,1.26,1.26,1.26,1.26,100.0,4103179,4098586,99.89,,154,573,26.88,1531,14.99,2026-12-26T12:34:22Z\nall,1-200,1149,103,34,24,24,24,24,2.09,2.09,2.09,2.09,18.6,2409218,2407673,99.94,,21,66,31.82,126,10.97,2026-12-26T12:34:22Z\nall,201+,9067,874,135,105,105,105,105,1.16,1.16,1.16,1.16,81.4,1693962,1690914,99.82,,133,507,26.23,1405,15.5,2026-12-26T12:34:22Z\nall,1-50,311,17,3,3,3,3,3,0.96,0.96,0.96,0.96,2.33,388895,388238,99.83,,1,6,16.67,29,9.32,2026-12-26T12:34:22Z\nall,51-200,838,86,31,21,21,21,21,2.51,2.51,2.51,2.51,16.28,2020323,2019435,99.96,,20,60,33.33,97,11.58,2026-12-26T12:34:22Z\nall,201-1000,3121,279,55,39,39,39,39,1.25,1.25,1.25,1.25,30.23,788868,786252,99.67,,53,177,29.94,455,14.58,2026-12-26T12:34:22Z\nall,1001+,5946,595,80,66,66,66,66,1.11,1.11,1.11,1.11,51.16,905094,904662,99.95,,80,330,24.24,950,15.98,2026-12-26T12:34:22Z\nall,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "crypto": {
    "filename": "decay-cohorts-crypto-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\ncrypto,all,770,306,37,23,23,23,23,2.99,2.99,2.99,2.99,17.83,346437,346160,99.92,75,216,34.72,102,13.25,2026-12-26T12:34:22Z\ncrypto,1-200,249,26,4,1,1,1,1,0.4,0.4,0.4,0.4,0.78,-9218,-9308,,8,17,47.06,37,14.86,2026-12-26T12:34:22Z\ncrypto,201+,521,280,33,22,22,22,22,4.22,4.22,4.22,4.22,17.05,355655,355468,99.95,67,199,33.67,65,12.48,2026-12-26T12:34:22Z\ncrypto,1-50,93,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,7,7.53,2026-12-26T12:34:22Z\ncrypto,51-200,156,25,4,1,1,1,1,0.64,0.64,0.64,0.64,0.78,-9218,-9308,,8,17,47.06,30,19.23,2026-12-26T12:34:22Z\ncrypto,201-1000,166,86,7,2,2,2,2,1.2,1.2,1.2,1.2,1.55,-3677,-3721,,20,65,30.77,32,19.28,2026-12-26T12:34:22Z\ncrypto,1001+,355,194,26,20,20,20,20,5.63,5.63,5.63,5.63,15.5,359332,359188,99.96,47,134,35.07,33,9.3,2026-12-26T12:34:22Z\ncrypto,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\ncrypto,all,770,306,37,23,23,23,23,2.99,2.99,2.99,2.99,17.83,,,,complementary,75,216,34.72,102,13.25,2026-12-26T12:34:22Z\ncrypto,1-200,249,26,4,1,1,1,1,0.4,0.4,0.4,0.4,0.78,,,,complementary,8,17,47.06,37,14.86,2026-12-26T12:34:22Z\ncrypto,201+,521,280,33,22,22,22,22,4.22,4.22,4.22,4.22,17.05,355655,355468,99.95,,67,199,33.67,65,12.48,2026-12-26T12:34:22Z\ncrypto,1-50,93,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,7,7.53,2026-12-26T12:34:22Z\ncrypto,51-200,156,25,4,1,1,1,1,0.64,0.64,0.64,0.64,0.78,,,,complementary,8,17,47.06,30,19.23,2026-12-26T12:34:22Z\ncrypto,201-1000,166,86,7,2,2,2,2,1.2,1.2,1.2,1.2,1.55,-3677,-3721,,,20,65,30.77,32,19.28,2026-12-26T12:34:22Z\ncrypto,1001+,355,194,26,20,20,20,20,5.63,5.63,5.63,5.63,15.5,359332,359188,99.96,,47,134,35.07,33,9.3,2026-12-26T12:34:22Z\ncrypto,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "culture": {
    "filename": "decay-cohorts-culture-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nculture,all,47,5,1,1,1,1,1,2.13,2.13,2.13,2.13,0.78,,,,0,3,0.0,3,6.38,2026-12-26T12:34:22Z\nculture,1-200,20,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,201+,27,5,1,1,1,1,1,3.7,3.7,3.7,3.7,0.78,,,,0,3,0.0,3,11.11,2026-12-26T12:34:22Z\nculture,1-50,4,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,51-200,16,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,201-1000,9,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,1,0.0,0,0.0,2026-12-26T12:34:22Z\nculture,1001+,18,2,1,1,1,1,1,5.56,5.56,5.56,5.56,0.78,,,,0,2,0.0,3,16.67,2026-12-26T12:34:22Z\nculture,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nculture,all,47,5,1,1,1,1,1,2.13,2.13,2.13,2.13,0.78,,,,primary_lt3_wallets,0,3,0.0,3,6.38,2026-12-26T12:34:22Z\nculture,1-200,20,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,201+,27,5,1,1,1,1,1,3.7,3.7,3.7,3.7,0.78,,,,primary_lt3_wallets,0,3,0.0,3,11.11,2026-12-26T12:34:22Z\nculture,1-50,4,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,51-200,16,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,0,0.0,2026-12-26T12:34:22Z\nculture,201-1000,9,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,1,0.0,0,0.0,2026-12-26T12:34:22Z\nculture,1001+,18,2,1,1,1,1,1,5.56,5.56,5.56,5.56,0.78,,,,primary_lt3_wallets,0,2,0.0,3,16.67,2026-12-26T12:34:22Z\nculture,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "labelled": {
    "filename": "decay-cohorts-labelled-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nlabelled,all,2837,794,166,126,126,126,126,4.44,4.44,4.44,4.44,97.67,3185194,3181297,99.88,151,542,27.86,355,12.51,2026-12-26T12:34:22Z\nlabelled,1-200,1061,95,34,24,24,24,24,2.26,2.26,2.26,2.26,18.6,2409218,2407673,99.94,19,64,29.69,112,10.56,2026-12-26T12:34:22Z\nlabelled,201+,1776,699,132,102,102,102,102,5.74,5.74,5.74,5.74,79.07,775976,773625,99.7,132,478,27.62,243,13.68,2026-12-26T12:34:22Z\nlabelled,1-50,289,15,3,3,3,3,3,1.04,1.04,1.04,1.04,2.33,388895,388238,99.83,1,6,16.67,24,8.3,2026-12-26T12:34:22Z\nlabelled,51-200,772,80,31,21,21,21,21,2.72,2.72,2.72,2.72,16.28,2020323,2019435,99.96,18,58,31.03,88,11.4,2026-12-26T12:34:22Z\nlabelled,201-1000,620,233,53,37,37,37,37,5.97,5.97,5.97,5.97,28.68,-126516,-128437,,52,170,30.59,66,10.65,2026-12-26T12:34:22Z\nlabelled,1001+,1156,466,79,65,65,65,65,5.62,5.62,5.62,5.62,50.39,902492,902062,99.95,80,308,25.97,177,15.31,2026-12-26T12:34:22Z\nlabelled,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nlabelled,all,2837,794,166,126,126,126,126,4.44,4.44,4.44,4.44,97.67,3185194,3181297,99.88,,151,542,27.86,355,12.51,2026-12-26T12:34:22Z\nlabelled,1-200,1061,95,34,24,24,24,24,2.26,2.26,2.26,2.26,18.6,2409218,2407673,99.94,,19,64,29.69,112,10.56,2026-12-26T12:34:22Z\nlabelled,201+,1776,699,132,102,102,102,102,5.74,5.74,5.74,5.74,79.07,775976,773625,99.7,,132,478,27.62,243,13.68,2026-12-26T12:34:22Z\nlabelled,1-50,289,15,3,3,3,3,3,1.04,1.04,1.04,1.04,2.33,388895,388238,99.83,,1,6,16.67,24,8.3,2026-12-26T12:34:22Z\nlabelled,51-200,772,80,31,21,21,21,21,2.72,2.72,2.72,2.72,16.28,2020323,2019435,99.96,,18,58,31.03,88,11.4,2026-12-26T12:34:22Z\nlabelled,201-1000,620,233,53,37,37,37,37,5.97,5.97,5.97,5.97,28.68,,,,complementary,52,170,30.59,66,10.65,2026-12-26T12:34:22Z\nlabelled,1001+,1156,466,79,65,65,65,65,5.62,5.62,5.62,5.62,50.39,,,,complementary,80,308,25.97,177,15.31,2026-12-26T12:34:22Z\nlabelled,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "macro": {
    "filename": "decay-cohorts-macro-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nmacro,all,73,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,3,0.0,19,26.03,2026-12-26T12:34:22Z\nmacro,1-200,29,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,1,0.0,10,34.48,2026-12-26T12:34:22Z\nmacro,201+,44,10,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,2,0.0,9,20.45,2026-12-26T12:34:22Z\nmacro,1-50,8,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,2,25.0,2026-12-26T12:34:22Z\nmacro,51-200,21,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,1,0.0,8,38.1,2026-12-26T12:34:22Z\nmacro,201-1000,10,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,1,10.0,2026-12-26T12:34:22Z\nmacro,1001+,34,7,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,2,0.0,8,23.53,2026-12-26T12:34:22Z\nmacro,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nmacro,all,73,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,3,0.0,19,26.03,2026-12-26T12:34:22Z\nmacro,1-200,29,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,1,0.0,10,34.48,2026-12-26T12:34:22Z\nmacro,201+,44,10,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,2,0.0,9,20.45,2026-12-26T12:34:22Z\nmacro,1-50,8,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,2,25.0,2026-12-26T12:34:22Z\nmacro,51-200,21,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,1,0.0,8,38.1,2026-12-26T12:34:22Z\nmacro,201-1000,10,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,1,10.0,2026-12-26T12:34:22Z\nmacro,1001+,34,7,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,2,0.0,8,23.53,2026-12-26T12:34:22Z\nmacro,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "multi_sector": {
    "filename": "decay-cohorts-multi-sector-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nmulti_sector,all,65,14,3,1,1,1,1,1.54,1.54,1.54,1.54,0.78,-5672,-5678,,5,8,62.5,12,18.46,2026-12-26T12:34:22Z\nmulti_sector,1-200,24,3,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,201+,41,11,2,1,1,1,1,2.44,2.44,2.44,2.44,0.78,,,,4,7,57.14,12,29.27,2026-12-26T12:34:22Z\nmulti_sector,1-50,4,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,51-200,20,3,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,201-1000,6,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,1001+,35,10,2,1,1,1,1,2.86,2.86,2.86,2.86,0.78,,,,3,6,50.0,12,34.29,2026-12-26T12:34:22Z\nmulti_sector,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nmulti_sector,all,65,14,3,1,1,1,1,1.54,1.54,1.54,1.54,0.78,,,,complementary,5,8,62.5,12,18.46,2026-12-26T12:34:22Z\nmulti_sector,1-200,24,3,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,201+,41,11,2,1,1,1,1,2.44,2.44,2.44,2.44,0.78,,,,primary_lt3_wallets,4,7,57.14,12,29.27,2026-12-26T12:34:22Z\nmulti_sector,1-50,4,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,51-200,20,3,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,201-1000,6,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,1,100.0,0,0.0,2026-12-26T12:34:22Z\nmulti_sector,1001+,35,10,2,1,1,1,1,2.86,2.86,2.86,2.86,0.78,,,,primary_lt3_wallets,3,6,50.0,12,34.29,2026-12-26T12:34:22Z\nmulti_sector,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "politics": {
    "filename": "decay-cohorts-politics-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\npolitics,all,366,84,4,3,3,3,3,0.82,0.82,0.82,0.82,2.33,12635,12617,99.86,9,39,23.08,98,26.78,2026-12-26T12:34:22Z\npolitics,1-200,108,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,1,100.0,27,25.0,2026-12-26T12:34:22Z\npolitics,201+,258,81,4,3,3,3,3,1.16,1.16,1.16,1.16,2.33,12635,12617,99.86,8,38,21.05,71,27.52,2026-12-26T12:34:22Z\npolitics,1-50,27,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,6,22.22,2026-12-26T12:34:22Z\npolitics,51-200,81,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,1,100.0,21,25.93,2026-12-26T12:34:22Z\npolitics,201-1000,76,26,2,1,1,1,1,1.32,1.32,1.32,1.32,0.78,,,,6,13,46.15,16,21.05,2026-12-26T12:34:22Z\npolitics,1001+,182,55,2,2,2,2,2,1.1,1.1,1.1,1.1,1.55,,,,2,25,8.0,55,30.22,2026-12-26T12:34:22Z\npolitics,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\npolitics,all,366,84,4,3,3,3,3,0.82,0.82,0.82,0.82,2.33,12635,12617,99.86,,9,39,23.08,98,26.78,2026-12-26T12:34:22Z\npolitics,1-200,108,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,1,100.0,27,25.0,2026-12-26T12:34:22Z\npolitics,201+,258,81,4,3,3,3,3,1.16,1.16,1.16,1.16,2.33,12635,12617,99.86,,8,38,21.05,71,27.52,2026-12-26T12:34:22Z\npolitics,1-50,27,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,6,22.22,2026-12-26T12:34:22Z\npolitics,51-200,81,3,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,1,100.0,21,25.93,2026-12-26T12:34:22Z\npolitics,201-1000,76,26,2,1,1,1,1,1.32,1.32,1.32,1.32,0.78,,,,primary_lt3_wallets,6,13,46.15,16,21.05,2026-12-26T12:34:22Z\npolitics,1001+,182,55,2,2,2,2,2,1.1,1.1,1.1,1.1,1.55,,,,primary_lt3_wallets,2,25,8.0,55,30.22,2026-12-26T12:34:22Z\npolitics,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "sports": {
    "filename": "decay-cohorts-sports-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nsports,all,1433,359,120,98,98,98,98,6.84,6.84,6.84,6.84,75.97,2813160,2809570,99.87,61,268,22.76,102,7.12,2026-12-26T12:34:22Z\nsports,1-200,610,62,29,23,23,23,23,3.77,3.77,3.77,3.77,17.83,2423457,2422004,99.94,9,44,20.45,35,5.74,2026-12-26T12:34:22Z\nsports,201+,823,297,91,75,75,75,75,9.11,9.11,9.11,9.11,58.14,389703,387566,99.45,52,224,23.21,67,8.14,2026-12-26T12:34:22Z\nsports,1-50,150,14,3,3,3,3,3,2.0,2.0,2.0,2.0,2.33,388895,388238,99.83,1,6,16.67,8,5.33,2026-12-26T12:34:22Z\nsports,51-200,460,48,26,20,20,20,20,4.35,4.35,4.35,4.35,15.5,2034562,2033766,99.96,8,38,21.05,27,5.87,2026-12-26T12:34:22Z\nsports,201-1000,326,108,44,34,34,34,34,10.43,10.43,10.43,10.43,26.36,-124630,-126501,,25,89,28.09,12,3.68,2026-12-26T12:34:22Z\nsports,1001+,497,189,47,41,41,41,41,8.25,8.25,8.25,8.25,31.78,514333,514067,99.95,27,135,20.0,55,11.07,2026-12-26T12:34:22Z\nsports,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nsports,all,1433,359,120,98,98,98,98,6.84,6.84,6.84,6.84,75.97,2813160,2809570,99.87,,61,268,22.76,102,7.12,2026-12-26T12:34:22Z\nsports,1-200,610,62,29,23,23,23,23,3.77,3.77,3.77,3.77,17.83,2423457,2422004,99.94,,9,44,20.45,35,5.74,2026-12-26T12:34:22Z\nsports,201+,823,297,91,75,75,75,75,9.11,9.11,9.11,9.11,58.14,389703,387566,99.45,,52,224,23.21,67,8.14,2026-12-26T12:34:22Z\nsports,1-50,150,14,3,3,3,3,3,2.0,2.0,2.0,2.0,2.33,388895,388238,99.83,,1,6,16.67,8,5.33,2026-12-26T12:34:22Z\nsports,51-200,460,48,26,20,20,20,20,4.35,4.35,4.35,4.35,15.5,2034562,2033766,99.96,,8,38,21.05,27,5.87,2026-12-26T12:34:22Z\nsports,201-1000,326,108,44,34,34,34,34,10.43,10.43,10.43,10.43,26.36,-124630,-126501,,,25,89,28.09,12,3.68,2026-12-26T12:34:22Z\nsports,1001+,497,189,47,41,41,41,41,8.25,8.25,8.25,8.25,31.78,514333,514067,99.95,,27,135,20.0,55,11.07,2026-12-26T12:34:22Z\nsports,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "tech_ai": {
    "filename": "decay-cohorts-tech-ai-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\ntech_ai,all,83,15,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,5,20.0,19,22.89,2026-12-26T12:34:22Z\ntech_ai,1-200,21,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,3,14.29,2026-12-26T12:34:22Z\ntech_ai,201+,62,15,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,5,20.0,16,25.81,2026-12-26T12:34:22Z\ntech_ai,1-50,3,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,1,33.33,2026-12-26T12:34:22Z\ntech_ai,51-200,18,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,2,11.11,2026-12-26T12:34:22Z\ntech_ai,201-1000,27,6,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,1,0.0,5,18.52,2026-12-26T12:34:22Z\ntech_ai,1001+,35,9,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,1,4,25.0,11,31.43,2026-12-26T12:34:22Z\ntech_ai,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\ntech_ai,all,83,15,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,5,20.0,19,22.89,2026-12-26T12:34:22Z\ntech_ai,1-200,21,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,3,14.29,2026-12-26T12:34:22Z\ntech_ai,201+,62,15,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,5,20.0,16,25.81,2026-12-26T12:34:22Z\ntech_ai,1-50,3,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,1,33.33,2026-12-26T12:34:22Z\ntech_ai,51-200,18,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,2,11.11,2026-12-26T12:34:22Z\ntech_ai,201-1000,27,6,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,1,0.0,5,18.52,2026-12-26T12:34:22Z\ntech_ai,1001+,35,9,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,1,4,25.0,11,31.43,2026-12-26T12:34:22Z\ntech_ai,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   },
   "unclassified": {
    "filename": "decay-cohorts-unclassified-20261226.csv",
-   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nunclassified,all,7379,183,3,3,3,3,3,0.04,0.04,0.04,0.04,2.33,917985,917289,99.92,3,31,9.68,1176,15.94,2026-12-26T12:34:22Z\nunclassified,1-200,88,8,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,2,2,100.0,14,15.91,2026-12-26T12:34:22Z\nunclassified,201+,7291,175,3,3,3,3,3,0.04,0.04,0.04,0.04,2.33,917985,917289,99.92,1,29,3.45,1162,15.94,2026-12-26T12:34:22Z\nunclassified,1-50,22,2,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,0,0,,5,22.73,2026-12-26T12:34:22Z\nunclassified,51-200,66,6,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,2,2,100.0,9,13.64,2026-12-26T12:34:22Z\nunclassified,201-1000,2501,46,2,2,2,2,2,0.08,0.08,0.08,0.08,1.55,,,,1,7,14.29,389,15.55,2026-12-26T12:34:22Z\nunclassified,1001+,4790,129,1,1,1,1,1,0.02,0.02,0.02,0.02,0.78,,,,0,22,0.0,773,16.14,2026-12-26T12:34:22Z\nunclassified,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,0,0,,0,,2026-12-26T12:34:22Z\n"
+   "text": "sector,rank_band,wallets,conservation_ok,copy_eligible_non_wash,survivors_0ms,survivors_100ms,survivors_500ms,survivors_2000ms,survival_pct_0ms,survival_pct_100ms,survival_pct_500ms,survival_pct_2000ms,share_of_all_2000ms_survivors_pct,copy_pnl_usd_0ms,copy_pnl_usd_2000ms,pnl_retention_pct_2000ms,usd_suppression,fee_illusion_flips,pre_fee_winners,fee_flip_rate_pct,rebate_dependent,rebate_share_pct,snapshot_utc\nunclassified,all,7379,183,3,3,3,3,3,0.04,0.04,0.04,0.04,2.33,917985,917289,99.92,,3,31,9.68,1176,15.94,2026-12-26T12:34:22Z\nunclassified,1-200,88,8,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,2,2,100.0,14,15.91,2026-12-26T12:34:22Z\nunclassified,201+,7291,175,3,3,3,3,3,0.04,0.04,0.04,0.04,2.33,917985,917289,99.92,,1,29,3.45,1162,15.94,2026-12-26T12:34:22Z\nunclassified,1-50,22,2,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,0,0,,5,22.73,2026-12-26T12:34:22Z\nunclassified,51-200,66,6,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,,,,primary_lt3_wallets,2,2,100.0,9,13.64,2026-12-26T12:34:22Z\nunclassified,201-1000,2501,46,2,2,2,2,2,0.08,0.08,0.08,0.08,1.55,,,,primary_lt3_wallets,1,7,14.29,389,15.55,2026-12-26T12:34:22Z\nunclassified,1001+,4790,129,1,1,1,1,1,0.02,0.02,0.02,0.02,0.78,,,,primary_lt3_wallets,0,22,0.0,773,16.14,2026-12-26T12:34:22Z\nunclassified,unranked,0,0,0,0,0,0,0,,,,,0.0,,,,primary_lt3_wallets,0,0,,0,,2026-12-26T12:34:22Z\n"
   }
  },
  "default_state": {
@@ -5317,5 +5398,70 @@
   },
   "wallets": 10216
  },
- "usd_min_copy_gate": 3
+ "usd_min_copy_gate": 3,
+ "usd_suppression": {
+  "cells": {
+   "all|unranked": "primary_lt3_wallets",
+   "crypto|1-200": "complementary",
+   "crypto|1-50": "primary_lt3_wallets",
+   "crypto|51-200": "complementary",
+   "crypto|all": "complementary",
+   "crypto|unranked": "primary_lt3_wallets",
+   "culture|1-200": "primary_lt3_wallets",
+   "culture|1-50": "primary_lt3_wallets",
+   "culture|1001+": "primary_lt3_wallets",
+   "culture|201+": "primary_lt3_wallets",
+   "culture|201-1000": "primary_lt3_wallets",
+   "culture|51-200": "primary_lt3_wallets",
+   "culture|all": "primary_lt3_wallets",
+   "culture|unranked": "primary_lt3_wallets",
+   "labelled|1001+": "complementary",
+   "labelled|201-1000": "complementary",
+   "labelled|unranked": "primary_lt3_wallets",
+   "macro|1-200": "primary_lt3_wallets",
+   "macro|1-50": "primary_lt3_wallets",
+   "macro|1001+": "primary_lt3_wallets",
+   "macro|201+": "primary_lt3_wallets",
+   "macro|201-1000": "primary_lt3_wallets",
+   "macro|51-200": "primary_lt3_wallets",
+   "macro|all": "primary_lt3_wallets",
+   "macro|unranked": "primary_lt3_wallets",
+   "multi_sector|1-200": "primary_lt3_wallets",
+   "multi_sector|1-50": "primary_lt3_wallets",
+   "multi_sector|1001+": "primary_lt3_wallets",
+   "multi_sector|201+": "primary_lt3_wallets",
+   "multi_sector|201-1000": "primary_lt3_wallets",
+   "multi_sector|51-200": "primary_lt3_wallets",
+   "multi_sector|all": "complementary",
+   "multi_sector|unranked": "primary_lt3_wallets",
+   "politics|1-200": "primary_lt3_wallets",
+   "politics|1-50": "primary_lt3_wallets",
+   "politics|1001+": "primary_lt3_wallets",
+   "politics|201-1000": "primary_lt3_wallets",
+   "politics|51-200": "primary_lt3_wallets",
+   "politics|unranked": "primary_lt3_wallets",
+   "sports|unranked": "primary_lt3_wallets",
+   "tech_ai|1-200": "primary_lt3_wallets",
+   "tech_ai|1-50": "primary_lt3_wallets",
+   "tech_ai|1001+": "primary_lt3_wallets",
+   "tech_ai|201+": "primary_lt3_wallets",
+   "tech_ai|201-1000": "primary_lt3_wallets",
+   "tech_ai|51-200": "primary_lt3_wallets",
+   "tech_ai|all": "primary_lt3_wallets",
+   "tech_ai|unranked": "primary_lt3_wallets",
+   "unclassified|1-200": "primary_lt3_wallets",
+   "unclassified|1-50": "primary_lt3_wallets",
+   "unclassified|1001+": "primary_lt3_wallets",
+   "unclassified|201-1000": "primary_lt3_wallets",
+   "unclassified|51-200": "primary_lt3_wallets",
+   "unclassified|unranked": "primary_lt3_wallets"
+  },
+  "counts": {
+   "complementary": 6,
+   "primary_lt3_wallets": 48
+  },
+  "method": "USD copy PnL and PnL retention (ROI) are withheld for every cell with fewer than 3 copy-eligible wallets (primary) plus the smallest sibling cells needed so that no published parent/sibling difference, nor any other linear combination of published cells, isolates fewer than 3 wallets (complementary).",
+  "min_copy_gate": 3,
+  "published_cells": 26
+ }
 }

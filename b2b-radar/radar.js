@@ -3,7 +3,10 @@
   'use strict';
   var DATA_URL = 'b2b-radar-index.json';
   var HASH_PREFIX = '#radar=';
-  var DEEP_LINK_PAGE = 'b2b-radar/index.html';
+  var DEEP_LINK_PAGE = 'https://tibo-official.github.io/b2b-radar/';
+  var SHARE_PRIVATE = 'private';
+  var SHARE_PUBLIC = 'include';
+  var SUBJECT_ADS_PHRASE = 'US Paid Search Ads';
   var TICKET_PREFIX = 'INQ-RADAR-';
   var STATE_KEYS = ['q', 'p', 'v', 'r', 's', 'k'];
   var BAD_PERCENT_RE = /%(?![0-9a-fA-F]{2})/;
@@ -159,47 +162,74 @@
 
   function skuLabel(doc, code) { return doc.skus.filter(function (s) { return s.code === code; })[0].label; }
 
-  function buildRequest(doc, st, matched) {
+  function subjectSafe(text) {
+    var out = text.replace(/google ads/gi, SUBJECT_ADS_PHRASE);
+    if (/google/i.test(out.normalize('NFKC'))) { throw new Error('subject/title still names a banned brand'); }
+    return out;
+  }
+
+  function deepLink(st) { return DEEP_LINK_PAGE + HASH_PREFIX + encodeHash(st); }
+
+  function canonicalLines(st) { return ['SKU: ' + st.k, 'Platform: ' + st.p, 'Quadrant: ' + st.q]; }
+
+  function buildRequest(doc, st, matched, share) {
+    var pub = share === SHARE_PUBLIC;
     var rid = requestId(st, doc.snapshot_utc);
     var n0 = doc.limits.csv_rows;
+    var via = 'sent via Private Email Quote / Copy Private Request';
     var targets;
     var tline;
+    var kept;
     if (st.b.length) {
       targets = st.b.slice();
       tline = 'Targets (' + targets.length + ', custom basket): ' + targets.join(', ');
+      kept = 'Targets: ' + targets.length + '-domain custom basket kept private (' + via + ').';
     } else {
       targets = matched.filter(function (r) { return covers(r, st.k); }).slice(0, n0)
         .map(function (r) { return r.company_domain; });
       tline = targets.length ? 'Targets (top ' + targets.length + ' matched, ' + st.k + '-covered): ' +
         targets.join(', ') : 'Targets: none matched; please suggest the closest slice.';
+      kept = targets.length ? 'Targets: top ' + targets.length + ' matched, ' + st.k +
+        '-covered; domain list kept private (' + via + ').' : tline;
     }
     var n = targets.length;
-    var text = [
-      'Private B2B Stealth Radar request: ' + rid,
-      'SKU: ' + skuLabel(doc, st.k),
-      'Filters: quadrant=' + st.q + '; ats_platform=' + st.p + '; hiring_velocity=' + st.v +
-        '; remote_intensity=' + st.r + '; sort=' + st.s,
+    var canon = canonicalLines(st);
+    var filters = 'Filters: quadrant=' + st.q + '; ats_platform=' + st.p + '; hiring_velocity=' + st.v +
+      '; remote_intensity=' + st.r + '; sort=' + st.s;
+    var text = ['Private B2B Stealth Radar request: ' + rid].concat(canon, [
+      'Product: ' + skuLabel(doc, st.k),
+      filters,
       'Matched: ' + matched.length + ' of ' + doc.totals.listed_domains + ' listed domains (catalog snapshot ' +
         doc.snapshot_utc + ')',
       tline,
-      'Deep link: ' + DEEP_LINK_PAGE + HASH_PREFIX + encodeHash(st),
+      'Deep link: ' + deepLink(st),
       'Request: please quote the full delivery for these targets.',
       'Privacy: reply by email only; no GitHub account or handle needed.'
-    ].join('\n');
+    ]).join('\n');
+    var pubLink = pub ? deepLink(st) : deepLink({ q: st.q, p: st.p, v: st.v, r: st.r, s: st.s, k: st.k, b: [] });
+    var issueText = ['Public B2B Stealth Radar quote request: ' + rid].concat(canon, [
+      'Reference: ' + rid,
+      filters,
+      pub ? tline : kept,
+      (pub || !st.b.length ? 'Deep link: ' : 'Deep link (filters only, basket omitted): ') + pubLink,
+      'Privacy: this Issue is public; email ' + doc.contact.email + ' with ' + rid + ' for the private domain list.'
+    ]).join('\n');
     var plural = n === 1 ? 'target' : 'targets';
-    var subject = rid + ' | Private quote | ' + st.k + ' | ' + n + ' ' + plural;
-    var title = doc.contact.issue_title_prefix + rid + ' \u00b7 ' + st.k + ' \u00b7 ' + n + ' ' + plural;
+    var tail = canon.concat([n + ' ' + plural]);
+    var subject = subjectSafe(rid + ' | Private quote | ' + tail.join(' | '));
+    var title = subjectSafe(doc.contact.issue_title_prefix + rid + ' \u00b7 ' + tail.join(' \u00b7 '));
     var enc = encodeURIComponent;
-    return { id: rid, text: text, targets: targets, matched: matched.length,
+    return { id: rid, text: text, issue_text: issueText, targets: targets, matched: matched.length,
+      share: pub ? SHARE_PUBLIC : SHARE_PRIVATE, subject: subject, title: title,
       mailto: 'mailto:' + doc.contact.email + '?subject=' + enc(subject) + '&body=' + enc(text),
       issue: doc.contact.issue_base + '?template=' + enc(doc.contact.issue_template) + '&title=' + enc(title) +
-        '&targets=' + enc(text) };
+        '&targets=' + enc(issueText) };
   }
 
   var api = { stateEnums: stateEnums, defaultState: defaultState, rowsOf: rowsOf, indexOf: indexOf, covers: covers,
     cleanBasket: cleanBasket, encodeHash: encodeHash, parseHash: parseHash, filterRows: filterRows,
     csvCell: csvCell, toCSV: toCSV, csvName: csvName, crc32: crc32, requestId: requestId,
-    buildRequest: buildRequest };
+    subjectSafe: subjectSafe, deepLink: deepLink, buildRequest: buildRequest };
   if (typeof module === 'object' && module && module.exports) { module.exports = api; }
   if (typeof document === 'undefined') { return; }
 
@@ -210,6 +240,7 @@
   var page = 0;
   var matched = [];
   var current = null;
+  var share = SHARE_PRIVATE;
   var $ = function (id) { return document.getElementById(id); };
   var SELECTS = { 'f-quadrant': 'q', 'f-platform': 'p', 'f-velocity': 'v', 'f-remote': 'r', 'f-sort': 's' };
 
@@ -300,10 +331,11 @@
   function render(push) {
     Object.keys(SELECTS).forEach(function (id) { $(id).value = state[SELECTS[id]]; });
     $('f-sku').value = state.k;
+    $('f-share').value = share;
     matched = filterRows(rows, state);
     renderTable();
     renderBasket();
-    current = buildRequest(doc, state, matched);
+    current = buildRequest(doc, state, matched, share);
     $('ticket').textContent = current.id;
     $('request-text').textContent = current.text;
     $('cta-mail').href = current.mailto;
@@ -399,6 +431,12 @@
       download(toCSV(doc.columns, matched, doc.limits.csv_rows), csvName(state, doc.limits.csv_rows));
     });
     $('btn-copy').addEventListener('click', copyRequest);
+    $('f-share').addEventListener('change', function () {
+      share = this.value === SHARE_PUBLIC ? SHARE_PUBLIC : SHARE_PRIVATE;
+      status(share === SHARE_PUBLIC ? 'Public GitHub Issue will list your domains publicly.' :
+        'Custom basket stays private: email / clipboard only.');
+      render(false);
+    });
     $('cta-mail').addEventListener('click', function () {
       status('Opening your mail app\u2026 nothing happened? Use "Copy Private Request" instead.');
     });
