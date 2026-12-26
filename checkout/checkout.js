@@ -8,7 +8,10 @@
   var ISSUE_BASE = "https://github.com/tibo-official/polyedge-audit/issues/new";
   var ISSUE_TEMPLATE = "sample-quote-request.yml";
   var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
-  var ISSUE_SKU_OPTIONS = ["POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)"];
+  var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)"};
+  var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';
+  var SCOPE_SKU_LINE = 'SKU: ';
+  var TICKET_RE = /^INQ-SELF-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
   var MAIL_KEYS = 'subject,body';
   var ISSUE_KEYS = 'template,title,sku,targets';
   var VALUE_RE = /^[A-Za-z0-9\-_.!~*'()%]*$/;
@@ -70,19 +73,34 @@
     return { keys: keys.join(','), vals: vals };
   }
 
+  function scopeHeader(slice) {
+    if (typeof slice.sku !== 'string' || !has(ISSUE_SKU_FOR, slice.sku) || typeof slice.ticket_request_id !== 'string' ||
+      !TICKET_RE.test(slice.ticket_request_id) || slice.ticket_request_id.indexOf('INQ-SELF-' + slice.sku + '-') !== 0) {
+      return null;
+    }
+    return SCOPE_TICKET_LINE + slice.ticket_request_id + '\n' + SCOPE_SKU_LINE + slice.sku + '\n';
+  }
+
+  function scopeLinesOk(slice) {
+    var head = slice ? scopeHeader(slice) : null;
+    return !!head && typeof slice.request_text === 'string' && slice.request_text.indexOf(head) === 0;
+  }
+
   function safeUrls(slice) {
-    if (!slice) { return false; }
+    if (!scopeLinesOk(slice)) { return false; }
+    var head = scopeHeader(slice);
     var m = queryOf(slice.mailto_url, 'mailto:' + CONTACT_EMAIL + '?');
     var g = queryOf(slice.issue_url, ISSUE_BASE + '?');
     return !!m && !!g && m.keys === MAIL_KEYS && g.keys === ISSUE_KEYS &&
-      g.vals.template === ISSUE_TEMPLATE && ISSUE_SKU_OPTIONS.indexOf(g.vals.sku) !== -1;
+      g.vals.template === ISSUE_TEMPLATE && g.vals.sku === ISSUE_SKU_FOR[slice.sku] &&
+      m.vals.body.indexOf(head) === 0 && g.vals.targets.indexOf(head) === 0;
   }
 
   function downloadable(slice) { return !!slice && Array.isArray(slice.rows) && slice.rows.length > 0; }
 
   var api = { parseHash: parseHash, csvCell: csvCell, toCSV: toCSV, toJSON: toJSON, fileName: fileName,
-    safeUrls: safeUrls, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL, ISSUE_BASE: ISSUE_BASE,
-    ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE };
+    safeUrls: safeUrls, scopeLinesOk: scopeLinesOk, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL,
+    ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE };
   if (typeof module === 'object' && module && module.exports) { module.exports = Object.freeze(api); }
   if (typeof document === 'undefined') { return; }
 
@@ -160,7 +178,7 @@
       $(b).disabled = empty;
       $(b).title = empty ? EMPTY_NOTE : '';
     });
-    $('btn-copy').disabled = false;
+    $('btn-copy').disabled = !scopeLinesOk(s);
     ['btn-mail', 'btn-issue'].forEach(function (b) { $(b).disabled = !ok; });
     status('');
     if (push && root.history && root.history.replaceState) {
