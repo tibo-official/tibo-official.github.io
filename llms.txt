@@ -9,8 +9,9 @@ Canonical machine-readable index: https://tibo-official.github.io/ai-catalog.jso
 - [Live Sample Explorer](https://tibo-official.github.io/): Zero-login browser explorer filtering 871 listed (872 verified) B2B domains and 120 anonymized Polymarket wallet profiles, plus direct HTTP 200 CSV sample downloads.
 - [Polymarket Copy-Latency Decay Simulator](https://tibo-official.github.io/simulator/): Interactive 0ms / 100ms / 500ms / 2,000ms execution-delay survival simulator across 80 sector x rank-band cohorts covering 10,216 audited Polymarket wallets.
 - [B2B Stealth Radar](https://tibo-official.github.io/b2b-radar/): 5-quadrant GTM intent index joining 412 strict evidence_version=4 ATS boards (Ashby/Greenhouse/Lever/Workday) with 768 Google Ads Transparency probed domains.
+- [Verify Before You Pay (Zero-Trust Schema & Methodology Verifier)](https://tibo-official.github.io/verify/): Offline column dictionary, 15-line stdlib live spot-check commands, 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.
+- [Build-vs-Buy ROI Calculator](https://tibo-official.github.io/compare/): Interactive engineering cost & ROI calculator comparing 4 DIY data pipelines (24-36h build + 6 empirical data-corruption traps each) against flat $39-$149 SHA-256 packs.
 - [Zero-Account Self-Serve Checkout](https://tibo-official.github.io/checkout/): In-browser 12-row CSV/JSON slice previewer across 31 precomputed slices with deterministic INQ-SELF-* scope tickets and 1-click private email quotes.
-- [Zero-Trust Schema & Methodology Verifier](https://tibo-official.github.io/verify/): Offline column dictionary, 15-line stdlib live spot-check commands, 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.
 
 ## Direct Machine-Readable JSON Sample Feeds
 
@@ -20,6 +21,7 @@ Canonical machine-readable index: https://tibo-official.github.io/ai-catalog.jso
 - [sample-slices.json](https://tibo-official.github.io/checkout/sample-slices.json): 31 precomputed slices, 322 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets (snapshot 2026-12-26T12:34:22Z).
 - [catalog-coverage.json](https://tibo-official.github.io/samples/catalog-coverage.json): Aggregate 11,088-target pool counts, 8-board Polymarket conservation metrics, and HTTP 200 CSV sample SHA-256 digests (snapshot 2026-12-26T12:34:22Z).
 - [verify-spec.json](https://tibo-official.github.io/verify/verify-spec.json): Complete delivery column schemas for all 5 SKUs, 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs (snapshot 2026-12-26T12:34:22Z).
+- [compare-scenarios.json](https://tibo-official.github.io/compare/compare-scenarios.json): 4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, and 5 flat-rate packs (snapshot 2026-12-26T12:34:22Z).
 - [ai-catalog.json](https://tibo-official.github.io/ai-catalog.json): RFC-8259 catalog of all 5 SKUs, 31 precomputed slices, column lists, and prefilled mailto / issue_url / checkout deep links.
 - [llms-full.txt](https://tibo-official.github.io/llms-full.txt): Complete column-by-column schemas, SHA-256 verification commands, <5m INQ-SELF-* email & GitHub Issue protocol, and 5-chain tx-hash settlement rules.
 

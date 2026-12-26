@@ -66,7 +66,7 @@
     lines.push('Catalog snapshot (UTC): ' + snapshot);
     lines.push('Preview seen: ' + slice.row_count + ' of ' + slice.matched_total +
       ' verified rows (rows sha256 ' + slice.rows_sha256.slice(0, 16) + ')');
-    lines.push('Deep link: ' + (slice.checkout_hash || ('https://tibo-official.github.io/compare/#compare=w:b2b-dual-gtm;r:100;c:once;p:' + slice.sku)));
+    lines.push('Deep link: ' + (slice.checkout_hash ? ('https://tibo-official.github.io/checkout/' + slice.checkout_hash) : ('https://tibo-official.github.io/compare/#compare=w:b2b-dual-gtm;r:100;c:once;p:' + slice.sku)));
     lines.push(slice.row_count > 0
       ? 'Request: please quote the full slice delivery for this ticket.'
       : 'Request: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.');

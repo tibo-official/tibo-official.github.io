@@ -7,8 +7,9 @@
 - **Storefront Root (Explorer):** https://tibo-official.github.io/
 - **Copy-Latency Decay Simulator:** https://tibo-official.github.io/simulator/
 - **B2B Stealth Radar:** https://tibo-official.github.io/b2b-radar/
+- **Verify Before You Pay (Zero-Trust Schema & Methodology Verifier):** https://tibo-official.github.io/verify/
+- **Build-vs-Buy ROI Calculator:** https://tibo-official.github.io/compare/
 - **Zero-Account Self-Serve Checkout:** https://tibo-official.github.io/checkout/
-- **Zero-Trust Schema & Methodology Verifier:** https://tibo-official.github.io/verify/
 - **Agent Discovery Index:** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
 - **Open-Source CLI Repo (MIT):** https://github.com/tibo-official/polyedge-audit
 - **Contact & Automated Quote Desk:** `tibo95271@gmail.com` (auto-reply: under 5 minutes)
@@ -31,6 +32,7 @@
 | `sample-slices` | https://tibo-official.github.io/checkout/sample-slices.json | 31 precomputed slices, 322 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets |
 | `catalog-coverage` | https://tibo-official.github.io/samples/catalog-coverage.json | Aggregate 11,088-target pool counts, 8-board Polymarket conservation metrics, and HTTP 200 CSV sample SHA-256 digests |
 | `verify-spec` | https://tibo-official.github.io/verify/verify-spec.json | Complete delivery column schemas for all 5 SKUs, 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs |
+| `compare-scenarios` | https://tibo-official.github.io/compare/compare-scenarios.json | 4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, and 5 flat-rate packs |
 | `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog of all 5 SKUs, 31 slices, schemas, and prefilled order links |
 
 ## 2. Five Fixed-Price USDC/USDT SKUs & Exact Column Schemas
@@ -339,7 +341,7 @@ Scope: Cohort = Latency: edge survives 2s copy delay (poly-audit-50:cohort:laten
 Cohort marker: cohort_2000ms
 Catalog snapshot (UTC): 2026-12-26T12:34:22Z
 Preview seen: 12 of 128 verified rows (rows sha256 d0704fd6f4a31664)
-Deep link: #checkout=poly-audit-50:cohort:latency_2s_resilient
+Deep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient
 Request: please quote the full slice delivery for this ticket.
 Privacy: reply by email only; no GitHub account or handle needed.
 ```

@@ -150,7 +150,8 @@
     fill('sim-pnl', c.usd_suppressed ? [el('p', 'note', c.usd_suppression === 'complementary' ?
       'Withheld (complementary suppression): publishing this cohort\'s USD would let a smaller sibling cohort of ' +
       'fewer than ' + doc.usd_min_copy_gate + ' wallets be recovered by subtraction.' :
-      'Withheld: fewer than ' + doc.usd_min_copy_gate + ' copy-eligible wallets in this cohort.')] :
+      'Withheld: fewer than ' + doc.usd_min_copy_gate + ' copy-eligible wallets with finite PnL at every delay in ' +
+      'this cohort.')] :
       doc.latencies.map(function (x) {
       var k = latKey(x.ms);
       return bar(latLabel(x.ms), usd(c.copy_pnl_usd[k]) + ' \u00b7 ' + pct(c.pnl_retention_pct[k]) + ' retained',

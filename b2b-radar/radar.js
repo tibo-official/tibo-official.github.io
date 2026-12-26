@@ -9,6 +9,7 @@
   var SUBJECT_ADS_PHRASE = 'US Paid Search Ads';
   var TICKET_PREFIX = 'INQ-RADAR-';
   var STATE_KEYS = ['q', 'p', 'v', 'r', 's', 'k'];
+  var ISSUE_SKU_OPTIONS = {"ADS-RADAR-25": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)", "B2B-INTENT-MATRIX": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"};
   var BAD_PERCENT_RE = /%(?![0-9a-fA-F]{2})/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
@@ -155,9 +156,21 @@
     return (c ^ 4294967295) >>> 0;
   }
 
+  function publicScope(st) { return STATE_KEYS.map(function (k) { return k + ':' + st[k]; }).join(';'); }
+
   function requestId(st, snapshot) {
-    var hex = ('00000000' + crc32(encodeHash(st) + '|' + snapshot).toString(16)).slice(-8).toUpperCase();
+    var hex = ('00000000' + crc32(publicScope(st) + '|' + snapshot).toString(16)).slice(-8).toUpperCase();
     return TICKET_PREFIX + st.k + '-' + hex;
+  }
+
+  function shareAfterBasket(before, after, share) {
+    return share === SHARE_PUBLIC && before.join(',') === after.join(',') ? SHARE_PUBLIC : SHARE_PRIVATE;
+  }
+
+  function issueUrl(doc, title, sku, body) {
+    var enc = encodeURIComponent;
+    return doc.contact.issue_base + '?template=' + enc(doc.contact.issue_template) + '&title=' + enc(title) +
+      '&sku=' + enc(ISSUE_SKU_OPTIONS[sku]) + '&targets=' + enc(body);
   }
 
   function skuLabel(doc, code) { return doc.skus.filter(function (s) { return s.code === code; })[0].label; }
@@ -183,15 +196,13 @@
     if (st.b.length) {
       targets = st.b.slice();
       tline = 'Targets (' + targets.length + ', custom basket): ' + targets.join(', ');
-      kept = 'Targets: ' + targets.length + '-domain custom basket kept private (' + via + ').';
     } else {
       targets = matched.filter(function (r) { return covers(r, st.k); }).slice(0, n0)
         .map(function (r) { return r.company_domain; });
       tline = targets.length ? 'Targets (top ' + targets.length + ' matched, ' + st.k + '-covered): ' +
         targets.join(', ') : 'Targets: none matched; please suggest the closest slice.';
-      kept = targets.length ? 'Targets: top ' + targets.length + ' matched, ' + st.k +
-        '-covered; domain list kept private (' + via + ').' : tline;
     }
+    kept = 'Targets: domain list kept private (' + via + ').';
     var n = targets.length;
     var canon = canonicalLines(st);
     var filters = 'Filters: quadrant=' + st.q + '; ats_platform=' + st.p + '; hiring_velocity=' + st.v +
@@ -206,30 +217,31 @@
       'Request: please quote the full delivery for these targets.',
       'Privacy: reply by email only; no GitHub account or handle needed.'
     ]).join('\n');
-    var pubLink = pub ? deepLink(st) : deepLink({ q: st.q, p: st.p, v: st.v, r: st.r, s: st.s, k: st.k, b: [] });
+    var pubLink = deepLink({ q: st.q, p: st.p, v: st.v, r: st.r, s: st.s, k: st.k, b: [] });
     var issueText = ['Public B2B Stealth Radar quote request: ' + rid].concat(canon, [
       'Reference: ' + rid,
       filters,
       pub ? tline : kept,
-      (pub || !st.b.length ? 'Deep link: ' : 'Deep link (filters only, basket omitted): ') + pubLink,
+      pub ? 'Deep link: ' + deepLink(st) : 'Deep link (filters only): ' + pubLink,
       'Privacy: this Issue is public; email ' + doc.contact.email + ' with ' + rid + ' for the private domain list.'
     ]).join('\n');
     var plural = n === 1 ? 'target' : 'targets';
     var tail = canon.concat([n + ' ' + plural]);
     var subject = subjectSafe(rid + ' | Private quote | ' + tail.join(' | '));
-    var title = subjectSafe(doc.contact.issue_title_prefix + rid + ' \u00b7 ' + tail.join(' \u00b7 '));
+    var title = subjectSafe(doc.contact.issue_title_prefix + rid + ' \u00b7 ' +
+      canon.concat([pub ? n + ' ' + plural : 'domain list private']).join(' \u00b7 '));
     var enc = encodeURIComponent;
     return { id: rid, text: text, issue_text: issueText, targets: targets, matched: matched.length,
       share: pub ? SHARE_PUBLIC : SHARE_PRIVATE, subject: subject, title: title,
       mailto: 'mailto:' + doc.contact.email + '?subject=' + enc(subject) + '&body=' + enc(text),
-      issue: doc.contact.issue_base + '?template=' + enc(doc.contact.issue_template) + '&title=' + enc(title) +
-        '&targets=' + enc(issueText) };
+      issue: issueUrl(doc, title, st.k, issueText) };
   }
 
   var api = { stateEnums: stateEnums, defaultState: defaultState, rowsOf: rowsOf, indexOf: indexOf, covers: covers,
     cleanBasket: cleanBasket, encodeHash: encodeHash, parseHash: parseHash, filterRows: filterRows,
-    csvCell: csvCell, toCSV: toCSV, csvName: csvName, crc32: crc32, requestId: requestId,
-    subjectSafe: subjectSafe, deepLink: deepLink, buildRequest: buildRequest };
+    csvCell: csvCell, toCSV: toCSV, csvName: csvName, crc32: crc32, publicScope: publicScope, requestId: requestId,
+    shareAfterBasket: shareAfterBasket, issueUrl: issueUrl, subjectSafe: subjectSafe, deepLink: deepLink,
+    buildRequest: buildRequest };
   if (typeof module === 'object' && module && module.exports) { module.exports = api; }
   if (typeof document === 'undefined') { return; }
 
@@ -245,6 +257,14 @@
   var SELECTS = { 'f-quadrant': 'q', 'f-platform': 'p', 'f-velocity': 'v', 'f-remote': 'r', 'f-sort': 's' };
 
   function status(msg) { $('status').textContent = msg; }
+
+  // Every basket mutation goes through here so a public-sharing opt-in never outlives the basket it was given for.
+  function setBasket(next) {
+    var was = share;
+    share = shareAfterBasket(state.b, next, share);
+    state.b = next;
+    return was === SHARE_PUBLIC && share !== SHARE_PUBLIC ? ' Basket changed: public domain sharing reset to private.' : '';
+  }
 
   function labelOf(pairs, key) {
     var hit = pairs.filter(function (p) { return p[0] === key; })[0];
@@ -384,8 +404,8 @@
 
   function addDomains(list) {
     var before = state.b.length;
-    state.b = cleanBasket(state.b.concat(list), idx, state.k, doc.limits.basket_max);
-    status((state.b.length - before) + ' domain(s) added to the basket.');
+    var note = setBasket(cleanBasket(state.b.concat(list), idx, state.k, doc.limits.basket_max));
+    status((state.b.length - before) + ' domain(s) added to the basket.' + note);
     render(true);
   }
 
@@ -396,9 +416,9 @@
     $('f-sku').addEventListener('change', function () {
       var before = state.b.length;
       state.k = this.value;
-      state.b = cleanBasket(state.b, idx, state.k, doc.limits.basket_max);
-      status(before > state.b.length ? (before - state.b.length) + ' basket domain(s) removed: not covered by ' +
-        state.k + '.' : '');
+      var note = setBasket(cleanBasket(state.b, idx, state.k, doc.limits.basket_max));
+      status((before > state.b.length ? (before - state.b.length) + ' basket domain(s) removed: not covered by ' +
+        state.k + '.' : '') + note);
       render(true);
     });
     Array.prototype.forEach.call(document.querySelectorAll('button[data-quadrant]'), function (b) {
@@ -415,8 +435,7 @@
     $('basket-list').addEventListener('click', function (ev) {
       var d = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-remove') : null;
       if (d) {
-        state.b = state.b.filter(function (x) { return x !== d; });
-        status('');
+        status(setBasket(state.b.filter(function (x) { return x !== d; })));
         render(true);
       }
     });
@@ -424,7 +443,7 @@
       addDomains(matched.filter(function (r) { return covers(r, state.k) && state.b.indexOf(r.company_domain) < 0; })
         .slice(0, doc.limits.csv_rows).map(function (r) { return r.company_domain; }));
     });
-    $('btn-clear').addEventListener('click', function () { state.b = []; status(''); render(true); });
+    $('btn-clear').addEventListener('click', function () { status(setBasket([])); render(true); });
     $('btn-prev').addEventListener('click', function () { page = Math.max(0, page - 1); renderTable(); });
     $('btn-next').addEventListener('click', function () { page += 1; renderTable(); });
     $('btn-csv').addEventListener('click', function () {
@@ -442,7 +461,12 @@
     });
     root.addEventListener('hashchange', function () {
       var next = parseHash(root.location.hash, doc, idx);
-      if (encodeHash(next) !== encodeHash(state)) { state = next; page = 0; render(false); }
+      if (encodeHash(next) !== encodeHash(state)) {
+        status(setBasket(next.b));
+        state = next;
+        page = 0;
+        render(false);
+      }
     });
   }
 

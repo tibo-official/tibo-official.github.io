@@ -9,6 +9,8 @@
   var ISSUE_TEMPLATE = "sample-quote-request.yml";
   var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
   var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)"};
+  var PAGE_URL = "https://tibo-official.github.io/checkout/";
+  var DEEP_LINK_LINE = 'Deep link: ';
   var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';
   var SCOPE_SKU_LINE = 'SKU: ';
   var TICKET_RE = /^INQ-SELF-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
@@ -86,21 +88,25 @@
     return !!head && typeof slice.request_text === 'string' && slice.request_text.indexOf(head) === 0;
   }
 
+  function deepLinkLine(slice) { return '\n' + DEEP_LINK_LINE + PAGE_URL + HASH_PREFIX + slice.id + '\n'; }
+
   function safeUrls(slice) {
-    if (!scopeLinesOk(slice)) { return false; }
+    if (!scopeLinesOk(slice) || typeof slice.id !== 'string' || !ID_RE.test(slice.id)) { return false; }
     var head = scopeHeader(slice);
+    var link = deepLinkLine(slice);
     var m = queryOf(slice.mailto_url, 'mailto:' + CONTACT_EMAIL + '?');
     var g = queryOf(slice.issue_url, ISSUE_BASE + '?');
     return !!m && !!g && m.keys === MAIL_KEYS && g.keys === ISSUE_KEYS &&
       g.vals.template === ISSUE_TEMPLATE && g.vals.sku === ISSUE_SKU_FOR[slice.sku] &&
-      m.vals.body.indexOf(head) === 0 && g.vals.targets.indexOf(head) === 0;
+      m.vals.body.indexOf(head) === 0 && g.vals.targets.indexOf(head) === 0 &&
+      slice.request_text.indexOf(link) > 0 && m.vals.body.indexOf(link) > 0 && g.vals.targets.indexOf(link) > 0;
   }
 
   function downloadable(slice) { return !!slice && Array.isArray(slice.rows) && slice.rows.length > 0; }
 
   var api = { parseHash: parseHash, csvCell: csvCell, toCSV: toCSV, toJSON: toJSON, fileName: fileName,
     safeUrls: safeUrls, scopeLinesOk: scopeLinesOk, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL,
-    ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE };
+    ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE, PAGE_URL: PAGE_URL };
   if (typeof module === 'object' && module && module.exports) { module.exports = Object.freeze(api); }
   if (typeof document === 'undefined') { return; }
 
