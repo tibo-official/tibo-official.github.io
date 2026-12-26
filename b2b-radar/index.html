@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>B2B Stealth Radar — 5-Quadrant GTM Intent Index</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 18px 64px; }
+    h1 { font-size: 1.6rem; margin: 0 0 6px; }
+    h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .stats strong { font-size: 1.15rem; }
+    .quads { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .quad { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .quad-n { font-size: 1.3rem; font-weight: 700; }
+    .quad-l { font-weight: 500; font-size: 0.85rem; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+    select, button, .cta { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    select { width: 100%; }
+    button, .cta { cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--card); }
+    td button { padding: 3px 8px; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 1px 6px; margin-right: 3px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; border: 1px solid var(--line); }
+    .badge.on { border-color: var(--ok); color: var(--ok); }
+    .badge.off { opacity: 0.35; text-decoration: line-through; }
+    .badge.sel { outline: 2px solid var(--accent); }
+    #basket-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    #basket-list li { border: 1px solid var(--line); border-radius: 8px; padding: 2px 4px 2px 8px; background: var(--bg); }
+    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.82rem; user-select: all; }
+    .status { min-height: 1.5em; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main id="radar">
+    <p><a href="../index.html">← Back to the storefront</a></p>
+    <h1>B2B Stealth Radar</h1>
+    <p class="muted">Verified Ashby / Greenhouse / Lever / Workday job boards joined with Google Ads Transparency
+      domain-bound creative counts, sorted into 5 go-to-market intent quadrants. Filter with dropdowns, build a
+      basket of up to 25 domains, download a 10-row CSV, and send a private quote request.
+      No login, nothing to type. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
+    <ul class="stats" aria-label="Catalog coverage">
+        <li><strong data-stat="verified_domains">872</strong> verified B2B domains</li>
+        <li><strong data-stat="ats_boards">412</strong> strict v4 ATS boards</li>
+        <li><strong data-stat="open_roles">13,598</strong> open roles</li>
+        <li><strong data-stat="ads_domains">768</strong> Google Ads domains</li>
+        <li><strong data-stat="dual_covered">308</strong> dual-covered ATS + Ads domains</li>
+    </ul>
+    <p class="muted">1 domain(s) are counted in the totals but withheld from the public list by the privacy gate.</p>
+
+    <section class="card" aria-labelledby="quad-h">
+      <h2 id="quad-h">GTM intent quadrants</h2>
+      <div class="quads">
+        <button type="button" class="quad" data-quadrant="dual_blitzscaler"><span class="quad-n">208</span><span class="quad-l">Dual blitzscaler — hiring + live Google Ads</span></button>
+        <button type="button" class="quad" data-quadrant="stealth_hiring_zero_ads"><span class="quad-n">100</span><span class="quad-l">Stealth hiring — open roles, verified zero ads</span></button>
+        <button type="button" class="quad" data-quadrant="hiring_ads_unprobed"><span class="quad-n">104</span><span class="quad-l">Hiring — Google Ads not yet probed</span></button>
+        <button type="button" class="quad" data-quadrant="paid_ads_no_ats"><span class="quad-n">246</span><span class="quad-l">Paid ads — no open ATS roles</span></button>
+        <button type="button" class="quad" data-quadrant="quiet_verified"><span class="quad-n">214</span><span class="quad-l">Quiet verified — zero roles, zero ads</span></button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="filter-h">
+      <h2 id="filter-h">1. Filter the radar</h2>
+      <div class="pickers">
+        <div>
+          <label for="f-quadrant">GTM quadrant</label>
+          <select id="f-quadrant">
+            <option value="all" selected>All 5 quadrants</option>
+            <option value="dual_blitzscaler">Dual blitzscaler — hiring + live Google Ads</option>
+            <option value="stealth_hiring_zero_ads">Stealth hiring — open roles, verified zero ads</option>
+            <option value="hiring_ads_unprobed">Hiring — Google Ads not yet probed</option>
+            <option value="paid_ads_no_ats">Paid ads — no open ATS roles</option>
+            <option value="quiet_verified">Quiet verified — zero roles, zero ads</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-platform">ATS platform</label>
+          <select id="f-platform">
+            <option value="all" selected>All ATS platforms</option>
+            <option value="ashby">Ashby</option>
+            <option value="greenhouse">Greenhouse</option>
+            <option value="lever">Lever</option>
+            <option value="workday">Workday</option>
+            <option value="none">No ATS board</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-velocity">Hiring velocity</label>
+          <select id="f-velocity">
+            <option value="all" selected>All hiring velocities</option>
+            <option value="none">No open roles</option>
+            <option value="steady">Steady (1–9 roles)</option>
+            <option value="scaling">Scaling (10–49 roles)</option>
+            <option value="blitz">Blitz (50+ roles)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-remote">Remote intensity</label>
+          <select id="f-remote">
+            <option value="all" selected>All remote intensities</option>
+            <option value="no_roles">No open roles</option>
+            <option value="onsite">Onsite (0 remote)</option>
+            <option value="hybrid">Hybrid (under 50% remote)</option>
+            <option value="remote_first">Remote-first (50%+ remote)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-sort">Sort by</label>
+          <select id="f-sort">
+            <option value="intent" selected>Combined intent (roles + ad creatives)</option>
+            <option value="open_roles">Open roles</option>
+            <option value="ads">Google Ads creatives</option>
+            <option value="remote">Remote roles</option>
+            <option value="domain">Domain A–Z</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-sku">Product (SKU coverage)</label>
+          <select id="f-sku">
+            <option value="B2B-INTENT-25" selected>B2B-INTENT-25 — 5-quadrant GTM intent matrix (any listed domain)</option>
+            <option value="ATS-SNAPSHOT-25">ATS-SNAPSHOT-25 — verified ATS job-board snapshot (needs an ATS board)</option>
+            <option value="ADS-RADAR-25">ADS-RADAR-25 — Google Ads Transparency radar (needs an Ads probe)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="table-h">
+      <h2 id="table-h">2. Matched domains</h2>
+      <p id="radar-count" class="muted">871 matched · page 1 of 35</p>
+      <div class="table-wrap">
+        <table id="radar-table">
+          <thead><tr><th scope="col">Domain</th><th scope="col">Quadrant</th><th scope="col">ATS</th><th scope="col">Open roles</th><th scope="col">Remote</th><th scope="col">Velocity</th><th scope="col">Remote intensity</th><th scope="col">Ads creatives</th><th scope="col">SKU coverage</th><th scope="col">Basket</th></tr></thead>
+          <tbody>
+            <tr><td>stripe.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>721</td><td>110</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>databricks.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>719</td><td>70</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>anthropic.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>736</td><td>62</td><td>blitz</td><td>hybrid</td><td>7</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>cloudflare.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>542</td><td>2</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>mongodb.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>441</td><td>0</td><td>blitz</td><td>onsite</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>datadoghq.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>375</td><td>70</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>elastic.co</td><td>dual_blitzscaler</td><td>greenhouse</td><td>316</td><td>0</td><td>blitz</td><td>onsite</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>okta.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>314</td><td>19</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>coreweave.com</td><td>hiring_ads_unprobed</td><td>greenhouse</td><td>332</td><td>5</td><td>blitz</td><td>hybrid</td><td>not probed</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge off">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>brex.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>283</td><td>0</td><td>blitz</td><td>onsite</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>flexport.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>231</td><td>4</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>coinbase.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>214</td><td>190</td><td>blitz</td><td>remote_first</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>sierra.ai</td><td>dual_blitzscaler</td><td>ashby</td><td>195</td><td>23</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>fivetran.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>170</td><td>37</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>qualtrics.com</td><td>hiring_ads_unprobed</td><td>greenhouse</td><td>207</td><td>50</td><td>blitz</td><td>hybrid</td><td>not probed</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge off">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>airbnb.com</td><td>hiring_ads_unprobed</td><td>greenhouse</td><td>198</td><td>11</td><td>blitz</td><td>hybrid</td><td>not probed</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge off">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>figma.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>152</td><td>0</td><td>blitz</td><td>onsite</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>cohere.com</td><td>dual_blitzscaler</td><td>ashby</td><td>141</td><td>131</td><td>blitz</td><td>remote_first</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>legionhealth.com</td><td>dual_blitzscaler</td><td>ashby</td><td>157</td><td>145</td><td>blitz</td><td>remote_first</td><td>19</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>redditinc.com</td><td>hiring_ads_unprobed</td><td>greenhouse</td><td>170</td><td>107</td><td>blitz</td><td>remote_first</td><td>not probed</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge off">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>campfire.ai</td><td>dual_blitzscaler</td><td>ashby</td><td>41</td><td>2</td><td>scaling</td><td>hybrid</td><td>120</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>baseten.co</td><td>dual_blitzscaler</td><td>ashby</td><td>118</td><td>116</td><td>blitz</td><td>remote_first</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>asana.com</td><td>dual_blitzscaler</td><td>greenhouse</td><td>117</td><td>5</td><td>blitz</td><td>hybrid</td><td>40</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>deepgram.com</td><td>dual_blitzscaler</td><td>ashby</td><td>36</td><td>31</td><td>scaling</td><td>remote_first</td><td>120</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge on">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+            <tr><td>astranis.com</td><td>hiring_ads_unprobed</td><td>greenhouse</td><td>143</td><td>1</td><td>blitz</td><td>hybrid</td><td>not probed</td><td><span class="badge on sel">INTENT</span> <span class="badge on">ATS</span> <span class="badge off">ADS</span></td><td><button type="button" disabled>Add</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-prev" disabled>← Previous</button>
+        <button type="button" id="btn-next" disabled>Next →</button>
+        <button type="button" id="btn-csv" class="primary" disabled>Download 10-row CSV</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="basket-h">
+      <h2 id="basket-h">3. Custom basket</h2>
+      <p id="basket-count" class="muted">0 / 25 domains. Rows outside the selected SKU's coverage cannot be added.</p>
+      <ul id="basket-list"></ul>
+      <div class="actions">
+        <button type="button" id="btn-top10" disabled>Add top 10 matched</button>
+        <button type="button" id="btn-clear" disabled>Clear basket</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="req-h">
+      <h2 id="req-h">4. Private request</h2>
+      <p class="ticket" id="ticket">INQ-RADAR-B2B-INTENT-25-461D675F</p>
+      <div class="actions">
+        <button type="button" id="btn-copy" class="primary" disabled>Copy Private Request</button>
+        <a id="cta-mail" class="cta" href="mailto:tibo95271@gmail.com?subject=INQ-RADAR-B2B-INTENT-25-461D675F%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%2010%20targets&amp;body=Private%20B2B%20Stealth%20Radar%20request%3A%20INQ-RADAR-B2B-INTENT-25-461D675F%0ASKU%3A%20B2B-INTENT-25%20%E2%80%94%205-quadrant%20GTM%20intent%20matrix%20(any%20listed%20domain)%0AFilters%3A%20quadrant%3Dall%3B%20ats_platform%3Dall%3B%20hiring_velocity%3Dall%3B%20remote_intensity%3Dall%3B%20sort%3Dintent%0AMatched%3A%20871%20of%20871%20listed%20domains%20(catalog%20snapshot%202026-12-26T12%3A34%3A22Z)%0ATargets%20(top%2010%20matched%2C%20B2B-INTENT-25-covered)%3A%20stripe.com%2C%20databricks.com%2C%20anthropic.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20coreweave.com%2C%20brex.com%0ADeep%20link%3A%20b2b-radar%2Findex.html%23radar%3Dq%3Aall%3Bp%3Aall%3Bv%3Aall%3Br%3Aall%3Bs%3Aintent%3Bk%3AB2B-INTENT-25%0ARequest%3A%20please%20quote%20the%20full%20delivery%20for%20these%20targets.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Private email quote</a>
+        <a id="cta-issue" class="cta" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-RADAR-B2B-INTENT-25-461D675F%20%C2%B7%20B2B-INTENT-25%20%C2%B7%2010%20targets&amp;targets=Private%20B2B%20Stealth%20Radar%20request%3A%20INQ-RADAR-B2B-INTENT-25-461D675F%0ASKU%3A%20B2B-INTENT-25%20%E2%80%94%205-quadrant%20GTM%20intent%20matrix%20(any%20listed%20domain)%0AFilters%3A%20quadrant%3Dall%3B%20ats_platform%3Dall%3B%20hiring_velocity%3Dall%3B%20remote_intensity%3Dall%3B%20sort%3Dintent%0AMatched%3A%20871%20of%20871%20listed%20domains%20(catalog%20snapshot%202026-12-26T12%3A34%3A22Z)%0ATargets%20(top%2010%20matched%2C%20B2B-INTENT-25-covered)%3A%20stripe.com%2C%20databricks.com%2C%20anthropic.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20coreweave.com%2C%20brex.com%0ADeep%20link%3A%20b2b-radar%2Findex.html%23radar%3Dq%3Aall%3Bp%3Aall%3Bv%3Aall%3Br%3Aall%3Bs%3Aintent%3Bk%3AB2B-INTENT-25%0ARequest%3A%20please%20quote%20the%20full%20delivery%20for%20these%20targets.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Public GitHub Issue Form</a>
+      </div>
+      <p class="muted">Private email goes to <strong>tibo95271@gmail.com</strong> and needs no GitHub account, so your handle is
+        never exposed. No mail app? Copy the request and paste it into any mail client. The Issue Form is public.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <pre id="request-text">Private B2B Stealth Radar request: INQ-RADAR-B2B-INTENT-25-461D675F
+SKU: B2B-INTENT-25 — 5-quadrant GTM intent matrix (any listed domain)
+Filters: quadrant=all; ats_platform=all; hiring_velocity=all; remote_intensity=all; sort=intent
+Matched: 871 of 871 listed domains (catalog snapshot 2026-12-26T12:34:22Z)
+Targets (top 10 matched, B2B-INTENT-25-covered): stripe.com, databricks.com, anthropic.com, cloudflare.com, mongodb.com, datadoghq.com, elastic.co, okta.com, coreweave.com, brex.com
+Deep link: b2b-radar/index.html#radar=q:all;p:all;v:all;r:all;s:intent;k:B2B-INTENT-25
+Request: please quote the full delivery for these targets.
+Privacy: reply by email only; no GitHub account or handle needed.</pre>
+    </section>
+
+    <noscript><p>Filters, basket and CSV need JavaScript. The full public index is available as
+      <a href="b2b-radar-index.json">b2b-radar-index.json</a>.</p></noscript>
+  </main>
+  <script src="radar.js" defer></script>
+</body>
+</html>

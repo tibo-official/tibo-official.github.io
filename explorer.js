@@ -2,7 +2,7 @@
    buttons, dropdowns, clickable rows and #explore=... deep links only. */
 (function () {
   'use strict';
-  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
+  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "checkout_path": "/checkout/", "cohort_markers": {"all": "cohort_all", "c2000": "cohort_2000ms", "c500": "cohort_500ms", "copy": "cohort_copy", "deep": "cohort_deep_201plus", "traps": "cohort_traps"}, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "csv_rows": 15, "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
 
   function enc(v) { return encodeURIComponent(String(v)); }
   function find(list, key, val) {
@@ -25,10 +25,20 @@
     return code === CFG.poly_sku && CFG.sectors.indexOf(sec) >= 0 && sec !== 'unclassified' ? sec : '';
   }
   function sectorLabel(sec) { return CFG.sector_labels[sec] || sec; }
+  function cohortTag(code, coh) {
+    if (code !== CFG.poly_sku) { return ''; }
+    if (typeof coh === 'string' && Object.prototype.hasOwnProperty.call(CFG.cohort_markers, coh)) {
+      return CFG.cohort_markers[coh];
+    }
+    var vals = Object.keys(CFG.cohort_markers).map(function (k) { return CFG.cohort_markers[k]; });
+    return typeof coh === 'string' && vals.indexOf(coh) >= 0 ? coh : 'cohort_all';
+  }
 
-  function issueUrl(sku, targets, net, copyOnly, px, sec) {
+  function issueUrl(sku, targets, net, copyOnly, px, sec, coh) {
     var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px), st = sectorTag(s.code, sec);
-    var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') +
+    var ct = cohortTag(s.code, coh);
+    var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + (ct ? ct + ' \u00b7 ' : '') +
+                (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') +
                 (st ? 'sectors=' + st + ' \u00b7 ' : '') + targetPhrase(targets.length) + ' \u00b7 ' + n.label;
     var parts = [['template', CFG.issue_template], ['title', title], ['sku', s.issue_option],
                  ['targets', targets.join('\n')], ['network', n.issue_option]];
@@ -36,16 +46,31 @@
     return CFG.issue_base + '?' + parts.map(function (p) { return p[0] + '=' + enc(p[1]); }).join('&');
   }
 
-  function mailtoUrl(sku, targets, net, copyOnly, px, sec) {
+  function mailParts(sku, targets, net, copyOnly, px, sec, coh) {
     var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px), st = sectorTag(s.code, sec);
+    var ct = cohortTag(s.code, coh);
     var subject = 'Instant Sample + Quote Request \u2014 ' + s.code + ' (' + targetPhrase(targets.length) + ', ' +
-                  n.label + (tag ? ', prefix_bucket_0x' + tag : '') + (st ? ', sectors=' + st : '') + ')';
+                  n.label + (ct ? ', ' + ct : '') + (tag ? ', prefix_bucket_0x' + tag : '') +
+                  (st ? ', sectors=' + st : '') + ')';
     var lines = ['SKU: ' + s.code, 'Targets: ' + (targets.length ? targets.join(', ') : CFG.no_targets_text),
                  'Settlement Network: ' + n.label];
     if (s.code === CFG.poly_sku) { lines.push('Copy-Eligible Only: ' + (copyOnly ? 'Yes' : 'No')); }
+    if (ct) { lines.push('Cohort: ' + ct); }
     if (tag) { lines.push('Prefix Bucket: 0x' + tag + '..'); }
     if (st) { lines.push('Sectors: ' + st); }
-    return 'mailto:' + CFG.email + '?subject=' + enc(subject) + '&body=' + enc(lines.join('\n'));
+    return {subject: subject, lines: lines};
+  }
+
+  function mailtoUrl(sku, targets, net, copyOnly, px, sec, coh) {
+    var m = mailParts(sku, targets, net, copyOnly, px, sec, coh);
+    return 'mailto:' + CFG.email + '?subject=' + enc(m.subject) + '&body=' + enc(m.lines.join('\n'));
+  }
+
+  function requestText(sku, targets, net, copyOnly, px, sec, coh) {
+    var m = mailParts(sku, targets, net, copyOnly, px, sec, coh);
+    return ['Subject: ' + m.subject].concat(m.lines, ['',
+      'Send to: ' + CFG.email + ' (private email, auto-reply <5m, no GitHub handle needed)',
+      'No-login checkout: ' + CFG.checkout_path]).join('\n');
   }
 
   function fmtInt(v) { return Number(v).toLocaleString('en-US'); }
@@ -182,13 +207,46 @@
   function copyOnly(st) {
     return st.mode === 'poly' && ['copy', 'c500', 'c2000', 'deep'].indexOf(st.coh) >= 0;
   }
+  function orderCohort(st) { return st.mode === 'poly' ? st.coh : 'all'; }
   function orderLinks(rows, st) {
-    var t = orderTargets(rows, st), c = copyOnly(st);
-    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px, st.sec),
-            mailto: mailtoUrl(st.sku, t, st.net, c, st.px, st.sec)};
+    var t = orderTargets(rows, st), c = copyOnly(st), coh = orderCohort(st);
+    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px, st.sec, coh),
+            mailto: mailtoUrl(st.sku, t, st.net, c, st.px, st.sec, coh),
+            text: requestText(st.sku, t, st.net, c, st.px, st.sec, coh)};
   }
 
-  var API = {issueUrl: issueUrl, mailtoUrl: mailtoUrl, filterB2B: filterB2B, filterPoly: filterPoly,
+  /* Why: spreadsheet formula injection -- string cells starting with = + - @ TAB CR are prefixed with a quote. */
+  function csvCell(v) {
+    if (v === null || v === undefined) { return ''; }
+    if (typeof v !== 'string') { return String(v); }
+    var s = /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  var CSV_B2B = ['domain', 'bucket', 'ats_platform', 'ats_binding_method', 'open_roles', 'remote_roles',
+                 'us_ad_creatives'];
+  var CSV_POLY = ['profile_id', 'rank_tier', 'status', 'sector', 'sector_hhi', 'pre_fee_pnl_usd', 'pre_fee_roi_pct',
+                  'fee_drag_usd', 'net_pnl_usd', 'copy_500ms_net_usd', 'copy_2000ms_net_usd', 'volume_usd',
+                  'median_hold_s', 'arb_noise_pct', 'two_sided_pct', 'rebate_dependent', 'reason'];
+  function csvExport(data, st) {
+    var b2b = st.mode !== 'poly', out = [b2b ? CSV_B2B : CSV_POLY], rows;
+    if (b2b) {
+      rows = filterB2B(data.b2b_domains, st).slice(0, CFG.csv_rows);
+      rows.forEach(function (r) { out.push([r.d, r.g, r.p, r.m, r.o, r.r, r.a]); });
+    } else {
+      rows = filterPoly(data.poly_profiles, st).slice(0, CFG.csv_rows);
+      rows.forEach(function (p) {
+        out.push([p.id, p.tier, p.copy ? 'copy-eligible' : (p.cons ? 'conserved' : 'excluded'), p.sec, p.hhi,
+                  p.pre_pnl, p.pre_roi, p.fee_drag, p.net_pnl, p.c500, p.c2000, p.vol, p.hold_s, p.arb_pct,
+                  p.two_pct, p.rebate_dep ? 'true' : 'false', p.reason]);
+      });
+    }
+    return {filename: 'tibo-explorer-' + (b2b ? 'b2b' : 'poly-masked') + '-' + data.snapshot_date + '.csv',
+            rows: rows.length,
+            text: out.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n'};
+  }
+
+  var API = {issueUrl: issueUrl, mailtoUrl: mailtoUrl, requestText: requestText, cohortTag: cohortTag,
+             csvExport: csvExport, filterB2B: filterB2B, filterPoly: filterPoly,
              parseHash: parseHash, encodeHash: encodeHash, orderLinks: orderLinks, defaultState: defaultState,
              normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, sectorTag: sectorTag,
              sectorLabel: sectorLabel, config: CFG};
@@ -333,6 +391,8 @@
     if (tag) { scope += ' \u00b7 prefix bucket 0x' + ST.px + '..'; }
     var sec = sectorTag(ST.sku, ST.sec);
     if (sec) { scope += ' \u00b7 sector ' + sectorLabel(sec); }
+    var coh = cohortTag(ST.sku, orderCohort(ST));
+    if (coh) { scope += ' \u00b7 ' + coh; }
     byId('explorer-order-note').textContent = 'Scope: ' + ST.sku + ' \u00b7 ' + scope + ' \u00b7 ' +
       netSpec(ST.net).label + '. Receive addresses are sent point-to-point inside your confirmed quote; ' +
       'this page never shows one.';
@@ -448,6 +508,50 @@
     }
   }
 
+  function actionStatus(text) {
+    var el = byId('explorer-action-status');
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  function copyRequest() {
+    var text = orderLinks(DATA.b2b_domains, ST).text;
+    var fallback = function () {
+      actionStatus('Clipboard unavailable \u2014 select and copy this request manually:\n\n' + text);
+    };
+    if (!window.navigator || !window.navigator.clipboard || typeof window.navigator.clipboard.writeText !== 'function') {
+      return fallback();
+    }
+    window.navigator.clipboard.writeText(text).then(function () {
+      actionStatus('Copied pre-filled request to clipboard \u2014 paste it into an email to ' + CFG.email + '.');
+    }, fallback);
+  }
+
+  function downloadCsv() {
+    if (typeof window.Blob !== 'function' || !window.URL || typeof window.URL.createObjectURL !== 'function') {
+      return actionStatus('CSV download is not supported in this browser.');
+    }
+    var csv = csvExport(DATA, ST);
+    var url = window.URL.createObjectURL(new window.Blob([csv.text], {type: 'text/csv;charset=utf-8'}));
+    var a = node('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', csv.filename);
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+    actionStatus('Downloaded ' + csv.rows + ' ' + (ST.mode === 'poly' ? 'masked POLY profile' : 'B2B domain') +
+                 ' row' + (csv.rows === 1 ? '' : 's') + ' as ' + csv.filename + '.');
+  }
+
+  function onOrderClick(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+    if (!t || !DATA) { return; }
+    if (t.id === 'explorer-copy-request-btn') { return copyRequest(); }
+    if (t.id === 'explorer-download-csv-btn') { return downloadCsv(); }
+  }
+
   function applyHash() {
     var st = parseHash(window.location.hash, DOMAINS, PLATFORMS);
     if (!st) { return false; }
@@ -472,12 +576,14 @@
       o.value = p;
       plat.appendChild(o);
     });
-    ['explorer-tabs', 'explorer-b2b-filterbar', 'explorer-order-filterbar'].forEach(function (id) { byId(id).hidden = false; });
+    ['explorer-tabs', 'explorer-b2b-filterbar', 'explorer-order-filterbar', 'explorer-copy-request-btn',
+     'explorer-download-csv-btn'].forEach(function (id) { byId(id).hidden = false; });
     app.setAttribute('data-explorer-state', 'live');
     app.addEventListener('click', onClick);
     app.addEventListener('change', onChange);
     app.addEventListener('keydown', onKey);
     byId('explorer-order').addEventListener('change', onChange);
+    byId('explorer-order').addEventListener('click', onOrderClick);
     window.addEventListener('hashchange', applyHash);
     if (!applyHash()) { render(); }
     else if (byId('explorer') && byId('explorer').scrollIntoView) { byId('explorer').scrollIntoView(); }
