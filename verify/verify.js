@@ -14,8 +14,9 @@
     'ATS-SNAPSHOT-25': 'ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)',
     'ADS-RADAR-25': 'ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)',
     'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)',
-    'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 up to 500 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)'
+    'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)'
   };
+  var SAFE_SAMPLE_PATH_RE = /^\.\.\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
   var DIM_LABEL = {
     sector: 'Sector',
     cohort: 'Cohort',
@@ -27,6 +28,12 @@
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   function enc(v) { return encodeURIComponent(String(v)); }
+
+  function safeSampleHref(path) {
+    if (typeof path !== 'string' || !SAFE_SAMPLE_PATH_RE.test(path)) { return null; }
+    if (path.indexOf('..', 2) !== -1) { return null; }
+    return path;
+  }
 
   function subjectSafe(text) {
     var out = String(text).replace(/google ads/gi, 'US Paid Search Ads');
@@ -107,7 +114,8 @@
         "'"
       ].join('\n');
     }
-    var fname = sku.sample_csv_path.split('/').pop();
+    var safePath = safeSampleHref(sku.sample_csv_path);
+    var fname = safePath ? safePath.split('/').pop() : 'sample.csv';
     return [
       'curl -fsSL https://tibo-official.github.io/samples/' + fname + ' -o ' + fname,
       'shasum -a 256 ' + fname,
@@ -115,19 +123,44 @@
     ].join('\n');
   }
 
+  function findSkuDefaultSlice(code, doc) {
+    if (!code || !doc || !Array.isArray(doc.skus)) { return null; }
+    var target = String(code).trim().toUpperCase();
+    for (var i = 0; i < doc.skus.length; i++) {
+      var s = doc.skus[i];
+      if (s && typeof s.code === 'string' && s.code.toUpperCase() === target) {
+        if (Array.isArray(s.slice_ids) && s.slice_ids.length && has(doc.slices, s.slice_ids[0])) {
+          return s.slice_ids[0];
+        }
+      }
+    }
+    return null;
+  }
+
   function parseHash(hash, doc) {
     var st = { slice: doc.default_slice, tab: 'spot' };
     if (typeof hash !== 'string' || hash.indexOf(HASH_PREFIX) !== 0) { return st; }
     var body;
     try { body = decodeURIComponent(hash.slice(HASH_PREFIX.length)); } catch (err) { return st; }
+    var explicitSlice = null;
+    var skuSlice = null;
     body.split(';').forEach(function (part) {
       var idx = part.indexOf(':');
       if (idx < 1) { return; }
-      var k = part.slice(0, idx);
-      var v = part.slice(idx + 1);
-      if (k === 'slice' && has(doc.slices, v)) { st.slice = v; }
+      var k = part.slice(0, idx).trim().toLowerCase();
+      var v = part.slice(idx + 1).trim();
+      if (k === 'slice' && has(doc.slices, v)) { explicitSlice = v; }
+      if (k === 'sku') {
+        var resolved = findSkuDefaultSlice(v, doc);
+        if (resolved) { skuSlice = resolved; }
+      }
       if (k === 'tab' && (v === 'spot' || v === 'bundle')) { st.tab = v; }
     });
+    if (explicitSlice) {
+      st.slice = explicitSlice;
+    } else if (skuSlice) {
+      st.slice = skuSlice;
+    }
     return st;
   }
 
@@ -136,6 +169,7 @@
     ISSUE_BASE: ISSUE_BASE,
     ISSUE_TEMPLATE: ISSUE_TEMPLATE,
     ISSUE_SKU_FOR: ISSUE_SKU_FOR,
+    safeSampleHref: safeSampleHref,
     subjectSafe: subjectSafe,
     buildRequestText: buildRequestText,
     buildLinks: buildLinks,
@@ -178,6 +212,25 @@
     });
   }
 
+  function skuScopePhrase(sku) {
+    if (sku.code === 'B2B-INTENT-MATRIX' && doc && doc.catalog_totals) {
+      return 'full ' + sku.max_targets + '-domain verified matrix (' +
+        doc.catalog_totals.b2b_listed_domains + ' publicly listed + ' +
+        doc.catalog_totals.b2b_privacy_withheld + ' privacy-withheld)';
+    }
+    return 'up to ' + sku.max_targets + ' ' + sku.target_unit;
+  }
+
+  function mailCtaLabel(slice) {
+    if (slice.row_count === 0) {
+      return '1-Click Private Email Custom-Harvest Scope Quote (0-Row Slice, <5m Auto-Reply)';
+    }
+    if (slice.matched_total < 15) {
+      return '1-Click Private Email Instant Sample (' + slice.matched_total + ' Available Rows, <5m Auto-Reply)';
+    }
+    return '1-Click Private Email Instant Sample (Up to 15 Rows, <5m Auto-Reply)';
+  }
+
   function renderSchemaTable(sku) {
     var tbody = $('schema-table').tBodies[0];
     clear(tbody);
@@ -208,7 +261,7 @@
     var totalCols = sku.columns.length + (sku.deep_columns ? sku.deep_columns.length : 0);
     $('schema-meta').textContent = sku.code + ': ' + sku.delivery_column_count + ' core delivery columns' +
       (sku.deep_columns && sku.deep_columns.length ? ' + ' + sku.deep_columns.length + ' Deep Edition columns (' + totalCols + ' total)' : '') +
-      ' \u00b7 flat $' + sku.price_usd + ' (up to ' + sku.max_targets + ' ' + sku.target_unit + ').';
+      ' \u00b7 flat $' + sku.price_usd + ' (' + skuScopePhrase(sku) + ').';
   }
 
   function renderRails() {
@@ -253,15 +306,24 @@
       return [sid, sl.label + ' (' + sl.row_count + '/' + sl.matched_total + ')'];
     }));
     $('slice-select').value = slice.id;
-    $('sku-summary').textContent = sku.summary + ' Flat price: $' + sku.price_usd + ' (up to ' + sku.max_targets + ' ' + sku.target_unit + ').';
+    $('sku-summary').textContent = sku.summary + ' Flat price: $' + sku.price_usd + ' (' + skuScopePhrase(sku) + ').';
 
     $('spot-title').textContent = sku.spot_check_title;
     $('spot-cmd').textContent = sku.spot_check_cmd;
     $('checksum-cmd').textContent = buildChecksumCommand(sku, slice);
     $('slice-digest').textContent = slice.rows_sha256;
     $('slice-coverage').textContent = slice.row_count + ' preview / ' + slice.matched_total + ' matched (' + slice.scope + ')';
-    $('sample-csv-link').setAttribute('href', sku.sample_csv_path);
-    $('sample-csv-link').textContent = 'Download Public CSV Sample (' + sku.sample_csv_path.split('/').pop() + ')';
+    var sampleHref = safeSampleHref(sku.sample_csv_path);
+    var sampleLink = $('sample-csv-link');
+    if (sampleHref) {
+      sampleLink.setAttribute('href', sampleHref);
+      sampleLink.textContent = 'Download Public CSV Sample (' + sampleHref.split('/').pop() + ')';
+      sampleLink.hidden = false;
+    } else {
+      sampleLink.removeAttribute('href');
+      sampleLink.textContent = 'Public CSV Sample Unavailable';
+      sampleLink.hidden = true;
+    }
 
     renderSchemaTable(sku);
 
@@ -270,6 +332,7 @@
     $('request-text').textContent = currentLinks ? currentLinks.body : '';
     if (currentLinks) {
       $('cta-mail').setAttribute('href', currentLinks.mailto);
+      $('cta-mail').textContent = mailCtaLabel(slice);
       $('cta-checkout').setAttribute('href', currentLinks.checkout);
       $('cta-issue').setAttribute('href', currentLinks.issue);
       $('cta-issue-sku').textContent = 'Issue Form SKU preselection: ' + ISSUE_SKU_FOR[slice.sku];

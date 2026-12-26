@@ -264,7 +264,7 @@
     "anti_replay": "Each (network, tx_hash) is bound once in an atomic SQLite ledger (fulfilled_txs); penny-salted integer micro-unit quotes (e.g. 49.00xxxx USDC) prevent cross-order collision.",
     "custody_boundary": "Zero wallet connect, zero browser signing, zero ERC-20 approve, zero Permit2, never shares or requests private keys.",
     "delivery_sla": "Automated 5-file .tar.gz delivery upon on-chain finality (2-10 confirmations or finalized slot).",
-    "sample_sla": "Under 5 minutes deterministic auto-reply with 10-15 row sanitized CSV sample + SHA-256 + private quote."
+    "sample_sla": "Under 5 minutes deterministic auto-reply with an up-to-15-row instant CSV sample (or exact available rows on narrow slices; \u003c5m custom-harvest scope quote on 0-row narrow slices) + SHA-256 + private quote."
   },
   "skus": [
     {
@@ -1007,8 +1007,8 @@
       "deep_columns": [],
       "delivery_column_count": 22,
       "has_checkout_slices": false,
-      "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat \u2014 up to 500 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)",
-      "max_targets": 500,
+      "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)",
+      "max_targets": 872,
       "price_usd": 149,
       "sample_csv_path": "../samples/b2b-verified-coverage.csv",
       "sample_csv_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
@@ -1017,9 +1017,9 @@
       ],
       "spot_check_cmd": "python3 -c '\nimport collections, json, urllib.request\nurl = \"https://tibo-official.github.io/b2b-radar/b2b-radar-index.json\"\ndoc = json.loads(urllib.request.urlopen(url, timeout=15).read().decode(\"utf-8\"))\ncols = doc[\"columns\"]\nquads = collections.Counter(r[cols.index(\"gtm_quadrant\")] for r in doc[\"rows\"])\nplats = collections.Counter(r[cols.index(\"ats_platform\")] for r in doc[\"rows\"] if r[cols.index(\"ats_platform\")])\nprint(\"snapshot=\", doc[\"snapshot_utc\"], \"listed=\", len(doc[\"rows\"]), \"verified=\", doc[\"totals\"][\"verified_domains\"], \"dual=\", doc[\"totals\"][\"dual_covered\"])\nprint(\"quadrants=\", dict(sorted(quads.items())))\nprint(\"platforms=\", dict(sorted(plats.items())))\nassert sum(doc[\"quadrant_counts\"].values()) == doc[\"totals\"][\"verified_domains\"]\nassert sum(doc[\"platform_counts\"].values()) == doc[\"totals\"][\"ats_boards\"]\n'",
       "spot_check_title": "Verify Full 5-Quadrant Partition \u0026 Strict-v4 ATS Totals on b2b-radar-index.json (15-Line Stdlib Python)",
-      "summary": "Full multi-quadrant B2B GTM intent matrix joining strict v4 ATS boards and field \"14\" Google Ads creatives with per-row row_sha256.",
+      "summary": "Full 872-domain verified B2B GTM intent matrix (871 publicly listed + 1 privacy-withheld) joining strict v4 ATS boards and field \"14\" Google Ads creatives with per-row row_sha256.",
       "target_unit": "domains",
-      "title": "B2B-INTENT-MATRIX ($149 flat \u00b7 up to 500 domains \u00b7 22 cols)"
+      "title": "B2B-INTENT-MATRIX ($149 flat \u00b7 full 872-domain matrix \u00b7 22 cols)"
     }
   ],
   "slices": {
@@ -1313,7 +1313,7 @@
       "cohort_marker": null,
       "dimension": "catalog",
       "id": "b2b-intent-matrix:catalog:all_quadrants",
-      "label": "Full 5-quadrant B2B GTM matrix (871 listed / 872 verified)",
+      "label": "Full 872-domain verified B2B GTM matrix (871 publicly listed + 1 privacy-withheld)",
       "matched_total": 872,
       "row_count": 871,
       "rows_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",

@@ -293,7 +293,7 @@
     },
     {
       "columns": 9,
-      "description": "Domain-level union of all 872 verified B2B domains (412 strict v4 ATS boards + 768 Ads-probed domains; zero wallets/advertiser IDs).",
+      "description": "Domain-level union of all 872 verified B2B domains (871 publicly listed + 1 privacy-withheld; 412 strict v4 ATS boards + 768 Ads-probed domains; zero wallets/advertiser IDs).",
       "filename": "b2b-verified-coverage.csv",
       "rows": 872,
       "sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
@@ -504,7 +504,7 @@
     "email_channel": {
       "address": "tibo95271@gmail.com",
       "auto_reply_sla": "under 5 minutes",
-      "behavior": "Deterministic <5m automated reply containing a 10-15 row custom sanitized CSV sample, SHA-256 digest, locked flat 6-decimal quote, and point-to-point receive instructions.",
+      "behavior": "Deterministic <5m automated reply containing an up-to-15-row sanitized instant CSV sample (or exact available rows on narrow slices; <5m custom-harvest scope quote on 0-row narrow slices), SHA-256 digest, locked flat 6-decimal quote, and point-to-point receive instructions.",
       "login_required": false,
       "ticket_pattern": "INQ-SELF-<SKU>-<SCOPE>-<HEX8>"
     },
@@ -526,7 +526,7 @@
         "ATS-SNAPSHOT-25 ($39 flat — up to 25 company job boards, 15-col CSV + JSONL)",
         "ADS-RADAR-25 ($59 flat — up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)",
         "B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)",
-        "B2B-INTENT-MATRIX ($149 flat — up to 500 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)"
+        "B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"
       ],
       "template": "sample-quote-request.yml",
       "url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml",
@@ -615,7 +615,7 @@
       "anti_replay": "Each (network, tx_hash) is bound once in an atomic SQLite ledger (fulfilled_txs); penny-salted integer micro-unit quotes (e.g. 49.00xxxx USDC) prevent cross-order collision.",
       "custody_boundary": "Zero wallet connect, zero browser signing, zero ERC-20 approve, zero Permit2, never shares or requests private keys.",
       "delivery_sla": "Automated 5-file .tar.gz delivery upon on-chain finality (2-10 confirmations or finalized slot).",
-      "sample_sla": "Under 5 minutes deterministic auto-reply with 10-15 row sanitized CSV sample + SHA-256 + private quote."
+      "sample_sla": "Under 5 minutes deterministic auto-reply with an up-to-15-row instant CSV sample (or exact available rows on narrow slices; <5m custom-harvest scope quote on 0-row narrow slices) + SHA-256 + private quote."
     }
   },
   "provider": {
@@ -1164,7 +1164,7 @@
       "deep_columns": [],
       "deep_schema": [],
       "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20ADS-RADAR-25%20%C2%B7%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29&sku=ADS-RADAR-25%20%28%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL%29&network=Base%20%E2%80%94%20USDC%20%28default%29",
-      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20ADS-RADAR-25%20%7C%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29&body=SKU%3A%20ADS-RADAR-25%0AScope%3A%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20a%2010-row%20sanitized%20custom%20sample%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20ADS-RADAR-25%20%7C%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29&body=SKU%3A%20ADS-RADAR-25%0AScope%3A%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20an%20up-to-15-row%20sanitized%20instant%20sample%20%28or%20exact%20available%20rows%20on%20narrow%20slices%3B%20%3C5m%20custom-harvest%20scope%20quote%20on%200-row%20narrow%20slices%29%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
       "delivery_column_count": 13,
       "delivery_columns": [
         "target_domain",
@@ -1450,8 +1450,8 @@
       "deep_column_count": 0,
       "deep_columns": [],
       "deep_schema": [],
-      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20B2B-INTENT-MATRIX%20%C2%B7%20Full%205-quadrant%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28872%20verified%20domains%29&sku=B2B-INTENT-MATRIX%20%28%24149%20flat%20%E2%80%94%20up%20to%20500%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL%29&network=Base%20%E2%80%94%20USDC%20%28default%29",
-      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20Full%205-quadrant%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28872%20verified%20domains%29&body=SKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Full%205-quadrant%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28872%20verified%20domains%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20a%2010-row%20sanitized%20custom%20sample%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20B2B-INTENT-MATRIX%20%C2%B7%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&sku=B2B-INTENT-MATRIX%20%28%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL%29&network=Base%20%E2%80%94%20USDC%20%28default%29",
+      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&body=SKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20an%20up-to-15-row%20sanitized%20instant%20sample%20%28or%20exact%20available%20rows%20on%20narrow%20slices%3B%20%3C5m%20custom-harvest%20scope%20quote%20on%200-row%20narrow%20slices%29%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
       "delivery_column_count": 22,
       "delivery_columns": [
         "company_domain",
@@ -1589,16 +1589,16 @@
           "type": "string(hex64)"
         }
       ],
-      "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat — up to 500 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)",
-      "max_targets": 500,
+      "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)",
+      "max_targets": 872,
       "preview_columns": [],
       "price_usd": 149,
       "pricing_model": "flat",
       "sample_csv_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
       "sample_csv_url": "https://tibo-official.github.io/samples/b2b-verified-coverage.csv",
-      "summary": "Full multi-quadrant B2B GTM intent matrix joining strict v4 ATS boards and field \"14\" Google Ads creatives with per-row row_sha256.",
+      "summary": "Full 872-domain verified B2B GTM intent matrix (871 publicly listed + 1 privacy-withheld) joining strict v4 ATS boards and field \"14\" Google Ads creatives with per-row row_sha256.",
       "target_unit": "domains",
-      "title": "B2B-INTENT-MATRIX ($149 flat · up to 500 domains · 22 cols)"
+      "title": "B2B-INTENT-MATRIX ($149 flat · full 872-domain matrix · 22 cols)"
     }
   ],
   "slice_count": 31,

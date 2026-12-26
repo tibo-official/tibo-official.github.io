@@ -73,6 +73,7 @@
     "b2b_dual_covered": 308,
     "b2b_hiring_ads_unprobed": 104,
     "b2b_listed_domains": 871,
+    "b2b_privacy_withheld": 1,
     "b2b_stealth_hiring_zero_ads": 100,
     "b2b_verified_domains": 872,
     "distinct_sellable_targets_total": 11088,
@@ -171,7 +172,7 @@
       "max_targets": 872,
       "price_usd": 149,
       "sample_csv_path": "../samples/b2b-verified-coverage.csv",
-      "scope_label": "Full 872-domain verified ATS + US Paid Search Ads matrix",
+      "scope_label": "Full 872-domain verified ATS + US Paid Search Ads matrix (871 publicly listed + 1 privacy-withheld)",
       "title": "B2B-INTENT-MATRIX ($149 flat)"
     }
   ],
@@ -244,7 +245,7 @@
       "cohort_marker": null,
       "dimension": "catalog",
       "id": "b2b-intent-matrix:catalog:all_quadrants",
-      "label": "Full 5-quadrant B2B GTM matrix (871 listed / 872 verified)",
+      "label": "Full 872-domain verified B2B GTM matrix (871 publicly listed + 1 privacy-withheld)",
       "matched_total": 872,
       "row_count": 871,
       "rows_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",

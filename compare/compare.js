@@ -16,6 +16,7 @@
     'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 16-col CSV + JSONL)',
     'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)'
   };
+  var SAFE_SAMPLE_PATH_RE = /^\.\.\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
   var DIM_LABEL = {
     sector: 'Sector',
     cohort: 'Cohort',
@@ -27,6 +28,12 @@
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   function enc(v) { return encodeURIComponent(String(v)); }
+
+  function safeSampleHref(path) {
+    if (typeof path !== 'string' || !SAFE_SAMPLE_PATH_RE.test(path)) { return null; }
+    if (path.indexOf('..', 2) !== -1) { return null; }
+    return path;
+  }
 
   function subjectSafe(text) {
     var out = String(text).replace(/google ads/gi, 'US Paid Search Ads');
@@ -165,6 +172,7 @@
     ISSUE_BASE: ISSUE_BASE,
     ISSUE_TEMPLATE: ISSUE_TEMPLATE,
     ISSUE_SKU_FOR: ISSUE_SKU_FOR,
+    safeSampleHref: safeSampleHref,
     subjectSafe: subjectSafe,
     buildRequestText: buildRequestText,
     buildLinks: buildLinks,
@@ -279,11 +287,25 @@
     $('pack-title').textContent = pack.code + ' \u2014 $' + pack.price_usd + ' Flat-Rate USDC/USDT Pack';
     $('pack-scope').textContent = pack.scope_label + ' \u00b7 ' + pack.columns_label;
     $('pack-delivery').textContent = pack.delivery_format;
-    $('pack-sample-link').setAttribute('href', pack.sample_csv_path);
-    $('pack-sample-link').textContent = 'Download Public CSV Sample (' + pack.sample_csv_path.split('/').pop() + ')';
+    var sampleHref = safeSampleHref(pack.sample_csv_path);
+    var sampleLink = $('pack-sample-link');
+    if (sampleHref) {
+      sampleLink.setAttribute('href', sampleHref);
+      sampleLink.textContent = 'Download Public CSV Sample (' + sampleHref.split('/').pop() + ')';
+      sampleLink.hidden = false;
+    } else {
+      sampleLink.removeAttribute('href');
+      sampleLink.textContent = 'Public CSV Sample Unavailable';
+      sampleLink.hidden = true;
+    }
 
     $('ticket-id').textContent = slice.ticket_request_id;
     $('cta-mail').setAttribute('href', links.mailto);
+    $('cta-mail').textContent = slice.row_count === 0
+      ? '1-Click Private Email Custom-Harvest Scope Quote (0-Row Slice, <5m Auto-Reply)'
+      : (slice.matched_total < 15
+        ? '1-Click Private Email Instant Sample (' + slice.matched_total + ' Available Rows, <5m Auto-Reply)'
+        : '1-Click Private Email Instant Sample (Up to 15 Rows, <5m Auto-Reply)');
     $('cta-checkout').setAttribute('href', links.checkout);
     $('cta-issue').setAttribute('href', links.issue);
     $('cta-issue-sku').textContent = 'Issue Form SKU preselection: ' + ISSUE_SKU_FOR[slice.sku];
