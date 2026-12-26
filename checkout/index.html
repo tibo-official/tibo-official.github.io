@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Self-Serve Checkout — Instant 12-Row Slice Preview</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+    h1 { font-size: 1.6rem; margin: 0 0 6px; }
+    h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+    select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    select { width: 100%; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--card); }
+    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.82rem; user-select: all; }
+    .status { min-height: 1.5em; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main id="checkout">
+    <p><a href="../index.html">← Back to the storefront</a></p>
+    <h1>Self-Serve Checkout</h1>
+    <p class="muted">Pick a slice, preview 12 verified rows in your browser, download them as CSV or JSON, then
+      request the full delivery with one click. No login, no account, nothing to type.
+      Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong> · 31 slices.</p>
+
+    <section class="card" aria-labelledby="pick-h">
+      <h2 id="pick-h">1. Pick a slice</h2>
+      <div class="pickers">
+        <div>
+          <label for="sku-select">Product</label>
+          <select id="sku-select">
+          <option value="POLY-AUDIT-50">POLY-AUDIT-50 — Polymarket copy-decay wallet audit</option>
+          <option value="B2B-INTENT-25">B2B-INTENT-25 — hiring x Google Ads GTM intent matrix</option>
+          <option value="ATS-SNAPSHOT-25">ATS-SNAPSHOT-25 — verified ATS job-board snapshot</option>
+          </select>
+        </div>
+        <div>
+          <label for="dim-select">Slice by</label>
+          <select id="dim-select"></select>
+        </div>
+        <div>
+          <label for="slice-select">Slice</label>
+          <select id="slice-select"></select>
+        </div>
+      </div>
+      <p id="sku-blurb" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="preview-h">
+      <h2 id="preview-h">2. Instant 12-row preview</h2>
+      <p id="slice-note" class="muted">Loading verified slices…</p>
+      <div class="table-wrap"><table id="preview-table"><thead></thead><tbody></tbody></table></div>
+      <div class="actions">
+        <button type="button" id="dl-csv" class="primary" disabled>Download CSV slice</button>
+        <button type="button" id="dl-json" disabled>Download JSON slice</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ticket-h">
+      <h2 id="ticket-h">3. Your scope ticket</h2>
+      <p class="ticket" id="ticket">—</p>
+      <div class="actions">
+        <button type="button" id="btn-mail" class="primary" disabled>Private email quote (auto-reply under 5 minutes)</button>
+        <button type="button" id="btn-copy" disabled>Copy request text to clipboard</button>
+        <button type="button" id="btn-issue" disabled>Public GitHub Issue Form</button>
+      </div>
+      <p class="muted">Private email goes to <strong>tibo95271@gmail.com</strong> and needs no GitHub account, so your handle is
+        never exposed. If your browser has no mail app configured, copy the request text and paste it into any
+        mail client. The Issue Form is public.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <pre id="request-text"></pre>
+    </section>
+
+    <noscript><p>The in-browser preview needs JavaScript. All slices are available as
+      <a href="sample-slices.json">sample-slices.json</a>.</p></noscript>
+  </main>
+  <script src="checkout.js" defer></script>
+</body>
+</html>
