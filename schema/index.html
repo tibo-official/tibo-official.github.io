@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Open Schema, SQL DDL &amp; Live DuckDB/JSON Feed Hub — Tibo Data Tools</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 64px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    h1 { font-size: 1.65rem; margin: 0 0 6px; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    h3 { font-size: 0.98rem; margin: 14px 0 6px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .stats strong { font-size: 1.04rem; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+    select, button, .cta { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    select { width: 100%; }
+    button, .cta { cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0 0; }
+    .kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; display: block; }
+    .kpi-val { font: 700 1.18rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ok); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: var(--bg); white-space: nowrap; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .col-chip { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 0.78rem; }
+    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; margin: 4px 0 8px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; margin: 8px 0 0; overflow-x: auto; }
+    .status { min-height: 1.4em; font-weight: 600; color: var(--ok); margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <main id="schema-app">
+    <nav class="topnav" aria-label="Storefront apps">
+      <a href="../">Storefront</a>
+      <a href="../simulator/">Copy-Decay Simulator</a>
+      <a href="../b2b-radar/">B2B Stealth Radar</a>
+      <a href="../verify/">Verify Before You Pay</a>
+      <a href="../compare/">Build-vs-Buy ROI</a>
+      <a href="./" aria-current="page">Open Schema &amp; SQL Hub</a>
+      <a href="../checkout/">Self-Serve Checkout</a>
+    </nav>
+
+    <h1>Open Schema, SQL DDL &amp; Live DuckDB/JSON Feed Hub</h1>
+    <p class="muted">Zero-login technical schema specification for data engineers and quant developers evaluating our
+      <strong>5</strong> fixed-price USDC/USDT data packs. Copy production-ready DuckDB <code>httpfs</code> queries,
+      PostgreSQL/SQLite <code>CREATE TABLE</code> DDL, strict JSON Schema Draft-2020-12 definitions, and Polars/stdlib
+      loaders backed by exact sample CSV headers and verified <code>INQ-SELF-*</code> routing tickets.
+      Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
+    <ul class="stats" aria-label="Verified schema coverage">
+      <li><strong>5</strong> fixed-price SKUs ($39–$149 flat)</li>
+      <li><strong>11,088</strong> verified sellable targets</li>
+      <li><strong>7</strong> live public CSV/JSON feeds</li>
+      <li><strong>31</strong> verified <code>INQ-SELF-*</code> checkout slices</li>
+      <li><strong>100%</strong> column parity with <code>pages/samples/*.csv</code> &amp; <code>verify-spec.json</code></li>
+    </ul>
+
+    <section class="card" aria-labelledby="pick-h">
+      <h2 id="pick-h">1. Select Data Pack SKU, Integration Target &amp; Verified Slice Ticket</h2>
+      <div class="pickers">
+        <div>
+          <label for="sku-select">Product SKU (5 Flat-Rate Packs)</label>
+          <select id="sku-select">
+            <option value="POLY-AUDIT-50" selected>POLY-AUDIT-50 ($49 flat · up to 50 wallets · 32 core / 52 deep cols)</option>
+            <option value="ATS-SNAPSHOT-25">ATS-SNAPSHOT-25 ($39 flat · up to 25 companies · 15 cols)</option>
+            <option value="ADS-RADAR-25">ADS-RADAR-25 ($59 flat · up to 25 domains · 13 cols)</option>
+            <option value="B2B-INTENT-25">B2B-INTENT-25 ($59 flat · up to 25 domains · 22 cols)</option>
+            <option value="B2B-INTENT-MATRIX">B2B-INTENT-MATRIX ($149 flat · full 872-domain matrix · 22 cols)</option>
+          </select>
+        </div>
+        <div>
+          <label for="target-select">Integration Target</label>
+          <select id="target-select">
+            <option value="duckdb" selected>DuckDB Remote HTTP Query</option>
+            <option value="sql_ddl">PostgreSQL / SQLite CREATE TABLE DDL</option>
+            <option value="json_schema">JSON Schema Draft-2020-12</option>
+            <option value="python_loader">Python Polars / Stdlib Loader</option>
+          </select>
+        </div>
+        <div>
+          <label for="slice-select">Verified Checkout Scope Ticket (INQ-SELF-*)</label>
+          <select id="slice-select">
+            <option value="poly-audit-50:cohort:latency_2s_resilient" selected>INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C — Latency: edge survives 2s copy delay (12/128)</option>
+            <option value="poly-audit-50:cohort:latency_500ms_only">INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A — Latency: survives 500ms, decays by 2s (0/0)</option>
+            <option value="poly-audit-50:cohort:latency_100ms_fragile">INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019 — Latency: edge gone by 500ms (12/19)</option>
+            <option value="poly-audit-50:cohort:trap_fee_illusion">INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B — Trap: fee illusion (profit only pre-fee) (12/149)</option>
+            <option value="poly-audit-50:cohort:trap_rebate_farmer">INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC — Trap: maker-rebate farmer (12/126)</option>
+            <option value="poly-audit-50:cohort:trap_mm_arb_wash">INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D — Trap: two-sided MM / arb / wash volume (12/555)</option>
+            <option value="poly-audit-50:sector:politics">INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626 — Politics (12/84)</option>
+            <option value="poly-audit-50:sector:macro">INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3 — Macro / Fed (11/11)</option>
+            <option value="poly-audit-50:sector:crypto">INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552 — Crypto (12/306)</option>
+            <option value="poly-audit-50:sector:sports">INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65 — Sports (12/359)</option>
+            <option value="poly-audit-50:sector:tech_ai">INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D — Tech &amp; AI (12/15)</option>
+            <option value="poly-audit-50:sector:culture">INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F — Culture (5/5)</option>
+            <option value="poly-audit-50:sector:multi_sector">INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC — Multi-Sector (12/14)</option>
+          </select>
+        </div>
+      </div>
+      <p id="sku-summary" class="muted">Polymarket wallet share-conservation &amp; post-fee copy-decay audit (activity_pre_fee_nominal core + 20 deep decay metrics). Flat price: $49 (up to 50 wallets).</p>
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">Paid Delivery Columns</span>
+          <span class="kpi-val" id="kpi-paid-cols">32 core / 52 deep</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Public Sample CSV</span>
+          <span class="kpi-val" id="kpi-sample-cols">32 cols · 15 rows</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Checkout Slice Preview</span>
+          <span class="kpi-val" id="kpi-slice-cols">12 cols · 12/128 rows</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Flat USDC / USDT Pack</span>
+          <span class="kpi-val" id="kpi-price">$49 flat</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="code-h">
+      <h2 id="code-h">2. Copyable Integration Artifact</h2>
+      <h3 id="snippet-title">POLY-AUDIT-50 — DuckDB Remote HTTP Query</h3>
+      <p id="snippet-desc" class="muted">Zero-download DuckDB httpfs queries directly against live public CSV/JSON feeds plus local paid data.jsonl bundles.</p>
+      <pre id="code-output">-- POLY-AUDIT-50 Live Remote HTTP Query via DuckDB httpfs (snapshot 2026-12-26T12:34:22Z)
+-- Public CSV: https://tibo-official.github.io/samples/poly-audit-50-sample.csv (32 cols, 15 rows)
+INSTALL httpfs; LOAD httpfs;
+
+SELECT
+  wallet,
+  user_name,
+  leaderboard_rank,
+  conserved_conditions,
+  ROUND(nominal_pre_fee_realized_pnl_usd, 2) AS pre_fee_pnl_usd,
+  ROUND(conservative_fee_drag_upper_usd, 2) AS fee_drag_upper_usd,
+  ROUND(nominal_pre_fee_realized_pnl_usd - conservative_fee_drag_upper_usd, 2) AS post_fee_net_pnl_usd,
+  copy_eligible
+FROM read_csv_auto('https://tibo-official.github.io/samples/poly-audit-50-sample.csv')
+WHERE copy_eligible = TRUE
+ORDER BY post_fee_net_pnl_usd DESC
+LIMIT 10;
+
+-- Paid 52-column Deep Edition JSONL (after extracting poly-audit-50-&lt;inquiry-id&gt;.tar.gz):
+SELECT
+  wallet, primary_sector, deep_tier,
+  ROUND(post_fee_net_pnl_usd, 2) AS post_fee_pnl,
+  ROUND(copy_pnl_500ms_usd, 2) AS copy_500ms_usd,
+  ROUND(copy_pnl_2000ms_usd, 2) AS copy_2s_usd,
+  survives_2000ms_copy
+FROM read_json_auto('data.jsonl')
+WHERE survives_2000ms_copy = 1 AND wash_anomaly_flag = 0
+ORDER BY copy_pnl_2000ms_usd DESC;</pre>
+      <div class="actions">
+        <button type="button" id="btn-copy-code" class="primary">Copy DuckDB Remote HTTP Query</button>
+        <a id="sample-csv-cta" class="cta" href="https://tibo-official.github.io/samples/poly-audit-50-sample.csv" target="_blank" rel="noopener noreferrer">Open Live Sample CSV (poly-audit-50-sample.csv)</a>
+        <a class="cta" href="schema-registry.json" target="_blank" rel="noopener noreferrer">Download schema-registry.json</a>
+      </div>
+      <p id="schema-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="parity-h">
+      <h2 id="parity-h">3. Live Sample CSV Header &amp; Checkout Slice Column Parity</h2>
+      <p class="muted">Every column name below is extracted directly from live <code>pages/samples/*.csv</code> headers and <code>checkout/sample-slices.json</code> so downstream ETL jobs never hit unexpected header drift.</p>
+      <h3>Public Sample CSV Header</h3>
+      <p id="sample-csv-meta" class="muted">poly-audit-50-sample.csv (32 exact CSV header columns, 15 rows, sha256 92b55d43d1032e8d)</p>
+      <div id="sample-csv-cols" class="chip-grid"><code class="col-chip">wallet</code><code class="col-chip">user_name</code><code class="col-chip">leaderboard_rank</code><code class="col-chip">reported_pnl_usd</code><code class="col-chip">reported_volume_usd</code><code class="col-chip">metric_basis</code><code class="col-chip">pages_fetched</code><code class="col-chip">total_events</code><code class="col-chip">trade_events</code><code class="col-chip">split_events</code><code class="col-chip">merge_events</code><code class="col-chip">conversion_events</code><code class="col-chip">redeem_events</code><code class="col-chip">reward_events</code><code class="col-chip">arb_noise_ratio</code><code class="col-chip">unique_traded_conditions</code><code class="col-chip">two_sided_conditions</code><code class="col-chip">two_sided_condition_ratio</code><code class="col-chip">conserved_conditions</code><code class="col-chip">conservation_unknown_conditions</code><code class="col-chip">conservation_unknown_ratio</code><code class="col-chip">resolved_conserved_conditions</code><code class="col-chip">winning_conserved_conditions</code><code class="col-chip">median_hold_seconds</code><code class="col-chip">nominal_buy_usd</code><code class="col-chip">nominal_realized_out_usd</code><code class="col-chip">nominal_pre_fee_realized_pnl_usd</code><code class="col-chip">nominal_pre_fee_roi_pct</code><code class="col-chip">fee_rate_known_coverage</code><code class="col-chip">conservative_fee_drag_upper_usd</code><code class="col-chip">copy_eligible</code><code class="col-chip">disqualification_reasons</code></div>
+
+      <h3>Verified Checkout Slice Preview Columns</h3>
+      <p id="slice-preview-meta" class="muted">poly-audit-50:cohort:latency_2s_resilient (12 checkout preview columns, 12 of 128 verified rows, sha256 d0704fd6f4a31664)</p>
+      <div id="slice-preview-cols" class="chip-grid"><code class="col-chip">anon_id</code><code class="col-chip">rank_tier</code><code class="col-chip">sector</code><code class="col-chip">deep_tier</code><code class="col-chip">post_fee_net_pnl_usd</code><code class="col-chip">post_fee_roi_pct</code><code class="col-chip">net_win_rate_pct</code><code class="col-chip">copy_pnl_500ms_usd</code><code class="col-chip">copy_pnl_2000ms_usd</code><code class="col-chip">fee_illusion_flag</code><code class="col-chip">maker_rebate_dependent_flag</code><code class="col-chip">wash_anomaly_flag</code></div>
+    </section>
+
+    <section class="card" aria-labelledby="spec-h">
+      <h2 id="spec-h">4. Full Column-by-Column Paid Delivery Specification</h2>
+      <p id="columns-meta" class="muted">POLY-AUDIT-50: 32 core delivery columns + 20 Deep Edition columns (52 total) · primary key: (wallet) · sample CSV: poly-audit-50-sample.csv (32 cols).</p>
+      <div class="table-wrap">
+        <table id="columns-table">
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Column</th>
+              <th scope="col">Canonical Type</th>
+              <th scope="col">SQL Type (PG / SQLite)</th>
+              <th scope="col">JSON Schema Type</th>
+              <th scope="col">Tier</th>
+              <th scope="col">In Sample CSV</th>
+              <th scope="col">Definition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td><code>wallet</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Core</td><td>Yes</td><td>Lowercase 42-char Polymarket proxy wallet (pseudonymized in public previews).</td></tr>
+            <tr><td class="num">2</td><td><code>user_name</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Core</td><td>Yes</td><td>Sequential pseudonym (trader_001, ...) in paid delivery; third-party handles omitted.</td></tr>
+            <tr><td class="num">3</td><td><code>leaderboard_rank</code></td><td>int|null</td><td><code>INTEGER</code></td><td>integer | null</td><td>Core</td><td>Yes</td><td>Best observed leaderboard rank integer (null if unranked).</td></tr>
+            <tr><td class="num">4</td><td><code>reported_pnl_usd</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Core</td><td>Yes</td><td>Headline leaderboard PnL reported by Polymarket Data API (USD).</td></tr>
+            <tr><td class="num">5</td><td><code>reported_volume_usd</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Core</td><td>Yes</td><td>Headline leaderboard trading volume reported by Data API (USD).</td></tr>
+            <tr><td class="num">6</td><td><code>metric_basis</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Core</td><td>Yes</td><td>Pinned constant activity_pre_fee_nominal.</td></tr>
+            <tr><td class="num">7</td><td><code>pages_fetched</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Cursor-paginated /v2/activity pages fetched (100 events/page).</td></tr>
+            <tr><td class="num">8</td><td><code>total_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Total /v2/activity events replayed for this wallet.</td></tr>
+            <tr><td class="num">9</td><td><code>trade_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of TRADE events.</td></tr>
+            <tr><td class="num">10</td><td><code>split_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of SPLIT events.</td></tr>
+            <tr><td class="num">11</td><td><code>merge_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of MERGE events.</td></tr>
+            <tr><td class="num">12</td><td><code>conversion_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of neg-risk CONVERSION events (fail-closed into conservation-unknown).</td></tr>
+            <tr><td class="num">13</td><td><code>redeem_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of REDEEM events.</td></tr>
+            <tr><td class="num">14</td><td><code>reward_events</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Count of REWARD / MAKER_REBATE / TAKER_REBATE / YIELD events.</td></tr>
+            <tr><td class="num">15</td><td><code>arb_noise_ratio</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>Share of non-directional split/merge/conversion events over non-reward activity.</td></tr>
+            <tr><td class="num">16</td><td><code>unique_traded_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Distinct market conditionId count traded in window.</td></tr>
+            <tr><td class="num">17</td><td><code>two_sided_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Conditions with both outcomes or rapid two-sided flips within 4h.</td></tr>
+            <tr><td class="num">18</td><td><code>two_sided_condition_ratio</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>two_sided_conditions / unique_traded_conditions (disqualified if &gt; 0.25).</td></tr>
+            <tr><td class="num">19</td><td><code>conserved_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Conditions passing chronological exact-Decimal share conservation.</td></tr>
+            <tr><td class="num">20</td><td><code>conservation_unknown_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Conditions fail-closed due to pre-window deficit, CONVERSION, or malformed event.</td></tr>
+            <tr><td class="num">21</td><td><code>conservation_unknown_ratio</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>unknown / accounted conditions (wallets &gt; 0.20 excluded from clean rows).</td></tr>
+            <tr><td class="num">22</td><td><code>resolved_conserved_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Conserved conditions with verified resolution payout or full closure.</td></tr>
+            <tr><td class="num">23</td><td><code>winning_conserved_conditions</code></td><td>int</td><td><code>INTEGER NOT NULL</code></td><td>integer</td><td>Core</td><td>Yes</td><td>Resolved conserved conditions with positive realized PnL.</td></tr>
+            <tr><td class="num">24</td><td><code>median_hold_seconds</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Core</td><td>Yes</td><td>Median holding duration in seconds across closed positions (disqualified if &lt; 180s).</td></tr>
+            <tr><td class="num">25</td><td><code>nominal_buy_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>Exact Decimal pre-fee acquisition cost across conserved conditions.</td></tr>
+            <tr><td class="num">26</td><td><code>nominal_realized_out_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>Exact Decimal pre-fee realized proceeds (sell + merge + redeem + settlement).</td></tr>
+            <tr><td class="num">27</td><td><code>nominal_pre_fee_realized_pnl_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>nominal_realized_out_usd - nominal_buy_usd on conserved conditions only.</td></tr>
+            <tr><td class="num">28</td><td><code>nominal_pre_fee_roi_pct</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Core</td><td>Yes</td><td>Pre-fee realized ROI percentage over nominal_buy_usd.</td></tr>
+            <tr><td class="num">29</td><td><code>fee_rate_known_coverage</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>Fraction of traded notional with known market fee rate (0.0..1.0).</td></tr>
+            <tr><td class="num">30</td><td><code>conservative_fee_drag_upper_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Core</td><td>Yes</td><td>Upper-bound taker fee drag (undisclosed rates capped conservatively at 5%).</td></tr>
+            <tr><td class="num">31</td><td><code>copy_eligible</code></td><td>bool</td><td><code>BOOLEAN NOT NULL</code></td><td>boolean</td><td>Core</td><td>Yes</td><td>True iff all 6 directional copy-eligibility gates pass.</td></tr>
+            <tr><td class="num">32</td><td><code>disqualification_reasons</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Core</td><td>Yes</td><td>Pipe-delimited reason codes when copy_eligible is false.</td></tr>
+            <tr><td class="num">33</td><td><code>net_win_rate_pct</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Deep (+20)</td><td>Paid bundle</td><td>Post-fee realized win rate percentage on closed conserved conditions.</td></tr>
+            <tr><td class="num">34</td><td><code>post_fee_net_pnl_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>nominal_pre_fee_realized_pnl_usd - conservative_fee_drag_upper_usd.</td></tr>
+            <tr><td class="num">35</td><td><code>post_fee_roi_pct</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Deep (+20)</td><td>Paid bundle</td><td>Post-fee net ROI percentage over nominal_buy_usd.</td></tr>
+            <tr><td class="num">36</td><td><code>fee_drag_to_gross_pnl_ratio</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Deep (+20)</td><td>Paid bundle</td><td>Ratio of conservative fee drag to gross pre-fee realized PnL.</td></tr>
+            <tr><td class="num">37</td><td><code>fee_illusion_flag</code></td><td>int(0|1)</td><td><code>INTEGER NOT NULL CHECK (fee_illusion_flag IN (0, 1))</code></td><td>integer (0|1)</td><td>Deep (+20)</td><td>Paid bundle</td><td>1 iff nominal_pre_fee_realized_pnl_usd &gt; 0 and post_fee_net_pnl_usd &lt;= 0.</td></tr>
+            <tr><td class="num">38</td><td><code>reward_event_share</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Share of reward/rebate events over total activity events.</td></tr>
+            <tr><td class="num">39</td><td><code>maker_rebate_dependency_score</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Score measuring maker-rebate dependency relative to directional edge.</td></tr>
+            <tr><td class="num">40</td><td><code>maker_rebate_dependent_flag</code></td><td>int(0|1)</td><td><code>INTEGER NOT NULL CHECK (maker_rebate_dependent_flag IN (0, 1))</code></td><td>integer (0|1)</td><td>Deep (+20)</td><td>Paid bundle</td><td>1 iff wallet relies on maker rebates (taker copy inherits fees, not rebates).</td></tr>
+            <tr><td class="num">41</td><td><code>taker_directional_alpha_score</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Composite directional taker alpha score after fee drag.</td></tr>
+            <tr><td class="num">42</td><td><code>copy_pnl_100ms_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Simulated post-fee copy PnL at 100ms execution delay (USD).</td></tr>
+            <tr><td class="num">43</td><td><code>copy_pnl_500ms_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Simulated post-fee copy PnL at 500ms execution delay (USD).</td></tr>
+            <tr><td class="num">44</td><td><code>copy_pnl_2000ms_usd</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Simulated post-fee copy PnL at 2000ms (2s) execution delay (USD).</td></tr>
+            <tr><td class="num">45</td><td><code>edge_half_life_ms</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Deep (+20)</td><td>Paid bundle</td><td>Estimated millisecond half-life of copyable directional edge.</td></tr>
+            <tr><td class="num">46</td><td><code>survives_500ms_copy</code></td><td>int(0|1)</td><td><code>INTEGER NOT NULL CHECK (survives_500ms_copy IN (0, 1))</code></td><td>integer (0|1)</td><td>Deep (+20)</td><td>Paid bundle</td><td>1 iff copy_eligible, non-wash, and copy_pnl_500ms_usd &gt; 0.</td></tr>
+            <tr><td class="num">47</td><td><code>survives_2000ms_copy</code></td><td>int(0|1)</td><td><code>INTEGER NOT NULL CHECK (survives_2000ms_copy IN (0, 1))</code></td><td>integer (0|1)</td><td>Deep (+20)</td><td>Paid bundle</td><td>1 iff survives_500ms_copy and copy_pnl_2000ms_usd &gt; 0.</td></tr>
+            <tr><td class="num">48</td><td><code>primary_sector</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Deep (+20)</td><td>Paid bundle</td><td>Primary market sector (sports, crypto, politics, macro, tech_ai, culture, multi_sector).</td></tr>
+            <tr><td class="num">49</td><td><code>sector_hhi</code></td><td>float|null</td><td><code>DOUBLE PRECISION</code></td><td>number | null</td><td>Deep (+20)</td><td>Paid bundle</td><td>Herfindahl-Hirschman sector concentration index (0.0..1.0).</td></tr>
+            <tr><td class="num">50</td><td><code>wash_offset_score</code></td><td>float</td><td><code>DOUBLE PRECISION NOT NULL</code></td><td>number</td><td>Deep (+20)</td><td>Paid bundle</td><td>Offsetting rapid buy/sell wash-trading anomaly score.</td></tr>
+            <tr><td class="num">51</td><td><code>wash_anomaly_flag</code></td><td>int(0|1)</td><td><code>INTEGER NOT NULL CHECK (wash_anomaly_flag IN (0, 1))</code></td><td>integer (0|1)</td><td>Deep (+20)</td><td>Paid bundle</td><td>1 iff wash-trading anomaly threshold is tripped.</td></tr>
+            <tr><td class="num">52</td><td><code>deep_tier</code></td><td>string</td><td><code>TEXT NOT NULL</code></td><td>string</td><td>Deep (+20)</td><td>Paid bundle</td><td>Deterministic cohort tier (tier_a_2s_resilient .. conservation_excluded).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="feeds-h">
+      <h2 id="feeds-h">5. Live Public CSV &amp; JSON Sample Feeds (Zero Auth, Direct HTTP)</h2>
+      <p class="muted">Query directly with DuckDB <code>httpfs</code>, <code>curl</code>, or Python <code>urllib.request</code> on <code>https://tibo-official.github.io/samples/</code> and <code>/checkout/</code>. Every digest matches <code>catalog-coverage.json</code>.</p>
+      <div class="table-wrap">
+        <table id="feeds-table">
+          <thead>
+            <tr>
+              <th scope="col">Public Feed</th>
+              <th scope="col">Format</th>
+              <th scope="col" class="num">Cols / Keys</th>
+              <th scope="col" class="num">Rows / Items</th>
+              <th scope="col">SHA-256 (16)</th>
+              <th scope="col">SKUs</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://tibo-official.github.io/samples/poly-audit-50-sample.csv" target="_blank" rel="noopener noreferrer"><code>poly-audit-50-sample.csv</code></a></td><td>CSV</td><td class="num">32</td><td class="num">15</td><td><code>92b55d43d1032e8d</code></td><td>POLY-AUDIT-50</td><td>Sanitized 15-wallet Polymarket share-conservation &amp; fee-drag sample (exact 32-col paid core schema).</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/samples/ats-snapshot-25-sample.csv" target="_blank" rel="noopener noreferrer"><code>ats-snapshot-25-sample.csv</code></a></td><td>CSV</td><td class="num">15</td><td class="num">20</td><td><code>164a8da598fedea2</code></td><td>ATS-SNAPSHOT-25</td><td>Sanitized 20-role multi-ATS job-board sample with deterministic dedup_key and content_hash (exact 15-col paid schema).</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/samples/ads-radar-25-sample.csv" target="_blank" rel="noopener noreferrer"><code>ads-radar-25-sample.csv</code></a></td><td>CSV</td><td class="num">13</td><td class="num">20</td><td><code>4f9049ba5d4ee8a7</code></td><td>ADS-RADAR-25</td><td>Sanitized 20-creative US Paid Search Ads Transparency sample bound strictly on RPC field "14" (exact 13-col paid schema).</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/samples/b2b-verified-coverage.csv" target="_blank" rel="noopener noreferrer"><code>b2b-verified-coverage.csv</code></a></td><td>CSV</td><td class="num">9</td><td class="num">872</td><td><code>df27e7d2339c9da4</code></td><td>B2B-INTENT-25, B2B-INTENT-MATRIX</td><td>Full 872-domain public coverage index joining strict v4 ATS pools with field-14 Ads counts (9-col public feed for 22-col paid matrix).</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/samples/catalog-coverage.json" target="_blank" rel="noopener noreferrer"><code>catalog-coverage.json</code></a></td><td>JSON</td><td class="num">9</td><td class="num">1</td><td><code>1c8b5cb7cfd505f0</code></td><td>POLY-AUDIT-50, ATS-SNAPSHOT-25, ADS-RADAR-25, B2B-INTENT-25, B2B-INTENT-MATRIX</td><td>Machine-readable catalog totals, ATS binding breakdown, Polymarket board stats, and sample CSV SHA-256 digests.</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/samples/instant-preview-index.json" target="_blank" rel="noopener noreferrer"><code>instant-preview-index.json</code></a></td><td>JSON</td><td class="num">13</td><td class="num">991</td><td><code>9dc63fe8ce2aa4a1</code></td><td>POLY-AUDIT-50, ATS-SNAPSHOT-25, B2B-INTENT-25, B2B-INTENT-MATRIX</td><td>Compact public JSON preview index covering 871 B2B domains and 120 anonymized Polymarket profiles.</td></tr>
+            <tr><td><a href="https://tibo-official.github.io/checkout/sample-slices.json" target="_blank" rel="noopener noreferrer"><code>sample-slices.json</code></a></td><td>JSON</td><td class="num">12</td><td class="num">31</td><td><code>e4f2769abebfc360</code></td><td>POLY-AUDIT-50, ATS-SNAPSHOT-25, B2B-INTENT-25</td><td>31 precomputed SHA-256 verified checkout slices with 12-column row previews and INQ-SELF-* routing tickets.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cta-h">
+      <h2 id="cta-h">6. Request Free 10-Row Sample or Paid Bundle Quote (Verified INQ-SELF-* Ticket)</h2>
+      <p><span class="pill">Zero Login</span><span class="pill">Zero Wallet Connect</span><span class="pill">&lt;5m Auto-Reply</span><span class="pill">SHA-256 Verified .tar.gz</span></p>
+      <p class="ticket" id="ticket-id">INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</p>
+      <p id="ticket-note" class="muted">Verified checkout slice poly-audit-50:cohort:latency_2s_resilient (COH-2S) accepted directly by autopilot_deep_router.</p>
+      <div class="actions">
+        <a id="cta-mail" class="cta primary" href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">1-Click Private Email 10-Row Sample (&lt;5m Auto-Reply)</a>
+        <a id="cta-checkout" class="cta" href="../checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient">Preview Slice in /checkout/</a>
+        <a id="cta-issue" class="cta" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Public GitHub Sample &amp; Quote Issue</a>
+        <button type="button" id="btn-copy-request">Copy Request Text</button>
+      </div>
+      <p id="cta-issue-sku" class="muted">Issue Form SKU preselection: POLY-AUDIT-50 ($49 flat — up to 50 Polymarket wallets, 32-col CSV + JSONL)</p>
+      <p class="muted">Private email routes to <strong>tibo95271@gmail.com</strong> with zero GitHub handle exposed. Official receive address and penny-salted quote are sent privately after scope verification.</p>
+      <pre id="request-text">Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C
+SKU: POLY-AUDIT-50
+Scope: Cohort = Latency: edge survives 2s copy delay (poly-audit-50:cohort:latency_2s_resilient)
+Cohort marker: cohort_2000ms
+Catalog snapshot (UTC): 2026-12-26T12:34:22Z
+Preview seen: 12 of 128 verified rows (rows sha256 d0704fd6f4a31664)
+Deep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient
+Request: please quote the full slice delivery for this ticket.
+Privacy: reply by email only; no GitHub account or handle needed.</pre>
+    </section>
+
+    <section class="card" aria-labelledby="matrix-h">
+      <h2 id="matrix-h">7. All 5 Flat-Rate SKUs — Direct Sample Feed &amp; Verified Ticket Matrix</h2>
+      <p class="muted">Every SKU links to a live public CSV sample, a verified existing <code>INQ-SELF-*</code> ticket from <code>sample-slices.json</code>, and exact 5-SKU <code>sample-quote-request.yml</code> GitHub Issue Form preselection.</p>
+      <div class="table-wrap">
+        <table id="sku-matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col" class="num">Flat USD</th>
+              <th scope="col">Schema &amp; Sample CSV</th>
+              <th scope="col">Verified Ticket</th>
+              <th scope="col">Direct Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>POLY-AUDIT-50</code></td><td class="num"><strong>$49</strong></td><td>32 core / 52 deep · poly-audit-50-sample.csv (32 cols)</td><td><code>INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</code></td><td><a href="https://tibo-official.github.io/samples/poly-audit-50-sample.csv" target="_blank" rel="noopener noreferrer">Sample CSV</a> · <a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>ATS-SNAPSHOT-25</code></td><td class="num"><strong>$39</strong></td><td>15 cols · ats-snapshot-25-sample.csv (15 cols)</td><td><code>INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8</code></td><td><a href="https://tibo-official.github.io/samples/ats-snapshot-25-sample.csv" target="_blank" rel="noopener noreferrer">Sample CSV</a> · <a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=ats-snapshot-25:platform:ashby">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>ADS-RADAR-25</code></td><td class="num"><strong>$59</strong></td><td>13 cols · ads-radar-25-sample.csv (13 cols)</td><td><code>INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99</code></td><td><a href="https://tibo-official.github.io/samples/ads-radar-25-sample.csv" target="_blank" rel="noopener noreferrer">Sample CSV</a> · <a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-ADSONLY%20%7C%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(b2b-intent-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20245%20verified%20rows%20(rows%20sha256%2095e9e828c8964cc1)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=b2b-intent-25:quadrant:paid_ads_no_ats">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-ADSONLY%20%C2%B7%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&amp;sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(b2b-intent-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20245%20verified%20rows%20(rows%20sha256%2095e9e828c8964cc1)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>B2B-INTENT-25</code></td><td class="num"><strong>$59</strong></td><td>22 cols · b2b-verified-coverage.csv (9 cols)</td><td><code>INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6</code></td><td><a href="https://tibo-official.github.io/samples/b2b-verified-coverage.csv" target="_blank" rel="noopener noreferrer">Sample CSV</a> · <a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-DUAL%20%7C%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-DUAL%20%C2%B7%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2016-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>B2B-INTENT-MATRIX</code></td><td class="num"><strong>$149</strong></td><td>22 cols · b2b-verified-coverage.csv (9 cols)</td><td><code>INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6</code></td><td><a href="https://tibo-official.github.io/samples/b2b-verified-coverage.csv" target="_blank" rel="noopener noreferrer">Sample CSV</a> · <a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-DUAL%20%7C%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-DUAL%20%C2%B7%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;sku=B2B-INTENT-MATRIX%20(%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <noscript><p>Interactive SKU and DDL switching uses JavaScript. All machine-readable schemas, SQL DDL, and JSON Schema Draft-2020-12 definitions are published in <a href="schema-registry.json">schema-registry.json</a>.</p></noscript>
+  </main>
+  <script src="schema.js" defer></script>
+</body>
+</html>
