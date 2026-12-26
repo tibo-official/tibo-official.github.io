@@ -596,7 +596,7 @@
         <a href="#samples">Samples</a>
         <a href="#reports">Reports</a>
         <a href="#explorer">Explorer</a>
-        <a href="#coverage">10.1k Coverage</a>
+        <a href="#coverage">11.0k Coverage</a>
         <a href="#settlement">Ordering</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -773,11 +773,11 @@
           <div class="sample-row">
             <div>
               <span class="sample-sku">b2b-verified-coverage.csv</span>
-              <span class="sample-sub">9 columns &middot; 792 verified B2B domains</span>
+              <span class="sample-sub">9 columns &middot; 820 verified B2B domains</span>
             </div>
             <div class="sample-meta">
               Domain-level union of first-party bound ATS boards (<code>evidence_version = 4</code>) and field <code>"14"</code> probed Ads domains: pool flags, ATS platform &amp; binding method, open/remote role counts, and domain-bound creative counts (zero advertiser IDs, wallets, or handles). Aggregate metrics: <a href="samples/catalog-coverage.json">catalog-coverage.json</a>.
-              <br>SHA-256: <code>c2a06d115591e3b5...1ef7e86a</code>
+              <br>SHA-256: <code>06e48510f32780f3...453cdda4</code>
             </div>
             <a class="btn btn-secondary" href="samples/b2b-verified-coverage.csv" download>Download CSV</a>
           </div>
@@ -838,7 +838,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-label">03b / Instant Preview Explorer (2026-12-26 Snapshot)</p>
-          <h2>Explore 792 Verified B2B Domains &amp; 120 Audited Wallet Profiles Before You Order</h2>
+          <h2>Explore 820 Verified B2B Domains &amp; 120 Audited Wallet Profiles Before You Order</h2>
           <p class="section-desc">
             Zero-input, read-only explorer: filter with buttons and dropdowns, add up to 25 domains to your scope, then request an instant sample through the GitHub Issue Form or by email. Deep links via
             <code>#explore=...</code> &middot; data: <a href="samples/instant-preview-index.json"><code>instant-preview-index.json</code></a> (anonymized profile IDs, zero wallets or handles).
@@ -846,10 +846,10 @@
         </div>
 
         <div class="explorer-summary">
-          <div class="explorer-stat"><span class="explorer-stat-num">792</span><span class="explorer-stat-label">verified B2B domains</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">11,261</span><span class="explorer-stat-label">open roles across 325 ATS boards</span></div>
+          <div class="explorer-stat"><span class="explorer-stat-num">820</span><span class="explorer-stat-label">verified B2B domains</span></div>
+          <div class="explorer-stat"><span class="explorer-stat-num">11,790</span><span class="explorer-stat-label">open roles across 359 ATS boards</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">454</span><span class="explorer-stat-label">domains running US ads (13,253 creatives)</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">9,326</span><span class="explorer-stat-label">Polymarket wallets audited (156 copy-eligible)</span></div>
+          <div class="explorer-stat"><span class="explorer-stat-num">10,216</span><span class="explorer-stat-label">Polymarket wallets audited (169 copy-eligible)</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">70 / 30</span><span class="explorer-stat-label">sample profiles: copy-eligible / MM-arb traps (500ms / 2s copy-decay replay metrics included)</span></div>
         </div>
 
@@ -886,6 +886,7 @@
                   <option value="ashby">Ashby</option>
                   <option value="greenhouse">Greenhouse</option>
                   <option value="lever">Lever</option>
+                  <option value="workday">Workday</option>
                 </select>
               </label>
               <label class="explorer-field">Sort
@@ -966,7 +967,7 @@
             <span class="explorer-basket-pills" id="explorer-basket-pills"></span>
             <button type="button" class="explorer-pill" id="explorer-basket-clear">Clear Scope</button>
           </div>
-          <p class="explorer-status" id="explorer-status" role="status" aria-live="polite">Static preview: top 15 of 792 verified B2B domains by open roles. Enable JavaScript to filter every listed domain and 120 audited wallet profiles.</p>
+          <p class="explorer-status" id="explorer-status" role="status" aria-live="polite">Static preview: top 15 of 820 verified B2B domains by open roles. Enable JavaScript to filter every listed domain and 120 audited wallet profiles.</p>
           <div class="explorer-table-wrap">
             <table class="explorer-table" id="explorer-table">
               <thead id="explorer-thead"><tr><th scope="col">Domain</th><th scope="col">Bucket</th><th scope="col">ATS Platform</th><th scope="col" class="explorer-num">Open Roles</th><th scope="col" class="explorer-num">Remote</th><th scope="col" class="explorer-num">US Ad Creatives</th><th scope="col">Scope</th></tr></thead>
@@ -1042,7 +1043,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-label">04 / Precomputed Instant-Sample Catalog (2026-12-26 Snapshot)</p>
-          <h2>10,118 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
+          <h2>11,036 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
           <p class="section-desc">
             Emailing a target list that intersects our pre-indexed read-only catalog produces a validated, sanitized
             15-row CSV preview directly from verified public snapshots, alongside live refreshes for newly requested targets.
@@ -1053,7 +1054,7 @@
         <div class="cards-grid">
           <article class="card">
             <div class="card-top">
-              <span class="tag tag-open">9,326 Wallets Audited</span>
+              <span class="tag tag-open">10,216 Wallets Audited</span>
               <span class="tag">8 Leaderboards</span>
             </div>
             <h3>Polymarket Multi-Board Pool</h3>
@@ -1061,17 +1062,17 @@
               Distinct wallets audited across <code>day</code>, <code>week</code>, <code>month</code>, and <code>all</code> Data API v2 boards (<code>PNL</code> &amp; <code>VOLUME</code> cursor-paginated):
             </p>
             <ul class="spec-list">
-              <li><strong>866 / 9,326 (9.29%)</strong> pass pre-fee cash-flow conservation without unresolved <code>CONVERSION</code> gaps.</li>
-              <li><strong>156 / 9,326 (1.67%)</strong> pass all six directional copy-eligibility checks.</li>
-              <li>Multi-page rank depth: ranks <code>#1&ndash;200</code> <strong>34 / 1,148</strong> copy-eligible (2.96%) &middot; <strong>102 / 1,148</strong> conserved (8.89%); ranks <code>#201+</code> <strong>122 / 8,178</strong> copy-eligible (1.49%) &middot; <strong>764 / 8,178</strong> conserved (9.34%).</li>
-              <li>Highest copy-eligible density on <code>day:PNL</code> (<strong>78 / 2,766</strong>, 2.82%); highest conservation rate on <code>all:PNL</code> (<strong>250 / 2,188</strong>, 11.43%).</li>
+              <li><strong>977 / 10,216 (9.56%)</strong> pass pre-fee cash-flow conservation without unresolved <code>CONVERSION</code> gaps.</li>
+              <li><strong>169 / 10,216 (1.65%)</strong> pass all six directional copy-eligibility checks.</li>
+              <li>Multi-page rank depth: ranks <code>#1&ndash;200</code> <strong>34 / 1,149</strong> copy-eligible (2.96%) &middot; <strong>103 / 1,149</strong> conserved (8.96%); ranks <code>#201+</code> <strong>135 / 9,067</strong> copy-eligible (1.49%) &middot; <strong>874 / 9,067</strong> conserved (9.64%).</li>
+              <li>Highest copy-eligible density on <code>day:PNL</code> (<strong>82 / 3,006</strong>, 2.73%); highest conservation rate on <code>all:PNL</code> (<strong>310 / 2,582</strong>, 12.01%).</li>
             </ul>
           </article>
 
           <article class="card">
             <div class="card-top">
-              <span class="tag tag-open">325 Verified Companies</span>
-              <span class="tag">11,261 Open Roles</span>
+              <span class="tag tag-open">359 Verified Companies</span>
+              <span class="tag">11,790 Open Roles</span>
             </div>
             <h3>First-Party Bound ATS Pool</h3>
             <p>
@@ -1079,10 +1080,10 @@
             </p>
             <ul class="spec-list">
               <li>Zero unverified slug-collision guesses: bare slug matches without first-party domain proof fail closed.</li>
-              <li>Normalized 15-column postings across Ashby (<strong>233</strong>), Greenhouse (<strong>80</strong>), and Lever (<strong>12</strong>) boards with SHA-256 <code>content_hash</code>; <strong>3,660</strong> remote roles.</li>
-              <li>Binding evidence: <code>first_party_job_id_url</code> <strong>5</strong> &middot; <code>job_url_domain</code> <strong>30</strong> &middot; <code>seed_bundle</code> <strong>4</strong> &middot; <code>website_board_link</code> <strong>274</strong> &middot; <code>website_redirect</code> <strong>6</strong> &middot; <code>website_script_json_url</code> <strong>6</strong>.</li>
+              <li>Normalized 15-column postings across Ashby (<strong>256</strong>), Greenhouse (<strong>84</strong>), Lever (<strong>13</strong>), and Workday (<strong>6</strong>) boards with SHA-256 <code>content_hash</code>; <strong>3,816</strong> remote roles.</li>
+              <li>Binding evidence: <code>first_party_job_id_url</code> <strong>13</strong> &middot; <code>job_url_domain</code> <strong>30</strong> &middot; <code>seed_bundle</code> <strong>4</strong> &middot; <code>website_board_link</code> <strong>295</strong> &middot; <code>website_redirect</code> <strong>8</strong> &middot; <code>website_script_json_url</code> <strong>9</strong>.</li>
               <li>Highest-volume bound boards: <code>anthropic.com</code> (<strong>736</strong>), <code>stripe.com</code> (<strong>721</strong>), <code>databricks.com</code> (<strong>719</strong>), <code>cloudflare.com</code> (<strong>542</strong>), <code>mongodb.com</code> (<strong>441</strong>), <code>datadoghq.com</code> (<strong>375</strong>).</li>
-              <li>Domain-level export: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> (<strong>792</strong> verified B2B domains, 9 columns).</li>
+              <li>Domain-level export: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> (<strong>820</strong> verified B2B domains, 9 columns).</li>
             </ul>
           </article>
 
