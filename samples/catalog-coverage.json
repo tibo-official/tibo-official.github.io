@@ -1,134 +1,134 @@
 {
   "ads": {
-    "creatives_total": 5600,
-    "domains_probed": 275,
-    "domains_with_creatives": 177,
-    "domains_zero_verified": 98
+    "creatives_total": 6560,
+    "domains_probed": 313,
+    "domains_with_creatives": 209,
+    "domains_zero_verified": 104
   },
   "ats": {
     "binding_methods": {
-      "job_url_domain": 9,
+      "job_url_domain": 14,
       "seed_bundle": 4,
-      "website_board_link": 224,
+      "website_board_link": 232,
       "website_redirect": 6
     },
-    "companies_total": 243,
-    "open_roles_total": 4042,
+    "companies_total": 256,
+    "open_roles_total": 7276,
     "platforms": {
-      "ashby": 200,
-      "greenhouse": 34,
+      "ashby": 204,
+      "greenhouse": 43,
       "lever": 9
     },
-    "remote_roles_total": 1570
+    "remote_roles_total": 2124
   },
   "ats_evidence_version": 4,
   "polymarket": {
     "boards": {
       "all:PNL": {
-        "conservation_ok": 24,
-        "conservation_ok_pct": 7.02,
-        "copy_eligible": 7,
-        "copy_eligible_pct": 2.05,
+        "conservation_ok": 34,
+        "conservation_ok_pct": 8.13,
+        "copy_eligible": 10,
+        "copy_eligible_pct": 2.39,
         "max_rank_seen": 599,
-        "wallets": 342
+        "wallets": 418
       },
       "all:VOLUME": {
-        "conservation_ok": 30,
-        "conservation_ok_pct": 8.26,
-        "copy_eligible": 6,
-        "copy_eligible_pct": 1.65,
+        "conservation_ok": 35,
+        "conservation_ok_pct": 8.18,
+        "copy_eligible": 8,
+        "copy_eligible_pct": 1.87,
         "max_rank_seen": 600,
-        "wallets": 363
+        "wallets": 428
       },
       "day:PNL": {
-        "conservation_ok": 49,
-        "conservation_ok_pct": 8.54,
-        "copy_eligible": 19,
-        "copy_eligible_pct": 3.31,
-        "max_rank_seen": 589,
-        "wallets": 574
+        "conservation_ok": 64,
+        "conservation_ok_pct": 8.84,
+        "copy_eligible": 27,
+        "copy_eligible_pct": 3.73,
+        "max_rank_seen": 598,
+        "wallets": 724
       },
       "day:VOLUME": {
-        "conservation_ok": 55,
-        "conservation_ok_pct": 10.83,
-        "copy_eligible": 15,
-        "copy_eligible_pct": 2.95,
+        "conservation_ok": 66,
+        "conservation_ok_pct": 10.84,
+        "copy_eligible": 18,
+        "copy_eligible_pct": 2.96,
         "max_rank_seen": 600,
-        "wallets": 508
+        "wallets": 609
       },
       "month:PNL": {
-        "conservation_ok": 30,
-        "conservation_ok_pct": 7.33,
-        "copy_eligible": 14,
-        "copy_eligible_pct": 3.42,
+        "conservation_ok": 34,
+        "conservation_ok_pct": 7.14,
+        "copy_eligible": 15,
+        "copy_eligible_pct": 3.15,
         "max_rank_seen": 600,
-        "wallets": 409
+        "wallets": 476
       },
       "month:VOLUME": {
-        "conservation_ok": 48,
-        "conservation_ok_pct": 11.11,
-        "copy_eligible": 12,
-        "copy_eligible_pct": 2.78,
+        "conservation_ok": 52,
+        "conservation_ok_pct": 10.53,
+        "copy_eligible": 14,
+        "copy_eligible_pct": 2.83,
         "max_rank_seen": 596,
-        "wallets": 432
+        "wallets": 494
       },
       "week:PNL": {
-        "conservation_ok": 32,
-        "conservation_ok_pct": 7.29,
-        "copy_eligible": 17,
-        "copy_eligible_pct": 3.87,
+        "conservation_ok": 37,
+        "conservation_ok_pct": 7.3,
+        "copy_eligible": 19,
+        "copy_eligible_pct": 3.75,
         "max_rank_seen": 600,
-        "wallets": 439
+        "wallets": 507
       },
       "week:VOLUME": {
-        "conservation_ok": 55,
-        "conservation_ok_pct": 12.7,
-        "copy_eligible": 13,
-        "copy_eligible_pct": 3.0,
-        "max_rank_seen": 599,
-        "wallets": 433
+        "conservation_ok": 65,
+        "conservation_ok_pct": 12.92,
+        "copy_eligible": 15,
+        "copy_eligible_pct": 2.98,
+        "max_rank_seen": 600,
+        "wallets": 503
       }
     },
-    "conservation_ok_pct": 7.95,
-    "copy_eligible_pct": 2.58,
+    "conservation_ok_pct": 8.37,
+    "copy_eligible_pct": 2.67,
     "rank_tiers": {
       "rank_1_200": {
-        "conservation_ok": 90,
-        "conservation_ok_pct": 8.46,
-        "copy_eligible": 28,
-        "copy_eligible_pct": 2.63,
-        "wallets": 1064
+        "conservation_ok": 100,
+        "conservation_ok_pct": 8.98,
+        "copy_eligible": 33,
+        "copy_eligible_pct": 2.96,
+        "wallets": 1113
       },
       "rank_201_plus": {
-        "conservation_ok": 15,
-        "conservation_ok_pct": 5.86,
-        "copy_eligible": 6,
-        "copy_eligible_pct": 2.34,
-        "wallets": 256
+        "conservation_ok": 44,
+        "conservation_ok_pct": 7.25,
+        "copy_eligible": 13,
+        "copy_eligible_pct": 2.14,
+        "wallets": 607
       }
     }
   },
   "sample_files_sha256": {
     "ads-radar-25-sample.csv": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
     "ats-snapshot-25-sample.csv": "164a8da598fedea252f044f4f9fbd4625146aa13e912c93e4b5d590a74846a64",
-    "b2b-verified-coverage.csv": "34fb2200331488a9769927e8c23f2681327cf10526678bab9d13b3c2b4983945",
+    "b2b-verified-coverage.csv": "a8733946daf2bde68065421a3624688b29062ab5611b58198ac7ab351cff963f",
     "poly-audit-50-sample.csv": "92b55d43d1032e8d1b958e3911a610d5a07d58d1295201c8fb162f3385088b7d"
   },
   "schema_version": 1,
   "snapshot_date": "2026-12-26",
-  "snapshot_utc": "2026-12-26T02:54:48Z",
+  "snapshot_utc": "2026-12-26T04:26:02Z",
   "totals": {
-    "ads_creatives_total": 5600,
-    "ads_domains_probed": 275,
-    "ads_domains_with_creatives": 177,
-    "ads_domains_zero_verified": 98,
-    "ats_companies_total": 243,
-    "ats_open_roles_total": 4042,
-    "ats_remote_roles_total": 1570,
-    "b2b_unique_domains_total": 275,
-    "distinct_sellable_targets_total": 1595,
-    "poly_conservation_ok": 105,
-    "poly_copy_eligible": 34,
-    "poly_wallets_total": 1320
+    "ads_creatives_total": 6560,
+    "ads_domains_probed": 313,
+    "ads_domains_with_creatives": 209,
+    "ads_domains_zero_verified": 104,
+    "ats_companies_total": 256,
+    "ats_open_roles_total": 7276,
+    "ats_remote_roles_total": 2124,
+    "b2b_unique_domains_total": 313,
+    "distinct_sellable_targets_total": 2033,
+    "poly_conservation_ok": 144,
+    "poly_copy_eligible": 46,
+    "poly_wallets_total": 1720
   }
 }
