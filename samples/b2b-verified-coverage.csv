@@ -40,7 +40,7 @@ anjuna.io,false,,,0,0,true,true,10
 anthropic.com,true,greenhouse,website_board_link,736,62,true,true,7
 anyscale.com,false,,,0,0,true,true,18
 apollo.io,true,ashby,website_board_link,28,28,true,true,40
-apollographql.com,false,,,0,0,true,true,16
+apollographql.com,true,ashby,website_script_json_url,9,9,true,true,16
 aptoslabs.com,true,greenhouse,website_board_link,7,2,true,false,0
 archil.com,true,ashby,website_board_link,2,0,true,false,0
 argalabs.com,true,ashby,website_board_link,1,0,true,false,0
@@ -103,6 +103,7 @@ bretton.com,false,,,0,0,true,true,15
 brex.com,true,greenhouse,job_url_domain,283,0,true,true,40
 broccoli.com,false,,,0,0,true,true,12
 browserbase.com,false,,,0,0,true,true,33
+buildkite.com,true,greenhouse,website_board_link,1,0,false,false,0
 bukuwarung.com,false,,,0,0,true,false,0
 bulkmro.com,false,,,0,0,true,false,0
 bunkerhillhealth.com,true,ashby,website_board_link,7,1,true,false,0
@@ -170,7 +171,7 @@ credal.ai,true,ashby,website_board_link,6,0,true,false,0
 credibook.com,false,,,0,0,true,false,0
 crowdstrike.com,false,,,0,0,true,true,40
 ctgt.ai,true,ashby,website_board_link,3,0,true,false,0
-curri.com,false,,,0,0,true,true,40
+curri.com,true,ashby,website_board_link,34,28,true,true,40
 cursor.com,false,,,0,0,true,true,40
 cyble.com,false,,,0,0,true,true,34
 daily.co,false,,,0,0,true,false,0
@@ -235,6 +236,7 @@ expo.dev,false,,,0,0,true,true,40
 extend.ai,true,ashby,website_redirect,5,0,true,true,4
 faire.com,false,,,0,0,true,true,40
 farmtheory.in,false,,,0,0,true,false,0
+fastly.com,true,greenhouse,job_url_domain,49,2,false,false,0
 fazeshift.com,true,ashby,website_board_link,3,1,true,true,12
 fazzfinancial.com,false,,,0,0,true,false,0
 fernstone.com,true,ashby,website_board_link,3,0,true,true,35
@@ -260,7 +262,7 @@ flutterflow.io,true,ashby,website_board_link,3,3,true,true,10
 flutterwave.com,false,,,0,0,true,false,0
 fluxauto.ai,false,,,0,0,true,false,0
 fly.io,false,,,0,0,true,true,40
-focal.systems,false,,,0,0,true,true,1
+focal.systems,true,greenhouse,website_board_link,21,3,true,true,1
 fondeadora.com,false,,,0,0,true,false,0
 fondo.com,false,,,0,0,true,true,14
 formal.ai,true,ashby,website_board_link,11,0,true,true,6
@@ -290,7 +292,7 @@ getprosper.ai,false,,,0,0,true,true,34
 getshogun.com,false,,,0,0,true,true,16
 getsphere.com,true,ashby,website_board_link,16,5,true,true,9
 getswipe.in,false,,,0,0,true,false,0
-gigs.com,false,,,0,0,true,true,13
+gigs.com,true,ashby,website_script_json_url,20,20,true,true,13
 gimo.vn,false,,,0,0,true,false,0
 gitlab.com,false,,,0,0,true,true,40
 glean.com,false,,,0,0,true,true,40
@@ -299,14 +301,14 @@ go.givecampus.com,true,greenhouse,website_board_link,13,0,true,false,0
 go1.com,false,,,0,0,true,true,40
 gojom.com,false,,,0,0,true,false,0
 goldsky.com,false,,,0,0,true,true,9
-golinks.io,false,,,0,0,true,true,10
+golinks.io,true,ashby,website_board_link,4,3,true,true,10
 gong.io,false,,,0,0,true,true,40
 goradar.com,true,greenhouse,website_board_link,4,0,true,false,0
-goteleport.com,false,,,0,0,true,true,90
+goteleport.com,true,ashby,website_script_json_url,31,31,true,true,90
 gotlanded.com,false,,,0,0,true,true,23
 govdash.com,true,ashby,website_board_link,2,1,true,true,40
 goveagle.com,true,ashby,website_board_link,4,0,true,true,4
-grafana.com,false,,,0,0,true,true,40
+grafana.com,true,greenhouse,website_board_link,97,97,true,true,40
 greenboard.com,true,ashby,website_board_link,4,0,true,true,33
 gromo.in,false,,,0,0,true,false,0
 groq.com,false,,,0,0,true,false,0
@@ -336,6 +338,7 @@ hillclimb.com,true,ashby,website_board_link,2,0,true,false,0
 hioperator.com,false,,,0,0,true,false,0
 hireart.com,false,,,0,0,true,false,0
 hive.co,false,,,0,0,true,true,14
+honeycomb.io,true,greenhouse,website_board_link,13,13,false,false,0
 howdy.com,false,,,0,0,true,false,0
 hub.la,false,,,0,0,true,false,0
 hub.xyz,false,,,0,0,true,true,5
@@ -356,7 +359,7 @@ indinero.com,false,,,0,0,true,true,36
 inevent.com,false,,,0,0,true,false,0
 infeedo.ai,false,,,0,0,true,false,0
 infina.vn,false,,,0,0,true,false,0
-infisical.com,false,,,0,0,true,true,40
+infisical.com,true,ashby,website_script_json_url,11,11,true,true,40
 influxdata.com,true,ashby,website_board_link,5,5,true,true,40
 infura.io,false,,,0,0,true,false,0
 inkeep.com,true,ashby,website_board_link,3,0,true,true,4
@@ -414,7 +417,7 @@ lezzoo.com,false,,,0,0,true,false,0
 lido.fi,false,,,0,0,true,false,0
 lightdash.com,true,ashby,website_board_link,2,2,true,false,0
 limitless.exchange,false,,,0,0,true,false,0
-linear.app,false,,,0,0,true,true,15
+linear.app,true,ashby,first_party_job_id_url,30,30,true,true,15
 lio.ai,false,,,0,0,true,false,0
 litellm.ai,true,ashby,website_board_link,18,1,true,true,7
 litmushiring.com,true,ashby,website_board_link,3,1,true,false,0
@@ -427,6 +430,7 @@ luciq.ai,false,,,0,0,true,true,22
 lucis.life,true,ashby,website_board_link,7,6,true,false,0
 luminai.com,true,ashby,website_board_link,15,2,true,false,0
 mach9.ai,true,ashby,website_board_link,23,3,true,true,11
+make.com,true,greenhouse,job_url_domain,6,0,false,false,0
 manifold.markets,false,,,0,0,true,true,25
 marketforce.io,false,,,0,0,true,false,0
 marqvision.com,false,,,0,0,true,true,40
@@ -450,7 +454,7 @@ mezmo.com,false,,,0,0,true,true,28
 middesk.com,true,ashby,website_board_link,15,14,true,true,40
 mindee.com,false,,,0,0,true,true,25
 mintlify.com,false,,,0,0,true,true,40
-miro.com,false,,,0,0,true,true,40
+miro.com,true,greenhouse,website_board_link,10,2,true,true,40
 miso.kr,false,,,0,0,true,false,0
 mistral.ai,false,,,0,0,true,true,1
 mixpanel.com,true,greenhouse,website_board_link,42,9,true,true,40
@@ -468,6 +472,7 @@ mutinyhq.com,true,ashby,website_board_link,7,0,true,false,0
 mux.com,true,ashby,website_board_link,1,1,true,true,2
 mystenlabs.com,true,ashby,website_board_link,4,4,true,false,0
 myworkpay.com,false,,,0,0,true,false,0
+n8n.io,true,ashby,website_board_link,75,75,false,false,0
 nabis.com,true,greenhouse,website_board_link,12,1,true,false,0
 nala.com,false,,,0,0,true,false,0
 nango.dev,true,ashby,website_board_link,2,2,true,true,1
@@ -477,7 +482,7 @@ navan.com,false,,,0,0,true,true,40
 near.org,false,,,0,0,true,true,5
 neon.tech,false,,,0,0,true,false,0
 netlify.com,true,greenhouse,website_board_link,2,2,true,true,40
-newrelic.com,false,,,0,0,true,true,40
+newrelic.com,true,greenhouse,website_script_json_url,34,0,true,true,40
 nexu.mx,false,,,0,0,true,false,0
 nomba.com,false,,,0,0,true,false,0
 nomod.com,false,,,0,0,true,false,0
@@ -505,7 +510,7 @@ oneschema.co,true,ashby,website_board_link,2,0,true,true,6
 onesignal.com,false,,,0,0,true,true,40
 onshore.com,false,,,0,0,true,true,25
 openai.com,false,,,0,0,true,true,40
-opensea.io,false,,,0,0,true,true,1
+opensea.io,true,ashby,website_board_link,2,2,true,true,1
 optimism.io,true,ashby,website_board_link,4,4,true,false,0
 orca.so,false,,,0,0,true,false,0
 outset.ai,true,ashby,website_board_link,31,29,true,true,42
@@ -559,6 +564,7 @@ prolific.com,true,greenhouse,website_board_link,37,11,true,true,17
 promise-pay.com,true,ashby,website_board_link,11,8,true,false,0
 protocol.ai,false,,,0,0,true,false,0
 pulley.com,false,,,0,0,true,true,40
+pulumi.com,true,greenhouse,website_board_link,4,1,false,false,0
 pump.co,false,,,0,0,true,true,40
 pylonump.com,false,,,0,0,true,false,0
 pyth.network,false,,,0,0,true,true,9
@@ -615,11 +621,13 @@ safetykit.com,true,ashby,website_board_link,9,0,true,true,1
 safetywing.com,false,,,0,0,true,true,10
 salespatriot.com,true,ashby,website_board_link,6,1,true,false,0
 salt.security,true,greenhouse,seed_bundle,12,0,true,true,120
+sanity.io,true,ashby,website_board_link,35,35,false,false,0
 savein.money,false,,,0,0,true,false,0
 scale.com,false,,,0,0,true,true,2
 scribd.com,false,,,0,0,true,true,40
 sendbird.com,true,greenhouse,seed_bundle,4,0,true,true,30
 sentinelone.com,false,,,0,0,true,true,40
+sentry.io,true,ashby,first_party_job_id_url,32,31,false,false,0
 sf-tensor.com,true,ashby,website_board_link,7,0,true,false,0
 sfox.com,false,,,0,0,true,false,0
 shepherdinsurance.com,true,ashby,website_board_link,24,0,true,true,1
@@ -637,6 +645,7 @@ skyways.com,true,lever,website_board_link,18,0,true,false,0
 slash.com,false,,,0,0,true,true,40
 slopepay.com,true,ashby,website_board_link,1,1,true,false,0
 smartasset.com,false,,,0,0,true,true,40
+smartsheet.com,true,greenhouse,first_party_job_id_url,76,19,false,false,0
 snapdocs.com,true,ashby,website_board_link,2,2,true,true,11
 snappr.com,false,,,0,0,true,true,40
 snowflake.com,false,,,0,0,true,true,40
@@ -645,6 +654,7 @@ socket.dev,true,ashby,website_board_link,27,27,false,false,0
 solana.com,false,,,0,0,true,false,0
 solidroad.com,true,ashby,website_board_link,8,0,true,true,40
 solveintelligence.com,true,ashby,website_board_link,20,0,true,true,49
+sonarsource.com,true,lever,website_board_link,110,7,false,false,0
 sorcerer.earth,true,ashby,website_board_link,1,0,true,false,0
 sourcegraph.com,false,,,0,0,true,true,40
 soyhenry.com,false,,,0,0,true,true,3
@@ -668,21 +678,22 @@ strikingly.com,false,,,0,0,true,true,40
 stripe.com,true,greenhouse,job_url_domain,721,110,true,true,40
 submittable.com,false,,,0,0,true,true,40
 summitglobal.com,false,,,0,0,true,false,0
+sumologic.com,true,greenhouse,website_board_link,26,5,false,false,0
 suno.com,true,ashby,website_board_link,44,1,false,false,0
 supabase.com,true,ashby,website_board_link,78,78,true,true,14
 superb-ai.com,false,,,0,0,true,false,0
-superside.com,false,,,0,0,true,true,105
+superside.com,true,lever,website_board_link,11,10,true,true,105
 svix.com,true,ashby,website_board_link,3,0,true,true,18
 swayable.com,true,greenhouse,website_board_link,6,1,true,true,40
 tailor.tech,false,,,0,0,true,true,11
-tailscale.com,false,,,0,0,true,true,40
+tailscale.com,true,greenhouse,website_board_link,102,88,true,true,40
 taktile.com,true,ashby,website_board_link,46,46,true,true,9
 talkable.com,false,,,0,0,true,false,0
 tavus.io,true,ashby,website_board_link,19,9,true,true,51
 tekton-dynamics.com,true,ashby,website_board_link,1,0,true,false,0
 telli.com,false,,,0,0,true,true,3
-tempo.fit,false,,,0,0,true,true,20
-temporal.io,false,,,0,0,true,true,40
+tempo.fit,true,greenhouse,website_script_json_url,4,0,true,true,20
+temporal.io,true,ashby,first_party_job_id_url,98,98,true,true,40
 tenderd.com,false,,,0,0,true,true,16
 tenderly.co,false,,,0,0,true,false,0
 tennr.com,true,ashby,website_board_link,29,24,true,true,56
@@ -705,7 +716,7 @@ treasuryprime.com,false,,,0,0,true,true,20
 treinta.co,false,,,0,0,true,false,0
 tremendous.com,false,,,0,0,true,true,40
 triomics.com,true,ashby,website_board_link,10,4,true,false,0
-trmlabs.com,false,,,0,0,true,true,40
+trmlabs.com,true,ashby,first_party_job_id_url,80,78,true,true,40
 truelinkfinancial.com,true,ashby,website_board_link,4,4,true,true,40
 truora.com,false,,,0,0,true,true,2
 tryfinch.com,false,,,0,0,true,true,40
@@ -727,7 +738,7 @@ urbankisaan.com,false,,,0,0,true,false,0
 useagave.com,false,,,0,0,true,false,0
 useparagon.com,true,ashby,website_board_link,1,1,true,true,40
 usepylon.com,false,,,0,0,true,true,120
-usergems.com,false,,,0,0,true,true,20
+usergems.com,true,greenhouse,website_board_link,5,3,true,true,20
 usesimple.ai,true,ashby,website_board_link,9,0,true,true,4
 usestable.com,false,,,0,0,true,true,40
 usul.com,true,ashby,website_board_link,7,0,true,false,0
@@ -763,6 +774,7 @@ wise.com,false,,,0,0,true,true,40
 within.ai,false,,,0,0,true,true,3
 wiz.io,false,,,0,0,true,true,40
 wonderly.com,false,,,0,0,true,true,15
+workato.com,true,greenhouse,job_url_domain,37,0,false,false,0
 wormhole.com,false,,,0,0,true,false,0
 writer.com,true,ashby,website_board_link,46,46,true,true,40
 xendit.co,false,,,0,0,true,false,0

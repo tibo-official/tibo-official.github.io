@@ -12,24 +12,58 @@
   function skuSpec(code) { return find(CFG.skus, 'code', code); }
   function netSpec(key) { return find(CFG.networks, 'key', key); }
   function targetPhrase(n) { return n ? n + ' target' + (n === 1 ? '' : 's') : 'top catalog rows'; }
+  var PX_RE = /^(?:all|[0-9a-f*]{2})$/, BUCKET_KEY_RE = /^[0-9a-f]{2}$/;
+  function normPx(v) {
+    if (typeof v !== 'string' || !PX_RE.test(v)) { return null; }
+    return v === '**' ? 'all' : v;
+  }
+  function prefixTag(code, px) {
+    var p = normPx(px);
+    return code !== CFG.poly_sku || !p || p === 'all' ? '' : p.replace(/\*/g, 'x');
+  }
 
-  function issueUrl(sku, targets, net, copyOnly) {
-    var s = skuSpec(sku), n = netSpec(net);
-    var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + targetPhrase(targets.length) + ' \u00b7 ' + n.label;
+  function issueUrl(sku, targets, net, copyOnly, px) {
+    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px);
+    var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') +
+                targetPhrase(targets.length) + ' \u00b7 ' + n.label;
     var parts = [['template', CFG.issue_template], ['title', title], ['sku', s.issue_option],
                  ['targets', targets.join('\n')], ['network', n.issue_option]];
     if (s.code === CFG.poly_sku) { parts.push(['copy_eligible', copyOnly ? CFG.copy_yes : CFG.copy_no]); }
     return CFG.issue_base + '?' + parts.map(function (p) { return p[0] + '=' + enc(p[1]); }).join('&');
   }
 
-  function mailtoUrl(sku, targets, net, copyOnly) {
-    var s = skuSpec(sku), n = netSpec(net);
+  function mailtoUrl(sku, targets, net, copyOnly, px) {
+    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px);
     var subject = 'Instant Sample + Quote Request \u2014 ' + s.code + ' (' + targetPhrase(targets.length) + ', ' +
-                  n.label + ')';
+                  n.label + (tag ? ', prefix_bucket_0x' + tag : '') + ')';
     var lines = ['SKU: ' + s.code, 'Targets: ' + (targets.length ? targets.join(', ') : CFG.no_targets_text),
                  'Settlement Network: ' + n.label];
     if (s.code === CFG.poly_sku) { lines.push('Copy-Eligible Only: ' + (copyOnly ? 'Yes' : 'No')); }
+    if (tag) { lines.push('Prefix Bucket: 0x' + tag + '..'); }
     return 'mailto:' + CFG.email + '?subject=' + enc(subject) + '&body=' + enc(lines.join('\n'));
+  }
+
+  function fmtInt(v) { return Number(v).toLocaleString('en-US'); }
+  function prefixStats(buckets, px) {
+    var p = normPx(px);
+    if (!p || p === 'all') { return null; }
+    var sum = [0, 0, 0, 0, 0, 0];
+    Object.keys(buckets || {}).forEach(function (k) {
+      var v = buckets[k];
+      if (!BUCKET_KEY_RE.test(k) || !Array.isArray(v) || v.length !== 6) { return; }
+      if ((p[0] === '*' || p[0] === k[0]) && (p[1] === '*' || p[1] === k[1])) {
+        for (var i = 0; i < 6; i++) { sum[i] += Number(v[i]) || 0; }
+      }
+    });
+    return sum;
+  }
+  function prefixReadout(buckets, px, hasDeep) {
+    var v = prefixStats(buckets, px);
+    if (!v) { return ''; }
+    return 'Prefix bucket 0x' + px + '..: ' + fmtInt(v[0]) + ' audited wallets \u00b7 ' + fmtInt(v[1]) +
+      ' share-conserved \u00b7 ' + fmtInt(v[2]) + ' copy-eligible \u00b7 ' + fmtInt(v[3]) + ' survive 500ms copy \u00b7 ' +
+      fmtInt(v[4]) + ' survive 2s copy \u00b7 ' + fmtInt(v[5]) + ' MM/rebate traps' +
+      (hasDeep ? '' : ' (500ms / 2s copy-decay replay pending)');
   }
 
   var SIGNALS = {
@@ -88,16 +122,17 @@
 
   function defaultState() {
     return {mode: 'b2b', g: 'all', sig: 'all', plat: 'all', sort: 'open', coh: 'all', psort: 'pre_pnl',
-            sku: CFG.ats_sku, net: CFG.networks[0].key, sel: []};
+            sku: CFG.ats_sku, net: CFG.networks[0].key, px: 'all', sel: []};
   }
   var HASH_KEYS = [['m', 'mode'], ['g', 'g'], ['f', 'sig'], ['p', 'plat'], ['s', 'sort'], ['c', 'coh'],
-                   ['q', 'psort'], ['k', 'sku'], ['n', 'net']];
+                   ['q', 'psort'], ['k', 'sku'], ['n', 'net'], ['x', 'px']];
   function encodeHash(st) {
     var parts = HASH_KEYS.map(function (kv) { return kv[0] + ':' + enc(st[kv[1]]); });
     if (st.sel.length) { parts.push('d:' + st.sel.map(enc).join(',')); }
     return '#explore=' + parts.join(';');
   }
   function allowed(field, value, platforms) {
+    if (field === 'px') { return normPx(value) !== null; }
     var lists = {mode: ['b2b', 'poly'], g: ['all'].concat(CFG.groups), sig: CFG.signals,
                  plat: ['all'].concat(platforms), sort: CFG.sorts, coh: CFG.cohorts, psort: CFG.poly_sorts,
                  sku: CFG.skus.map(function (s) { return s.code; }),
@@ -126,6 +161,7 @@
         if (allowed(kv[1], v, platforms)) { st[kv[1]] = v; }
       });
     });
+    st.px = normPx(st.px) || 'all';
     return st;
   }
 
@@ -140,12 +176,12 @@
   }
   function orderLinks(rows, st) {
     var t = orderTargets(rows, st), c = copyOnly(st);
-    return {targets: t, issue: issueUrl(st.sku, t, st.net, c), mailto: mailtoUrl(st.sku, t, st.net, c)};
+    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px), mailto: mailtoUrl(st.sku, t, st.net, c, st.px)};
   }
 
   var API = {issueUrl: issueUrl, mailtoUrl: mailtoUrl, filterB2B: filterB2B, filterPoly: filterPoly,
              parseHash: parseHash, encodeHash: encodeHash, orderLinks: orderLinks, defaultState: defaultState,
-             config: CFG};
+             normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, config: CFG};
   if (typeof module === 'object' && module && module.exports) { module.exports = API; }
   if (typeof document === 'undefined' || typeof window === 'undefined') { return; }
 
@@ -282,6 +318,8 @@
     var scope = ST.sku === CFG.poly_sku ? (copyOnly(ST) ? 'top copy-eligible catalog wallets' : 'top audited catalog wallets') :
       (ST.sel.length ? ST.sel.length + ' hand-picked domain' + (ST.sel.length === 1 ? '' : 's') :
        'top ' + links.targets.length + ' visible domains');
+    var tag = prefixTag(ST.sku, ST.px);
+    if (tag) { scope += ' \u00b7 prefix bucket 0x' + ST.px + '..'; }
     byId('explorer-order-note').textContent = 'Scope: ' + ST.sku + ' \u00b7 ' + scope + ' \u00b7 ' +
       netSpec(ST.net).label + '. Receive addresses are sent point-to-point inside your confirmed quote; ' +
       'this page never shows one.';
@@ -297,6 +335,11 @@
     byId('explorer-platform').value = ST.plat;
     byId('explorer-sort').value = ST.sort;
     byId('explorer-poly-sort').value = ST.psort;
+    var px = ST.px, ro = byId('explorer-prefix-readout');
+    byId('explorer-prefix-hi').value = px === 'all' || px[0] === '*' ? 'all' : px[0];
+    byId('explorer-prefix-lo').value = px === 'all' || px[1] === '*' ? 'all' : px[1];
+    ro.textContent = prefixReadout(DATA.poly_prefix_buckets, px, DATA.has_deep_poly_metrics);
+    ro.hidden = !ro.textContent;
     var tbody = byId('explorer-tbody');
     tbody.textContent = '';
     var total = ST.mode === 'b2b' ? renderB2B(tbody) : renderPoly(tbody);
@@ -365,6 +408,13 @@
 
   function onChange(ev) {
     var id = ev.target && ev.target.id, v = ev.target && ev.target.value;
+    if (id === 'explorer-prefix-hi' || id === 'explorer-prefix-lo') {
+      var hi = byId('explorer-prefix-hi').value, lo = byId('explorer-prefix-lo').value;
+      var px = normPx((hi === 'all' ? '*' : hi) + (lo === 'all' ? '*' : lo));
+      if (px === null) { return; }
+      ST.px = px;
+      return touch();
+    }
     var map = {'explorer-signal': 'sig', 'explorer-platform': 'plat', 'explorer-sort': 'sort',
                'explorer-poly-sort': 'psort', 'explorer-sku': 'sku', 'explorer-network': 'net'};
     if (!map[id] || !allowed(map[id], v, PLATFORMS)) { return; }
