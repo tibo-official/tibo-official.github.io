@@ -2,7 +2,7 @@
    buttons, dropdowns, clickable rows and #explore=... deep links only. */
 (function () {
   'use strict';
-  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "checkout_path": "/checkout/", "cohort_markers": {"all": "cohort_all", "c2000": "cohort_2000ms", "c500": "cohort_500ms", "copy": "cohort_copy", "deep": "cohort_deep_201plus", "traps": "cohort_traps"}, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "csv_rows": 15, "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
+  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "checkout_path": "/checkout/", "cohort_markers": {"all": "cohort_all", "c2000": "cohort_2000ms", "c500": "cohort_500ms", "copy": "cohort_copy", "deep": "cohort_deep_201plus", "traps": "cohort_traps"}, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "csv_rows": 15, "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "market_skus": {"ads": "ADS-RADAR-25", "ats": "ATS-SNAPSHOT-25", "b2b": "ATS-SNAPSHOT-25", "poly": "POLY-AUDIT-50"}, "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
 
   function enc(v) { return encodeURIComponent(String(v)); }
   function find(list, key, val) {
@@ -92,8 +92,15 @@
     if (!v) { return ''; }
     return 'Prefix bucket 0x' + px + '..: ' + fmtInt(v[0]) + ' audited wallets \u00b7 ' + fmtInt(v[1]) +
       ' share-conserved \u00b7 ' + fmtInt(v[2]) + ' copy-eligible \u00b7 ' + fmtInt(v[3]) + ' survive 500ms copy \u00b7 ' +
-      fmtInt(v[4]) + ' survive 2s copy \u00b7 ' + fmtInt(v[5]) + ' MM/rebate traps' +
+      fmtInt(v[4]) + ' survive 2s copy \u00b7 ' + fmtInt(v[5]) + ' MM/arb/HFT-disqualified or rebate-dependent' +
       (hasDeep ? '' : ' (500ms / 2s copy-decay replay pending)');
+  }
+  function trapNote(defs) {
+    if (!defs || defs.status !== 'ok') { return ''; }
+    return ' Traps cohort = MM / arb / HFT-disqualified sample profiles. Audit-wide (' + fmtInt(defs.wallets_audited) +
+      ' wallets): ' + fmtInt(defs.fee_illusion_traps) + ' fee-illusion traps (of ' + fmtInt(defs.pre_fee_winners) +
+      ' pre-fee winners) vs ' + fmtInt(defs.maker_rebate_dependent_wallets) +
+      ' maker-rebate-dependent wallets \u2014 separate flags.';
   }
 
   var SIGNALS = {
@@ -172,9 +179,11 @@
                  net: CFG.networks.map(function (n) { return n.key; })};
     return (lists[field] || []).indexOf(value) >= 0;
   }
-  /* Parts split on ';' or ','; a ':'-less part continues the preceding d: domain list. */
+  /* Parts split on ';' or ','; a ':'-less part continues the preceding d: domain list. m: also takes ats / ads, and
+     s:<SKU code> is accepted as k:. Why: without an explicit SKU segment a short link like #explore=m:poly;c:c500
+     must adopt that market's canonical SKU, otherwise the CTAs and clipboard payload keep the stale default SKU. */
   function parseHash(hash, domainSet, platforms) {
-    var st = defaultState(), last = '';
+    var st = defaultState(), last = '', market = 'b2b', explicitSku = false;
     if (typeof hash !== 'string' || hash.indexOf('#explore=') !== 0) { return null; }
     function addDomain(d) {
       var dom;
@@ -184,16 +193,20 @@
     hash.slice(9).split(/[;,]/).forEach(function (part) {
       var i = part.indexOf(':');
       if (i < 0) { if (last === 'd') { addDomain(part); } return; }
-      var k = part.slice(0, i), raw = part.slice(i + 1);
+      var k = part.slice(0, i), raw = part.slice(i + 1), v;
       last = k;
       if (k === 'd') { addDomain(raw); return; }
+      try { v = decodeURIComponent(raw); } catch (e) { return; }
+      if (k === 'm') {
+        if (Object.prototype.hasOwnProperty.call(CFG.market_skus, v)) { market = v; st.mode = v === 'poly' ? 'poly' : 'b2b'; }
+        return;
+      }
+      if ((k === 'k' || k === 's') && allowed('sku', v, platforms)) { st.sku = v; explicitSku = true; return; }
       HASH_KEYS.forEach(function (kv) {
-        if (kv[0] !== k) { return; }
-        var v;
-        try { v = decodeURIComponent(raw); } catch (e) { return; }
-        if (allowed(kv[1], v, platforms)) { st[kv[1]] = v; }
+        if (kv[0] === k && allowed(kv[1], v, platforms)) { st[kv[1]] = v; }
       });
     });
+    if (!explicitSku) { st.sku = CFG.market_skus[market]; }
     st.px = normPx(st.px) || 'all';
     return st;
   }
@@ -249,7 +262,7 @@
              csvExport: csvExport, filterB2B: filterB2B, filterPoly: filterPoly,
              parseHash: parseHash, encodeHash: encodeHash, orderLinks: orderLinks, defaultState: defaultState,
              normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, sectorTag: sectorTag,
-             sectorLabel: sectorLabel, config: CFG};
+             sectorLabel: sectorLabel, trapNote: trapNote, config: CFG};
   if (typeof module === 'object' && module && module.exports) { module.exports = API; }
   if (typeof document === 'undefined' || typeof window === 'undefined') { return; }
 
@@ -360,7 +373,8 @@
       ' Copy-decay replay columns (500ms / 2s) are not in this snapshot yet; net PnL uses the conservative fee upper bound.';
     setStatus('Showing ' + Math.min(LIMIT, rows.length) + ' of ' + rows.length + ' anonymized audited profiles (' +
               DATA.totals.poly_wallets_total.toLocaleString('en-US') + ' wallets audited \u00b7 ' +
-              DATA.totals.poly_copy_eligible.toLocaleString('en-US') + ' copy-eligible).' + note);
+              DATA.totals.poly_copy_eligible.toLocaleString('en-US') + ' copy-eligible).' + note +
+              (ST.coh === 'traps' ? trapNote(DATA.poly_trap_definitions) : ''));
     return rows.length;
   }
 

@@ -855,7 +855,9 @@
           <div class="explorer-stat"><span class="explorer-stat-num">13,598</span><span class="explorer-stat-label">open roles across 412 ATS boards</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">454</span><span class="explorer-stat-label">domains running US ads (13,253 creatives)</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">10,216</span><span class="explorer-stat-label">Polymarket wallets audited (169 copy-eligible)</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">70 / 30</span><span class="explorer-stat-label">sample profiles: copy-eligible / MM-arb traps (500ms / 2s copy-decay replay metrics included)</span></div>
+          <div class="explorer-stat" title="Explorer traps cohort (cohort_traps): sample profiles disqualified as two-sided MM, arb/conversion noise or sub-180s holds; neither the fee-illusion nor the rebate-dependent audit count."><span class="explorer-stat-num">70 / 30</span><span class="explorer-stat-label">sample profiles: copy-eligible / MM-arb-HFT disqualified (500ms / 2s copy-decay replay metrics included)</span></div>
+          <div class="explorer-stat" title="Fee-illusion trap: conservation-clean pre-fee winner whose post-fee net PnL flips to $0 or below (fee_illusion_flag)."><span class="explorer-stat-num">154</span><span class="explorer-stat-label">fee-illusion traps: pre-fee winners (26.88% of 573) flipping to &le;$0 post-fee, across 10,216 audited wallets</span></div>
+          <div class="explorer-stat" title="Maker-rebate-dependent wallet: headline PnL leans on maker rebates / liquidity rewards (maker_rebate_dependent_flag); a separate flag, not a fee-illusion trap."><span class="explorer-stat-num">1,531</span><span class="explorer-stat-label">maker-rebate-dependent wallets (14.99% of 10,216 audited) &mdash; separate flag, not fee-illusion traps</span></div>
         </div>
 
         <div class="explorer-app" id="explorer-app" data-explorer-state="static">
@@ -911,7 +913,7 @@
               <button type="button" class="explorer-pill" data-cohort="c500" data-value="c500" aria-pressed="false">Survives 500ms Copy</button>
               <button type="button" class="explorer-pill" data-cohort="c2000" data-value="c2000" aria-pressed="false">Survives 2s Copy</button>
               <button type="button" class="explorer-pill" data-cohort="deep" data-value="deep" aria-pressed="false">Ranks #201+ Uncrowded</button>
-              <button type="button" class="explorer-pill" data-cohort="traps" data-value="traps" aria-pressed="false">Disqualified MM / Arb Traps</button>
+              <button type="button" class="explorer-pill" data-cohort="traps" data-value="traps" aria-pressed="false" title="Explorer traps cohort (cohort_traps): sample profiles disqualified as two-sided MM, arb/conversion noise or sub-180s holds; neither the fee-illusion nor the rebate-dependent audit count.">MM / Arb / HFT Disqualified</button>
             </div>
             <div class="explorer-selects">
               <label class="explorer-field">Sort
