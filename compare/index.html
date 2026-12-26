@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Build vs Buy Engineering Cost &amp; ROI Calculator — Tibo Data Tools</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; --warn: #b45309; --warn-bg: rgba(180, 83, 9, 0.10); }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; --warn: #f2b45a; --warn-bg: rgba(242, 180, 90, 0.12); } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 64px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    h1 { font-size: 1.65rem; margin: 0 0 6px; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    h3 { font-size: 0.98rem; margin: 14px 0 6px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .stats strong { font-size: 1.04rem; }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+    select, button, .cta { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+    select { width: 100%; }
+    button, .cta { cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 0; }
+    .kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { display: block; font: 700 1.5rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 4px 0; }
+    .kpi-warn .kpi-val { color: var(--warn); }
+    .kpi-ok .kpi-val { color: var(--ok); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 16px 0; }
+    .split .card { margin: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.83rem; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--bg); white-space: nowrap; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+    .total-row td { font-weight: 700; background: var(--bg); }
+    .traps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .traps li { background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px; padding: 9px 11px; }
+    .trap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .badge-warn { font: 700 0.75rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn); border-radius: 999px; padding: 1px 7px; }
+    .trap-detail { margin: 5px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.78rem; font-weight: 700; margin-right: 6px; margin-bottom: 6px; }
+    .spec-list { margin: 8px 0 12px; padding-left: 18px; font-size: 0.88rem; color: var(--muted); }
+    .spec-list li { margin-bottom: 5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; margin: 4px 0 8px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; margin: 6px 0 0; }
+    .status { min-height: 1.4em; font-weight: 600; color: var(--ok); margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <main id="compare-app">
+    <nav class="topnav" aria-label="Storefront apps">
+      <a href="../">Storefront</a>
+      <a href="../simulator/">Copy-Decay Simulator</a>
+      <a href="../b2b-radar/">B2B Stealth Radar</a>
+      <a href="../verify/">Verify Before You Pay</a>
+      <a href="./" aria-current="page">Build vs Buy Calculator</a>
+      <a href="../checkout/">Self-Serve Checkout</a>
+    </nav>
+
+    <h1>Build vs Buy Engineering Cost &amp; ROI Calculator</h1>
+    <p class="muted">For the <strong>127+</strong> technical GitHub cloners evaluating whether to rebuild our pipelines in-house (24–36+ engineering hours and 6 silent data-corruption traps per workflow) versus buying a flat-rate <strong>$39–$149</strong> SHA-256 verified <code>.tar.gz</code> pack or requesting a free &lt;5m 10-row custom sample. Zero login, zero wallet connect, zero private keys. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
+    <ul class="stats" aria-label="Verified empirical pipeline benchmarks">
+      <li><strong>10,216</strong> Polymarket wallets audited</li>
+      <li><strong>37,270</strong> conditions (<strong>112</strong> bleeds, <strong>45.4%</strong> naive dark matter)</li>
+      <li><strong>126</strong> rebate farmers (<strong>+$95,301.53</strong> headline vs <strong>-$1,969.28</strong> at 2s copy)</li>
+      <li><strong>3,131</strong> probed B2B domains (<strong>10.67%</strong> blind-slug collisions)</li>
+      <li><strong>14,010</strong> naive vs <strong>421</strong> delta ATS requests</li>
+      <li><strong>768</strong> ad domains (<strong>35.9%</strong> DBA mismatches)</li>
+    </ul>
+
+    <section class="card" aria-labelledby="cfg-h">
+      <h2 id="cfg-h">1. Configure Your Workflow, Team Rate &amp; Refresh Cadence</h2>
+      <div class="pickers">
+        <div>
+          <label for="calc-workflow">Buyer Workflow (4 Pipelines)</label>
+          <select id="calc-workflow">
+            <option value="poly-copybot" selected>Polymarket Copy-Bot Wallet Selection (32h DIY)</option>
+            <option value="poly-sector-alpha">Prediction-Market Sector Alpha Backtest (26h DIY)</option>
+            <option value="b2b-multi-ats">Enterprise Multi-ATS Hiring Signal Pipeline (24h DIY)</option>
+            <option value="b2b-dual-gtm">Dual ATS + US Paid-Search GTM Account Scoring (36h DIY)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-rate">Team Hourly Rate</label>
+          <select id="calc-rate">
+            <option value="50">$50/hr — Indie / Solo Builder</option>
+            <option value="100" selected>$100/hr — Senior Data / Quant Engineer</option>
+            <option value="175">$175/hr — Quant / Staff Engineer</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-cadence">Refresh Cadence</label>
+          <select id="calc-cadence">
+            <option value="once" selected>One-Time Snapshot (1x delivery)</option>
+            <option value="monthly">Monthly Refresh (3x / 90-day quarter)</option>
+            <option value="weekly">Weekly Pipeline (12x / 90-day quarter)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-pack">Pre-Audited Flat-Rate Pack Tier</label>
+          <select id="calc-pack">
+            <option value="POLY-AUDIT-50" selected>POLY-AUDIT-50 ($49 flat — Up to 50 Polymarket wallets)</option>
+          </select>
+        </div>
+      </div>
+      <p id="wf-summary" class="muted">Screen real directional wallets from 10,216 audited Polymarket profiles without getting wiped out by rebate farmers, fee illusions, or 2,000ms copy decay.</p>
+      <div class="kpis">
+        <div class="kpi kpi-warn">
+          <span class="kpi-label">DIY Engineering Cost</span>
+          <span class="kpi-val" id="kpi-diy-cost">$3,200</span>
+          <span class="kpi-sub" id="kpi-diy-hours">32 eng hrs (32h build + 0h refresh)</span>
+        </div>
+        <div class="kpi kpi-ok">
+          <span class="kpi-label">Pre-Audited Flat Pack</span>
+          <span class="kpi-val" id="kpi-pack-cost">$49</span>
+          <span class="kpi-sub" id="kpi-pack-sub">POLY-AUDIT-50 ($49 flat × 1 delivery)</span>
+        </div>
+        <div class="kpi kpi-ok">
+          <span class="kpi-label">Net Engineering Savings</span>
+          <span class="kpi-val" id="kpi-savings">$3,151</span>
+          <span class="kpi-sub" id="kpi-roi">65.3x ROI · 98.5% cheaper · pays for itself in 29 min of eng time</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="card" aria-labelledby="diy-h">
+        <h2 id="diy-h">2A. DIY Pipeline Trap &amp; Engineering Hours Cost</h2>
+        <p class="muted">Deterministic build + maintenance hours before you even catch the 6 silent failure modes measured in our live corpus:</p>
+        <div class="table-wrap">
+          <table id="hours-table">
+            <thead><tr><th scope="col">Engineering Stage</th><th scope="col" class="num">Hours</th><th scope="col" class="num">Cost</th></tr></thead>
+            <tbody>
+            <tr><td>Cursor-paginated /v2/activity replay + fail-closed share conservation ledger</td><td class="num">12h</td><td class="num">$1,200</td></tr>
+            <tr><td>Exact-Decimal fee-drag model + maker-rebate vs taker markout decomposition</td><td class="num">8h</td><td class="num">$800</td></tr>
+            <tr><td>100ms / 500ms / 2,000ms copy-latency decay &amp; L2 VWAP slippage simulation</td><td class="num">7h</td><td class="num">$700</td></tr>
+            <tr><td>Two-sided MM / wash-offset disqualification gates + SHA-256 verification suite</td><td class="num">5h</td><td class="num">$500</td></tr>
+            <tr class="total-row"><td>Total DIY Engineering Cost (One-time audit)</td><td class="num">32h</td><td class="num">$3,200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>6 Concrete Silent Data-Corruption Traps You Hit</h3>
+        <ol class="traps" id="traps-list">
+        <li><div class="trap-head"><strong>1. Maker-Rebate Farmer Headline Mirage</strong><span class="badge-warn">+$95,301.53 vs -$1,969.28</span></div><p class="trap-detail">126 maker-rebate farmers average +$95,301.53 headline PnL yet average -$1,969.28 at 2,000ms taker copy (only 1/126 survives).</p></li>
+        <li><div class="trap-head"><strong>2. Fail-Open Share Conservation Gaps</strong><span class="badge-warn">977 / 10,216 clean</span></div><p class="trap-detail">9,239 of 10,216 audited wallets fail strict chronological share conservation due to CONVERSION or pre-window deficits; only 977 pass clean and 169 pass all 6 copy gates.</p></li>
+        <li><div class="trap-head"><strong>3. Pre-Fee Realized PnL Illusion</strong><span class="badge-warn">26.88% flip negative</span></div><p class="trap-detail">154 of 573 (26.88%) conservation-clean pre-fee winners flip negative once conservative taker fee drag is subtracted.</p></li>
+        <li><div class="trap-head"><strong>4. Top-200 Leaderboard Crowding Collapse</strong><span class="badge-warn">81.40% outside Top-200</span></div><p class="trap-detail">105 of 129 (81.40%) 2s copy survivors sit at rank #201+; Crypto Top-200 collapses to 1/249 (0.40%) vs 22/521 (4.22%) outside Top-200.</p></li>
+        <li><div class="trap-head"><strong>5. Active Two-Sided MM Spread Bleed</strong><span class="badge-warn">-$7,256.61 avg 2s copy</span></div><p class="trap-detail">46 active two-sided market makers average -$7,256.61 at 2,000ms copy because a copying taker pays the spread the maker earns.</p></li>
+        <li><div class="trap-head"><strong>6. Pagination &amp; Hold-Duration Corruption</strong><span class="badge-warn">Cursor replay required</span></div><p class="trap-detail">Naive offset pagination drops duplicate or out-of-order fills on active wallets and silently breaks median hold-duration filtering (sub-180s scalpers look directional without chronological replay).</p></li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="buy-h">
+        <h2 id="buy-h">2B. Pre-Audited Flat-Rate USDC Pack</h2>
+        <p><span class="pill">SHA-256 Verified .tar.gz</span><span class="pill">0 Wallet Connect</span><span class="pill">0 Private Keys</span><span class="pill">&lt;5m Free Sample</span></p>
+        <h3 id="pack-title">POLY-AUDIT-50 — $49 Flat-Rate USDC/USDT Pack</h3>
+        <p class="muted" id="pack-scope">Up to 50 Polymarket wallets · 32 core / 52 deep cols</p>
+        <ul class="spec-list">
+          <li><strong>Archive format:</strong> <span id="pack-delivery">5-file SHA-256 verified .tar.gz (data.csv + data.jsonl + summary.json + METHODOLOGY.md + SHA256SUMS.txt)</span></li>
+          <li><strong>Independent spot-check:</strong> Verify every upstream number offline via <a href="../verify/">/verify/</a> before paying a cent.</li>
+          <li><strong>Zero-custody settlement:</strong> Flat-rate point-to-point USDC/USDT on Base (default), Arbitrum, Polygon, Solana, or Tron. No browser wallet connect, no ERC-20 approvals, no subscriptions.</li>
+          <li><strong>Privacy first:</strong> Request a free 10-row custom sample by email with zero GitHub handle exposure.</li>
+        </ul>
+        <div class="actions">
+          <a id="pack-sample-link" class="cta" href="../samples/poly-audit-50-sample.csv">Download Public CSV Sample (poly-audit-50-sample.csv)</a>
+          <a class="cta" href="../verify/">Inspect 5-File Schema in /verify/</a>
+        </div>
+
+        <h3 id="cta-h">3. Frictionless Sample &amp; Quote Bar</h3>
+        <p class="ticket" id="ticket-id">INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</p>
+        <div class="actions">
+          <a id="cta-mail" class="cta primary" href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">1-Click Private Email Free 10-Row Sample (&lt;5m Auto-Reply)</a>
+          <a id="cta-checkout" class="cta" href="../checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient">Download Free Slice in /checkout/</a>
+          <a id="cta-issue" class="cta" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Public GitHub Sample &amp; Quote Issue</a>
+          <button type="button" id="btn-copy-request">Copy Request Text</button>
+        </div>
+        <p id="cta-issue-sku" class="muted">Issue Form SKU preselection: POLY-AUDIT-50 ($49 flat — up to 50 Polymarket wallets, 32-col CSV + JSONL)</p>
+        <p class="muted">Private email routes to <strong>tibo95271@gmail.com</strong> (&lt;5m auto-reply, zero GitHub handle exposed). Public Issue Form preselects the exact SKU from <code>sample-quote-request.yml</code>.</p>
+        <p id="compare-status" class="status" role="status" aria-live="polite"></p>
+        <pre id="request-text">Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C
+SKU: POLY-AUDIT-50
+Scope: Cohort = Latency: edge survives 2s copy delay (poly-audit-50:cohort:latency_2s_resilient)
+Cohort marker: cohort_2000ms
+Catalog snapshot (UTC): 2026-12-26T12:34:22Z
+Preview seen: 12 of 128 verified rows (rows sha256 d0704fd6f4a31664)
+Deep link: #checkout=poly-audit-50:cohort:latency_2s_resilient
+Request: please quote the full slice delivery for this ticket.
+Privacy: reply by email only; no GitHub account or handle needed.</pre>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="all-skus-h">
+      <h2 id="all-skus-h">4. All 5 Flat-Rate Packs &amp; Direct Issue Form Preselections ($39 / $49 / $59 / $149)</h2>
+      <p class="muted">Every SKU below links to a verified <code>INQ-SELF-*</code> scope ticket, <code>/checkout/</code> slice preview, and exact 5-SKU <code>sample-quote-request.yml</code> GitHub Issue Form preselection.</p>
+      <div class="table-wrap">
+        <table id="sku-matrix-table">
+          <thead><tr><th scope="col">SKU</th><th scope="col" class="num">Flat USD</th><th scope="col">Scope &amp; Schema</th><th scope="col">Verified Ticket</th><th scope="col">Direct Actions</th></tr></thead>
+          <tbody>
+            <tr><td><code>POLY-AUDIT-50</code></td><td class="num"><strong>$49</strong></td><td>Up to 50 Polymarket wallets (32 core / 52 deep cols)</td><td><code>INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</code></td><td><a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>ATS-SNAPSHOT-25</code></td><td class="num"><strong>$39</strong></td><td>Up to 25 company job boards (15 normalized cols)</td><td><code>INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8</code></td><td><a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=ats-snapshot-25:platform:ashby">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>ADS-RADAR-25</code></td><td class="num"><strong>$59</strong></td><td>Up to 25 US Paid Search Ads domains (13 domain-bound cols)</td><td><code>INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA</code></td><td><a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20creatives%20(454%20active%20%2F%20768%20probed)&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20creatives%20(454%20active%20%2F%20768%20probed)%20(ads-radar-25%3Acatalog%3Afield14_active)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20(rows%20sha256%204f9049ba5d4ee8a7)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcompare%2F%23compare%3Dw%3Ab2b-dual-gtm%3Br%3A100%3Bc%3Aonce%3Bp%3AADS-RADAR-25%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20creatives%20(454%20active%20%2F%20768%20probed)&amp;sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20creatives%20(454%20active%20%2F%20768%20probed)%20(ads-radar-25%3Acatalog%3Afield14_active)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20(rows%20sha256%204f9049ba5d4ee8a7)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcompare%2F%23compare%3Dw%3Ab2b-dual-gtm%3Br%3A100%3Bc%3Aonce%3Bp%3AADS-RADAR-25%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>B2B-INTENT-25</code></td><td class="num"><strong>$59</strong></td><td>Up to 25 dual ATS + US Paid Search Ads domains (16-col / 22-col dual matrix)</td><td><code>INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6</code></td><td><a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-DUAL%20%7C%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-DUAL%20%C2%B7%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&amp;sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2016-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+            <tr><td><code>B2B-INTENT-MATRIX</code></td><td class="num"><strong>$149</strong></td><td>Full 872-domain verified ATS + US Paid Search Ads matrix (22-col full catalog)</td><td><code>INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2</code></td><td><a href="mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20Full%205-quadrant%20B2B%20GTM%20matrix%20(871%20listed%20%2F%20872%20verified)&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%205-quadrant%20B2B%20GTM%20matrix%20(871%20listed%20%2F%20872%20verified)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20(rows%20sha256%20df27e7d2339c9da4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcompare%2F%23compare%3Dw%3Ab2b-dual-gtm%3Br%3A100%3Bc%3Aonce%3Bp%3AB2B-INTENT-MATRIX%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Email Sample</a> · <a href="../checkout/">/checkout/</a> · <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20Full%205-quadrant%20B2B%20GTM%20matrix%20(871%20listed%20%2F%20872%20verified)&amp;sku=B2B-INTENT-MATRIX%20(%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%205-quadrant%20B2B%20GTM%20matrix%20(871%20listed%20%2F%20872%20verified)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20(rows%20sha256%20df27e7d2339c9da4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcompare%2F%23compare%3Dw%3Ab2b-dual-gtm%3Br%3A100%3Bc%3Aonce%3Bp%3AB2B-INTENT-MATRIX%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed." target="_blank" rel="noopener noreferrer">Issue Form</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <noscript><p>Interactive ROI switching uses JavaScript. All machine-readable scenarios and verified metrics are published in <a href="compare-scenarios.json">compare-scenarios.json</a>.</p></noscript>
+  </main>
+  <script src="compare.js" defer></script>
+</body>
+</html>
