@@ -7,22 +7,22 @@
   },
   "ats": {
     "binding_methods": {
-      "first_party_job_id_url": 13,
-      "job_url_domain": 30,
+      "first_party_job_id_url": 15,
+      "job_url_domain": 43,
       "seed_bundle": 4,
-      "website_board_link": 295,
-      "website_redirect": 8,
+      "website_board_link": 332,
+      "website_redirect": 9,
       "website_script_json_url": 9
     },
-    "companies_total": 359,
-    "open_roles_total": 11790,
+    "companies_total": 412,
+    "open_roles_total": 13598,
     "platforms": {
-      "ashby": 256,
-      "greenhouse": 84,
-      "lever": 13,
-      "workday": 6
+      "ashby": 275,
+      "greenhouse": 107,
+      "lever": 21,
+      "workday": 9
     },
-    "remote_roles_total": 3816
+    "remote_roles_total": 4161
   },
   "ats_evidence_version": 4,
   "polymarket": {
@@ -114,22 +114,22 @@
   "sample_files_sha256": {
     "ads-radar-25-sample.csv": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
     "ats-snapshot-25-sample.csv": "164a8da598fedea252f044f4f9fbd4625146aa13e912c93e4b5d590a74846a64",
-    "b2b-verified-coverage.csv": "06e48510f32780f373032bda25670d7357e7107eb5a7aaeff7230d81453cdda4",
+    "b2b-verified-coverage.csv": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
     "poly-audit-50-sample.csv": "92b55d43d1032e8d1b958e3911a610d5a07d58d1295201c8fb162f3385088b7d"
   },
   "schema_version": 1,
   "snapshot_date": "2026-12-26",
-  "snapshot_utc": "2026-12-26T11:10:05Z",
+  "snapshot_utc": "2026-12-26T12:34:22Z",
   "totals": {
     "ads_creatives_total": 13253,
     "ads_domains_probed": 768,
     "ads_domains_with_creatives": 454,
     "ads_domains_zero_verified": 314,
-    "ats_companies_total": 359,
-    "ats_open_roles_total": 11790,
-    "ats_remote_roles_total": 3816,
-    "b2b_unique_domains_total": 820,
-    "distinct_sellable_targets_total": 11036,
+    "ats_companies_total": 412,
+    "ats_open_roles_total": 13598,
+    "ats_remote_roles_total": 4161,
+    "b2b_unique_domains_total": 872,
+    "distinct_sellable_targets_total": 11088,
     "poly_conservation_ok": 977,
     "poly_copy_eligible": 169,
     "poly_wallets_total": 10216

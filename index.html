@@ -773,11 +773,11 @@
           <div class="sample-row">
             <div>
               <span class="sample-sku">b2b-verified-coverage.csv</span>
-              <span class="sample-sub">9 columns &middot; 820 verified B2B domains</span>
+              <span class="sample-sub">9 columns &middot; 872 verified B2B domains</span>
             </div>
             <div class="sample-meta">
               Domain-level union of first-party bound ATS boards (<code>evidence_version = 4</code>) and field <code>"14"</code> probed Ads domains: pool flags, ATS platform &amp; binding method, open/remote role counts, and domain-bound creative counts (zero advertiser IDs, wallets, or handles). Aggregate metrics: <a href="samples/catalog-coverage.json">catalog-coverage.json</a>.
-              <br>SHA-256: <code>06e48510f32780f3...453cdda4</code>
+              <br>SHA-256: <code>df27e7d2339c9da4...72f79ef7</code>
             </div>
             <a class="btn btn-secondary" href="samples/b2b-verified-coverage.csv" download>Download CSV</a>
           </div>
@@ -838,7 +838,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-label">03b / Instant Preview Explorer (2026-12-26 Snapshot)</p>
-          <h2>Explore 820 Verified B2B Domains &amp; 120 Audited Wallet Profiles Before You Order</h2>
+          <h2>Explore 872 Verified B2B Domains &amp; 120 Audited Wallet Profiles Before You Order</h2>
           <p class="section-desc">
             Zero-input, read-only explorer: filter with buttons and dropdowns, add up to 25 domains to your scope, then request an instant sample through the GitHub Issue Form or by email. Deep links via
             <code>#explore=...</code> &middot; data: <a href="samples/instant-preview-index.json"><code>instant-preview-index.json</code></a> (anonymized profile IDs, zero wallets or handles).
@@ -846,8 +846,8 @@
         </div>
 
         <div class="explorer-summary">
-          <div class="explorer-stat"><span class="explorer-stat-num">820</span><span class="explorer-stat-label">verified B2B domains</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">11,790</span><span class="explorer-stat-label">open roles across 359 ATS boards</span></div>
+          <div class="explorer-stat"><span class="explorer-stat-num">872</span><span class="explorer-stat-label">verified B2B domains</span></div>
+          <div class="explorer-stat"><span class="explorer-stat-num">13,598</span><span class="explorer-stat-label">open roles across 412 ATS boards</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">454</span><span class="explorer-stat-label">domains running US ads (13,253 creatives)</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">10,216</span><span class="explorer-stat-label">Polymarket wallets audited (169 copy-eligible)</span></div>
           <div class="explorer-stat"><span class="explorer-stat-num">70 / 30</span><span class="explorer-stat-label">sample profiles: copy-eligible / MM-arb traps (500ms / 2s copy-decay replay metrics included)</span></div>
@@ -917,6 +917,19 @@
                   <option value="hold">Median Hold Duration</option>
                 </select>
               </label>
+              <label class="explorer-field">Market Sector
+                <select id="explorer-poly-sector" class="explorer-select">
+                  <option value="all" selected>All Sectors</option>
+                  <option value="sports">Sports</option>
+                  <option value="crypto">Crypto</option>
+                  <option value="politics">Politics</option>
+                  <option value="macro">Macro / Fed</option>
+                  <option value="tech_ai">Tech &amp; AI</option>
+                  <option value="culture">Culture</option>
+                  <option value="multi_sector">Multi-Sector</option>
+                  <option value="unclassified">Unclassified</option>
+                </select>
+              </label>
               <label class="explorer-field">Wallet Prefix High Nibble
                 <select id="explorer-prefix-hi" class="explorer-select">
                   <option value="all" selected>All (0x00–0xff)</option>
@@ -967,7 +980,7 @@
             <span class="explorer-basket-pills" id="explorer-basket-pills"></span>
             <button type="button" class="explorer-pill" id="explorer-basket-clear">Clear Scope</button>
           </div>
-          <p class="explorer-status" id="explorer-status" role="status" aria-live="polite">Static preview: top 15 of 820 verified B2B domains by open roles. Enable JavaScript to filter every listed domain and 120 audited wallet profiles.</p>
+          <p class="explorer-status" id="explorer-status" role="status" aria-live="polite">Static preview: top 15 of 872 verified B2B domains by open roles. Enable JavaScript to filter every listed domain and 120 audited wallet profiles.</p>
           <div class="explorer-table-wrap">
             <table class="explorer-table" id="explorer-table">
               <thead id="explorer-thead"><tr><th scope="col">Domain</th><th scope="col">Bucket</th><th scope="col">ATS Platform</th><th scope="col" class="explorer-num">Open Roles</th><th scope="col" class="explorer-num">Remote</th><th scope="col" class="explorer-num">US Ad Creatives</th><th scope="col">Scope</th></tr></thead>
@@ -978,15 +991,15 @@
                 <tr class="explorer-row"><td><code>cloudflare.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">542</td><td class="explorer-num">2</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>mongodb.com</code></td><td>M&ndash;P</td><td>Greenhouse</td><td class="explorer-num">441</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>datadoghq.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">375</td><td class="explorer-num">70</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
+                <tr class="explorer-row"><td><code>coreweave.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">332</td><td class="explorer-num">5</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>elastic.co</code></td><td>E&ndash;H</td><td>Greenhouse</td><td class="explorer-num">316</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>okta.com</code></td><td>M&ndash;P</td><td>Greenhouse</td><td class="explorer-num">314</td><td class="explorer-num">19</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>brex.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">283</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>flexport.com</code></td><td>E&ndash;H</td><td>Greenhouse</td><td class="explorer-num">231</td><td class="explorer-num">4</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>coinbase.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">214</td><td class="explorer-num">190</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
+                <tr class="explorer-row"><td><code>qualtrics.com</code></td><td>Q&ndash;T</td><td>Greenhouse</td><td class="explorer-num">207</td><td class="explorer-num">50</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>airbnb.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">198</td><td class="explorer-num">11</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
                 <tr class="explorer-row"><td><code>sierra.ai</code></td><td>Q&ndash;T</td><td>Ashby</td><td class="explorer-num">195</td><td class="explorer-num">23</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>fivetran.com</code></td><td>E&ndash;H</td><td>Greenhouse</td><td class="explorer-num">170</td><td class="explorer-num">37</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>redditinc.com</code></td><td>Q&ndash;T</td><td>Greenhouse</td><td class="explorer-num">170</td><td class="explorer-num">107</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
               </tbody>
             </table>
           </div>
@@ -1026,12 +1039,12 @@
             </label>
           </div>
           <div class="explorer-ctas">
-            <a class="btn btn-primary" id="explorer-issue-link" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ATS-SNAPSHOT-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Aairbnb.com%0Asierra.ai%0Afivetran.com%0Aredditinc.com%0Alegionhealth.com%0Afigma.com%0Acohere.com%0Abaseten.co%0Aasana.com%0Asonarsource.com%0Atailscale.com%0Afireworks.ai%0Alangchain.com%0Atemporal.io&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">Request Instant Sample via GitHub Issue Form &rarr;</a>
-            <a class="btn btn-secondary" id="explorer-mail-link" href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20cohere.com%2C%20baseten.co%2C%20asana.com%2C%20sonarsource.com%2C%20tailscale.com%2C%20fireworks.ai%2C%20langchain.com%2C%20temporal.io%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope for Point-to-Point USDC/USDT Quote &rarr;</a>
+            <a class="btn btn-primary" id="explorer-issue-link" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ATS-SNAPSHOT-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Acoreweave.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Aqualtrics.com%0Aairbnb.com%0Asierra.ai%0Afivetran.com%0Aredditinc.com%0Alegionhealth.com%0Afigma.com%0Aastranis.com%0Acohere.com%0Abaseten.co%0Afinnihealth.com%0Aasana.com%0Asonarsource.com&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">Request Instant Sample via GitHub Issue Form &rarr;</a>
+            <a class="btn btn-secondary" id="explorer-mail-link" href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20coreweave.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20qualtrics.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20astranis.com%2C%20cohere.com%2C%20baseten.co%2C%20finnihealth.com%2C%20asana.com%2C%20sonarsource.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope for Point-to-Point USDC/USDT Quote &rarr;</a>
           </div>
           <p class="explorer-order-note" id="explorer-order-note">Scope: ATS-SNAPSHOT-25 &middot; top 25 visible domains &middot; Base — USDC. Receive addresses are sent point-to-point inside your confirmed quote; this page never shows one.</p>
           <ul class="explorer-static-ctas">
-            <li><strong>ATS-SNAPSHOT-25 ($39 flat · up to 25 companies)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ATS-SNAPSHOT-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Aairbnb.com%0Asierra.ai%0Afivetran.com%0Aredditinc.com%0Alegionhealth.com%0Afigma.com%0Acohere.com%0Abaseten.co%0Aasana.com%0Asonarsource.com%0Atailscale.com%0Afireworks.ai%0Alangchain.com%0Atemporal.io&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20cohere.com%2C%20baseten.co%2C%20asana.com%2C%20sonarsource.com%2C%20tailscale.com%2C%20fireworks.ai%2C%20langchain.com%2C%20temporal.io%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
+            <li><strong>ATS-SNAPSHOT-25 ($39 flat · up to 25 companies)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ATS-SNAPSHOT-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Acoreweave.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Aqualtrics.com%0Aairbnb.com%0Asierra.ai%0Afivetran.com%0Aredditinc.com%0Alegionhealth.com%0Afigma.com%0Aastranis.com%0Acohere.com%0Abaseten.co%0Afinnihealth.com%0Aasana.com%0Asonarsource.com&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20coreweave.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20qualtrics.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20astranis.com%2C%20cohere.com%2C%20baseten.co%2C%20finnihealth.com%2C%20asana.com%2C%20sonarsource.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
             <li><strong>ADS-RADAR-25 ($59 flat · up to 25 domains)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ADS-RADAR-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Asierra.ai%0Afivetran.com%0Alegionhealth.com%0Afigma.com%0Acohere.com%0Abaseten.co%0Aasana.com%0Atailscale.com%0Afireworks.ai%0Alangchain.com%0Atemporal.io%0Agrafana.com%0Ajfrog.com%0Atrmlabs.com&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ADS-RADAR-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ADS-RADAR-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20sierra.ai%2C%20fivetran.com%2C%20legionhealth.com%2C%20figma.com%2C%20cohere.com%2C%20baseten.co%2C%20asana.com%2C%20tailscale.com%2C%20fireworks.ai%2C%20langchain.com%2C%20temporal.io%2C%20grafana.com%2C%20jfrog.com%2C%20trmlabs.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
             <li><strong>POLY-AUDIT-50 ($49 flat · up to 50 wallets)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20POLY-AUDIT-50%20%C2%B7%20top%20catalog%20rows%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=&amp;network=Base%20%E2%80%94%20USDC%20(default)&amp;copy_eligible=No%20%E2%80%94%20include%20all%20share-conserved%20rows%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20POLY-AUDIT-50%20(top%20catalog%20rows%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20POLY-AUDIT-50%0ATargets%3A%20(none%20%E2%80%94%20preview%20top%20pre-audited%20catalog%20rows)%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%0ACopy-Eligible%20Only%3A%20No">Email Scope</a></li>
           </ul>
@@ -1043,7 +1056,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-label">04 / Precomputed Instant-Sample Catalog (2026-12-26 Snapshot)</p>
-          <h2>11,036 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
+          <h2>11,088 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
           <p class="section-desc">
             Emailing a target list that intersects our pre-indexed read-only catalog produces a validated, sanitized
             15-row CSV preview directly from verified public snapshots, alongside live refreshes for newly requested targets.
@@ -1071,8 +1084,8 @@
 
           <article class="card">
             <div class="card-top">
-              <span class="tag tag-open">359 Verified Companies</span>
-              <span class="tag">11,790 Open Roles</span>
+              <span class="tag tag-open">412 Verified Companies</span>
+              <span class="tag">13,598 Open Roles</span>
             </div>
             <h3>First-Party Bound ATS Pool</h3>
             <p>
@@ -1080,10 +1093,10 @@
             </p>
             <ul class="spec-list">
               <li>Zero unverified slug-collision guesses: bare slug matches without first-party domain proof fail closed.</li>
-              <li>Normalized 15-column postings across Ashby (<strong>256</strong>), Greenhouse (<strong>84</strong>), Lever (<strong>13</strong>), and Workday (<strong>6</strong>) boards with SHA-256 <code>content_hash</code>; <strong>3,816</strong> remote roles.</li>
-              <li>Binding evidence: <code>first_party_job_id_url</code> <strong>13</strong> &middot; <code>job_url_domain</code> <strong>30</strong> &middot; <code>seed_bundle</code> <strong>4</strong> &middot; <code>website_board_link</code> <strong>295</strong> &middot; <code>website_redirect</code> <strong>8</strong> &middot; <code>website_script_json_url</code> <strong>9</strong>.</li>
+              <li>Normalized 15-column postings across Ashby (<strong>275</strong>), Greenhouse (<strong>107</strong>), Lever (<strong>21</strong>), and Workday (<strong>9</strong>) boards with SHA-256 <code>content_hash</code>; <strong>4,161</strong> remote roles.</li>
+              <li>Binding evidence: <code>first_party_job_id_url</code> <strong>15</strong> &middot; <code>job_url_domain</code> <strong>43</strong> &middot; <code>seed_bundle</code> <strong>4</strong> &middot; <code>website_board_link</code> <strong>332</strong> &middot; <code>website_redirect</code> <strong>9</strong> &middot; <code>website_script_json_url</code> <strong>9</strong>.</li>
               <li>Highest-volume bound boards: <code>anthropic.com</code> (<strong>736</strong>), <code>stripe.com</code> (<strong>721</strong>), <code>databricks.com</code> (<strong>719</strong>), <code>cloudflare.com</code> (<strong>542</strong>), <code>mongodb.com</code> (<strong>441</strong>), <code>datadoghq.com</code> (<strong>375</strong>).</li>
-              <li>Domain-level export: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> (<strong>820</strong> verified B2B domains, 9 columns).</li>
+              <li>Domain-level export: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> (<strong>872</strong> verified B2B domains, 9 columns).</li>
             </ul>
           </article>
 

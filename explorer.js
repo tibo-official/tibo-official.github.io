@@ -2,7 +2,7 @@
    buttons, dropdowns, clickable rows and #explore=... deep links only. */
 (function () {
   'use strict';
-  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
+  var CFG = {"ads_sku": "ADS-RADAR-25", "ats_sku": "ATS-SNAPSHOT-25", "basket_max": 25, "cohorts": ["all", "copy", "c500", "c2000", "deep", "traps"], "copy_no": "No \u2014 include all share-conserved rows (default)", "copy_yes": "Yes \u2014 directional copy-eligible wallets only", "data_url": "samples/instant-preview-index.json", "email": "tibo95271@gmail.com", "groups": ["A-D", "E-H", "I-L", "M-P", "Q-T", "U-Z", "0-9"], "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new", "issue_template": "sample-quote-request.yml", "issue_title_prefix": "[Sample & Quote]: ", "networks": [{"issue_option": "Base \u2014 USDC (default)", "key": "base-usdc", "label": "Base \u2014 USDC"}, {"issue_option": "Base \u2014 USDT", "key": "base-usdt", "label": "Base \u2014 USDT"}, {"issue_option": "Arbitrum \u2014 USDC", "key": "arbitrum-usdc", "label": "Arbitrum \u2014 USDC"}, {"issue_option": "Arbitrum \u2014 USDT", "key": "arbitrum-usdt", "label": "Arbitrum \u2014 USDT"}, {"issue_option": "Polygon \u2014 USDC", "key": "polygon-usdc", "label": "Polygon \u2014 USDC"}, {"issue_option": "Solana \u2014 USDC", "key": "solana-usdc", "label": "Solana \u2014 USDC"}, {"issue_option": "Tron (TRC-20) \u2014 USDT", "key": "tron-usdt", "label": "Tron \u2014 USDT"}], "no_targets_text": "(none \u2014 preview top pre-audited catalog rows)", "page_size": 50, "platform_labels": {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever", "workday": "Workday"}, "platforms": ["ashby", "greenhouse", "lever", "workday"], "poly_sku": "POLY-AUDIT-50", "poly_sorts": ["pre_pnl", "net", "vol", "hold"], "sector_labels": {"all": "All Sectors", "crypto": "Crypto", "culture": "Culture", "macro": "Macro / Fed", "multi_sector": "Multi-Sector", "politics": "Politics", "sports": "Sports", "tech_ai": "Tech & AI", "unclassified": "Unclassified"}, "sectors": ["sports", "crypto", "politics", "macro", "tech_ai", "culture", "multi_sector", "unclassified"], "signals": ["all", "dual", "hiring25", "remote10", "ads", "zeroads"], "skus": [{"code": "ATS-SNAPSHOT-25", "issue_option": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "label": "ATS-SNAPSHOT-25 ($39 flat \u00b7 up to 25 companies)", "max": 25}, {"code": "ADS-RADAR-25", "issue_option": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "label": "ADS-RADAR-25 ($59 flat \u00b7 up to 25 domains)", "max": 25}, {"code": "POLY-AUDIT-50", "issue_option": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "label": "POLY-AUDIT-50 ($49 flat \u00b7 up to 50 wallets)", "max": 50}], "sorts": ["open", "ads", "remote", "domain"], "trap_reasons": ["TWO_SIDED_MM", "ARB_CONVERSION_NOISE", "HOLD_UNDER_180S"]};
 
   function enc(v) { return encodeURIComponent(String(v)); }
   function find(list, key, val) {
@@ -21,25 +21,30 @@
     var p = normPx(px);
     return code !== CFG.poly_sku || !p || p === 'all' ? '' : p.replace(/\*/g, 'x');
   }
+  function sectorTag(code, sec) {
+    return code === CFG.poly_sku && CFG.sectors.indexOf(sec) >= 0 && sec !== 'unclassified' ? sec : '';
+  }
+  function sectorLabel(sec) { return CFG.sector_labels[sec] || sec; }
 
-  function issueUrl(sku, targets, net, copyOnly, px) {
-    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px);
+  function issueUrl(sku, targets, net, copyOnly, px, sec) {
+    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px), st = sectorTag(s.code, sec);
     var title = CFG.issue_title_prefix + s.code + ' \u00b7 ' + (tag ? 'prefix_bucket_0x' + tag + ' \u00b7 ' : '') +
-                targetPhrase(targets.length) + ' \u00b7 ' + n.label;
+                (st ? 'sectors=' + st + ' \u00b7 ' : '') + targetPhrase(targets.length) + ' \u00b7 ' + n.label;
     var parts = [['template', CFG.issue_template], ['title', title], ['sku', s.issue_option],
                  ['targets', targets.join('\n')], ['network', n.issue_option]];
     if (s.code === CFG.poly_sku) { parts.push(['copy_eligible', copyOnly ? CFG.copy_yes : CFG.copy_no]); }
     return CFG.issue_base + '?' + parts.map(function (p) { return p[0] + '=' + enc(p[1]); }).join('&');
   }
 
-  function mailtoUrl(sku, targets, net, copyOnly, px) {
-    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px);
+  function mailtoUrl(sku, targets, net, copyOnly, px, sec) {
+    var s = skuSpec(sku), n = netSpec(net), tag = prefixTag(s.code, px), st = sectorTag(s.code, sec);
     var subject = 'Instant Sample + Quote Request \u2014 ' + s.code + ' (' + targetPhrase(targets.length) + ', ' +
-                  n.label + (tag ? ', prefix_bucket_0x' + tag : '') + ')';
+                  n.label + (tag ? ', prefix_bucket_0x' + tag : '') + (st ? ', sectors=' + st : '') + ')';
     var lines = ['SKU: ' + s.code, 'Targets: ' + (targets.length ? targets.join(', ') : CFG.no_targets_text),
                  'Settlement Network: ' + n.label];
     if (s.code === CFG.poly_sku) { lines.push('Copy-Eligible Only: ' + (copyOnly ? 'Yes' : 'No')); }
     if (tag) { lines.push('Prefix Bucket: 0x' + tag + '..'); }
+    if (st) { lines.push('Sectors: ' + st); }
     return 'mailto:' + CFG.email + '?subject=' + enc(subject) + '&body=' + enc(lines.join('\n'));
   }
 
@@ -117,43 +122,46 @@
   };
   function filterPoly(rows, st) {
     var keep = COHORTS[st.coh] || COHORTS.all;
-    return rows.filter(keep).sort(POLY_SORTS[st.psort] || POLY_SORTS.pre_pnl);
+    return rows.filter(function (p) { return keep(p) && (st.sec === 'all' || p.sec === st.sec); })
+      .sort(POLY_SORTS[st.psort] || POLY_SORTS.pre_pnl);
   }
 
   function defaultState() {
     return {mode: 'b2b', g: 'all', sig: 'all', plat: 'all', sort: 'open', coh: 'all', psort: 'pre_pnl',
-            sku: CFG.ats_sku, net: CFG.networks[0].key, px: 'all', sel: []};
+            sku: CFG.ats_sku, net: CFG.networks[0].key, px: 'all', sec: 'all', sel: []};
   }
   var HASH_KEYS = [['m', 'mode'], ['g', 'g'], ['f', 'sig'], ['p', 'plat'], ['s', 'sort'], ['c', 'coh'],
-                   ['q', 'psort'], ['k', 'sku'], ['n', 'net'], ['x', 'px']];
+                   ['q', 'psort'], ['k', 'sku'], ['n', 'net'], ['x', 'px'], ['sec', 'sec']];
   function encodeHash(st) {
-    var parts = HASH_KEYS.map(function (kv) { return kv[0] + ':' + enc(st[kv[1]]); });
+    var parts = HASH_KEYS.filter(function (kv) { return kv[1] !== 'sec' || st.sec !== 'all'; })
+      .map(function (kv) { return kv[0] + ':' + enc(st[kv[1]]); });
     if (st.sel.length) { parts.push('d:' + st.sel.map(enc).join(',')); }
     return '#explore=' + parts.join(';');
   }
   function allowed(field, value, platforms) {
     if (field === 'px') { return normPx(value) !== null; }
     var lists = {mode: ['b2b', 'poly'], g: ['all'].concat(CFG.groups), sig: CFG.signals,
-                 plat: ['all'].concat(platforms), sort: CFG.sorts, coh: CFG.cohorts, psort: CFG.poly_sorts,
+                 plat: ['all'].concat(CFG.platforms, platforms || []), sort: CFG.sorts, coh: CFG.cohorts,
+                 psort: CFG.poly_sorts, sec: ['all'].concat(CFG.sectors),
                  sku: CFG.skus.map(function (s) { return s.code; }),
                  net: CFG.networks.map(function (n) { return n.key; })};
     return (lists[field] || []).indexOf(value) >= 0;
   }
+  /* Parts split on ';' or ','; a ':'-less part continues the preceding d: domain list. */
   function parseHash(hash, domainSet, platforms) {
-    var st = defaultState();
+    var st = defaultState(), last = '';
     if (typeof hash !== 'string' || hash.indexOf('#explore=') !== 0) { return null; }
-    hash.slice(9).split(';').forEach(function (part) {
+    function addDomain(d) {
+      var dom;
+      try { dom = decodeURIComponent(d); } catch (e) { return; }
+      if (domainSet[dom] === true && st.sel.indexOf(dom) < 0 && st.sel.length < CFG.basket_max) { st.sel.push(dom); }
+    }
+    hash.slice(9).split(/[;,]/).forEach(function (part) {
       var i = part.indexOf(':');
-      if (i < 1) { return; }
+      if (i < 0) { if (last === 'd') { addDomain(part); } return; }
       var k = part.slice(0, i), raw = part.slice(i + 1);
-      if (k === 'd') {
-        raw.split(',').forEach(function (d) {
-          var dom;
-          try { dom = decodeURIComponent(d); } catch (e) { return; }
-          if (domainSet[dom] === true && st.sel.indexOf(dom) < 0 && st.sel.length < CFG.basket_max) { st.sel.push(dom); }
-        });
-        return;
-      }
+      last = k;
+      if (k === 'd') { addDomain(raw); return; }
       HASH_KEYS.forEach(function (kv) {
         if (kv[0] !== k) { return; }
         var v;
@@ -176,12 +184,14 @@
   }
   function orderLinks(rows, st) {
     var t = orderTargets(rows, st), c = copyOnly(st);
-    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px), mailto: mailtoUrl(st.sku, t, st.net, c, st.px)};
+    return {targets: t, issue: issueUrl(st.sku, t, st.net, c, st.px, st.sec),
+            mailto: mailtoUrl(st.sku, t, st.net, c, st.px, st.sec)};
   }
 
   var API = {issueUrl: issueUrl, mailtoUrl: mailtoUrl, filterB2B: filterB2B, filterPoly: filterPoly,
              parseHash: parseHash, encodeHash: encodeHash, orderLinks: orderLinks, defaultState: defaultState,
-             normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, config: CFG};
+             normPx: normPx, prefixStats: prefixStats, prefixReadout: prefixReadout, sectorTag: sectorTag,
+             sectorLabel: sectorLabel, config: CFG};
   if (typeof module === 'object' && module && module.exports) { module.exports = API; }
   if (typeof document === 'undefined' || typeof window === 'undefined') { return; }
 
@@ -271,14 +281,15 @@
   }
 
   function renderPoly(tbody) {
-    head([['Profile'], ['Rank Tier'], ['Status'], ['Pre-Fee PnL', 1], ['Post-Fee / 500ms Net', 1], ['2s Copy', 1],
-          ['Volume', 1], ['Median Hold', 1], ['Reason']]);
+    head([['Profile'], ['Rank Tier'], ['Status'], ['Sector'], ['Pre-Fee PnL', 1], ['Post-Fee / 500ms Net', 1],
+          ['2s Copy', 1], ['Volume', 1], ['Median Hold', 1], ['Reason']]);
     var rows = filterPoly(DATA.poly_profiles, ST);
     rows.slice(0, LIMIT).forEach(function (p) {
       var tr = rowShell(p.id);
       cell(tr, p.id.replace('poly_profile_', '#'));
       cell(tr, tierLabel(p.tier));
       cell(tr, p.copy ? 'copy-eligible' : (p.cons ? 'conserved' : 'excluded'));
+      cell(tr, sectorLabel(p.sec));
       cell(tr, usd(p.pre_pnl), true);
       cell(tr, usd(netOf(p)), true);
       cell(tr, usd(p.c2000), true);
@@ -320,6 +331,8 @@
        'top ' + links.targets.length + ' visible domains');
     var tag = prefixTag(ST.sku, ST.px);
     if (tag) { scope += ' \u00b7 prefix bucket 0x' + ST.px + '..'; }
+    var sec = sectorTag(ST.sku, ST.sec);
+    if (sec) { scope += ' \u00b7 sector ' + sectorLabel(sec); }
     byId('explorer-order-note').textContent = 'Scope: ' + ST.sku + ' \u00b7 ' + scope + ' \u00b7 ' +
       netSpec(ST.net).label + '. Receive addresses are sent point-to-point inside your confirmed quote; ' +
       'this page never shows one.';
@@ -335,6 +348,7 @@
     byId('explorer-platform').value = ST.plat;
     byId('explorer-sort').value = ST.sort;
     byId('explorer-poly-sort').value = ST.psort;
+    byId('explorer-poly-sector').value = ST.sec;
     var px = ST.px, ro = byId('explorer-prefix-readout');
     byId('explorer-prefix-hi').value = px === 'all' || px[0] === '*' ? 'all' : px[0];
     byId('explorer-prefix-lo').value = px === 'all' || px[1] === '*' ? 'all' : px[1];
@@ -368,7 +382,9 @@
                ' \u00b7 fee drag ' + usd(p.fee_drag),
                'Net PnL ' + usd(p.net_pnl) + ' \u00b7 500ms copy ' + usd(p.c500) + ' \u00b7 2s copy ' + usd(p.c2000),
                'Arb/conversion noise ' + p.arb_pct + '% \u00b7 two-sided ' + p.two_pct + '% \u00b7 median hold ' +
-               secs(p.hold_s) + (p.rebate_dep ? ' \u00b7 rebate-dependent' : '')];
+               secs(p.hold_s) + (p.rebate_dep ? ' \u00b7 rebate-dependent' : ''),
+               'Market sector: ' + sectorLabel(p.sec) +
+               (p.hhi === null || p.hhi === undefined ? '' : ' \u00b7 sector HHI ' + Number(p.hhi).toFixed(4))];
     }
     box.textContent = '';
     lines.forEach(function (ln, i) { box.appendChild(node(i ? 'p' : 'strong', '', ln)); });
@@ -416,7 +432,8 @@
       return touch();
     }
     var map = {'explorer-signal': 'sig', 'explorer-platform': 'plat', 'explorer-sort': 'sort',
-               'explorer-poly-sort': 'psort', 'explorer-sku': 'sku', 'explorer-network': 'net'};
+               'explorer-poly-sort': 'psort', 'explorer-poly-sector': 'sec', 'explorer-sku': 'sku',
+               'explorer-network': 'net'};
     if (!map[id] || !allowed(map[id], v, PLATFORMS)) { return; }
     ST[map[id]] = v;
     if (id === 'explorer-sku') { TOUCHED = true; return render(); }
