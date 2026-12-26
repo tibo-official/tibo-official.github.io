@@ -3,6 +3,15 @@
   'use strict';
   var DATA_URL = 'sample-slices.json';
   var HASH_PREFIX = '#checkout=';
+  // Pinned recipients: sample-slices.json can never redirect a buyer to another inbox or repository.
+  var CONTACT_EMAIL = "tibo95271@gmail.com";
+  var ISSUE_BASE = "https://github.com/tibo-official/polyedge-audit/issues/new";
+  var ISSUE_TEMPLATE = "sample-quote-request.yml";
+  var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
+  var ISSUE_SKU_OPTIONS = ["POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)"];
+  var MAIL_KEYS = 'subject,body';
+  var ISSUE_KEYS = 'template,title,sku,targets';
+  var VALUE_RE = /^[A-Za-z0-9\-_.!~*'()%]*$/;
   var ID_RE = /^[a-z0-9-]+:[a-z]+:[a-z0-9_]+$/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
@@ -44,15 +53,37 @@
 
   function fileName(slice, ext) { return slice.ticket_request_id.toLowerCase() + '.' + ext; }
 
-  function safeUrls(slice, contact) {
-    return typeof slice.mailto_url === 'string' && typeof slice.issue_url === 'string' &&
-      slice.mailto_url.indexOf('mailto:' + contact.email + '?') === 0 &&
-      slice.issue_url.indexOf(contact.issue_base + '?') === 0;
+  function queryOf(url, prefix) {
+    if (typeof url !== 'string' || url.indexOf(prefix) !== 0) { return null; }
+    var keys = [];
+    var vals = {};
+    var parts = url.slice(prefix.length).split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      if (eq < 1) { return null; }
+      var k = parts[i].slice(0, eq);
+      var v = parts[i].slice(eq + 1);
+      if (!VALUE_RE.test(v)) { return null; }
+      try { vals[k] = decodeURIComponent(v); } catch (err) { return null; }
+      keys.push(k);
+    }
+    return { keys: keys.join(','), vals: vals };
   }
 
+  function safeUrls(slice) {
+    if (!slice) { return false; }
+    var m = queryOf(slice.mailto_url, 'mailto:' + CONTACT_EMAIL + '?');
+    var g = queryOf(slice.issue_url, ISSUE_BASE + '?');
+    return !!m && !!g && m.keys === MAIL_KEYS && g.keys === ISSUE_KEYS &&
+      g.vals.template === ISSUE_TEMPLATE && ISSUE_SKU_OPTIONS.indexOf(g.vals.sku) !== -1;
+  }
+
+  function downloadable(slice) { return !!slice && Array.isArray(slice.rows) && slice.rows.length > 0; }
+
   var api = { parseHash: parseHash, csvCell: csvCell, toCSV: toCSV, toJSON: toJSON, fileName: fileName,
-    safeUrls: safeUrls };
-  if (typeof module === 'object' && module && module.exports) { module.exports = api; }
+    safeUrls: safeUrls, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL, ISSUE_BASE: ISSUE_BASE,
+    ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE };
+  if (typeof module === 'object' && module && module.exports) { module.exports = Object.freeze(api); }
   if (typeof document === 'undefined') { return; }
 
   var doc = null;
@@ -120,11 +151,16 @@
     var s = doc.slices[id];
     syncSelects(id);
     renderTable(s);
-    $('slice-note').textContent = s.note + ' Snapshot ' + doc.snapshot_utc + '.';
+    var empty = !downloadable(s);
+    $('slice-note').textContent = (empty ? EMPTY_NOTE + '.' : s.note) + ' Snapshot ' + doc.snapshot_utc + '.';
     $('ticket').textContent = s.ticket_request_id;
     $('request-text').textContent = s.request_text;
-    var ok = safeUrls(s, doc.contact);
-    ['dl-csv', 'dl-json', 'btn-copy'].forEach(function (b) { $(b).disabled = false; });
+    var ok = safeUrls(s);
+    ['dl-csv', 'dl-json'].forEach(function (b) {
+      $(b).disabled = empty;
+      $(b).title = empty ? EMPTY_NOTE : '';
+    });
+    $('btn-copy').disabled = false;
     ['btn-mail', 'btn-issue'].forEach(function (b) { $(b).disabled = !ok; });
     status('');
     if (push && root.history && root.history.replaceState) {
@@ -154,15 +190,15 @@
     sel.addRange(range);
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-    status(ok ? 'Request text copied. Paste it into any mail client and send it to ' + doc.contact.email + '.'
-      : 'Text selected below: press Ctrl/Cmd+C, then send it to ' + doc.contact.email + '.');
+    status(ok ? 'Request text copied. Paste it into any mail client and send it to ' + CONTACT_EMAIL + '.'
+      : 'Text selected below: press Ctrl/Cmd+C, then send it to ' + CONTACT_EMAIL + '.');
   }
 
   function copyText() {
     var text = doc.slices[current].request_text;
     if (root.navigator && root.navigator.clipboard && root.isSecureContext) {
       root.navigator.clipboard.writeText(text).then(function () {
-        status('Request text copied. Paste it into any mail client and send it to ' + doc.contact.email + '.');
+        status('Request text copied. Paste it into any mail client and send it to ' + CONTACT_EMAIL + '.');
       }, copyFallback);
     } else {
       copyFallback();
@@ -181,22 +217,24 @@
     $('slice-select').addEventListener('change', function () { select(this.value, true); });
     $('dl-csv').addEventListener('click', function () {
       var s = doc.slices[current];
+      if (!downloadable(s)) { return; }
       download(toCSV(s), fileName(s, 'csv'), 'text/csv;charset=utf-8');
     });
     $('dl-json').addEventListener('click', function () {
       var s = doc.slices[current];
+      if (!downloadable(s)) { return; }
       download(toJSON(s, doc.snapshot_utc), fileName(s, 'json'), 'application/json');
     });
     $('btn-mail').addEventListener('click', function () {
       var s = doc.slices[current];
-      if (!safeUrls(s, doc.contact)) { return; }
+      if (!safeUrls(s)) { return; }
       status('Opening your mail app\u2026 nothing happened? Use "Copy request text" instead.');
       root.location.href = s.mailto_url;
     });
     $('btn-copy').addEventListener('click', copyText);
     $('btn-issue').addEventListener('click', function () {
       var s = doc.slices[current];
-      if (!safeUrls(s, doc.contact)) { return; }
+      if (!safeUrls(s)) { return; }
       root.open(s.issue_url, '_blank', 'noopener,noreferrer');
     });
     root.addEventListener('hashchange', function () {
