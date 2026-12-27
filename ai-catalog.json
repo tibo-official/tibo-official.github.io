@@ -245,8 +245,8 @@
       "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759",
       "verified_metrics": {
         "builtin_issue_urls_email_only_leaks": 0,
-        "builtin_self_tests_passed": 41,
-        "builtin_self_tests_total": 41,
+        "builtin_self_tests_passed": 45,
+        "builtin_self_tests_total": 45,
         "duplicate_pk_archive_defect_codes": [
           "PRIMARY_KEY_DUPLICATE"
         ],
@@ -257,7 +257,7 @@
         ],
         "high_conservation_archive_exit_code": 2,
         "local_slices_issue_urls_email_only_leaks": 0,
-        "provenance_tamper_checks_passed": 6,
+        "provenance_tamper_checks_passed": 10,
         "quote_slices_listed": 33,
         "real_sample_csvs_verified": 4,
         "real_slices_rows_total": 346,
@@ -375,6 +375,46 @@
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "total_open_jobs": 13598,
         "verified_domains": 872
+      }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py | python3 - --summary",
+      "filename": "audit_polymarket_sector_bleed.py",
+      "id": "gist-10-audit-polymarket-sector-bleed",
+      "linked_tools": [
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/verify/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
+      "runtime": "Python 3.9+ stdlib only (zero external dependencies)",
+      "summary": "Audits specialist-vs-generalist 2,000ms slippage bleed & fee-flip decay across all 7 Polymarket sectors (10,216 audited / 2,837 sector-labelled wallets: 6-sector specialists 4.51% [125/2,772] 2s survival / 27.34% [146/534] fee-flip vs multi-sector generalists 1.54% [1/65] / 62.50% [5/8] fee-flip) with reject-all-3xx, 2 MiB single-stream cap, V10-03 channel-specific privacy, and V11-01/V11-03 fail-closed tickets.",
+      "title": "Polymarket Copy-Trade Slippage Decay & Specialist-vs-Generalist Sector Bleed CLI (audit_polymarket_sector_bleed.py)",
+      "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03",
+      "verified_metrics": {
+        "all_copy_pnl_usd_0ms": 4103179,
+        "all_copy_pnl_usd_2000ms": 4098586,
+        "all_pnl_retention_pct_2000ms": 99.89,
+        "all_survival_pct_2000ms": 1.26,
+        "conservation_ok": 977,
+        "copy_gate": 169,
+        "fee_flip_rate_pct": 26.88,
+        "fee_illusion_flips": 154,
+        "generalist_fee_flip_rate_pct": 62.5,
+        "generalist_survival_pct_2000ms": 1.54,
+        "pre_fee_winners": 573,
+        "published_usd_cells": 26,
+        "rebate_dependent": 1531,
+        "rebate_share_pct": 14.99,
+        "sector_labelled_wallets": 2837,
+        "snapshot_utc": "2026-12-26T12:34:22Z",
+        "specialist_fee_flip_rate_pct": 27.34,
+        "specialist_survival_pct_2000ms": 4.51,
+        "suppressed_complementary_cells": 6,
+        "suppressed_primary_lt3_cells": 48,
+        "survivors_2000ms": 129,
+        "total_cells": 80,
+        "total_wallets": 10216
       }
     }
   ],
@@ -551,6 +591,29 @@
     "settlement_networks_total": 5
   },
   "catalog_version": "2026-12-27",
+  "cloner_cookbook": {
+    "checkout_preview_rows_covered": 346,
+    "checkout_slices_covered": 33,
+    "doc_bytes": 140890,
+    "doc_sha256": "13ce28e056554f183e5f174b75a89ee50e5057a2cc9bbb06bface2733ea2c975",
+    "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
+    "id": "cloner-5min-cookbook-guide",
+    "linked_tools": [
+      "https://tibo-official.github.io/verify/",
+      "https://tibo-official.github.io/schema/",
+      "https://tibo-official.github.io/compare/",
+      "https://tibo-official.github.io/checkout/",
+      "https://tibo-official.github.io/estimator/"
+    ],
+    "offline_self_test_checks_total": 256,
+    "pinned_cli_gists_count": 6,
+    "pre_exec_sha256_verified": true,
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
+    "recipes_count": 4,
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 256 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
+    "total_duration_seconds": 300
+  },
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
@@ -699,7 +762,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v5",
+  "feed_version": "v6.1",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -886,6 +949,7 @@
       "top_level_keys": [
         "bundle_spec",
         "catalog_totals",
+        "cloner_cookbook_url",
         "colab_notebooks",
         "contact",
         "default_sku",
@@ -894,6 +958,7 @@
         "paid_bundle_anatomy_url",
         "polymarket_key_cohorts",
         "public_gists",
+        "sample_slices_sha256",
         "schema_version",
         "settlement_rails",
         "settlement_sla",
@@ -909,6 +974,7 @@
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "cadences",
+        "cloner_cookbook_url",
         "colab_notebooks",
         "contact",
         "defaults",
@@ -918,6 +984,7 @@
         "paid_bundle_anatomy_url",
         "rates",
         "reproducer_gists",
+        "sample_slices_sha256",
         "schema_version",
         "slices",
         "snapshot_utc",
@@ -932,6 +999,7 @@
       "top_level_keys": [
         "bundle_members",
         "catalog_totals",
+        "cloner_cookbook_url",
         "colab_notebooks",
         "contact",
         "defaults",
@@ -940,6 +1008,7 @@
         "notebooks_repo_url",
         "paid_bundle_anatomy_url",
         "reproducer_gists",
+        "sample_slices_sha256",
         "schema_version",
         "skus",
         "slices",
@@ -992,6 +1061,7 @@
         "slices",
         "snapshot_utc",
         "sources",
+        "status_labels",
         "tiers",
         "totals",
         "treasury_policy"

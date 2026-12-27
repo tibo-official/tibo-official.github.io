@@ -58,6 +58,7 @@
     "poly_survivors_2s": 129,
     "poly_wallets_total": 10216
   },
+  "cloner_cookbook_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
   "colab_notebooks": [
     {
       "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
@@ -308,8 +309,18 @@
       "summary": "Audits Field-14 domain-bound Google Ads creative density vs active engineering hiring across 872 verified / 871 listed B2B domains (454 active ad domains, 13,253 creatives, 412 ATS boards).",
       "title": "Google Ads Transparency Creative Density vs Active Engineering Hiring CLI",
       "url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648"
+    },
+    {
+      "filename": "audit_polymarket_sector_bleed.py",
+      "id": "4bc7f5d6ea177d836e025b6079950c03",
+      "rank": 10,
+      "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
+      "summary": "Audits Polymarket specialist-vs-generalist 2,000ms slippage bleed \u0026 fee-flip decay across 7 sectors (10,216 wallets: 6-sector specialists 4.51% survival / 27.34% fee-flip vs multi-sector generalists 1.54% / 62.50%) with reject-all-3xx, 2 MiB cap, and V10-03 privacy.",
+      "title": "Polymarket Copy-Trade Slippage Decay \u0026 Specialist-vs-Generalist Sector Bleed CLI",
+      "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
     }
   ],
+  "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
   "schema_version": 1,
   "settlement_rails": {
     "arbitrum": {
