@@ -546,7 +546,7 @@
    "url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa"
   },
   {
-   "bytes": 56879,
+   "bytes": 60875,
    "filename": "inspect_and_order_from_v080_release.py",
    "id": "1d3f68205c0f38c51ef3767ee624c9b5",
    "kind": "cli",
@@ -555,16 +555,16 @@
    "recipes": [
     {
      "id": "gist-25-self-test",
-     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' 'b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --self-test --json\n)",
-     "title": "Zero-network self-test (44 checks)"
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' '25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --self-test --json\n)",
+     "title": "Zero-network self-test (48 checks)"
     },
     {
      "id": "gist-25-live",
-     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' 'b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --demo --domain stripe.com,anthropic.com --emit-order-json\n)",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' '25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --demo --domain stripe.com,anthropic.com --emit-order-json\n)",
      "title": "Filter the embedded v0.8.0 mirror by domain and emit a zero-wallet order JSON offline"
     }
    ],
-   "sha256": "b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536",
+   "sha256": "25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160",
    "title": "Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Zero-Wallet Order CLI",
    "url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5"
   },
@@ -592,7 +592,7 @@
    "url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb"
   },
   {
-   "bytes": 74108,
+   "bytes": 80290,
    "filename": "inspect_and_order_from_v090_release.py",
    "id": "5d454b849bafbf9b9c7ac9c79f5f1841",
    "kind": "cli",
@@ -601,16 +601,16 @@
    "recipes": [
     {
      "id": "gist-27-self-test",
-     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --self-test --json\n)",
-     "title": "Zero-network self-test (55 checks)"
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --self-test --json\n)",
+     "title": "Zero-network self-test (62 checks)"
     },
     {
      "id": "gist-27-live",
-     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --demo --tier SEVERE_CLIFF --emit-order-json\n)",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --demo --tier SEVERE_CLIFF --emit-order-json\n)",
      "title": "Pick the 29 SEVERE_CLIFF markets from the embedded v0.9.0 mirror and emit a zero-wallet order JSON"
     }
    ],
-   "sha256": "0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4",
+   "sha256": "89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b",
    "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
    "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
   }
