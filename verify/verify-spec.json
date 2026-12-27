@@ -81,6 +81,35 @@
     "poly_wallets_total": 10216
   },
   "cloner_cookbook_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
+  "cloner_quickstart_cli": {
+    "bytes": 21025,
+    "commands": {
+      "domain": "python3 -B scripts/try_in_10_seconds.py --domain stripe.com",
+      "match_file": "python3 -B scripts/try_in_10_seconds.py --match-file my_targets.txt",
+      "match_file_json": "python3 -B scripts/try_in_10_seconds.py --match-file my_targets.csv --json",
+      "self_test": "python3 -B scripts/try_in_10_seconds.py --self-test"
+    },
+    "match_file": {
+      "formats": [
+        "txt",
+        "csv",
+        "jsonl"
+      ],
+      "inputs": "target domains / URLs and/or 0x wallet addresses (one or more per line)",
+      "max_bytes": 2097152,
+      "max_targets": 10000,
+      "privacy": "Public Issue link carries counts only; up to 25 matched domains travel only in the private mailto body; wallet addresses never leave your machine and are never printed.",
+      "read_guard": "O_NOFOLLOW + S_ISREG single-fd read, fail-closed on symlink / FIFO / oversize"
+    },
+    "network_imports": 0,
+    "path": "scripts/try_in_10_seconds.py",
+    "pinned_sample_csvs": 4,
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/try_in_10_seconds.py",
+    "self_test_checks": "13/13",
+    "sha256": "9e74b7eb0b2a4dda73eaa0fa20a76d5a23af5f27107224a0dc23218c8c63b6a9",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py",
+    "verified_sample_rows": 927
+  },
   "colab_notebooks": [
     {
       "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
@@ -88,7 +117,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Verifies decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests; reproduces Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) at 2,000ms, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.",
-      "sha256": "3920d82d1b65f6879a39a5c7308e4a859822086690751220567b03444bf3dd4d",
+      "sha256": "8438cb9829aa613c08bd01f1a74cc47ecd35f2eb9a360e7036e0792c116b52bc",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -106,7 +135,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Verifies b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom watchlists.",
-      "sha256": "ce0f4cb00e4cbfc2e6c99c15bb8cf59977ae01b99a65d03f1106c96621428a74",
+      "sha256": "db2a231e20f29cf92889858d8592f69a2892bae2fbf2ba2aaccea2352c14e801",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -143,6 +172,82 @@
   },
   "default_sku": "POLY-AUDIT-50",
   "default_slice": "poly-audit-50:cohort:latency_2s_resilient",
+  "demo_release_bundle": {
+    "archive": {
+      "bytes": 4660,
+      "name": "polyedge_demo_preview_bundle_v0.7.0.tar.gz",
+      "sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17"
+    },
+    "column_count": 32,
+    "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz",
+    "edition": "demo-preview-v0.7.0",
+    "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml\u0026title=%5BSample%20%26%20Quote%5D%3A%20POLY-AUDIT-50%20full%20slice%20after%20demo%20v0.7.0",
+    "mailto_url": "mailto:tibo95271@gmail.com?subject=POLY-AUDIT-50%20private%20quote%20after%20demo%20v0.7.0\u0026body=Verified%20the%20free%20demo%20bundle.%20Please%20quote%20the%20full%20POLY-AUDIT-50%20slice.%20No%20wallet%20connection%20needed.",
+    "members": [
+      {
+        "name": "data.csv",
+        "sha256": "2d201237040a7df1e258ba9a7acf70ac9351e8a1d5c6e5fa105c1d61d16e74d2"
+      },
+      {
+        "name": "data.jsonl",
+        "sha256": "ab02438f91ee09fc068abab85559be3e5b26b658306cb48df76d249830b77f8b"
+      },
+      {
+        "name": "summary.json",
+        "sha256": "7735268447c042bfaa456a17639b932c183279c33ee09b881754e31e8d42cb6b"
+      },
+      {
+        "name": "METHODOLOGY.md",
+        "sha256": "0f5a58427839c0d0e5564704673025a131f827baacdf49b38e28674b8906154a"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "sha256": "2bb3ba715a52e09296197666b6ec58bad738e635b622af41981f1c759fb6617c"
+      }
+    ],
+    "paid_warehouse_rows": 0,
+    "price_usd": 0,
+    "raw_wallet_addresses": 0,
+    "release": "v0.7.0",
+    "release_notes": {
+      "name": "RELEASE_NOTES_v0.7.0.md",
+      "sha256": "aa8ac1a5f58af426c032118383cbcf11a0ad1ffda163cd31b39a29c6691ca1dd"
+    },
+    "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0",
+    "repo": "tibo-official/polyedge-audit",
+    "row_count": 15,
+    "rows_sha256": "8c25111e7bcfb72affb108893e56e5bc4ec91fca9188ccc1acbe9d594517f21d",
+    "sku": "POLY-AUDIT-50",
+    "snapshot_utc": "2026-12-26T12:34:22Z",
+    "source_sample_csv": "poly-audit-50-sample.csv",
+    "source_sample_csv_sha256": "92b55d43d1032e8d1b958e3911a610d5a07d58d1295201c8fb162f3385088b7d",
+    "verifier": {
+      "checks_passed": [
+        "archive_digest",
+        "conservation",
+        "members",
+        "row_parity",
+        "schema",
+        "sha256sums",
+        "summary",
+        "tar_safety"
+      ],
+      "exit_code": 0,
+      "gist_rank": 6,
+      "gist_sha256": "f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e",
+      "status": "VERIFIED",
+      "tampered_exit_code": 2
+    },
+    "verify_cmd": "(\n  set -euo pipefail\n  d=\"$(mktemp -d)\"\n  trap 'rm -rf \"$d\"' EXIT\n  f=\"polyedge_demo_preview_bundle_v0.7.0.tar.gz\"\n  curl -fsSL -o \"$d/$f\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/$f\"\n  test \"$(wc -c \u003c \"$d/$f\" | tr -d ' ')\" = \"4660\"\n  printf '%s  %s\\n' \"2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17\" \"$d/$f\" | shasum -a 256 -c -\n  curl -fsSL -o \"$d/verify_tibo_sample_or_bundle.py\" \"https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py\"\n  printf '%s  %s\\n' \"f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e\" \"$d/verify_tibo_sample_or_bundle.py\" | shasum -a 256 -c -\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/verify_tibo_sample_or_bundle.py\" verify-archive \"$d/$f\" --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17\n  mkdir \"$d/x\" \u0026\u0026 tar -xzf \"$d/$f\" -C \"$d/x\"\n  (cd \"$d/x\" \u0026\u0026 shasum -a 256 -c SHA256SUMS.txt)\n)",
+    "walkthrough": [
+      "Download polyedge_demo_preview_bundle_v0.7.0.tar.gz (4,660 bytes) from the GitHub Release v0.7.0 assets; no login, no wallet, no payment.",
+      "Confirm the byte count is exactly 4660 and the SHA-256 is 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17.",
+      "Fetch Gist #6 verify_tibo_sample_or_bundle.py and pin its SHA-256 f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e before executing it.",
+      "Run verify-archive --expect-sku POLY-AUDIT-50 --expect-sha256 \u003cpinned\u003e: exit 0 = VERIFIED, exit 2 = TAMPERED (fail-closed tar safety before any extraction).",
+      "Extract into a fresh temp directory and re-check all 4 data members against SHA256SUMS.txt with shasum -a 256 -c.",
+      "Inspect the exact 5-file paid layout (data.csv, data.jsonl, summary.json, METHODOLOGY.md, SHA256SUMS.txt), then request the full slice quote."
+    ]
+  },
   "match_my_targets_cli": {
     "bytes": 147543,
     "commands": {
@@ -442,8 +547,58 @@
       "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI",
       "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d",
       "zero_clone_recipe": "(\n  set -euo pipefail\n  dir=\"$(mktemp -d)\"\n  trap 'rm -rf \"$dir\"' EXIT\n  curl -fsSL -o \"$dir/query_tibo_samples_sql.py\" \"https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py\"\n  printf '%s  %s\\n' \"abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f\" \"$dir/query_tibo_samples_sql.py\" | shasum -a 256 -c -\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --self-test --json\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --fetch-live --query all\n)"
+    },
+    {
+      "bytes": 41518,
+      "filename": "audit_b2b_blitzscaler_ad_efficiency.py",
+      "id": "e8511ce09366e0d1a81cf0c30becfc58",
+      "rank": 16,
+      "raw_url": "https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py",
+      "self_test_checks": "45/45",
+      "sha256": "737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7",
+      "summary": "Audits creative-to-role imbalance across 454 active advertisers (13,253 Field-14 creatives): 161 companies exceed 20x and 23 ATS-bound companies exceed 10x (close.com 118x); 63 dual-blitzscalers (7,069 open roles, 28.94% weighted remote; Ashby 69.97% vs Greenhouse 15.70%) over the 33-slice / 346-row checkout catalog (45/45 self-test checks).",
+      "title": "B2B Blitzscaler \u0026 Ad-Efficiency Creative-to-Role Imbalance Audit CLI",
+      "url": "https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58"
+    },
+    {
+      "bytes": 46405,
+      "filename": "audit_polymarket_maker_rebate_illusion.py",
+      "id": "586f30b31abfe182157b12db100531d1",
+      "rank": 17,
+      "raw_url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py",
+      "self_test_checks": "47/47",
+      "sha256": "f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69",
+      "summary": "Quantifies the maker-rebate \u0026 two-sided inventory copy-trade illusion: 106/122 (86.89%) sample reward events cluster in 5 hybrid wallets (182.5 bps vs 60.0 bps 2s crossing drag), 68/76 (89.47%) sector preview rows are traps, and 99.98% of 2,000ms bleed comes from trap wallets across the 33-slice / 346-row checkout catalog (47/47 self-test checks).",
+      "title": "Polymarket Maker-Rebate \u0026 Two-Sided Inventory Copy-Trade Illusion CLI",
+      "url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1"
     }
   ],
+  "public_gists_registry": {
+    "count": 17,
+    "parity_fields": [
+      "filename",
+      "gist_id",
+      "rank",
+      "raw_url",
+      "url"
+    ],
+    "registry": "../faq/faq-data.json#proof.gists",
+    "sha256_pinned_ranks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
   "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
   "schema_version": 1,
   "settlement_rails": {
