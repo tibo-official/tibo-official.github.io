@@ -82,9 +82,10 @@
   },
   "cloner_cookbook_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
   "cloner_quickstart_cli": {
-    "bytes": 21025,
+    "bytes": 24862,
     "commands": {
       "domain": "python3 -B scripts/try_in_10_seconds.py --domain stripe.com",
+      "emit_order_json": "python3 -B scripts/try_in_10_seconds.py --match-file my_targets.txt --emit-order-json order.json",
       "match_file": "python3 -B scripts/try_in_10_seconds.py --match-file my_targets.txt",
       "match_file_json": "python3 -B scripts/try_in_10_seconds.py --match-file my_targets.csv --json",
       "self_test": "python3 -B scripts/try_in_10_seconds.py --self-test"
@@ -102,11 +103,35 @@
       "read_guard": "O_NOFOLLOW + S_ISREG single-fd read, fail-closed on symlink / FIFO / oversize"
     },
     "network_imports": 0,
+    "order_json": {
+      "flag": "--emit-order-json",
+      "keys": [
+        "in_stock_or_custom_no_pay",
+        "matched_domain_count",
+        "matched_domains_sample",
+        "price_usd",
+        "private_email_mailto_url",
+        "public_github_issue_url",
+        "recommended_sku",
+        "release_v070_demo_sha256",
+        "release_v070_demo_url",
+        "sample_rows_verified",
+        "schema",
+        "wallet_address_count"
+      ],
+      "payment_due_now": false,
+      "probe": "--domain stripe.com",
+      "probe_recommended_sku": "B2B-INTENT-25",
+      "probe_sha256": "32bbaf0df737aab6b1951d99be1a9cce4506b2e1078cdfd83a7e23955a61ef7a",
+      "schema": "tibo-order-request/v1",
+      "wallet_address_count": 0,
+      "write_guard": "mkstemp + os.replace; refuses symlink / non-regular targets"
+    },
     "path": "scripts/try_in_10_seconds.py",
     "pinned_sample_csvs": 4,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/try_in_10_seconds.py",
-    "self_test_checks": "13/13",
-    "sha256": "9e74b7eb0b2a4dda73eaa0fa20a76d5a23af5f27107224a0dc23218c8c63b6a9",
+    "self_test_checks": "15/15",
+    "sha256": "14666b2486ce25cc3725a8a1f3d14874f3c1cdf46b88a0b4aa7e134fd013835d",
     "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py",
     "verified_sample_rows": 927
   },
@@ -117,7 +142,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Verifies decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests; reproduces Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) at 2,000ms, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.",
-      "sha256": "8438cb9829aa613c08bd01f1a74cc47ecd35f2eb9a360e7036e0792c116b52bc",
+      "sha256": "e64e8e7b5435389d879d66352173738f36d864e182558a562e286ad9e02b7d4c",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -125,9 +150,9 @@
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
       ],
-      "stdlib_code_cells": 6,
+      "stdlib_code_cells": 7,
       "title": "Polymarket Slippage, Execution-Delay \u0026 Fee-Illusion Audit Notebook",
-      "total_cells": 10
+      "total_cells": 11
     },
     {
       "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
@@ -135,7 +160,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Verifies b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom watchlists.",
-      "sha256": "db2a231e20f29cf92889858d8592f69a2892bae2fbf2ba2aaccea2352c14e801",
+      "sha256": "2fdc7cc719011acf105b41ac1aa5c211d2325fc182f4519974c6f579feafb1a1",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -146,9 +171,9 @@
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
       ],
-      "stdlib_code_cells": 5,
+      "stdlib_code_cells": 6,
       "title": "B2B Hiring x Google Ads RPC Field-14 Quadrants Notebook",
-      "total_cells": 9
+      "total_cells": 10
     }
   ],
   "contact": {
@@ -249,7 +274,7 @@
     ]
   },
   "match_my_targets_cli": {
-    "bytes": 147543,
+    "bytes": 158761,
     "commands": {
       "match_domains": "python3 scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com",
       "match_negrisk": "python3 scripts/match_my_targets.py match-polymarket --negrisk-only --rail base-usdc",
@@ -266,8 +291,8 @@
     "network_imports": 0,
     "path": "scripts/match_my_targets.py",
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/match_my_targets.py",
-    "self_test_checks": "27/27",
-    "sha256": "3be7474ee925ce7d02d6cb8cfd8812bdbedb51b21b941d888e85ad9306903546",
+    "self_test_checks": "28/28",
+    "sha256": "81033555740d102ab3d78f3ba99f448217117eda4126cab8b1961095b4e6c49e",
     "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py"
   },
   "notebooks_repo_url": "https://github.com/tibo-official/polyedge-audit/tree/main/notebooks",
@@ -571,10 +596,46 @@
       "summary": "Quantifies the maker-rebate \u0026 two-sided inventory copy-trade illusion: 106/122 (86.89%) sample reward events cluster in 5 hybrid wallets (182.5 bps vs 60.0 bps 2s crossing drag), 68/76 (89.47%) sector preview rows are traps, and 99.98% of 2,000ms bleed comes from trap wallets across the 33-slice / 346-row checkout catalog (47/47 self-test checks).",
       "title": "Polymarket Maker-Rebate \u0026 Two-Sided Inventory Copy-Trade Illusion CLI",
       "url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1"
+    },
+    {
+      "bytes": 44982,
+      "filename": "try_tibo_buyer_fit.py",
+      "id": "71e140c87cfc23acb8daf3b025cb67a9",
+      "rank": 18,
+      "raw_url": "https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py",
+      "self_test_checks": "34/34",
+      "sha256": "c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a",
+      "summary": "Zero-clone 15-second buyer-fit router: SHA-256-pins all 4 public sample CSVs (927 rows) plus the 33-slice / 346-row checkout catalog before parsing, prints cross-vertical proofs (8/15 sample wallets positive post-fee; 872 domains, 208 dual blitzscalers, close.com 118x creative-to-role) and routes 5 use cases to the lowest-cost of 5 SKUs ($39-$149) across 8 USDC/USDT rails with count-only Issue / private mailto quote links (34/34 self-test checks).",
+      "title": "Zero-Clone 15-Second Buyer Fit \u0026 Quote-Link Router CLI",
+      "url": "https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9"
+    },
+    {
+      "bytes": 53374,
+      "filename": "match_b2b_872_targets.py",
+      "id": "ab8214601086f3c452dfcc50aa15368e",
+      "rank": 19,
+      "raw_url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py",
+      "self_test_checks": "46/46",
+      "sha256": "1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7",
+      "summary": "Batch-scores up to 10,000 ABM target domains against 872 verified B2B domains (412 ATS boards / 13,598 roles; 454 Field-14 advertisers / 13,253 creatives) into 5 GTM quadrants and T1-T5 blitzscaling tiers (63 T1 dual blitzscalers), routing to $59-$179 SKUs or $0 no-pay custom harvest when coverage gap \u003e 50% (46/46 self-test checks).",
+      "title": "B2B 872-Domain Batch Target Overlap \u0026 ABM ROI Scorer CLI",
+      "url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e"
+    },
+    {
+      "bytes": 56956,
+      "filename": "screen_polymarket_followed_wallets.py",
+      "id": "13f9fbc071c698f33c4d5b93cc28fce5",
+      "rank": 20,
+      "raw_url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py",
+      "self_test_checks": "44/44",
+      "sha256": "60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc",
+      "summary": "Batch-screens up to 10,000 followed Polymarket wallets for copy-trade traps and the 2s fee cliff: only 128/977 (13.10%) conserved wallets survive 2,000ms, 830/977 (84.95%) sit in trap cohorts, 68/76 (89.47%) Top-200 preview rows are traps (-$44,699.90 2s bleed), and 205/208 NegRisk accounts fail conservation; raw addresses are anonymized in-memory and never printed (44/44 self-test checks).",
+      "title": "Polymarket Followed-Wallet Trap \u0026 2s-Latency Fee-Cliff Batch Screener CLI",
+      "url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5"
     }
   ],
   "public_gists_registry": {
-    "count": 17,
+    "count": 20,
     "parity_fields": [
       "filename",
       "gist_id",
@@ -596,7 +657,10 @@
       14,
       15,
       16,
-      17
+      17,
+      18,
+      19,
+      20
     ]
   },
   "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
