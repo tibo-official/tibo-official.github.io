@@ -351,6 +351,38 @@
     "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
     "title": "Polymarket Sector Bleed Audit CLI",
     "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
+   },
+   {
+    "filename": "audit_polymarket_kelly_drawdown.py",
+    "gist_id": "71c573082017b0738a98cdd9f61525e2",
+    "rank": 11,
+    "raw_url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py",
+    "title": "Polymarket Quarter-Kelly Bankroll Sizing & Drawdown Ruin Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2"
+   },
+   {
+    "filename": "audit_b2b_eng_to_gtm_velocity.py",
+    "gist_id": "19481e11d47856992ff1066d5de55a19",
+    "rank": 12,
+    "raw_url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py",
+    "title": "B2B Engineering-vs-GTM Hiring Ratio & Zero-Ad Stealth Builder Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
+   },
+   {
+    "filename": "audit_polymarket_negrisk_fee_drag.py",
+    "gist_id": "f960335da353b442250e1385792b7e0c",
+    "rank": 13,
+    "raw_url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py",
+    "title": "Polymarket NegRisk Multi-Outcome Arb Fee-Drag & Conservation Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
+   },
+   {
+    "filename": "match_b2b_abm_stealth_signals.py",
+    "gist_id": "b71aa812a6b9e15db003c57dfca9543a",
+    "rank": 14,
+    "raw_url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
+    "title": "B2B Stealth ABM Domain Matcher & Hiring/Ad Signal Audit CLI",
+    "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
    }
   ]
  },
@@ -1094,7 +1126,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 10,
+  "gists": 14,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,

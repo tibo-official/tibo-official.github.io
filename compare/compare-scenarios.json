@@ -30,7 +30,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests, Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249), 26.88% fee-flip rate, and 54/80 USD-suppressed cells.",
-      "sha256": "8b9cc6bbe771a8b65063d0c19af12fc528d53afbe76216214ab03693c4d3a583",
+      "sha256": "38f33b704ebe0678ef681190c01be17f0257c53b089cd5fe8f375aa091e5862c",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -48,7 +48,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 across 872 verified / 871 listed domains, 412 v4 ATS boards (13,598 roles), and 13,253 Field-14 creatives.",
-      "sha256": "c34bd88f1f24ed83f87da7cd1a83a1a3c55346dde8db4e7dc57431a7431e17b5",
+      "sha256": "d24d29a27d6d3dbdb4343f218ec27ed0128aa9e9f4877b6fd6f989e3002f5618",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -90,7 +90,7 @@
     "workflow": "poly-copybot"
   },
   "match_my_targets_cli": {
-    "bytes": 136818,
+    "bytes": 147543,
     "commands": {
       "match_domains": "python3 scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com",
       "match_negrisk": "python3 scripts/match_my_targets.py match-polymarket --negrisk-only --rail base-usdc",
@@ -107,8 +107,8 @@
     "network_imports": 0,
     "path": "scripts/match_my_targets.py",
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/match_my_targets.py",
-    "self_test_checks": "21/21",
-    "sha256": "27dcd8e80bb2b8b7204424e9ccf442b2b4fbcffc81aa9a338d62421e9fffb80b",
+    "self_test_checks": "27/27",
+    "sha256": "3be7474ee925ce7d02d6cb8cfd8812bdbedb51b21b941d888e85ad9306903546",
     "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py"
   },
   "metrics": {
@@ -400,6 +400,30 @@
       "summary": "Audits B2B Engineering-vs-GTM hiring velocity across 872 domains, 412 ATS boards (13,598 open roles), and 13,253 Field-14 creatives: 100 zero-ad stealth builders post 50.65% Eng hiring vs 20.41% Eng / 79.59% GTM on 208 paid-acquisition scalers (+30.24 pp / 2.48x Eng tilt; 62/62 self-test checks).",
       "title": "B2B Engineering-vs-GTM Hiring Ratio \u0026 Zero-Ad Stealth Builder Auditor CLI",
       "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
+    },
+    {
+      "bytes": 195723,
+      "filename": "audit_polymarket_negrisk_fee_drag.py",
+      "id": "f960335da353b442250e1385792b7e0c",
+      "rank": 13,
+      "raw_url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py",
+      "self_test_checks": "71/71",
+      "sha256": "7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7",
+      "summary": "Audits 208 Polymarket NegRisk CONVERSION accounts (1,937 conversion events; 205/208 [98.56%] fail share conservation; 99.74% PnL visibility loss; 5.41x headline inflation; 0/208 survive 500ms/2,000ms copy execution) and simulates CLOB V2 multi-leg taker-fee + partial-fill slippage drag across N=2..20 outcomes (71/71 self-test checks).",
+      "title": "Polymarket NegRisk Multi-Outcome Arb Fee-Drag \u0026 Conservation Auditor CLI",
+      "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
+    },
+    {
+      "bytes": 227288,
+      "filename": "match_b2b_abm_stealth_signals.py",
+      "id": "b71aa812a6b9e15db003c57dfca9543a",
+      "rank": 14,
+      "raw_url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
+      "self_test_checks": "67/67",
+      "sha256": "4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5",
+      "summary": "Matches target ABM domain watchlists against 872 verified / 871 listed B2B domains, 100 stealth zero-ad builders, 208 dual blitzscalers, 412 strict-v4 ATS boards (13,598 open roles), and 13,253 Field-14 Google Ads creatives with count-only public Issue CTAs, private V19-03 mailto quotes, reject-all-3xx, and 2 MiB read cap (67/67 self-test checks).",
+      "title": "B2B Stealth ABM Domain Matcher \u0026 Hiring/Ad Signal Audit CLI",
+      "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
     }
   ],
   "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
@@ -509,6 +533,63 @@
     }
   },
   "snapshot_utc": "2026-12-26T12:34:22Z",
+  "stdlib_sql_queries_cli": {
+    "bytes": 28622,
+    "commands": {
+      "run_all": "python3 scripts/run_stdlib_sql_queries.py --query all",
+      "run_roi_ranking": "python3 scripts/run_stdlib_sql_queries.py --query 8 --json",
+      "self_test": "python3 scripts/run_stdlib_sql_queries.py --self-test --json"
+    },
+    "network_imports": 0,
+    "path": "scripts/run_stdlib_sql_queries.py",
+    "queries": [
+      {
+        "id": 1,
+        "row_count": 7,
+        "title": "Polymarket 500ms/2000ms copy survival by sector"
+      },
+      {
+        "id": 2,
+        "row_count": 15,
+        "title": "Top-200 Kelly \u0026 pre-fee overbetting traps"
+      },
+      {
+        "id": 3,
+        "row_count": 3,
+        "title": "NegRisk conversion bleed vs gross spread"
+      },
+      {
+        "id": 4,
+        "row_count": 15,
+        "title": "B2B zero-ad stealth hiring leaders"
+      },
+      {
+        "id": 5,
+        "row_count": 4,
+        "title": "ATS platform engineering velocity Ashby vs Greenhouse vs Lever vs Workday"
+      },
+      {
+        "id": 6,
+        "row_count": 20,
+        "title": "High-intensity Google Ads SaaS scalers"
+      },
+      {
+        "id": 7,
+        "row_count": 5,
+        "title": "Dual-blitzscaler hiring x ad density matrix"
+      },
+      {
+        "id": 8,
+        "row_count": 33,
+        "title": "Full 33-slice price-per-verified-row ROI ranking"
+      }
+    ],
+    "query_count": 8,
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/run_stdlib_sql_queries.py",
+    "self_test_checks": "11/11",
+    "sha256": "8b830619e5187e8bf0db88512e178783c5450f223fdb32f5b3a65c486f29c81d",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/run_stdlib_sql_queries.py"
+  },
   "workflows": [
     {
       "build_hours": 32,
