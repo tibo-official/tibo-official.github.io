@@ -78,9 +78,10 @@
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> pre-packaged slices</li>
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin rails</li>
       <li><strong>291</strong> router-verified request bodies</li>
-      <li><strong>24</strong> live public Gists (<a href="#proof">#1&ndash;#24</a>)</li>
+      <li><strong>27</strong> live public Gists (<a href="#proof">#1&ndash;#27</a>)</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle (<a href="#demo-release-h">free v0.7.0 demo</a>)</li>
       <li><strong>9</strong>-file buyer quickstart (<a href="#quickstart-release-h">Release v0.8.0</a>, 0 wallet strings)</li>
+      <li><strong>928</strong> verified B2B companies + <strong>50</strong> active Polymarket cliffs (<a href="#buyer-release-h">Release v0.9.0</a>)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -201,8 +202,36 @@
       <p id="est-status" class="status" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="card" id="targets" aria-labelledby="targets-h">
+      <h2 id="targets-h">4. Your Target List &rarr; Zero-Wallet Order Request</h2>
+      <p class="muted">Match your own targets against the Release v0.9.0 index (928 verified B2B companies,
+        927 orderable domains, and 50 active Polymarket liquidity-cliff markets) entirely inside this browser.
+        This page has no text fields: paste a list from your clipboard, or append
+        <code>#targets=stripe.com,your-company.io</code> to this page's URL (a URL fragment never leaves your browser).
+        B2B SKUs take company domains; POLY-AUDIT-50 takes cliff-market ranks (1&ndash;50) or slugs.</p>
+      <div class="links">
+        <button type="button" class="primary" id="t-paste">Paste targets from clipboard</button>
+        <button type="button" id="t-sample-matched">Try: all catalog matches</button>
+        <button type="button" id="t-sample-mixed">Try: mixed matched + unmatched</button>
+        <button type="button" id="t-clear">Clear targets</button>
+      </div>
+      <p class="ticket" id="t-summary" aria-live="polite">No targets yet: paste a list from your clipboard or append #targets=... to this URL.</p>
+      <p class="note warn" id="t-rule">V32-04: unmatched_count &gt; 0 or matched_count == 0 or a zero-stock slice -&gt; fulfillment_mode=custom_harvest, no_pay=true; only matched_count &gt; 0 and unmatched_count == 0 on a stocked slice -&gt; in_stock. A custom harvest order is quote-first intake: no payment,
+        no wallet connection and 0 wallet addresses; the private email lists one <code>Target:</code> line per matched domain,
+        the public Issue shows counts and a salted cohort hash only.</p>
+      <div class="links">
+        <a class="cta primary" id="o-mail" href="#targets-h" hidden>Private email reply: tibo95271@gmail.com</a>
+        <a class="cta" id="o-issue" href="#targets-h" target="_blank" rel="noopener noreferrer" hidden>Public Issue thread</a>
+        <button type="button" id="o-copy" disabled>Copy order JSON</button>
+      </div>
+      <h3 id="o-json-h">Order request JSON (<code>polyedge-audit-order-request/v1</code>)</h3>
+      <pre id="o-json" aria-labelledby="o-json-h">{}</pre>
+      <h3 id="o-summary-h">Fulfillment mode &amp; payment policy (<code>tibo-estimator-order-summary/v1</code>)</h3>
+      <pre id="o-summary" aria-labelledby="o-summary-h">{}</pre>
+    </section>
+
     <section class="card" aria-labelledby="rate-h">
-      <h2 id="rate-h">4. Published Rate Card</h2>
+      <h2 id="rate-h">5. Published Rate Card</h2>
       <div class="table-wrap">
         <table id="rate-card">
           <thead><tr><th scope="col">SKU</th><th scope="col">Flat price / quote unit</th><th scope="col">Targets / unit</th><th scope="col">Delivery columns</th><th scope="col">Slices</th><th scope="col">Salted transfer range</th></tr></thead>
@@ -236,7 +265,7 @@
     </section>
 
     <section class="card" aria-labelledby="bundle-h">
-      <h2 id="bundle-h">5. Delivery Bundle &amp; SLA</h2>
+      <h2 id="bundle-h">6. Delivery Bundle &amp; SLA</h2>
       <ul class="tree">
         <li>Quote auto-reply under 5 minutes (private email, sample + locked flat quote for the anchor slice).</li>
         <li>Paid bundle packaged automatically once on-chain finality confirms your transfer.</li>
@@ -253,10 +282,10 @@
     </section>
 
     <section class="card" id="proof" aria-labelledby="proof-h">
-      <h2 id="proof-h">6. Reproduce Before You Pay</h2>
-      <p class="muted">24 runnable public Gists (stdlib Python 3.9+), 2 Jupyter / Colab notebooks and the
+      <h2 id="proof-h">7. Reproduce Before You Pay</h2>
+      <p class="muted">27 runnable public Gists (stdlib Python 3.9+), 2 Jupyter / Colab notebooks and the
         <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer">Paid Bundle Anatomy (docs/PAID_BUNDLE_ANATOMY.md)</a>.</p>
-      <h3>Pre-purchase verification callouts (Gist #11&ndash;#24)</h3>
+      <h3>Pre-purchase verification callouts (Gist #11&ndash;#27)</h3>
       <ul class="tree" id="gist-callouts">
         <li><a href="#gist-11">Gist #11</a>: <strong>Kelly Drawdown Trap</strong> &mdash; <code>audit_polymarket_kelly_drawdown.py</code></li>
         <li><a href="#gist-12">Gist #12</a>: <strong>B2B Eng-to-GTM Velocity</strong> &mdash; <code>audit_b2b_eng_to_gtm_velocity.py</code></li>
@@ -272,6 +301,9 @@
         <li><a href="#gist-22">Gist #22</a>: <strong>B2B RevOps / SDR ABM Signal ROI Calculator</strong> &mdash; <code>calc_b2b_abm_signal_roi.py</code></li>
         <li><a href="#gist-23">Gist #23</a>: <strong>928-Domain B2B Expanded Overlap &amp; Role-Velocity Matcher</strong> &mdash; <code>match_b2b_928_expanded_targets.py</code></li>
         <li><a href="#gist-24">Gist #24</a>: <strong>Polymarket NegRisk Copy-Portfolio &amp; Slippage Auditor</strong> &mdash; <code>audit_polymarket_copy_portfolio.py</code></li>
+        <li><a href="#gist-25">Gist #25</a>: <strong>Release v0.8.0 In-Memory Tarball Inspector &amp; Zero-Wallet Order</strong> &mdash; <code>inspect_and_order_from_v080_release.py</code></li>
+        <li><a href="#gist-26">Gist #26</a>: <strong>Active Polymarket 50-Market Liquidity-Cliff Screener</strong> &mdash; <code>screen_active_polymarket_50_cliffs.py</code></li>
+        <li><a href="#gist-27">Gist #27</a>: <strong>Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector</strong> &mdash; <code>inspect_and_order_from_v090_release.py</code></li>
       </ul>
       <h3>Zero-clone Gist #15 SQLite evaluator (<code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
       <p class="muted note">No clone needed: download <code>query_tibo_samples_sql.py</code>, verify SHA-256
@@ -286,7 +318,7 @@
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --self-test --json
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
 )</pre>
-      <h3>Runnable public Gists (#1&ndash;#24)</h3>
+      <h3>Runnable public Gists (#1&ndash;#27)</h3>
       <ul class="tree" id="gist-list">
         <li id="gist-1"><a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686" target="_blank" rel="noopener noreferrer">Gist #1: Polymarket 2-Tier Word-Boundary Sector Classifier</a> &mdash; <code>polymarket_word_boundary_classifier.py</code> (<a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py" target="_blank" rel="noopener noreferrer" aria-label="Raw polymarket_word_boundary_classifier.py">raw</a>)</li>
         <li id="gist-2"><a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd" target="_blank" rel="noopener noreferrer">Gist #2: Polymarket Maker-Rebate Mirage &amp; Copy-Latency Decay Filter</a> &mdash; <code>polymarket_maker_rebate_mirage_filter.py</code> (<a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py" target="_blank" rel="noopener noreferrer" aria-label="Raw polymarket_maker_rebate_mirage_filter.py">raw</a>)</li>
@@ -312,6 +344,9 @@
         <li id="gist-22"><a href="https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73" target="_blank" rel="noopener noreferrer">Gist #22: B2B RevOps / SDR ABM Signal ROI Calculator &amp; Zero-Wallet Order CLI</a> &mdash; <code>calc_b2b_abm_signal_roi.py</code> (<a href="https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py" target="_blank" rel="noopener noreferrer" aria-label="Raw calc_b2b_abm_signal_roi.py">raw</a>)</li>
         <li id="gist-23"><a href="https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4" target="_blank" rel="noopener noreferrer">Gist #23: Offline 928-Domain B2B Expanded Overlap &amp; Role-Velocity Matcher CLI</a> &mdash; <code>match_b2b_928_expanded_targets.py</code> (<a href="https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_928_expanded_targets.py">raw</a>)</li>
         <li id="gist-24"><a href="https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa" target="_blank" rel="noopener noreferrer">Gist #24: Offline Polymarket NegRisk Copy-Portfolio &amp; Slippage Order CLI</a> &mdash; <code>audit_polymarket_copy_portfolio.py</code> (<a href="https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_copy_portfolio.py">raw</a>)</li>
+        <li id="gist-25"><a href="https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5" target="_blank" rel="noopener noreferrer">Gist #25: Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector &amp; Zero-Wallet Order CLI</a> &mdash; <code>inspect_and_order_from_v080_release.py</code> (<a href="https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py" target="_blank" rel="noopener noreferrer" aria-label="Raw inspect_and_order_from_v080_release.py">raw</a>) &middot; SHA-256 <code>25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160</code> (48 self-test checks, gist25-manifest.json)</li>
+        <li id="gist-26"><a href="https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb" target="_blank" rel="noopener noreferrer">Gist #26: Active Polymarket 50-Market Liquidity-Cliff &amp; 2s Copy-Drag Screener CLI</a> &mdash; <code>screen_active_polymarket_50_cliffs.py</code> (<a href="https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py" target="_blank" rel="noopener noreferrer" aria-label="Raw screen_active_polymarket_50_cliffs.py">raw</a>) &middot; SHA-256 <code>ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c</code> (41 self-test checks, gist26-manifest.json)</li>
+        <li id="gist-27"><a href="https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841" target="_blank" rel="noopener noreferrer">Gist #27: Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector &amp; Zero-Wallet Order CLI</a> &mdash; <code>inspect_and_order_from_v090_release.py</code> (<a href="https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py" target="_blank" rel="noopener noreferrer" aria-label="Raw inspect_and_order_from_v090_release.py">raw</a>) &middot; SHA-256 <code>89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b</code> (62 self-test checks, gist27-manifest.json)</li>
       </ul>
       <h3>Offline terminal pre-evaluation (3 CLIs, 0 uploads)</h3>
       <p class="muted note">Run inside your clone of <code>tibo-official/polyedge-audit</code> before you order; every
@@ -343,6 +378,14 @@ python3 -B buyer_bundle_verifier_cli.py verify-archive polyedge_demo_preview_bun
         <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
       <pre id="quickstart-release-cmd">printf &#x27;%s  %s\n&#x27; 28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4 polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz | shasum -a 256 -c -
 (set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/quickstart_order.py&quot; --self-test --json)</pre>
+      <h3 id="buyer-release-h">Buyer bundle: GitHub Release v0.9.0 (928 B2B companies + 50 active Polymarket cliffs)</h3>
+      <p class="muted note"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz</code></a>
+        (125,583 bytes, SHA-256 <code>c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4</code>) packs 10 flat files: the 928-company B2B
+        preview, all 50 active Polymarket liquidity-cliff markets (29 <code>SEVERE_CLIFF</code>) and the
+        offline <code>inspect_and_order.py</code> self-test and order helper. Zero wallet strings, no payment due now.
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="buyer-release-cmd">printf &#x27;%s  %s\n&#x27; c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4 polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz | shasum -a 256 -c -
+(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/inspect_and_order.py&quot; --self-test)</pre>
       <h3>Notebooks</h3>
       <ul class="tree" id="notebook-list">
         <li>Polymarket Slippage &amp; Fee-Illusion Audit Notebook &mdash; <code>polymarket_slippage_and_fee_audit.ipynb</code> (<a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb" target="_blank" rel="noopener noreferrer">Jupyter</a> &middot; <a href="https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>)</li>
