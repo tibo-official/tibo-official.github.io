@@ -78,7 +78,7 @@
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin assets</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> 1-click scope tickets</li>
-      <li><strong>20</strong> runnable public Gists (stdlib Python 3.9+)</li>
+      <li><strong>24</strong> runnable public Gists (stdlib Python 3.9+)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -234,7 +234,7 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
     </section>
 
     <section class="card" aria-labelledby="gist-h">
-      <h2 id="gist-h">4. Reproduce Before You Pay (20 Runnable Public Gists)</h2>
+      <h2 id="gist-h">4. Reproduce Before You Pay (24 Runnable Public Gists)</h2>
       <p class="muted">Each Gist is a single zero-dependency Python 3.9+ stdlib file you can read and run locally
         against the published samples before requesting a quote.</p>
       <ul class="tree" id="gist-list">
@@ -258,6 +258,10 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
         <li><a href="https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9" target="_blank" rel="noopener noreferrer">Gist #18: Zero-Clone 15-Second Buyer Fit &amp; Quote-Link Router CLI</a> &mdash; <code>try_tibo_buyer_fit.py</code> (<a href="https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py" target="_blank" rel="noopener noreferrer" aria-label="Raw try_tibo_buyer_fit.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e" target="_blank" rel="noopener noreferrer">Gist #19: B2B 872-Domain Batch Target Overlap &amp; ABM ROI Scorer CLI</a> &mdash; <code>match_b2b_872_targets.py</code> (<a href="https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_872_targets.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5" target="_blank" rel="noopener noreferrer">Gist #20: Polymarket Followed-Wallet Trap &amp; 2s-Latency Fee-Cliff Batch Screener CLI</a> &mdash; <code>screen_polymarket_followed_wallets.py</code> (<a href="https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw screen_polymarket_followed_wallets.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03" target="_blank" rel="noopener noreferrer">Gist #21: Instant 5-SKU Slice Previewer &amp; Zero-Wallet Order Composer CLI</a> &mdash; <code>preview_and_order_tibo_slice.py</code> (<a href="https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py" target="_blank" rel="noopener noreferrer" aria-label="Raw preview_and_order_tibo_slice.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73" target="_blank" rel="noopener noreferrer">Gist #22: B2B RevOps / SDR ABM Signal ROI Calculator &amp; Zero-Wallet Order CLI</a> &mdash; <code>calc_b2b_abm_signal_roi.py</code> (<a href="https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py" target="_blank" rel="noopener noreferrer" aria-label="Raw calc_b2b_abm_signal_roi.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4" target="_blank" rel="noopener noreferrer">Gist #23: Offline 928-Domain B2B Expanded Overlap &amp; Role-Velocity Matcher CLI</a> &mdash; <code>match_b2b_928_expanded_targets.py</code> (<a href="https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_928_expanded_targets.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa" target="_blank" rel="noopener noreferrer">Gist #24: Offline Polymarket NegRisk Copy-Portfolio &amp; Slippage Order CLI</a> &mdash; <code>audit_polymarket_copy_portfolio.py</code> (<a href="https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_copy_portfolio.py">raw</a>)</li>
       </ul>
       <h3>Zero-clone 8-query SQLite evaluator (Gist #15, <code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
       <pre id="gist15-sql-cmd">(
@@ -295,6 +299,15 @@ python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.t
       <pre id="demo-release-cmd">printf &#x27;%s  %s\n&#x27; 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 polyedge_demo_preview_bundle_v0.7.0.tar.gz | shasum -a 256 -c -
 python3 -B buyer_bundle_verifier_cli.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json</pre>
       <div class="actions"><button type="button" class="copy" data-copy="demo-release-cmd">Copy demo verify commands</button></div>
+      <h3 id="quickstart-release-h">Buyer quickstart bundle: GitHub Release v0.8.0</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz</code></a>
+        (34,895 bytes, SHA-256 <code>28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4</code>) packs 9 flat files: the 5 SKU preview CSVs, the
+        buyer quick-order guide, the Gist quick index and <code>quickstart_order.py</code> (29/29 offline self-test checks),
+        which emits a zero-wallet order request JSON. Zero wallet strings, no payment due now.
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="quickstart-release-cmd">printf &#x27;%s  %s\n&#x27; 28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4 polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz | shasum -a 256 -c -
+(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/quickstart_order.py&quot; --self-test --json)</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="quickstart-release-cmd">Copy quickstart bundle verify commands</button></div>
     </section>
 
     <section class="card" aria-labelledby="cta-h">

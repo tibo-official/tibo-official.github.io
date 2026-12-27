@@ -451,8 +451,56 @@
     "raw_url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py",
     "title": "Polymarket Followed-Wallet Trap & 2s-Latency Fee-Cliff Batch Screener CLI",
     "url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5"
+   },
+   {
+    "filename": "preview_and_order_tibo_slice.py",
+    "gist_id": "0b493f11432aac008e8f81efbfdb8a03",
+    "rank": 21,
+    "raw_url": "https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py",
+    "title": "Instant 5-SKU Slice Previewer & Zero-Wallet Order Composer CLI",
+    "url": "https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03"
+   },
+   {
+    "filename": "calc_b2b_abm_signal_roi.py",
+    "gist_id": "3d2c8d50df374dce7b93f92731a15c73",
+    "rank": 22,
+    "raw_url": "https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py",
+    "title": "B2B RevOps / SDR ABM Signal ROI Calculator & Zero-Wallet Order CLI",
+    "url": "https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73"
+   },
+   {
+    "filename": "match_b2b_928_expanded_targets.py",
+    "gist_id": "2295d2c809a1ddade62d7d5a4bc91ce4",
+    "rank": 23,
+    "raw_url": "https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py",
+    "title": "Offline 928-Domain B2B Expanded Overlap & Role-Velocity Matcher CLI",
+    "url": "https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4"
+   },
+   {
+    "filename": "audit_polymarket_copy_portfolio.py",
+    "gist_id": "1a418537fbc442bf8724a6750f2f51aa",
+    "rank": 24,
+    "raw_url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py",
+    "title": "Offline Polymarket NegRisk Copy-Portfolio & Slippage Order CLI",
+    "url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa"
    }
   ],
+  "quickstart_release": {
+   "archive": "polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz",
+   "bytes": 34895,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz",
+   "helper": "quickstart_order.py",
+   "helper_self_test_checks": "29/29",
+   "members": 9,
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0",
+   "sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
+   "tag": "v0.8.0",
+   "verify_commands": [
+    "printf '%s  %s\\n' 28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4 polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz | shasum -a 256 -c -",
+    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/quickstart_order.py\" --self-test --json)"
+   ],
+   "wallet_strings": 0
+  },
   "repo_matcher": {
    "commands": [
     "python3 -B scripts/match_my_targets.py --self-test",
@@ -1221,7 +1269,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 20,
+  "gists": 24,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,
