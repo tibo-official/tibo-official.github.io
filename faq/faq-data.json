@@ -205,30 +205,34 @@
    "question": "What cryptographic invoice and receipt metadata do we get for fund, desk, or agency expense accounting?"
   },
   {
-   "answer": "Run either standard POSIX tools (`sha256sum <sku>-<inquiry-id>.tar.gz` and `tar -xzf <archive> && sha256sum -c SHA256SUMS.txt`) or the single-file pure-stdlib `buyer_bundle_verifier_cli.py verify-archive <archive> --expect-sku <SKU> --expect-sha256 <hex> --json`. It checks archive SHA-256, tar-bomb / symlink / path-traversal safety, exact 5-member completeness, SHA256SUMS.txt digests, 100% CSV-vs-JSONL cell and primary-key parity, CSV formula-injection neutralization, and Polymarket conservation_unknown_ratio <= 0.20. Exit codes: 0 = VERIFIED, 1 = ERROR, 2 = TAMPERED.",
+   "answer": "Run either standard POSIX tools (`sha256sum <sku>-<inquiry-id>.tar.gz` and `tar -xzf <archive> && sha256sum -c SHA256SUMS.txt`), the single-file pure-stdlib `buyer_bundle_verifier_cli.py verify-archive <archive> --expect-sku <SKU> --expect-sha256 <hex> --json`, or Gist #6 (`verify_tibo_sample_or_bundle.py`, 56/56 checks, SHA-256 `f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e`). It checks archive SHA-256, tar-bomb / symlink / path-traversal safety, exact 5-member completeness, SHA256SUMS.txt digests, 100% CSV-vs-JSONL cell and primary-key parity, CSV formula-injection neutralization, and Polymarket conservation_unknown_ratio <= 0.20. Exit codes: 0 = VERIFIED, 1 = ERROR, 2 = TAMPERED. Before ordering, you can also run `python3 scripts/match_my_targets.py --self-test` (21/21 checks, 0 network imports, commit `0c9c45e`, SHA-256 `27dcd8e80bb2b8b7`) to match private ABM domains or Polymarket cohorts completely offline.",
    "category": "verification",
    "evidence_refs": [
     "buyer_bundle_verifier_cli.py#EXIT_CODES",
-    "buyer_bundle_verifier_cli.py#verify_archive_bytes"
+    "buyer_bundle_verifier_cli.py#verify_archive_bytes",
+    "scripts/match_my_targets.py"
    ],
    "id": "offline-bundle-verification-exit-codes",
    "question": "How can our engineer or analyst verify the delivered .tar.gz bundle completely offline?"
   },
   {
-   "answer": "Use private email (tibo95271@gmail.com) whenever your target list is sensitive (alpha Polymarket wallets, competitor or M&A B2B domains, private hiring lists), whenever you do not want a public GitHub handle associated with your desk, and always for final point-to-point settlement. Use the public GitHub Issue Form (sample-quote-request.yml) only for public/non-confidential catalog slices or open verification threads: public GitHub replies automatically mask all raw 0x trader wallets as poly_target_NNN and never display cold-wallet receive addresses.",
+   "answer": "First test sensitive ABM domains or Polymarket latency cohorts 100% locally offline with `python3 scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com` or `python3 scripts/match_my_targets.py match-polymarket --max-latency-ms 500` (0 network imports, 21/21 checks, SHA-256 `27dcd8e80bb2b8b7`) so zero private targets touch public GitHub Issues. Then use private email (tibo95271@gmail.com) whenever your target list is sensitive (alpha Polymarket wallets, competitor or M&A B2B domains, private hiring lists), whenever you do not want a public GitHub handle associated with your desk, and always for final point-to-point settlement. Use the public GitHub Issue Form (sample-quote-request.yml) only for public/non-confidential catalog slices or open verification threads: public GitHub replies automatically mask all raw 0x trader wallets as poly_target_NNN and never display cold-wallet receive addresses.",
    "category": "privacy_split",
    "evidence_refs": [
     "verify-spec.json#contact",
-    "sku_validators.py#ISSUE_FORM_SKU_OPTIONS"
+    "sku_validators.py#ISSUE_FORM_SKU_OPTIONS",
+    "scripts/match_my_targets.py"
    ],
    "id": "private-email-vs-public-github-issue",
    "question": "Should we submit a custom wallet or domain basket via private email or a public GitHub Issue?"
   },
   {
-   "answer": "Visit https://tibo-official.github.io/verify/ (machine-readable spec: verify-spec.json) and https://tibo-official.github.io/schema/ (JSON Schema Draft 2020-12: schema-registry.json) with zero login. You can compare live sample CSVs against pinned sample_csv_sha256 digests, download any of the 33 precomputed slices (346 preview rows) from https://tibo-official.github.io/checkout/, and run `buyer_bundle_verifier_cli.py verify-slice sample-slices.json` locally to recompute every rows_sha256 and INQ-SELF-* CRC-32 ticket offline.",
+   "answer": "Visit https://tibo-official.github.io/verify/ (machine-readable spec: verify-spec.json) and https://tibo-official.github.io/schema/ (JSON Schema Draft 2020-12: schema-registry.json) with zero login. You can compare live sample CSVs against pinned sample_csv_sha256 digests, download any of the 33 precomputed slices (346 preview rows) from https://tibo-official.github.io/checkout/, run `python3 scripts/match_my_targets.py` locally (`--self-test` 21/21, `match-domains`, `match-polymarket`, 0 network imports, SHA-256 `27dcd8e80bb2b8b7`) or `buyer_bundle_verifier_cli.py verify-slice sample-slices.json` to recompute every rows_sha256 and INQ-SELF-* CRC-32 ticket offline, and reproduce every benchmark across all 12 live stdlib CLI Gists (#1-#12): Gist #5 (`reproduce_polymarket_decay.py`, 48/48, SHA-256 `75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3`); Gist #6 (`verify_tibo_sample_or_bundle.py`, 56/56, SHA-256 `f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e`); Gist #7 (`query_b2b_intent_quadrants.py`, 59/59, SHA-256 `c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548`); Gist #8 (`benchmark_ats_hiring_signals.py`, 58/58, SHA-256 `9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef`); Gist #9 (`audit_b2b_google_ads_signals.py`, 60/60, SHA-256 `12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9`); Gist #10 (`audit_polymarket_sector_bleed.py`, 65/65, SHA-256 `2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16`); Gist #11 (`audit_polymarket_kelly_drawdown.py`, https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2, 67/67, SHA-256 `82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2`); and Gist #12 (`audit_b2b_eng_to_gtm_velocity.py`, https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19, 62/62, SHA-256 `09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9`).",
    "category": "verification",
    "evidence_refs": [
     "verify-spec.json#skus",
+    "verify-spec.json#public_gists",
+    "verify-spec.json#match_my_targets_cli",
     "buyer_bundle_verifier_cli.py#verify_slice_path"
    ],
    "id": "pre-purchase-verify-and-schema-checks",

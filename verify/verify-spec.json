@@ -88,7 +88,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Verifies decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests; reproduces Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) at 2,000ms, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.",
-      "sha256": "1c95b37dba4f5bbdbbf9e9e8db363d24dd86d0e25d3cba7081b01821f35a613d",
+      "sha256": "8b9cc6bbe771a8b65063d0c19af12fc528d53afbe76216214ab03693c4d3a583",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -98,7 +98,7 @@
       ],
       "stdlib_code_cells": 6,
       "title": "Polymarket Slippage, Execution-Delay \u0026 Fee-Illusion Audit Notebook",
-      "total_cells": 9
+      "total_cells": 10
     },
     {
       "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
@@ -106,7 +106,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Verifies b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom watchlists.",
-      "sha256": "b8b12250b2179c58a2aa5b92d2597dd1b6d029e7db664dd8089654890e6132f3",
+      "sha256": "c34bd88f1f24ed83f87da7cd1a83a1a3c55346dde8db4e7dc57431a7431e17b5",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -119,7 +119,7 @@
       ],
       "stdlib_code_cells": 5,
       "title": "B2B Hiring x Google Ads RPC Field-14 Quadrants Notebook",
-      "total_cells": 8
+      "total_cells": 9
     }
   ],
   "contact": {
@@ -143,6 +143,28 @@
   },
   "default_sku": "POLY-AUDIT-50",
   "default_slice": "poly-audit-50:cohort:latency_2s_resilient",
+  "match_my_targets_cli": {
+    "bytes": 136818,
+    "commands": {
+      "match_domains": "python3 scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com",
+      "match_negrisk": "python3 scripts/match_my_targets.py match-polymarket --negrisk-only --rail base-usdc",
+      "match_polymarket": "python3 scripts/match_my_targets.py match-polymarket --max-latency-ms 500",
+      "self_test": "python3 scripts/match_my_targets.py --self-test"
+    },
+    "commit": "0c9c45e",
+    "counts": {
+      "b2b_domains": 872,
+      "poly_preview_profiles": 103,
+      "rails": 8,
+      "slices": 33
+    },
+    "network_imports": 0,
+    "path": "scripts/match_my_targets.py",
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/match_my_targets.py",
+    "self_test_checks": "21/21",
+    "sha256": "27dcd8e80bb2b8b7204424e9ccf442b2b4fbcffc81aa9a338d62421e9fffb80b",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py"
+  },
   "notebooks_repo_url": "https://github.com/tibo-official/polyedge-audit/tree/main/notebooks",
   "paid_bundle_anatomy_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md",
   "polymarket_key_cohorts": {
@@ -289,58 +311,100 @@
       "url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c"
     },
     {
+      "bytes": 111914,
       "filename": "reproduce_polymarket_decay.py",
       "id": "0a343c8bba98c93d6e6ade47aa81044f",
       "rank": 5,
       "raw_url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py",
-      "summary": "Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% vs Crypto Top-200 0.40%; 26.88% fee-flip).",
+      "self_test_checks": "48/48",
+      "sha256": "75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3",
+      "summary": "Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% vs Crypto Top-200 0.40%; 26.88% fee-flip; 48/48 V22-04 self-test checks).",
       "title": "Polymarket 80-Cell Execution-Delay \u0026 Fee-Flip Reproducer CLI",
       "url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f"
     },
     {
+      "bytes": 290301,
       "filename": "verify_tibo_sample_or_bundle.py",
       "id": "13991cbe6e2676798c55dd29042ff759",
       "rank": 6,
       "raw_url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py",
-      "summary": "Verifies all 4 pinned public CSV samples, all 33 checkout slices (346 preview rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (exit 0=VERIFIED / 2=TAMPERED).",
+      "self_test_checks": "56/56",
+      "sha256": "f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e",
+      "summary": "Verifies all 4 pinned public CSV samples, all 33 checkout slices (346 preview rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (exit 0=VERIFIED / 2=TAMPERED; 56/56 V22-04 self-test checks).",
       "title": "Pre-Purchase CSV Sample \u0026 Paid .tar.gz Bundle Checksum Verifier CLI",
       "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759"
     },
     {
+      "bytes": 183147,
       "filename": "query_b2b_intent_quadrants.py",
       "id": "e7c08ac7c05326ce2a2e78b96aa6d03d",
       "rank": 7,
       "raw_url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py",
-      "summary": "Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets.",
+      "self_test_checks": "59/59",
+      "sha256": "c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548",
+      "summary": "Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets (59/59 V22-04 self-test checks).",
       "title": "872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI",
       "url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d"
     },
     {
+      "bytes": 179183,
       "filename": "benchmark_ats_hiring_signals.py",
       "id": "0df665aa8f1d24114ab6ad8bb2d71109",
       "rank": 8,
       "raw_url": "https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py",
-      "summary": "Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday).",
+      "self_test_checks": "58/58",
+      "sha256": "9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef",
+      "summary": "Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday; 58/58 V22-04 self-test checks).",
       "title": "ATS Platform Hiring Velocity \u0026 Paid-Search Overlap Benchmark CLI",
       "url": "https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109"
     },
     {
+      "bytes": 186447,
       "filename": "audit_b2b_google_ads_signals.py",
       "id": "596669ff84cecf1ad56b161143359648",
       "rank": 9,
       "raw_url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py",
-      "summary": "Audits Field-14 domain-bound Google Ads creative density vs active engineering hiring across 872 verified / 871 listed B2B domains (454 active ad domains, 13,253 creatives, 412 ATS boards).",
+      "self_test_checks": "60/60",
+      "sha256": "12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9",
+      "summary": "Audits Field-14 domain-bound Google Ads creative density vs active engineering hiring across 872 verified / 871 listed B2B domains (454 active ad domains, 13,253 creatives, 412 ATS boards; 60/60 V22-04 self-test checks).",
       "title": "Google Ads Transparency Creative Density vs Active Engineering Hiring CLI",
       "url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648"
     },
     {
+      "bytes": 180015,
       "filename": "audit_polymarket_sector_bleed.py",
       "id": "4bc7f5d6ea177d836e025b6079950c03",
       "rank": 10,
       "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
-      "summary": "Audits Polymarket specialist-vs-generalist 2,000ms slippage bleed \u0026 fee-flip decay across 7 sectors (10,216 wallets: 6-sector specialists 4.51% survival / 27.34% fee-flip vs multi-sector generalists 1.54% / 62.50%) with reject-all-3xx, 2 MiB cap, and V10-03 privacy.",
+      "self_test_checks": "65/65",
+      "sha256": "2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16",
+      "summary": "Audits Polymarket specialist-vs-generalist 2,000ms slippage bleed \u0026 fee-flip decay across 7 sectors (10,216 wallets: 6-sector specialists 4.51% survival / 27.34% fee-flip vs multi-sector generalists 1.54% / 62.50%) with reject-all-3xx, 2 MiB cap, and V10-03 privacy (65/65 V22-04 self-test checks).",
       "title": "Polymarket Copy-Trade Slippage Decay \u0026 Specialist-vs-Generalist Sector Bleed CLI",
       "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
+    },
+    {
+      "bytes": 178340,
+      "filename": "audit_polymarket_kelly_drawdown.py",
+      "id": "71c573082017b0738a98cdd9f61525e2",
+      "rank": 11,
+      "raw_url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py",
+      "self_test_checks": "67/67",
+      "sha256": "82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2",
+      "summary": "Audits post-fee Quarter-Kelly bankroll sizing \u0026 drawdown ruin across 10,216 wallets (129 500ms/2,000ms survivors; -$2,296 at 500ms / -$4,593 at 2,000ms copy-PnL bleed; 8/15 positive-Kelly sample wallets; 10.08% mean Quarter-Kelly across 128 2s-resilient wallets; 67/67 self-test checks).",
+      "title": "Polymarket Quarter-Kelly Bankroll Sizing \u0026 Drawdown Ruin Auditor CLI",
+      "url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2"
+    },
+    {
+      "bytes": 213981,
+      "filename": "audit_b2b_eng_to_gtm_velocity.py",
+      "id": "19481e11d47856992ff1066d5de55a19",
+      "rank": 12,
+      "raw_url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py",
+      "self_test_checks": "62/62",
+      "sha256": "09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9",
+      "summary": "Audits B2B Engineering-vs-GTM hiring velocity across 872 domains, 412 ATS boards (13,598 open roles), and 13,253 Field-14 creatives: 100 zero-ad stealth builders post 50.65% Eng hiring vs 20.41% Eng / 79.59% GTM on 208 paid-acquisition scalers (+30.24 pp / 2.48x Eng tilt; 62/62 self-test checks).",
+      "title": "B2B Engineering-vs-GTM Hiring Ratio \u0026 Zero-Ad Stealth Builder Auditor CLI",
+      "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
     }
   ],
   "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",

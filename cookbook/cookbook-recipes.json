@@ -177,6 +177,50 @@
    "sha256": "09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9",
    "title": "B2B Engineering-to-GTM Hiring Velocity & Stealth-Builder vs Paid-Scaler Audit CLI",
    "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
+  },
+  {
+   "bytes": 195723,
+   "filename": "audit_polymarket_negrisk_fee_drag.py",
+   "id": "f960335da353b442250e1385792b7e0c",
+   "number": 13,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py",
+   "recipes": [
+    {
+     "id": "gist-13-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\nprintf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_negrisk_fee_drag.py --self-test --json",
+     "title": "Zero-network self-test"
+    },
+    {
+     "id": "gist-13-live",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\nprintf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_negrisk_fee_drag.py --summary",
+     "title": "Live 208-account NegRisk conversion & multi-leg CLOB V2 fee-drag summary"
+    }
+   ],
+   "sha256": "7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7",
+   "title": "Polymarket NegRisk Multi-Outcome Arb Fee-Drag & Conservation Auditor CLI",
+   "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
+  },
+  {
+   "bytes": 227288,
+   "filename": "match_b2b_abm_stealth_signals.py",
+   "id": "b71aa812a6b9e15db003c57dfca9543a",
+   "number": 14,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
+   "recipes": [
+    {
+     "id": "gist-14-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --self-test --json",
+     "title": "Zero-network self-test"
+    },
+    {
+     "id": "gist-14-live",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --summary",
+     "title": "Live 872-domain B2B stealth ABM domain matcher & hiring/ad summary"
+    }
+   ],
+   "sha256": "4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5",
+   "title": "B2B Stealth ABM Domain Matcher & Hiring/Ad Signal Audit CLI",
+   "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
   }
  ],
  "guards": {
@@ -809,8 +853,8 @@
  "snapshot_utc": "2026-12-26T12:34:22Z",
  "totals": {
   "custom_live_harvest_slices": 3,
-  "gist_recipes": 16,
-  "gists": 8,
+  "gist_recipes": 20,
+  "gists": 10,
   "preview_rows": 346,
   "slices": 33
  }
