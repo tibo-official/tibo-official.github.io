@@ -88,7 +88,8 @@
     card.id = 'gist-' + g.number;
     var h = el('h2', null, 'Gist #' + g.number + ': ' + g.title);
     card.appendChild(h);
-    card.appendChild(el('p', 'muted', g.filename + ' \u00b7 SHA-256 ' + g.sha256 + ' \u00b7 ' + g.bytes + ' bytes'));
+    card.appendChild(el('p', 'muted', (g.kind === 'static-benchmark' ? 'Static benchmark' : 'Executable CLI') + ' \u00b7 ' +
+                        g.filename + ' \u00b7 SHA-256 ' + g.sha256 + ' \u00b7 ' + g.bytes + ' bytes'));
     var act = el('div', 'actions');
     var l = linkButton('Open Gist', g.url);
     if (l) { act.appendChild(l); }

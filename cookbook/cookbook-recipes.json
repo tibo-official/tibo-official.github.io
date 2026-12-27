@@ -3,9 +3,82 @@
  "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
  "gists": [
   {
+   "bytes": 48464,
+   "filename": "polymarket_word_boundary_classifier.py",
+   "id": "4512c0ee13a391d9e200e0d3cd75f686",
+   "kind": "static-benchmark",
+   "number": 1,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py",
+   "recipes": [
+    {
+     "id": "gist-1-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o polymarket_word_boundary_classifier.py 'https://gist.githubusercontent.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py' && \\\nprintf '%s  %s\\n' '6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5' 'polymarket_word_boundary_classifier.py' | shasum -a 256 -c - && \\\npython3 -B polymarket_word_boundary_classifier.py --self-test --json",
+     "title": "Zero-network adversarial benchmark"
+    }
+   ],
+   "sha256": "6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5",
+   "title": "Polymarket 2-Tier Word-Boundary Sector Classifier",
+   "url": "https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686"
+  },
+  {
+   "bytes": 17506,
+   "filename": "polymarket_maker_rebate_mirage_filter.py",
+   "id": "241deb26a9296a2129154d6aa8ab54fd",
+   "kind": "static-benchmark",
+   "number": 2,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py",
+   "recipes": [
+    {
+     "id": "gist-2-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o polymarket_maker_rebate_mirage_filter.py 'https://gist.githubusercontent.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py' && \\\nprintf '%s  %s\\n' 'e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2' 'polymarket_maker_rebate_mirage_filter.py' | shasum -a 256 -c - && \\\npython3 -B polymarket_maker_rebate_mirage_filter.py --self-test --json",
+     "title": "Zero-network adversarial benchmark"
+    }
+   ],
+   "sha256": "e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2",
+   "title": "Polymarket Maker-Rebate Mirage & Copy-Latency Decay Filter",
+   "url": "https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd"
+  },
+  {
+   "bytes": 21263,
+   "filename": "multi_ats_33x_delta_poller.py",
+   "id": "75ab24846ce8d27a481a8af49814c977",
+   "kind": "static-benchmark",
+   "number": 3,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py",
+   "recipes": [
+    {
+     "id": "gist-3-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o multi_ats_33x_delta_poller.py 'https://gist.githubusercontent.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py' && \\\nprintf '%s  %s\\n' 'eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e' 'multi_ats_33x_delta_poller.py' | shasum -a 256 -c - && \\\npython3 -B multi_ats_33x_delta_poller.py --self-test --json",
+     "title": "Zero-network adversarial benchmark"
+    }
+   ],
+   "sha256": "eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e",
+   "title": "Multi-ATS 33.3x Incremental Delta Poller (Ashby / Greenhouse / Lever / Workday)",
+   "url": "https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977"
+  },
+  {
+   "bytes": 16962,
+   "filename": "google_ads_field14_domain_binder.py",
+   "id": "a6328ec6f3ea69205a4522b9c159a73c",
+   "kind": "static-benchmark",
+   "number": 4,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py",
+   "recipes": [
+    {
+     "id": "gist-4-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o google_ads_field14_domain_binder.py 'https://gist.githubusercontent.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py' && \\\nprintf '%s  %s\\n' '4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65' 'google_ads_field14_domain_binder.py' | shasum -a 256 -c - && \\\npython3 -B google_ads_field14_domain_binder.py --self-test --json",
+     "title": "Zero-network adversarial benchmark"
+    }
+   ],
+   "sha256": "4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65",
+   "title": "Google Ads Transparency RPC Field-14 Holding/DBA Domain Binder",
+   "url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c"
+  },
+  {
    "bytes": 111914,
    "filename": "reproduce_polymarket_decay.py",
    "id": "0a343c8bba98c93d6e6ade47aa81044f",
+   "kind": "cli",
    "number": 5,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py",
    "recipes": [
@@ -28,6 +101,7 @@
    "bytes": 290301,
    "filename": "verify_tibo_sample_or_bundle.py",
    "id": "13991cbe6e2676798c55dd29042ff759",
+   "kind": "cli",
    "number": 6,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py",
    "recipes": [
@@ -50,6 +124,7 @@
    "bytes": 183147,
    "filename": "query_b2b_intent_quadrants.py",
    "id": "e7c08ac7c05326ce2a2e78b96aa6d03d",
+   "kind": "cli",
    "number": 7,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py",
    "recipes": [
@@ -72,6 +147,7 @@
    "bytes": 179183,
    "filename": "benchmark_ats_hiring_signals.py",
    "id": "0df665aa8f1d24114ab6ad8bb2d71109",
+   "kind": "cli",
    "number": 8,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py",
    "recipes": [
@@ -94,6 +170,7 @@
    "bytes": 186447,
    "filename": "audit_b2b_google_ads_signals.py",
    "id": "596669ff84cecf1ad56b161143359648",
+   "kind": "cli",
    "number": 9,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py",
    "recipes": [
@@ -116,6 +193,7 @@
    "bytes": 180015,
    "filename": "audit_polymarket_sector_bleed.py",
    "id": "4bc7f5d6ea177d836e025b6079950c03",
+   "kind": "cli",
    "number": 10,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
    "recipes": [
@@ -138,6 +216,7 @@
    "bytes": 178340,
    "filename": "audit_polymarket_kelly_drawdown.py",
    "id": "71c573082017b0738a98cdd9f61525e2",
+   "kind": "cli",
    "number": 11,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py",
    "recipes": [
@@ -149,17 +228,18 @@
     {
      "id": "gist-11-live",
      "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_kelly_drawdown.py 'https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py' && \\\nprintf '%s  %s\\n' '82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2' 'audit_polymarket_kelly_drawdown.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_kelly_drawdown.py --summary",
-     "title": "Live fractional-Kelly drawdown & trap summary"
+     "title": "Live Kelly sizing & drawdown summary"
     }
    ],
    "sha256": "82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2",
-   "title": "Polymarket Whale Copy-Trading Fractional-Kelly Sizing, Latency Bleed & Drawdown Auditor CLI",
+   "title": "Polymarket Quarter-Kelly Bankroll Sizing & Drawdown Ruin Auditor CLI",
    "url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2"
   },
   {
    "bytes": 213981,
    "filename": "audit_b2b_eng_to_gtm_velocity.py",
    "id": "19481e11d47856992ff1066d5de55a19",
+   "kind": "cli",
    "number": 12,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py",
    "recipes": [
@@ -171,17 +251,18 @@
     {
      "id": "gist-12-live",
      "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_eng_to_gtm_velocity.py 'https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py' && \\\nprintf '%s  %s\\n' '09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9' 'audit_b2b_eng_to_gtm_velocity.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_eng_to_gtm_velocity.py --summary",
-     "title": "Live stealth-builder vs paid-scaler Eng-to-GTM summary"
+     "title": "Live engineering-vs-GTM ratio summary"
     }
    ],
    "sha256": "09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9",
-   "title": "B2B Engineering-to-GTM Hiring Velocity & Stealth-Builder vs Paid-Scaler Audit CLI",
+   "title": "B2B Engineering-vs-GTM Hiring Ratio & Zero-Ad Stealth Builder Auditor CLI",
    "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
   },
   {
    "bytes": 195723,
    "filename": "audit_polymarket_negrisk_fee_drag.py",
    "id": "f960335da353b442250e1385792b7e0c",
+   "kind": "cli",
    "number": 13,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py",
    "recipes": [
@@ -193,7 +274,7 @@
     {
      "id": "gist-13-live",
      "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\nprintf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_negrisk_fee_drag.py --summary",
-     "title": "Live 208-account NegRisk conversion & multi-leg CLOB V2 fee-drag summary"
+     "title": "Live NegRisk fee-drag summary"
     }
    ],
    "sha256": "7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7",
@@ -201,26 +282,50 @@
    "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
   },
   {
-   "bytes": 227288,
+   "bytes": 243998,
    "filename": "match_b2b_abm_stealth_signals.py",
    "id": "b71aa812a6b9e15db003c57dfca9543a",
+   "kind": "cli",
    "number": 14,
    "raw_url": "https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
    "recipes": [
     {
      "id": "gist-14-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --self-test --json",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --self-test --json",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-14-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --summary",
-     "title": "Live 872-domain B2B stealth ABM domain matcher & hiring/ad summary"
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --check-domains stripe.com,cloudflare.com,skyways.com",
+     "title": "Check public example domains against the live radar"
     }
    ],
-   "sha256": "4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5",
+   "sha256": "770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d",
    "title": "B2B Stealth ABM Domain Matcher & Hiring/Ad Signal Audit CLI",
    "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
+  },
+  {
+   "bytes": 42608,
+   "filename": "query_tibo_samples_sql.py",
+   "id": "cc30853c178451ef4b33be47d58bf37d",
+   "kind": "cli",
+   "number": 15,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py",
+   "recipes": [
+    {
+     "id": "gist-15-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\nprintf '%s  %s\\n' '142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\npython3 -B query_tibo_samples_sql.py --self-test --json",
+     "title": "Zero-network self-test"
+    },
+    {
+     "id": "gist-15-live",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\nprintf '%s  %s\\n' '142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\npython3 -B query_tibo_samples_sql.py --fetch-live --query all",
+     "title": "Fetch the 4 pinned sample CSVs and run all 8 SQL queries"
+    }
+   ],
+   "sha256": "142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69",
+   "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Sample Evaluator CLI",
+   "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d"
   }
  ],
  "guards": {
@@ -244,6 +349,35 @@
   "/cookbook/"
  ],
  "page_url": "https://tibo-official.github.io/cookbook/",
+ "repo_clis": [
+  {
+   "commands": [
+    "python3 -B scripts/quote_and_verify.py list-slices",
+    "python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue"
+   ],
+   "id": "quote-and-verify",
+   "path": "scripts/quote_and_verify.py",
+   "title": "List every checkout slice and compose an exact stablecoin quote"
+  },
+  {
+   "commands": [
+    "python3 -B scripts/match_my_targets.py --self-test",
+    "python3 -B scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com --json"
+   ],
+   "id": "match-my-targets",
+   "path": "scripts/match_my_targets.py",
+   "title": "Overlap your own target domains with the verified sample, offline"
+  },
+  {
+   "commands": [
+    "python3 -B scripts/run_stdlib_sql_queries.py --self-test --json",
+    "python3 -B scripts/run_stdlib_sql_queries.py --query all"
+   ],
+   "id": "run-stdlib-sql-queries",
+   "path": "scripts/run_stdlib_sql_queries.py",
+   "title": "Run the 8 buyer SQL queries on the sample CSVs with stdlib sqlite3"
+  }
+ ],
  "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
  "sample_slices_url": "https://tibo-official.github.io/checkout/sample-slices.json",
  "schema_version": 1,
@@ -852,10 +986,14 @@
  ],
  "snapshot_utc": "2026-12-26T12:34:22Z",
  "totals": {
+  "cli_gists": 11,
   "custom_live_harvest_slices": 3,
-  "gist_recipes": 20,
-  "gists": 10,
+  "gist_recipes": 26,
+  "gists": 15,
   "preview_rows": 346,
-  "slices": 33
+  "repo_cli_commands": 6,
+  "repo_clis": 3,
+  "slices": 33,
+  "static_gists": 4
  }
 }

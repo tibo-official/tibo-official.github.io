@@ -30,7 +30,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests, Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249), 26.88% fee-flip rate, and 54/80 USD-suppressed cells.",
-      "sha256": "38f33b704ebe0678ef681190c01be17f0257c53b089cd5fe8f375aa091e5862c",
+      "sha256": "d6e8b38e2fa97715ff2bf3fdbdd5a6db07bad641bb6353314079fdee11eed233",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -48,7 +48,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 across 872 verified / 871 listed domains, 412 v4 ATS boards (13,598 roles), and 13,253 Field-14 creatives.",
-      "sha256": "d24d29a27d6d3dbdb4343f218ec27ed0128aa9e9f4877b6fd6f989e3002f5618",
+      "sha256": "85d7d0f2b20c0655fa0fedbce02e6236a115e69d6c3b908cc20400d9a60914c8",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -424,6 +424,19 @@
       "summary": "Matches target ABM domain watchlists against 872 verified / 871 listed B2B domains, 100 stealth zero-ad builders, 208 dual blitzscalers, 412 strict-v4 ATS boards (13,598 open roles), and 13,253 Field-14 Google Ads creatives with count-only public Issue CTAs, private V19-03 mailto quotes, reject-all-3xx, and 2 MiB read cap (67/67 self-test checks).",
       "title": "B2B Stealth ABM Domain Matcher \u0026 Hiring/Ad Signal Audit CLI",
       "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
+    },
+    {
+      "bytes": 42608,
+      "filename": "query_tibo_samples_sql.py",
+      "id": "cc30853c178451ef4b33be47d58bf37d",
+      "rank": 15,
+      "raw_url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py",
+      "self_test_checks": "36/36",
+      "sha256": "142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69",
+      "summary": "Zero-clone stdlib SQLite evaluator executing all 8 empirical buyer queries over the 4 SHA-256-pinned public CSVs and 33-slice checkout catalog (346 preview rows) via --fetch-live (HTTPS host-locked to tibo-official.github.io, \u003c=2 redirects, 2 MiB cap) or offline --samples-dir / --slices-json with O_NOFOLLOW, V26-07 honest ROI columns, and V10-03/V19-03/V21-02 channel hygiene (36/36 self-test checks).",
+      "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI",
+      "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d",
+      "zero_clone_recipe": "(\n  set -euo pipefail\n  dir=\"$(mktemp -d)\"\n  trap 'rm -rf \"$dir\"' EXIT\n  curl -fsSL -o \"$dir/query_tibo_samples_sql.py\" \"https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py\"\n  printf '%s  %s\\n' \"142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69\" \"$dir/query_tibo_samples_sql.py\" | shasum -a 256 -c -\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --self-test --json\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --fetch-live --query all\n)"
     }
   ],
   "sample_slices_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",

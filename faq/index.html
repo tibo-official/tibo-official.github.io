@@ -78,7 +78,7 @@
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin assets</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> 1-click scope tickets</li>
-      <li><strong>14</strong> runnable public Gists (stdlib Python 3.9+)</li>
+      <li><strong>15</strong> runnable public Gists (stdlib Python 3.9+)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -234,7 +234,7 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
     </section>
 
     <section class="card" aria-labelledby="gist-h">
-      <h2 id="gist-h">4. Reproduce Before You Pay (14 Runnable Public Gists)</h2>
+      <h2 id="gist-h">4. Reproduce Before You Pay (15 Runnable Public Gists)</h2>
       <p class="muted">Each Gist is a single zero-dependency Python 3.9+ stdlib file you can read and run locally
         against the published samples before requesting a quote.</p>
       <ul class="tree" id="gist-list">
@@ -252,7 +252,19 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
         <li><a href="https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19" target="_blank" rel="noopener noreferrer">Gist #12: B2B Engineering-vs-GTM Hiring Ratio &amp; Zero-Ad Stealth Builder Auditor CLI</a> &mdash; <code>audit_b2b_eng_to_gtm_velocity.py</code> (<a href="https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_b2b_eng_to_gtm_velocity.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c" target="_blank" rel="noopener noreferrer">Gist #13: Polymarket NegRisk Multi-Outcome Arb Fee-Drag &amp; Conservation Auditor CLI</a> &mdash; <code>audit_polymarket_negrisk_fee_drag.py</code> (<a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_negrisk_fee_drag.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a" target="_blank" rel="noopener noreferrer">Gist #14: B2B Stealth ABM Domain Matcher &amp; Hiring/Ad Signal Audit CLI</a> &mdash; <code>match_b2b_abm_stealth_signals.py</code> (<a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_abm_stealth_signals.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d" target="_blank" rel="noopener noreferrer">Gist #15: Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI</a> &mdash; <code>query_tibo_samples_sql.py</code> (<a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py" target="_blank" rel="noopener noreferrer" aria-label="Raw query_tibo_samples_sql.py">raw</a>)</li>
       </ul>
+      <h3>Zero-clone 8-query SQLite evaluator (Gist #15, <code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
+      <pre id="gist15-sql-cmd">(
+  set -euo pipefail
+  dir=&quot;$(mktemp -d)&quot;
+  trap &#x27;rm -rf &quot;$dir&quot;&#x27; EXIT
+  curl -fsSL -o &quot;$dir/query_tibo_samples_sql.py&quot; &quot;https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py&quot;
+  printf &#x27;%s  %s\n&#x27; &quot;142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69&quot; &quot;$dir/query_tibo_samples_sql.py&quot; | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --self-test --json
+  PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
+)</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="gist15-sql-cmd">Copy zero-clone SQLite recipe</button></div>
     </section>
 
     <section class="card" aria-labelledby="cta-h">
