@@ -161,6 +161,13 @@
     "filename": "match_b2b_abm_stealth_signals.py",
     "gist_id": "b71aa812a6b9e15db003c57dfca9543a",
     "rank": 14
+   },
+   {
+    "anchor": "gist-15",
+    "callout": "Zero-Clone --fetch-live Stdlib SQLite 8-Query Buyer Evaluator",
+    "filename": "query_tibo_samples_sql.py",
+    "gist_id": "cc30853c178451ef4b33be47d58bf37d",
+    "rank": 15
    }
   ],
   "gists": [
@@ -275,6 +282,14 @@
     "raw_url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
     "title": "B2B Stealth ABM Domain Matcher & Hiring/Ad Signal Audit CLI",
     "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
+   },
+   {
+    "filename": "query_tibo_samples_sql.py",
+    "gist_id": "cc30853c178451ef4b33be47d58bf37d",
+    "rank": 15,
+    "raw_url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py",
+    "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI",
+    "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d"
    }
   ],
   "notebooks": [
@@ -306,7 +321,15 @@
     "script": "scripts/run_stdlib_sql_queries.py",
     "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/run_stdlib_sql_queries.py"
    }
-  ]
+  ],
+  "zero_clone_sql_recipe": {
+   "command": "(\n  set -euo pipefail\n  dir=\"$(mktemp -d)\"\n  trap 'rm -rf \"$dir\"' EXIT\n  curl -fsSL -o \"$dir/query_tibo_samples_sql.py\" \"https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py\"\n  printf '%s  %s\\n' \"abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f\" \"$dir/query_tibo_samples_sql.py\" | shasum -a 256 -c -\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --self-test --json\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --fetch-live --query all\n)",
+   "filename": "query_tibo_samples_sql.py",
+   "gist_id": "cc30853c178451ef4b33be47d58bf37d",
+   "gist_rank": 15,
+   "self_test_checks": "36/36",
+   "sha256": "abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f"
+  }
  },
  "rails": [
   {
@@ -6635,8 +6658,8 @@
   "cadences": 2,
   "channel_urls": 4656,
   "custom_requests": 258,
-  "gist_callouts": 4,
-  "gists": 14,
+  "gist_callouts": 5,
+  "gists": 15,
   "instant_requests": 33,
   "networks": 5,
   "notebooks": 2,

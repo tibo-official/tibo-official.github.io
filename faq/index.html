@@ -260,7 +260,7 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
   dir=&quot;$(mktemp -d)&quot;
   trap &#x27;rm -rf &quot;$dir&quot;&#x27; EXIT
   curl -fsSL -o &quot;$dir/query_tibo_samples_sql.py&quot; &quot;https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py&quot;
-  printf &#x27;%s  %s\n&#x27; &quot;142a9ea4922b3eedd422eb2e52537c1d083c428cdc8de3562bd9cae068f91c69&quot; &quot;$dir/query_tibo_samples_sql.py&quot; | shasum -a 256 -c -
+  printf &#x27;%s  %s\n&#x27; &quot;abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f&quot; &quot;$dir/query_tibo_samples_sql.py&quot; | shasum -a 256 -c -
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --self-test --json
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
 )</pre>

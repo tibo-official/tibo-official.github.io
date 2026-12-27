@@ -78,7 +78,7 @@
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> pre-packaged slices</li>
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin rails</li>
       <li><strong>291</strong> router-verified request bodies</li>
-      <li><strong>14</strong> live public Gists (<a href="#proof">#1&ndash;#14</a>)</li>
+      <li><strong>15</strong> live public Gists (<a href="#proof">#1&ndash;#15</a>)</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
@@ -253,16 +253,30 @@
 
     <section class="card" id="proof" aria-labelledby="proof-h">
       <h2 id="proof-h">6. Reproduce Before You Pay</h2>
-      <p class="muted">14 runnable public Gists (stdlib Python 3.9+), 2 Jupyter / Colab notebooks and the
+      <p class="muted">15 runnable public Gists (stdlib Python 3.9+), 2 Jupyter / Colab notebooks and the
         <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer">Paid Bundle Anatomy (docs/PAID_BUNDLE_ANATOMY.md)</a>.</p>
-      <h3>Pre-purchase verification callouts (Gist #11&ndash;#14)</h3>
+      <h3>Pre-purchase verification callouts (Gist #11&ndash;#15)</h3>
       <ul class="tree" id="gist-callouts">
         <li><a href="#gist-11">Gist #11</a>: <strong>Kelly Drawdown Trap</strong> &mdash; <code>audit_polymarket_kelly_drawdown.py</code></li>
         <li><a href="#gist-12">Gist #12</a>: <strong>B2B Eng-to-GTM Velocity</strong> &mdash; <code>audit_b2b_eng_to_gtm_velocity.py</code></li>
         <li><a href="#gist-13">Gist #13</a>: <strong>NegRisk 98.56% Non-Conservation</strong> &mdash; <code>audit_polymarket_negrisk_fee_drag.py</code></li>
         <li><a href="#gist-14">Gist #14</a>: <strong>B2B Stealth ABM <code>--check-domains</code> Matcher</strong> &mdash; <code>match_b2b_abm_stealth_signals.py</code></li>
+        <li><a href="#gist-15">Gist #15</a>: <strong>Zero-Clone <code>--fetch-live</code> Stdlib SQLite 8-Query Buyer Evaluator</strong> &mdash; <code>query_tibo_samples_sql.py</code></li>
       </ul>
-      <h3>Runnable public Gists (#1&ndash;#14)</h3>
+      <h3>Zero-clone Gist #15 SQLite evaluator (<code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
+      <p class="muted note">No clone needed: download <code>query_tibo_samples_sql.py</code>, verify SHA-256
+        <code>abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f</code>, run its self-test, then execute all 8 stdlib SQLite buyer queries over the live public
+        sample CSVs. Nothing is uploaded.</p>
+      <pre id="gist15-recipe">(
+  set -euo pipefail
+  dir=&quot;$(mktemp -d)&quot;
+  trap &#x27;rm -rf &quot;$dir&quot;&#x27; EXIT
+  curl -fsSL -o &quot;$dir/query_tibo_samples_sql.py&quot; &quot;https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py&quot;
+  printf &#x27;%s  %s\n&#x27; &quot;abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f&quot; &quot;$dir/query_tibo_samples_sql.py&quot; | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --self-test --json
+  PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
+)</pre>
+      <h3>Runnable public Gists (#1&ndash;#15)</h3>
       <ul class="tree" id="gist-list">
         <li id="gist-1"><a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686" target="_blank" rel="noopener noreferrer">Gist #1: Polymarket 2-Tier Word-Boundary Sector Classifier</a> &mdash; <code>polymarket_word_boundary_classifier.py</code> (<a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py" target="_blank" rel="noopener noreferrer" aria-label="Raw polymarket_word_boundary_classifier.py">raw</a>)</li>
         <li id="gist-2"><a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd" target="_blank" rel="noopener noreferrer">Gist #2: Polymarket Maker-Rebate Mirage &amp; Copy-Latency Decay Filter</a> &mdash; <code>polymarket_maker_rebate_mirage_filter.py</code> (<a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py" target="_blank" rel="noopener noreferrer" aria-label="Raw polymarket_maker_rebate_mirage_filter.py">raw</a>)</li>
@@ -278,6 +292,7 @@
         <li id="gist-12"><a href="https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19" target="_blank" rel="noopener noreferrer">Gist #12: B2B Engineering-vs-GTM Hiring Ratio &amp; Zero-Ad Stealth Builder Auditor CLI</a> &mdash; <code>audit_b2b_eng_to_gtm_velocity.py</code> (<a href="https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_b2b_eng_to_gtm_velocity.py">raw</a>)</li>
         <li id="gist-13"><a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c" target="_blank" rel="noopener noreferrer">Gist #13: Polymarket NegRisk Multi-Outcome Arb Fee-Drag &amp; Conservation Auditor CLI</a> &mdash; <code>audit_polymarket_negrisk_fee_drag.py</code> (<a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_negrisk_fee_drag.py">raw</a>)</li>
         <li id="gist-14"><a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a" target="_blank" rel="noopener noreferrer">Gist #14: B2B Stealth ABM Domain Matcher &amp; Hiring/Ad Signal Audit CLI</a> &mdash; <code>match_b2b_abm_stealth_signals.py</code> (<a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_abm_stealth_signals.py">raw</a>)</li>
+        <li id="gist-15"><a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d" target="_blank" rel="noopener noreferrer">Gist #15: Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI</a> &mdash; <code>query_tibo_samples_sql.py</code> (<a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py" target="_blank" rel="noopener noreferrer" aria-label="Raw query_tibo_samples_sql.py">raw</a>)</li>
       </ul>
       <h3>Offline terminal pre-evaluation (2 CLIs, 0 uploads)</h3>
       <p class="muted note">Run inside your clone of <code>tibo-official/polyedge-audit</code> before you order; both
