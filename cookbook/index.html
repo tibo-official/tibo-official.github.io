@@ -54,17 +54,19 @@
       <code>shasum -a 256 -c</code> and only then runs <code>python3 -B</code>. Zero login, zero form fields, zero wallet
       connect, zero third-party scripts. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
     <ul class="stats" aria-label="Page facts">
-      <li><strong>6</strong> runnable public Gists &middot; <strong>12</strong> Gist recipes</li>
+      <li><strong>8</strong> runnable public Gists &middot; <strong>16</strong> Gist recipes</li>
       <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
       <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
     </ul>
 
     <section class="card callout" id="repo-cli-callout" aria-labelledby="cli-h">
-      <h2 id="cli-h">Already cloned polyedge-audit? Quote from the repo, zero network</h2>
-      <p class="muted">The in-repo <code>scripts/quote_and_verify.py</code> is stdlib-only and fully offline: it lists every checkout
-        slice and composes an exact stablecoin quote plus a prefilled Issue link without sending anything.</p>
+      <h2 id="cli-h">Already cloned polyedge-audit? Quote &amp; match from the repo, zero network</h2>
+      <p class="muted">The in-repo <code>scripts/quote_and_verify.py</code> and <code>scripts/match_my_targets.py</code> CLIs are stdlib-only and fully offline: list every checkout
+        slice, match your own ABM domains or Polymarket cohorts locally, and compose an exact stablecoin quote plus a prefilled Issue or private email link without sending anything.</p>
       <pre>python3 -B scripts/quote_and_verify.py list-slices
-python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue</pre>
+python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue
+python3 -B scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com
+python3 -B scripts/match_my_targets.py match-polymarket --sector sports --max-latency-ms 2000</pre>
     </section>
 
     <section class="card" aria-labelledby="filter-h">
