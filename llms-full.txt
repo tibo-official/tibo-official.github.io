@@ -1,6 +1,6 @@
-# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification (v6.8)
+# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification (v6.9)
 
-> Machine-readable specification (v6.8) for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
+> Machine-readable specification (v6.9) for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
 
 ## 1. Canonical Endpoints & Ground-Truth Coverage (All 10 Live Micro-Apps)
 
@@ -17,13 +17,14 @@
 - **10-Second Cloner Quickstart (`scripts/try_in_10_seconds.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py (`python3 scripts/try_in_10_seconds.py` · `--match-file` & `--emit-order-json` · `bytes=24862, sha256=14666b2486ce25cc3725a8a1f3d14874f3c1cdf46b88a0b4aa7e134fd013835d` · `15/15` offline checks)
 - **Buyer Quick Order Guide `<90s` (`docs/BUYER_QUICK_ORDER_GUIDE.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/BUYER_QUICK_ORDER_GUIDE.md (`bytes=13113, sha256=189897e45d5218f47d9ca821b6dd4db4ab0221bba39f1af1f29577beb72806b8` · `82s` read · `V27-01` `$0` upfront custom sample & `V27-02` zero public wallets)
 - **Free GitHub Release `v0.7.0` Demo `.tar.gz` Bundle (`polyedge_demo_preview_bundle_v0.7.0.tar.gz`):** https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0 · Direct download: https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz (`bytes=4660, sha256=2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17` · `15` rows x `32` cols `POLY-AUDIT-50` preview, `0` raw wallets)
-- **Curated 16-Cohort Slice Menu (`docs/COHORT_SLICE_MENU.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/COHORT_SLICE_MENU.md (`bytes=133723, sha256=2837f8f64003087e86e43c8ce30f045e626a1dcff737aa9f4973496ecb1a32c8` · `8` Polymarket + `8` B2B; `13` instant in-stock + `3` custom no-upfront-pay)
+- **Curated 16-Cohort Slice Menu (`docs/COHORT_SLICE_MENU.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/COHORT_SLICE_MENU.md (`bytes=141640, sha256=ea47c03343a3dae94c2f4c27c777bd1891a43f99509b274d8c38c298a47fafde` · `8` Polymarket + `8` B2B; `13` instant in-stock + `3` custom no-upfront-pay)
 - **B2B 872-Domain Vertical Benchmark (`docs/B2B_872_DOMAIN_BENCHMARK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/B2B_872_DOMAIN_BENCHMARK.md (`bytes=32875, sha256=0aaf6bc6a91c037d9e7291106b789cddeef817411448caf8a79ae5c8f37cebb8` · `872` verified domains · `412` ATS boards · `454` active US Google Ads · `63` high-intensity blitzscalers)
+- **Polymarket Wallet Archetype Matrix (`docs/POLYMARKET_WALLET_ARCHETYPE_MATRIX.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/POLYMARKET_WALLET_ARCHETYPE_MATRIX.md (`bytes=71337, sha256=2568a22fb48965e0d15083598e67f930596d1e216b79f87c5bd035e81f8f62a7` · `10,216` wallets · `128` clean `2s`-resilient vs `830` trap cohorts · `208` NegRisk accounts with `0` `2s` survivors)
 - **Paid Bundle Anatomy Guide (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (`bytes=110828, sha256=dcfae15b7ac796d3931a3d09b8eff211ccbde9197a8319431d86ea2064a96153`)
-- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (`bytes=176974, sha256=541d4fab57598e030ce7aa5ba69351a32fc845aa41332de8359af793bf1e9bfa`)
+- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (`bytes=181996, sha256=171a36c11928833a606a9bc5f7daa6d719edd2e3f8553d4dd772ef764cd11e28`)
 - **30-Second Cloner Terminal Quickstart (`scripts/quote_and_verify.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py (`python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices` · `bytes=103324, sha256=0d72559d4938e41c2466b98b78decc3f9624f9465265dd60669e22bd0629e6bf`)
 - **Autonomous AI Buyer Agent Procurement Descriptor (x402/MCP, `tibo-agent-order-protocol/v1`, 12th static JSON feed):** https://tibo-official.github.io/agent-procurement.json (self-verified via `descriptor_sha256`)
-- **Agent Discovery Index (v6.8):** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
+- **Agent Discovery Index (v6.9):** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
 - **Open-Source CLI Repo (MIT):** https://github.com/tibo-official/polyedge-audit
 - **Contact & Automated Quote Desk:** `tibo95271@gmail.com` (auto-reply: under 5 minutes)
 
@@ -52,7 +53,7 @@
 | `pricing-tiers` | https://tibo-official.github.io/estimator/pricing-tiers.json | 5 SKUs x 33 slices x 4 cohort tiers x 2 cadences across 8 settlement rails / 5 networks (291 router-verified request bodies: 33 instant + 258 custom) |
 | `cookbook-recipes` | https://tibo-official.github.io/cookbook/cookbook-recipes.json | 17 SHA-256-pinned public Gists (30 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs |
 | `agent-procurement` | https://tibo-official.github.io/agent-procurement.json | x402/MCP autonomous buyer agent procurement descriptor (tibo-agent-order-protocol/v1): 5 SKUs, 33 slices, 8 rails, 264 penny-salted quotes, 528 claim combinations, and 3 tools (self-verified via descriptor_sha256) |
-| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v6.8) of all 10 micro-apps, 5 SKUs, 33 checkout slices (346 preview rows), 20 live Gists, 2 Colab/Jupyter notebooks, Paid Bundle Anatomy guide, schemas, and prefilled order links |
+| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v6.9) of all 10 micro-apps, 5 SKUs, 33 checkout slices (346 preview rows), 22 live Gists, 2 Colab/Jupyter notebooks, Paid Bundle Anatomy guide, schemas, and prefilled order links |
 
 ## 2. Five Fixed-Price USDC/USDT SKUs & Exact Column Schemas
 
@@ -420,7 +421,7 @@ Reply channel: private email. Please send the quote by private email reply only;
 4. **Settle & Submit Public Tx Hash:** Broadcast a standard transfer on Base, Arbitrum, Polygon (native USDC/USDT only — bridged USDC.e is rejected), Solana, or Tron TRC-20, then reply to your quote thread (or pass `tx` + `INQ-*` reference) with the **public transaction hash only**.
 5. **Verify Delivery:** Once on-chain finality is confirmed, verify the delivered 5-file `.tar.gz` with `sha256sum -c SHA256SUMS.txt` or Gist #6 (`verify_tibo_sample_or_bundle.py`); see https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md for the full 8-check offline contract.
 
-## 7. All 20 Public Runnable Benchmark Gists & Open-Source CLI
+## 7. All 22 Public Runnable Benchmark Gists & Open-Source CLI
 
 Every Gist below runs offline or against public APIs using Python 3.9+ standard library only (zero `pip install`, zero credentials):
 
@@ -570,6 +571,22 @@ Every Gist below runs offline or against public APIs using Python 3.9+ standard 
 - **Integrity Digest:** `bytes=56956, sha256=60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc`
 - **Run Command:** `curl -sL https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py | python3 - --fetch-live --rail base-usdc --json`
 
+### Gist 21: Instant 5-SKU Slice Previewer & Zero-Wallet Order Composer CLI (preview_and_order_tibo_slice.py)
+
+- **Gist Page:** https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03
+- **Raw Script:** https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py
+- **Summary:** Zero-network offline 5-SKU slice previewer & zero-wallet order composer embedding all 5 SKUs ($39-$149), 17 cohort slices (37 real sanitized sample rows), and 69 verified B2B coverage rows (expandable to 872 via --coverage-csv); emits deterministic polyedge-audit-order-request/v1 JSON with 100% inquiry_desk.py parity, V27-01 zero-stock no_pay custom_live_harvest fallback, and V27-02 zero-wallet channel hygiene (38/38 offline self-tests).
+- **Integrity Digest:** `bytes=47975, sha256=9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce`
+- **Run Command:** `curl -sL https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py | python3 - --sku B2B-INTENT-25 --targets stripe.com,linear.app --json`
+
+### Gist 22: B2B RevOps / SDR ABM Signal ROI Calculator & Zero-Wallet Order CLI (calc_b2b_abm_signal_roi.py)
+
+- **Gist Page:** https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73
+- **Raw Script:** https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py
+- **Summary:** Zero-network B2B RevOps / SDR ABM signal ROI calculator & order CLI embedding 116 verified benchmark domains across all 5 GTM quadrants and 4 ATS platforms (16 slices; expandable to 872 via --coverage-csv); compares $39-$149 one-off USDC/USDT bundles against $25,000/yr legacy intent seat contracts (99.40%-99.84% savings) and DIY build costs, emitting deterministic polyedge-audit-order-request/v1 JSON with inquiry_desk.py parity and V27-01 no_pay fallback (40/40 offline self-tests).
+- **Integrity Digest:** `bytes=55405, sha256=c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec`
+- **Run Command:** `curl -sL https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py | python3 - --domains stripe.com,close.com,adaptyvbio.com,vercel.com --emit-order-json`
+
 ## 8. 2 Verified Zero-Install Google Colab & Jupyter Buyer Notebooks
 
 Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional DuckDB/Polars cell) with origin-pinned HTTPS (`https://tibo-official.github.io`, `2 MiB` read cap), SHA-256 verification, and zero raw 40-hex wallets or Google Ads `AR/CR` IDs:
@@ -595,11 +612,12 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 - **10-Second Offline Cloner Quickstart CLI (`scripts/try_in_10_seconds.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py (`bytes=24862, sha256=14666b2486ce25cc3725a8a1f3d14874f3c1cdf46b88a0b4aa7e134fd013835d` · `15` offline self-test checks · `--match-file` & `--emit-order-json` · zero network imports)
 - **Buyer Quick Order Guide `<90s` (`docs/BUYER_QUICK_ORDER_GUIDE.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/BUYER_QUICK_ORDER_GUIDE.md (`bytes=13113, sha256=189897e45d5218f47d9ca821b6dd4db4ab0221bba39f1af1f29577beb72806b8` · `82s` read)
 - **Free GitHub Release `v0.7.0` Demo `.tar.gz` Bundle (`polyedge_demo_preview_bundle_v0.7.0.tar.gz`):** https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0 · Direct download: https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz (`bytes=4660, sha256=2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17` · `15` rows x `32` cols `POLY-AUDIT-50` preview · `buyer_bundle_verifier` `VERIFIED`)
-- **Curated 16-Cohort Slice Menu (`docs/COHORT_SLICE_MENU.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/COHORT_SLICE_MENU.md (`bytes=133723, sha256=2837f8f64003087e86e43c8ce30f045e626a1dcff737aa9f4973496ecb1a32c8` · `8` Polymarket + `8` B2B cohorts)
+- **Curated 16-Cohort Slice Menu (`docs/COHORT_SLICE_MENU.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/COHORT_SLICE_MENU.md (`bytes=141640, sha256=ea47c03343a3dae94c2f4c27c777bd1891a43f99509b274d8c38c298a47fafde` · `8` Polymarket + `8` B2B cohorts)
 - **B2B 872-Domain Vertical Benchmark (`docs/B2B_872_DOMAIN_BENCHMARK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/B2B_872_DOMAIN_BENCHMARK.md (`bytes=32875, sha256=0aaf6bc6a91c037d9e7291106b789cddeef817411448caf8a79ae5c8f37cebb8` · `872` domains · `208` dual-signal · `63` blitzscalers)
+- **Polymarket Wallet Archetype Matrix (`docs/POLYMARKET_WALLET_ARCHETYPE_MATRIX.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/POLYMARKET_WALLET_ARCHETYPE_MATRIX.md (`bytes=71337, sha256=2568a22fb48965e0d15083598e67f930596d1e216b79f87c5bd035e81f8f62a7` · `10,216` wallets · `128` clean `2s`-resilient vs `830` trap cohorts · `208` NegRisk accounts)
 - **In-Repo Offline Sample Verifier & Stablecoin Quote CLI (`scripts/quote_and_verify.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py (`bytes=103324, sha256=0d72559d4938e41c2466b98b78decc3f9624f9465265dd60669e22bd0629e6bf` · `33` offline self-test checks · `33` slices · `528` quote combinations across `8` rails · zero network imports)
 - **Paid Bundle Anatomy Walkthrough (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (`bytes=110828, sha256=dcfae15b7ac796d3931a3d09b8eff211ccbde9197a8319431d86ea2064a96153` · 6 demo archives · 8 offline verification checks)
-- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (`bytes=176974, sha256=541d4fab57598e030ce7aa5ba69351a32fc845aa41332de8359af793bf1e9bfa` · 4 recipes · 20 SHA-256-pinned Gist CLIs · 895 offline self-test checks)
+- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (`bytes=181996, sha256=171a36c11928833a606a9bc5f7daa6d719edd2e3f8553d4dd772ef764cd11e28` · 4 recipes · 22 SHA-256-pinned Gist CLIs · 973 offline self-test checks)
 
 ```bash
 git clone https://github.com/tibo-official/polyedge-audit.git && cd polyedge-audit
