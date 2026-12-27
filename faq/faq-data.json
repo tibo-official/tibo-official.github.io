@@ -1,0 +1,1007 @@
+{
+ "bundle": {
+  "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
+  "exit_codes": [
+   {
+    "code": 0,
+    "status": "VERIFIED"
+   },
+   {
+    "code": 1,
+    "status": "ERROR"
+   },
+   {
+    "code": 2,
+    "status": "TAMPERED"
+   }
+  ],
+  "max_archive_mib": 14.5,
+  "members": [
+   {
+    "name": "data.csv",
+    "role": "RFC 4180 CSV with leading = + - @ TAB CR LF formula neutralization"
+   },
+   {
+    "name": "data.jsonl",
+    "role": "Strict RFC 8259 JSON Lines (allow_nan=False) in identical column order"
+   },
+   {
+    "name": "summary.json",
+    "role": "Sorted-key metadata: scope, row counts, fail-closed exclusions, quote_sha256"
+   },
+   {
+    "name": "METHODOLOGY.md",
+    "role": "Pinned snapshot UTC, metric basis, exclusion gates, read-only notice"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "role": "POSIX sha256sum digests for data.csv, data.jsonl, summary.json, METHODOLOGY.md"
+   }
+  ],
+  "posix_verify_cmd": "sha256sum <sku>-<inquiry-id>.tar.gz\ntar -xzf <sku>-<inquiry-id>.tar.gz && sha256sum -c SHA256SUMS.txt",
+  "security_gate": "Offline zero-leak scan (release-shield status=CLEAN, findings=0) prior to delivery",
+  "stdlib_verify_cmd": "python3 buyer_bundle_verifier_cli.py verify-archive <sku>-<inquiry-id>.tar.gz --expect-sku <SKU> --expect-sha256 <archive_sha256> --json",
+  "verifier_tool": "buyer_bundle_verifier",
+  "verifier_version": "1.0.0"
+ },
+ "categories": [
+  {
+   "count": 1,
+   "key": "custody_and_kyc",
+   "label": "Custody & KYC"
+  },
+  {
+   "count": 3,
+   "key": "settlement_rails",
+   "label": "Settlement Rails"
+  },
+  {
+   "count": 1,
+   "key": "quote_lock",
+   "label": "Quote Lock & Expiry"
+  },
+  {
+   "count": 1,
+   "key": "expense_accounting",
+   "label": "Expense & Accounting"
+  },
+  {
+   "count": 2,
+   "key": "verification",
+   "label": "Verification"
+  },
+  {
+   "count": 1,
+   "key": "privacy_split",
+   "label": "Privacy"
+  },
+  {
+   "count": 1,
+   "key": "data_quality",
+   "label": "Data Quality"
+  },
+  {
+   "count": 1,
+   "key": "security",
+   "label": "Anti-Replay Security"
+  },
+  {
+   "count": 1,
+   "key": "sla",
+   "label": "Turnaround SLA"
+  }
+ ],
+ "contact": {
+  "auto_reply_sla": "under 5 minutes",
+  "email": "tibo95271@gmail.com",
+  "issue_base": "https://github.com/tibo-official/polyedge-audit/issues/new",
+  "issue_template": "sample-quote-request.yml"
+ },
+ "nav": [
+  {
+   "href": "/",
+   "label": "Storefront"
+  },
+  {
+   "href": "/simulator/",
+   "label": "Copy-Decay Simulator"
+  },
+  {
+   "href": "/b2b-radar/",
+   "label": "B2B Stealth Radar"
+  },
+  {
+   "href": "/verify/",
+   "label": "Verify Before You Pay"
+  },
+  {
+   "href": "/compare/",
+   "label": "Build-vs-Buy ROI"
+  },
+  {
+   "href": "/schema/",
+   "label": "Schema & DDL"
+  },
+  {
+   "href": "/checkout/",
+   "label": "Self-Serve Checkout"
+  },
+  {
+   "href": "/faq/",
+   "label": "Procurement FAQ"
+  }
+ ],
+ "objections": [
+  {
+   "answer": "Every SKU is a fixed-scope, flat-price ($39-$149) data pack settled via a standard one-way stablecoin transfer from your own wallet or exchange. We never connect to your browser wallet, never request ERC-20 approve or Permit2 signatures, never collect personal identity documents, and never touch private keys. You inspect a deterministic sample before paying a cent.",
+   "category": "custody_and_kyc",
+   "evidence_refs": [
+    "verify-spec.json#settlement_sla.custody_boundary",
+    "tx_settlement_verifier_cli.py#NO_SECRETS_LINE"
+   ],
+   "id": "zero-kyc-custody-boundary",
+   "question": "Why is there no KYC, account login, credit card processor, or browser wallet connect?"
+  },
+  {
+   "answer": "Official issuer token contracts across all 5 settlement rails (Base, Arbitrum One, Polygon PoS native USDC/USDT, Solana SPL USDC, and Tron TRC-20 USDT) are pinned publicly in verify-spec.json and tx_settlement_verifier_cli.py. By design (Zero-Static-Wallet Policy), receive-only treasury addresses are never posted statically on public pages or public GitHub Issues\u2014preventing unsalted transfers and copycat phishing. Instead, your confirmed private quote email from tibo95271@gmail.com pins the exact point-to-point receive-only treasury address inside quote_reply.md and quote_manifest.json, locked into the 9-field quote_sha256 commitment.",
+   "category": "settlement_rails",
+   "evidence_refs": [
+    "verify-spec.json#settlement_rails",
+    "tx_settlement_verifier_cli.py#CHAINS"
+   ],
+   "id": "treasury-address-and-token-contract-policy",
+   "question": "Where are the treasury receive addresses, and how do I verify the official USDC/USDT token contracts?"
+  },
+  {
+   "answer": "Every quote adds a deterministic 6-decimal penny salt of 1..9999 micro-units (0.000001 to 0.009999) computed from inquiry_id, sku, canonical_targets, and salt_nonce, reserving that exact integer micro-unit amount to your inquiry. On-chain settlement checks exact integer parity (verified_amount_micro == amount_due_micro): underpayments fail closed with UNDERPAYMENT, and rounded or overpaid transfers fail automated matching with AMOUNT_MISMATCH. If withdrawing from a CEX, ensure the net received amount equals the exact 6-decimal quote (or send from a self-custody wallet on Base/Arbitrum/Solana where gas is paid in the native chain token, leaving token transfer decimals exact).",
+   "category": "settlement_rails",
+   "evidence_refs": [
+    "tx_settlement_verifier_cli.py#penny_salt_micro",
+    "verify-spec.json#settlement_sla.anti_replay"
+   ],
+   "id": "penny-salt-and-exchange-fees",
+   "question": "Why does my quote include extra decimal digits (e.g., 49.004182 USDC), and what if my exchange deducts a withdrawal fee?"
+  },
+  {
+   "answer": "Five chains are supported with 6-decimal issuer-native stablecoins: Base (default, chain_id 8453, USDC/USDT, 2 confirmations + 2-RPC operator quorum across mainnet.base.org and base-rpc.publicnode.com), Arbitrum One (chain_id 42161, USDC/USDT, 2 confirmations), Polygon PoS (chain_id 137, native USDC 0x3c49...3359 and USDT 0xc213...8e8F, 10 confirmations), Solana (mainnet-beta SPL USDC EPjFWd...Dt1v, finalized commitment), and Tron (TRC-20 USDT TR7NHq...Lj6t, solidified/irreversible block). Bridged Polygon USDC.e is explicitly non-quotable and rejected by quote verification to eliminate token-contract ambiguity.",
+   "category": "settlement_rails",
+   "evidence_refs": [
+    "verify-spec.json#settlement_rails",
+    "tx_settlement_verifier_cli.py#resolve_chain"
+   ],
+   "id": "accepted-chains-and-polygon-usdce",
+   "question": "Which chains and finality gates are supported, and why is Polygon bridged USDC.e rejected?"
+  },
+  {
+   "answer": "quote_sha256 is the SHA-256 of canonical sorted-key JSON over 9 fields: inquiry_id, sku, canonical_targets, network, asset, asset_contract_address, receive_address, salt_nonce, amount_due_micro. Changing even one target, the receive address, the token contract, or a single micro-unit invalidates quote_sha256. The on-chain fulfillment ledger accepts transactions timestamped within 7 days of quote creation (and tx_settlement_verifier_cli.py verify-quote-dir checks a conservative 72-hour default freshness window, configurable via --ttl-hours).",
+   "category": "quote_lock",
+   "evidence_refs": [
+    "tx_settlement_verifier_cli.py#quote_sha256",
+    "tx_settlement_verifier_cli.py#DEFAULT_TTL_HOURS"
+   ],
+   "id": "quote-sha256-and-expiry-window",
+   "question": "How does quote_sha256 prevent scope or price drift, and how long is a quote valid?"
+  },
+  {
+   "answer": "Every fulfilled order produces a two-layer verifiable audit trail: (1) Inside the deterministic 5-file <sku>-<inquiry-id>.tar.gz archive, summary.json pins inquiry_id, sku, price_usd, snapshot_at, quote_sha256, canonical_targets, rows_exported, column_count, and csv_validation, while SHA256SUMS.txt pins POSIX SHA-256 digests for data.csv, data.jsonl, summary.json, and METHODOLOGY.md; (2) Paired delivery_manifest.json and delivery_reply.md bind the on-chain tx_hash, verified_amount, asset_contract_address, receive_address, onchain_verification finality record, quote_sha256, and archive_sha256. Saving quote_manifest.json, delivery_manifest.json, the block-explorer tx link, and the .tar.gz archive gives bookkeepers an immutable, end-to-end voucher.",
+   "category": "expense_accounting",
+   "evidence_refs": [
+    "verify-spec.json#bundle_spec",
+    "buyer_bundle_verifier_cli.py#ARCHIVE_MEMBERS"
+   ],
+   "id": "expense-receipt-and-accounting-trail",
+   "question": "What cryptographic invoice and receipt metadata do we get for fund, desk, or agency expense accounting?"
+  },
+  {
+   "answer": "Run either standard POSIX tools (`sha256sum <sku>-<inquiry-id>.tar.gz` and `tar -xzf <archive> && sha256sum -c SHA256SUMS.txt`) or the single-file pure-stdlib `buyer_bundle_verifier_cli.py verify-archive <archive> --expect-sku <SKU> --expect-sha256 <hex> --json`. It checks archive SHA-256, tar-bomb / symlink / path-traversal safety, exact 5-member completeness, SHA256SUMS.txt digests, 100% CSV-vs-JSONL cell and primary-key parity, CSV formula-injection neutralization, and Polymarket conservation_unknown_ratio <= 0.20. Exit codes: 0 = VERIFIED, 1 = ERROR, 2 = TAMPERED.",
+   "category": "verification",
+   "evidence_refs": [
+    "buyer_bundle_verifier_cli.py#EXIT_CODES",
+    "buyer_bundle_verifier_cli.py#verify_archive_bytes"
+   ],
+   "id": "offline-bundle-verification-exit-codes",
+   "question": "How can our engineer or analyst verify the delivered .tar.gz bundle completely offline?"
+  },
+  {
+   "answer": "Use private email (tibo95271@gmail.com) whenever your target list is sensitive (alpha Polymarket wallets, competitor or M&A B2B domains, private hiring lists), whenever you do not want a public GitHub handle associated with your desk, and always for final point-to-point settlement. Use the public GitHub Issue Form (sample-quote-request.yml) only for public/non-confidential catalog slices or open verification threads: public GitHub replies automatically mask all raw 0x trader wallets as poly_target_NNN and never display cold-wallet receive addresses.",
+   "category": "privacy_split",
+   "evidence_refs": [
+    "verify-spec.json#contact",
+    "sku_validators.py#ISSUE_FORM_SKU_OPTIONS"
+   ],
+   "id": "private-email-vs-public-github-issue",
+   "question": "Should we submit a custom wallet or domain basket via private email or a public GitHub Issue?"
+  },
+  {
+   "answer": "Visit https://tibo-official.github.io/verify/ (machine-readable spec: verify-spec.json) and https://tibo-official.github.io/schema/ (JSON Schema Draft 2020-12: schema-registry.json) with zero login. You can compare live sample CSVs against pinned sample_csv_sha256 digests, download any of the 33 precomputed slices (346 preview rows) from https://tibo-official.github.io/checkout/, and run `buyer_bundle_verifier_cli.py verify-slice sample-slices.json` locally to recompute every rows_sha256 and INQ-SELF-* CRC-32 ticket offline.",
+   "category": "verification",
+   "evidence_refs": [
+    "verify-spec.json#skus",
+    "buyer_bundle_verifier_cli.py#verify_slice_path"
+   ],
+   "id": "pre-purchase-verify-and-schema-checks",
+   "question": "How do we verify sample checksums and exact column schemas before emailing or paying?"
+  },
+  {
+   "answer": "Quality gates fail closed and are reported transparently in your pre-payment sample and quote_manifest.json before you pay: POLY-AUDIT-50 excludes wallets with conservation_unknown_ratio > 0.20 (9,239 of 10,216 audited wallets fail closed; 977 pass conservation and 169 pass all 6 copy-eligibility gates), ADS-RADAR-25 includes only strict Google Ads Transparency field \"14\" domain matches, and ATS/B2B SKUs require strict first-party evidence_version=4 ATS binding. Any missing or excluded targets appear explicitly in targets_missing and diagnostics so you only settle if the coverage fits your use case.",
+   "category": "data_quality",
+   "evidence_refs": [
+    "sku_validators.py#validate_sku_record",
+    "verify-spec.json#catalog_totals"
+   ],
+   "id": "missing-or-excluded-targets",
+   "question": "What happens if some targets in our custom basket are unverified or fail quality gates?"
+  },
+  {
+   "answer": "Each (network, tx_hash) pair is claimed atomically and bound once inside an internal SQLite ledger (fulfilled_txs), preventing a single transfer from ever fulfilling two orders. Combined with unique penny-salted 6-decimal micro-unit quotes and on-chain finality verification (2 confirmations + 2-RPC quorum on Base, 2 on Arbitrum, 10 on Polygon, finalized commitment on Solana, solidified block on Tron), every settlement maps 1-to-1 to a single inquiry_id and quote_sha256.",
+   "category": "security",
+   "evidence_refs": [
+    "verify-spec.json#settlement_sla.anti_replay"
+   ],
+   "id": "anti-replay-tx-hash-ledger",
+   "question": "How is tx_hash replay or cross-order collision prevented?"
+  },
+  {
+   "answer": "Public slice previews on /checkout/ and /verify/ are instant static HTTP 200 downloads. Private email sample + quote requests to tibo95271@gmail.com receive a deterministic auto-reply in under 5 minutes with an up-to-15-row sanitized CSV sample (or exact available rows on narrow slices; <5m custom-harvest scope quote on 0-row narrow slices), sample SHA-256, and locked quote. After you reply with `Subject: [INQ-...] Payment Proof` and your tx_hash, fulfillment packages and scans the 5-file .tar.gz via release-shield (status=CLEAN, findings=0) automatically once on-chain finality confirms.",
+   "category": "sla",
+   "evidence_refs": [
+    "verify-spec.json#settlement_sla",
+    "verify-spec.json#bundle_spec.security_gate"
+   ],
+   "id": "turnaround-and-sla",
+   "question": "How fast are custom sample quotes and paid bundle deliveries?"
+  }
+ ],
+ "page_url": "https://tibo-official.github.io/faq/",
+ "quote_matrix": {
+  "ledger_quote_validity_days": 7,
+  "quote_sha256_fields": [
+   "inquiry_id",
+   "sku",
+   "canonical_targets",
+   "network",
+   "asset",
+   "asset_contract_address",
+   "receive_address",
+   "salt_nonce",
+   "amount_due_micro"
+  ],
+  "receive_address_channel": "Private confirmed quote reply (quote_reply.md + quote_manifest.json) from tibo95271@gmail.com",
+  "salt_micro_range": [
+   1,
+   9999
+  ],
+  "skus": [
+   {
+    "base_amount": "49.00",
+    "base_amount_micro": 49000000,
+    "max_amount": "49.009999",
+    "max_targets": 50,
+    "min_amount": "49.000001",
+    "price_usd": 49,
+    "sku": "POLY-AUDIT-50"
+   },
+   {
+    "base_amount": "59.00",
+    "base_amount_micro": 59000000,
+    "max_amount": "59.009999",
+    "max_targets": 25,
+    "min_amount": "59.000001",
+    "price_usd": 59,
+    "sku": "B2B-INTENT-25"
+   },
+   {
+    "base_amount": "39.00",
+    "base_amount_micro": 39000000,
+    "max_amount": "39.009999",
+    "max_targets": 25,
+    "min_amount": "39.000001",
+    "price_usd": 39,
+    "sku": "ATS-SNAPSHOT-25"
+   },
+   {
+    "base_amount": "59.00",
+    "base_amount_micro": 59000000,
+    "max_amount": "59.009999",
+    "max_targets": 25,
+    "min_amount": "59.000001",
+    "price_usd": 59,
+    "sku": "ADS-RADAR-25"
+   },
+   {
+    "base_amount": "149.00",
+    "base_amount_micro": 149000000,
+    "max_amount": "149.009999",
+    "max_targets": 1000,
+    "min_amount": "149.000001",
+    "price_usd": 149,
+    "sku": "B2B-INTENT-MATRIX"
+   }
+  ],
+  "token_decimals": 6
+ },
+ "rails": [
+  {
+   "assets": [
+    {
+     "contract_masked": "0x3c49...3359",
+     "decimals": 6,
+     "symbol": "USDC"
+    },
+    {
+     "contract_masked": "0xc213...8e8F",
+     "decimals": 6,
+     "symbol": "USDT"
+    }
+   ],
+   "chain_id": 137,
+   "family": "evm",
+   "finality": "10 confirmations (native USDC / USDT only; bridged USDC.e rejected)",
+   "label": "Polygon PoS",
+   "min_confirmations": 10,
+   "network": "polygon",
+   "rejected_assets": [
+    "USDC.e"
+   ]
+  },
+  {
+   "assets": [
+    {
+     "contract_masked": "0x8335...2913",
+     "decimals": 6,
+     "symbol": "USDC"
+    },
+    {
+     "contract_masked": "0xfde4...9bb2",
+     "decimals": 6,
+     "symbol": "USDT"
+    }
+   ],
+   "chain_id": 8453,
+   "family": "evm",
+   "finality": "2 confirmations + 2-RPC operator quorum (mainnet.base.org & base-rpc.publicnode.com)",
+   "label": "Base",
+   "min_confirmations": 2,
+   "network": "base",
+   "rejected_assets": []
+  },
+  {
+   "assets": [
+    {
+     "contract_masked": "0xaf88...5831",
+     "decimals": 6,
+     "symbol": "USDC"
+    },
+    {
+     "contract_masked": "0xFd08...Cbb9",
+     "decimals": 6,
+     "symbol": "USDT"
+    }
+   ],
+   "chain_id": 42161,
+   "family": "evm",
+   "finality": "2 confirmations (arb1.arbitrum.io/rpc)",
+   "label": "Arbitrum One",
+   "min_confirmations": 2,
+   "network": "arbitrum",
+   "rejected_assets": []
+  },
+  {
+   "assets": [
+    {
+     "contract_masked": "EPjFWd...Dt1v",
+     "decimals": 6,
+     "symbol": "USDC"
+    }
+   ],
+   "chain_id": null,
+   "family": "solana",
+   "finality": "finalized commitment via getTransaction (postTokenBalances - preTokenBalances)",
+   "label": "Solana",
+   "min_confirmations": null,
+   "network": "solana",
+   "rejected_assets": []
+  },
+  {
+   "assets": [
+    {
+     "contract_masked": "TR7NHq...Lj6t",
+     "decimals": 6,
+     "symbol": "USDT"
+    }
+   ],
+   "chain_id": null,
+   "family": "tron",
+   "finality": "solidified/irreversible block via walletsolidity/gettransactioninfobyid",
+   "label": "Tron (TRC-20)",
+   "min_confirmations": null,
+   "network": "tron",
+   "rejected_assets": []
+  }
+ ],
+ "schema_version": 1,
+ "skus": [
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=sku:POLY-AUDIT-50",
+   "code": "POLY-AUDIT-50",
+   "default_slice": "poly-audit-50:cohort:latency_2s_resilient",
+   "default_ticket_id": "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "max_targets": 50,
+   "price_usd": 49,
+   "slice_count": 13,
+   "title": "POLY-AUDIT-50 \u2014 Polymarket copy-decay wallet audit",
+   "unit": "wallets"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=sku:B2B-INTENT-25",
+   "code": "B2B-INTENT-25",
+   "default_slice": "b2b-intent-25:platform:ashby",
+   "default_ticket_id": "INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(b2b-intent-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%204f4b6442a965ad5c)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(b2b-intent-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%204f4b6442a965ad5c)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "max_targets": 25,
+   "price_usd": 59,
+   "slice_count": 9,
+   "title": "B2B-INTENT-25 \u2014 hiring x Google Ads GTM intent matrix",
+   "unit": "companies"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=sku:ATS-SNAPSHOT-25",
+   "code": "ATS-SNAPSHOT-25",
+   "default_slice": "ats-snapshot-25:platform:ashby",
+   "default_ticket_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "max_targets": 25,
+   "price_usd": 39,
+   "slice_count": 9,
+   "title": "ATS-SNAPSHOT-25 \u2014 verified ATS job-board snapshot",
+   "unit": "companies"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ADS-RADAR-25#checkout=sku:ADS-RADAR-25",
+   "code": "ADS-RADAR-25",
+   "default_slice": "ads-radar-25:catalog:field14_domain_bound",
+   "default_ticket_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "max_targets": 25,
+   "price_usd": 59,
+   "slice_count": 1,
+   "title": "ADS-RADAR-25 \u2014 Field 14 domain-bound US Paid Search Ads creative radar",
+   "unit": "creatives"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-MATRIX#checkout=sku:B2B-INTENT-MATRIX",
+   "code": "B2B-INTENT-MATRIX",
+   "default_slice": "b2b-intent-matrix:catalog:all_quadrants",
+   "default_ticket_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&sku=B2B-INTENT-MATRIX%20(%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "max_targets": 1000,
+   "price_usd": 149,
+   "slice_count": 1,
+   "title": "B2B-INTENT-MATRIX \u2014 full 872-domain hiring x US Paid Search Ads GTM matrix",
+   "unit": "companies"
+  }
+ ],
+ "slices": [
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:politics",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:politics",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-POLITICS%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Politics%20%C2%B7%20sectors%3Dpolitics&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Politics%20(poly-audit-50%3Asector%3Apolitics)%0ASectors%3A%20politics%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2084%20verified%20rows%20(rows%20sha256%207ea2f659c11be605)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Apolitics%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Politics",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-POLITICS%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Politics&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Politics%20(poly-audit-50%3Asector%3Apolitics)%0ASectors%3A%20politics%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2084%20verified%20rows%20(rows%20sha256%207ea2f659c11be605)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Apolitics%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 84,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626\nSKU: POLY-AUDIT-50\nScope: Sector = Politics (poly-audit-50:sector:politics)\nSectors: politics\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 84 verified rows (rows sha256 7ea2f659c11be605)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:politics\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "SEC-POLITICS",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:macro",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:macro",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-MACRO%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Macro%20%2F%20Fed%20%C2%B7%20sectors%3Dmacro&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Macro%20%2F%20Fed%20(poly-audit-50%3Asector%3Amacro)%0ASectors%3A%20macro%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2011%20of%2011%20verified%20rows%20(rows%20sha256%207ea9cfafbe59d48f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Amacro%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Macro / Fed",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-MACRO%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Macro%20%2F%20Fed&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Macro%20%2F%20Fed%20(poly-audit-50%3Asector%3Amacro)%0ASectors%3A%20macro%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2011%20of%2011%20verified%20rows%20(rows%20sha256%207ea9cfafbe59d48f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Amacro%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 11,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3\nSKU: POLY-AUDIT-50\nScope: Sector = Macro / Fed (poly-audit-50:sector:macro)\nSectors: macro\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 11 of 11 verified rows (rows sha256 7ea9cfafbe59d48f)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:macro\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 11,
+   "scope": "SEC-MACRO",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:crypto",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:crypto",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-CRYPTO%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Crypto%20%C2%B7%20sectors%3Dcrypto&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Crypto%20(poly-audit-50%3Asector%3Acrypto)%0ASectors%3A%20crypto%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20306%20verified%20rows%20(rows%20sha256%20b8ca79194c4be293)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Acrypto%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Crypto",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-CRYPTO%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Crypto&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Crypto%20(poly-audit-50%3Asector%3Acrypto)%0ASectors%3A%20crypto%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20306%20verified%20rows%20(rows%20sha256%20b8ca79194c4be293)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Acrypto%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 306,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552\nSKU: POLY-AUDIT-50\nScope: Sector = Crypto (poly-audit-50:sector:crypto)\nSectors: crypto\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 306 verified rows (rows sha256 b8ca79194c4be293)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:crypto\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "SEC-CRYPTO",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:sports",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:sports",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-SPORTS%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Sports%20%C2%B7%20sectors%3Dsports&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Sports%20(poly-audit-50%3Asector%3Asports)%0ASectors%3A%20sports%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20359%20verified%20rows%20(rows%20sha256%20f8c27d20d6963759)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Asports%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Sports",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-SPORTS%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Sports&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Sports%20(poly-audit-50%3Asector%3Asports)%0ASectors%3A%20sports%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20359%20verified%20rows%20(rows%20sha256%20f8c27d20d6963759)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Asports%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 359,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65\nSKU: POLY-AUDIT-50\nScope: Sector = Sports (poly-audit-50:sector:sports)\nSectors: sports\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 359 verified rows (rows sha256 f8c27d20d6963759)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:sports\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "SEC-SPORTS",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:tech_ai",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:tech_ai",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-TECHAI%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Tech%20%26%20AI%20%C2%B7%20sectors%3Dtech_ai&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Tech%20%26%20AI%20(poly-audit-50%3Asector%3Atech_ai)%0ASectors%3A%20tech_ai%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2015%20verified%20rows%20(rows%20sha256%20125a1c799ccd87d5)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Atech_ai%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Tech & AI",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-TECHAI%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Tech%20%26%20AI&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Tech%20%26%20AI%20(poly-audit-50%3Asector%3Atech_ai)%0ASectors%3A%20tech_ai%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2015%20verified%20rows%20(rows%20sha256%20125a1c799ccd87d5)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Atech_ai%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 15,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D\nSKU: POLY-AUDIT-50\nScope: Sector = Tech & AI (poly-audit-50:sector:tech_ai)\nSectors: tech_ai\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 15 verified rows (rows sha256 125a1c799ccd87d5)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:tech_ai\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "SEC-TECHAI",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:culture",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:culture",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-CULTURE%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Culture%20%C2%B7%20sectors%3Dculture&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Culture%20(poly-audit-50%3Asector%3Aculture)%0ASectors%3A%20culture%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%205%20of%205%20verified%20rows%20(rows%20sha256%2071701f96618b6e51)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Aculture%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Culture",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-CULTURE%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Culture&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Culture%20(poly-audit-50%3Asector%3Aculture)%0ASectors%3A%20culture%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%205%20of%205%20verified%20rows%20(rows%20sha256%2071701f96618b6e51)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Aculture%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 5,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F\nSKU: POLY-AUDIT-50\nScope: Sector = Culture (poly-audit-50:sector:culture)\nSectors: culture\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 5 of 5 verified rows (rows sha256 71701f96618b6e51)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:culture\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 5,
+   "scope": "SEC-CULTURE",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:sector:multi_sector",
+   "dimension": "sector",
+   "dimension_label": "By sector",
+   "id": "poly-audit-50:sector:multi_sector",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20SEC-MULTI%20%C2%B7%20cohort_all%20%C2%B7%20Sector%20%3D%20Multi-Sector%20%C2%B7%20sectors%3Dmulti_sector&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Multi-Sector%20(poly-audit-50%3Asector%3Amulti_sector)%0ASectors%3A%20multi_sector%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2014%20verified%20rows%20(rows%20sha256%20290132f100c3d339)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Amulti_sector%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Multi-Sector",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20SEC-MULTI%20%7C%20cohort_all%20%7C%20Sector%20%3D%20Multi-Sector&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Sector%20%3D%20Multi-Sector%20(poly-audit-50%3Asector%3Amulti_sector)%0ASectors%3A%20multi_sector%0ACohort%20marker%3A%20cohort_all%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2014%20verified%20rows%20(rows%20sha256%20290132f100c3d339)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Asector%3Amulti_sector%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 14,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC\nSKU: POLY-AUDIT-50\nScope: Sector = Multi-Sector (poly-audit-50:sector:multi_sector)\nSectors: multi_sector\nCohort marker: cohort_all\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 14 verified rows (rows sha256 290132f100c3d339)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:multi_sector\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "SEC-MULTI",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:latency_2s_resilient",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:latency_2s_resilient",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Latency: edge survives 2s copy delay",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20128%20verified%20rows%20(rows%20sha256%20d0704fd6f4a31664)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 128,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C\nSKU: POLY-AUDIT-50\nScope: Cohort = Latency: edge survives 2s copy delay (poly-audit-50:cohort:latency_2s_resilient)\nCohort marker: cohort_2000ms\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 128 verified rows (rows sha256 d0704fd6f4a31664)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "COH-2S",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:latency_500ms_only",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:latency_500ms_only",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-500MS%20%C2%B7%20cohort_500ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20survives%20500ms%2C%20decays%20by%202s&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20survives%20500ms%2C%20decays%20by%202s%20(poly-audit-50%3Acohort%3Alatency_500ms_only)%0ACohort%20marker%3A%20cohort_500ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%20abbe9680aacd1888)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_500ms_only%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Latency: survives 500ms, decays by 2s",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-500MS%20%7C%20cohort_500ms%20%7C%20Cohort%20%3D%20Latency%3A%20survives%20500ms%2C%20decays%20by%202s&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20survives%20500ms%2C%20decays%20by%202s%20(poly-audit-50%3Acohort%3Alatency_500ms_only)%0ACohort%20marker%3A%20cohort_500ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%20abbe9680aacd1888)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_500ms_only%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 0,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A\nSKU: POLY-AUDIT-50\nScope: Cohort = Latency: survives 500ms, decays by 2s (poly-audit-50:cohort:latency_500ms_only)\nCohort marker: cohort_500ms\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 0 of 0 verified rows (rows sha256 abbe9680aacd1888)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_500ms_only\nRequest: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 0,
+   "scope": "COH-500MS",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:latency_100ms_fragile",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:latency_100ms_fragile",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-100MS%20%C2%B7%20cohort_copy%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20gone%20by%20500ms&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20gone%20by%20500ms%20(poly-audit-50%3Acohort%3Alatency_100ms_fragile)%0ACohort%20marker%3A%20cohort_copy%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2019%20verified%20rows%20(rows%20sha256%206f9abe67623858d9)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_100ms_fragile%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Latency: edge gone by 500ms",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-100MS%20%7C%20cohort_copy%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20gone%20by%20500ms&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20gone%20by%20500ms%20(poly-audit-50%3Acohort%3Alatency_100ms_fragile)%0ACohort%20marker%3A%20cohort_copy%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2019%20verified%20rows%20(rows%20sha256%206f9abe67623858d9)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_100ms_fragile%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 19,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019\nSKU: POLY-AUDIT-50\nScope: Cohort = Latency: edge gone by 500ms (poly-audit-50:cohort:latency_100ms_fragile)\nCohort marker: cohort_copy\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 19 verified rows (rows sha256 6f9abe67623858d9)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_100ms_fragile\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "COH-100MS",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:trap_fee_illusion",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:trap_fee_illusion",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-FEE%20%C2%B7%20cohort_traps%20%C2%B7%20Cohort%20%3D%20Trap%3A%20fee%20illusion%20(profit%20only%20pre-fee)&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20fee%20illusion%20(profit%20only%20pre-fee)%20(poly-audit-50%3Acohort%3Atrap_fee_illusion)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20149%20verified%20rows%20(rows%20sha256%206366f0f37a070012)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_fee_illusion%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Trap: fee illusion (profit only pre-fee)",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-FEE%20%7C%20cohort_traps%20%7C%20Cohort%20%3D%20Trap%3A%20fee%20illusion%20(profit%20only%20pre-fee)&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20fee%20illusion%20(profit%20only%20pre-fee)%20(poly-audit-50%3Acohort%3Atrap_fee_illusion)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20149%20verified%20rows%20(rows%20sha256%206366f0f37a070012)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_fee_illusion%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 149,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B\nSKU: POLY-AUDIT-50\nScope: Cohort = Trap: fee illusion (profit only pre-fee) (poly-audit-50:cohort:trap_fee_illusion)\nCohort marker: cohort_traps\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 149 verified rows (rows sha256 6366f0f37a070012)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_fee_illusion\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "COH-FEE",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:trap_rebate_farmer",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:trap_rebate_farmer",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-REBATE%20%C2%B7%20cohort_traps%20%C2%B7%20Cohort%20%3D%20Trap%3A%20maker-rebate%20farmer&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20maker-rebate%20farmer%20(poly-audit-50%3Acohort%3Atrap_rebate_farmer)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20126%20verified%20rows%20(rows%20sha256%20213d70bdb726215a)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_rebate_farmer%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Trap: maker-rebate farmer",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-REBATE%20%7C%20cohort_traps%20%7C%20Cohort%20%3D%20Trap%3A%20maker-rebate%20farmer&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20maker-rebate%20farmer%20(poly-audit-50%3Acohort%3Atrap_rebate_farmer)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20126%20verified%20rows%20(rows%20sha256%20213d70bdb726215a)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_rebate_farmer%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 126,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC\nSKU: POLY-AUDIT-50\nScope: Cohort = Trap: maker-rebate farmer (poly-audit-50:cohort:trap_rebate_farmer)\nCohort marker: cohort_traps\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 126 verified rows (rows sha256 213d70bdb726215a)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_rebate_farmer\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "COH-REBATE",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:trap_mm_arb_wash",
+   "dimension": "cohort",
+   "dimension_label": "By latency / trap cohort",
+   "id": "poly-audit-50:cohort:trap_mm_arb_wash",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-MMWASH%20%C2%B7%20cohort_traps%20%C2%B7%20Cohort%20%3D%20Trap%3A%20two-sided%20MM%20%2F%20arb%20%2F%20wash%20volume&sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20two-sided%20MM%20%2F%20arb%20%2F%20wash%20volume%20(poly-audit-50%3Acohort%3Atrap_mm_arb_wash)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20555%20verified%20rows%20(rows%20sha256%20925f66e3a321da29)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_mm_arb_wash%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Trap: two-sided MM / arb / wash volume",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-MMWASH%20%7C%20cohort_traps%20%7C%20Cohort%20%3D%20Trap%3A%20two-sided%20MM%20%2F%20arb%20%2F%20wash%20volume&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Trap%3A%20two-sided%20MM%20%2F%20arb%20%2F%20wash%20volume%20(poly-audit-50%3Acohort%3Atrap_mm_arb_wash)%0ACohort%20marker%3A%20cohort_traps%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20555%20verified%20rows%20(rows%20sha256%20925f66e3a321da29)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Atrap_mm_arb_wash%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 555,
+   "request_text": "Self-serve scope ticket: INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D\nSKU: POLY-AUDIT-50\nScope: Cohort = Trap: two-sided MM / arb / wash volume (poly-audit-50:cohort:trap_mm_arb_wash)\nCohort marker: cohort_traps\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 555 verified rows (rows sha256 925f66e3a321da29)\nDeep link: https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_mm_arb_wash\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "COH-MMWASH",
+   "sku": "POLY-AUDIT-50",
+   "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:platform:ashby",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "b2b-intent-25:platform:ashby",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(b2b-intent-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%204f4b6442a965ad5c)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Ashby",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(b2b-intent-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%204f4b6442a965ad5c)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 275,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02\nSKU: B2B-INTENT-25\nScope: ATS platform = Ashby (b2b-intent-25:platform:ashby)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 275 verified rows (rows sha256 4f4b6442a965ad5c)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:ashby\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-ASHBY",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:platform:greenhouse",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "b2b-intent-25:platform:greenhouse",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20ATS-GREENHOUSE%20%C2%B7%20ATS%20platform%20%3D%20Greenhouse&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Greenhouse%20(b2b-intent-25%3Aplatform%3Agreenhouse)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20107%20verified%20rows%20(rows%20sha256%20586daac3200ab376)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Agreenhouse%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Greenhouse",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20ATS-GREENHOUSE%20%7C%20ATS%20platform%20%3D%20Greenhouse&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Greenhouse%20(b2b-intent-25%3Aplatform%3Agreenhouse)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20107%20verified%20rows%20(rows%20sha256%20586daac3200ab376)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Agreenhouse%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 107,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B\nSKU: B2B-INTENT-25\nScope: ATS platform = Greenhouse (b2b-intent-25:platform:greenhouse)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 107 verified rows (rows sha256 586daac3200ab376)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:greenhouse\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-GREENHOUSE",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:platform:lever",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "b2b-intent-25:platform:lever",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20ATS-LEVER%20%C2%B7%20ATS%20platform%20%3D%20Lever&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Lever%20(b2b-intent-25%3Aplatform%3Alever)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2021%20verified%20rows%20(rows%20sha256%20edfff4418c7c4097)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Alever%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Lever",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20ATS-LEVER%20%7C%20ATS%20platform%20%3D%20Lever&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Lever%20(b2b-intent-25%3Aplatform%3Alever)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2021%20verified%20rows%20(rows%20sha256%20edfff4418c7c4097)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Alever%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 21,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F\nSKU: B2B-INTENT-25\nScope: ATS platform = Lever (b2b-intent-25:platform:lever)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 21 verified rows (rows sha256 edfff4418c7c4097)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:lever\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-LEVER",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:platform:workday",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "b2b-intent-25:platform:workday",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20ATS-WORKDAY%20%C2%B7%20ATS%20platform%20%3D%20Workday&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Workday%20(b2b-intent-25%3Aplatform%3Aworkday)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%209%20of%209%20verified%20rows%20(rows%20sha256%20ffaa73430104b967)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aworkday%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Workday",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20ATS-WORKDAY%20%7C%20ATS%20platform%20%3D%20Workday&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20ATS%20platform%20%3D%20Workday%20(b2b-intent-25%3Aplatform%3Aworkday)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%209%20of%209%20verified%20rows%20(rows%20sha256%20ffaa73430104b967)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aplatform%3Aworkday%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 9,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33\nSKU: B2B-INTENT-25\nScope: ATS platform = Workday (b2b-intent-25:platform:workday)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 9 of 9 verified rows (rows sha256 ffaa73430104b967)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:workday\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 9,
+   "scope": "ATS-WORKDAY",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:quadrant:dual_blitzscaler",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "b2b-intent-25:quadrant:dual_blitzscaler",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-DUAL%20%C2%B7%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Dual blitzscaler: hiring + active Google Ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-DUAL%20%7C%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(b2b-intent-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%20f6493aa5410762c4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 208,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6\nSKU: B2B-INTENT-25\nScope: GTM quadrant = Dual blitzscaler: hiring + active Google Ads (b2b-intent-25:quadrant:dual_blitzscaler)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 208 verified rows (rows sha256 f6493aa5410762c4)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-DUAL",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-STEALTH%20%C2%B7%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads%20(b2b-intent-25%3Aquadrant%3Astealth_hiring_zero_ads)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20100%20verified%20rows%20(rows%20sha256%208082cc27fe59a6fc)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Astealth_hiring_zero_ads%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Stealth hiring: open roles, verified zero ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-STEALTH%20%7C%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads%20(b2b-intent-25%3Aquadrant%3Astealth_hiring_zero_ads)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20100%20verified%20rows%20(rows%20sha256%208082cc27fe59a6fc)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Astealth_hiring_zero_ads%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 100,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F\nSKU: B2B-INTENT-25\nScope: GTM quadrant = Stealth hiring: open roles, verified zero ads (b2b-intent-25:quadrant:stealth_hiring_zero_ads)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 100 verified rows (rows sha256 8082cc27fe59a6fc)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:stealth_hiring_zero_ads\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-STEALTH",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:quadrant:hiring_ads_unprobed",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "b2b-intent-25:quadrant:hiring_ads_unprobed",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-UNPROBED%20%C2%B7%20GTM%20quadrant%20%3D%20Hiring%2C%20US%20Paid%20Search%20Ads%20not%20yet%20probed&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Hiring%2C%20Google%20Ads%20not%20yet%20probed%20(b2b-intent-25%3Aquadrant%3Ahiring_ads_unprobed)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20104%20verified%20rows%20(rows%20sha256%202087b33f3d633483)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Ahiring_ads_unprobed%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Hiring, Google Ads not yet probed",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-UNPROBED%20%7C%20GTM%20quadrant%20%3D%20Hiring%2C%20US%20Paid%20Search%20Ads%20not%20yet%20probed&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Hiring%2C%20Google%20Ads%20not%20yet%20probed%20(b2b-intent-25%3Aquadrant%3Ahiring_ads_unprobed)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20104%20verified%20rows%20(rows%20sha256%202087b33f3d633483)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Ahiring_ads_unprobed%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 104,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37\nSKU: B2B-INTENT-25\nScope: GTM quadrant = Hiring, Google Ads not yet probed (b2b-intent-25:quadrant:hiring_ads_unprobed)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 104 verified rows (rows sha256 2087b33f3d633483)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:hiring_ads_unprobed\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-UNPROBED",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:quadrant:paid_ads_no_ats",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "b2b-intent-25:quadrant:paid_ads_no_ats",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-ADSONLY%20%C2%B7%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(b2b-intent-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20245%20verified%20rows%20(rows%20sha256%2095e9e828c8964cc1)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Paid ads, no open ATS roles",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-ADSONLY%20%7C%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(b2b-intent-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20245%20verified%20rows%20(rows%20sha256%2095e9e828c8964cc1)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 245,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99\nSKU: B2B-INTENT-25\nScope: GTM quadrant = Paid ads, no open ATS roles (b2b-intent-25:quadrant:paid_ads_no_ats)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 245 verified rows (rows sha256 95e9e828c8964cc1)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:paid_ads_no_ats\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-ADSONLY",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-25#checkout=b2b-intent-25:quadrant:quiet_verified",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "b2b-intent-25:quadrant:quiet_verified",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB%20%C2%B7%20B2B-INTENT-25%20%C2%B7%20GTM-QUIET%20%C2%B7%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads&sku=B2B-INTENT-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20dual%20ATS%20%2B%20US%20Paid%20Search%20Ads%20domains%2C%2022-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads%20(b2b-intent-25%3Aquadrant%3Aquiet_verified)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20214%20verified%20rows%20(rows%20sha256%20d5dbe1b7bb659f8f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Aquiet_verified%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Quiet: no open roles, verified zero ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB%20%7C%20Private%20quote%20%7C%20B2B-INTENT-25%20%7C%20GTM-QUIET%20%7C%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB%0ASKU%3A%20B2B-INTENT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads%20(b2b-intent-25%3Aquadrant%3Aquiet_verified)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20214%20verified%20rows%20(rows%20sha256%20d5dbe1b7bb659f8f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-25%3Aquadrant%3Aquiet_verified%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 214,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB\nSKU: B2B-INTENT-25\nScope: GTM quadrant = Quiet: no open roles, verified zero ads (b2b-intent-25:quadrant:quiet_verified)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 214 verified rows (rows sha256 d5dbe1b7bb659f8f)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:quiet_verified\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-QUIET",
+   "sku": "B2B-INTENT-25",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:platform:ashby",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "ats-snapshot-25:platform:ashby",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-ASHBY%20%C2%B7%20ATS%20platform%20%3D%20Ashby&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Ashby",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-ASHBY%20%7C%20ATS%20platform%20%3D%20Ashby&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Ashby%20(ats-snapshot-25%3Aplatform%3Aashby)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20275%20verified%20rows%20(rows%20sha256%2047cd7ce955b9421d)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aashby%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 275,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8\nSKU: ATS-SNAPSHOT-25\nScope: ATS platform = Ashby (ats-snapshot-25:platform:ashby)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 275 verified rows (rows sha256 47cd7ce955b9421d)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:ashby\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-ASHBY",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:platform:greenhouse",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "ats-snapshot-25:platform:greenhouse",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-GREENHOUSE%20%C2%B7%20ATS%20platform%20%3D%20Greenhouse&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Greenhouse%20(ats-snapshot-25%3Aplatform%3Agreenhouse)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20107%20verified%20rows%20(rows%20sha256%205da7a79acc5aab82)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Agreenhouse%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Greenhouse",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-GREENHOUSE%20%7C%20ATS%20platform%20%3D%20Greenhouse&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Greenhouse%20(ats-snapshot-25%3Aplatform%3Agreenhouse)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20107%20verified%20rows%20(rows%20sha256%205da7a79acc5aab82)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Agreenhouse%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 107,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673\nSKU: ATS-SNAPSHOT-25\nScope: ATS platform = Greenhouse (ats-snapshot-25:platform:greenhouse)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 107 verified rows (rows sha256 5da7a79acc5aab82)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:greenhouse\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-GREENHOUSE",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:platform:lever",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "ats-snapshot-25:platform:lever",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-LEVER%20%C2%B7%20ATS%20platform%20%3D%20Lever&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Lever%20(ats-snapshot-25%3Aplatform%3Alever)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2021%20verified%20rows%20(rows%20sha256%2015e31318a306cafa)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Alever%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Lever",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-LEVER%20%7C%20ATS%20platform%20%3D%20Lever&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Lever%20(ats-snapshot-25%3Aplatform%3Alever)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2021%20verified%20rows%20(rows%20sha256%2015e31318a306cafa)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Alever%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 21,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051\nSKU: ATS-SNAPSHOT-25\nScope: ATS platform = Lever (ats-snapshot-25:platform:lever)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 21 verified rows (rows sha256 15e31318a306cafa)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:lever\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ATS-LEVER",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:platform:workday",
+   "dimension": "platform",
+   "dimension_label": "By ATS platform",
+   "id": "ats-snapshot-25:platform:workday",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20ATS-WORKDAY%20%C2%B7%20ATS%20platform%20%3D%20Workday&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Workday%20(ats-snapshot-25%3Aplatform%3Aworkday)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%209%20of%209%20verified%20rows%20(rows%20sha256%20254ae4abe7648fef)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aworkday%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Workday",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20ATS-WORKDAY%20%7C%20ATS%20platform%20%3D%20Workday&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20ATS%20platform%20%3D%20Workday%20(ats-snapshot-25%3Aplatform%3Aworkday)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%209%20of%209%20verified%20rows%20(rows%20sha256%20254ae4abe7648fef)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aplatform%3Aworkday%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 9,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3\nSKU: ATS-SNAPSHOT-25\nScope: ATS platform = Workday (ats-snapshot-25:platform:workday)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 9 of 9 verified rows (rows sha256 254ae4abe7648fef)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:workday\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 9,
+   "scope": "ATS-WORKDAY",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:quadrant:dual_blitzscaler",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "ats-snapshot-25:quadrant:dual_blitzscaler",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20GTM-DUAL%20%C2%B7%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(ats-snapshot-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%2020eb354d92ed548f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Dual blitzscaler: hiring + active Google Ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20GTM-DUAL%20%7C%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20US%20Paid%20Search%20Ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Dual%20blitzscaler%3A%20hiring%20%2B%20active%20Google%20Ads%20(ats-snapshot-25%3Aquadrant%3Adual_blitzscaler)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20208%20verified%20rows%20(rows%20sha256%2020eb354d92ed548f)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Adual_blitzscaler%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 208,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174\nSKU: ATS-SNAPSHOT-25\nScope: GTM quadrant = Dual blitzscaler: hiring + active Google Ads (ats-snapshot-25:quadrant:dual_blitzscaler)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 208 verified rows (rows sha256 20eb354d92ed548f)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:dual_blitzscaler\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-DUAL",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20GTM-STEALTH%20%C2%B7%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads%20(ats-snapshot-25%3Aquadrant%3Astealth_hiring_zero_ads)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20100%20verified%20rows%20(rows%20sha256%20d05eb3603623d9d4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Astealth_hiring_zero_ads%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Stealth hiring: open roles, verified zero ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20GTM-STEALTH%20%7C%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Stealth%20hiring%3A%20open%20roles%2C%20verified%20zero%20ads%20(ats-snapshot-25%3Aquadrant%3Astealth_hiring_zero_ads)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20100%20verified%20rows%20(rows%20sha256%20d05eb3603623d9d4)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Astealth_hiring_zero_ads%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 100,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A\nSKU: ATS-SNAPSHOT-25\nScope: GTM quadrant = Stealth hiring: open roles, verified zero ads (ats-snapshot-25:quadrant:stealth_hiring_zero_ads)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 100 verified rows (rows sha256 d05eb3603623d9d4)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:stealth_hiring_zero_ads\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-STEALTH",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:quadrant:hiring_ads_unprobed",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20GTM-UNPROBED%20%C2%B7%20GTM%20quadrant%20%3D%20Hiring%2C%20US%20Paid%20Search%20Ads%20not%20yet%20probed&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Hiring%2C%20Google%20Ads%20not%20yet%20probed%20(ats-snapshot-25%3Aquadrant%3Ahiring_ads_unprobed)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20104%20verified%20rows%20(rows%20sha256%20dcfe22e9353c379e)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Ahiring_ads_unprobed%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Hiring, Google Ads not yet probed",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20GTM-UNPROBED%20%7C%20GTM%20quadrant%20%3D%20Hiring%2C%20US%20Paid%20Search%20Ads%20not%20yet%20probed&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Hiring%2C%20Google%20Ads%20not%20yet%20probed%20(ats-snapshot-25%3Aquadrant%3Ahiring_ads_unprobed)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20104%20verified%20rows%20(rows%20sha256%20dcfe22e9353c379e)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Ahiring_ads_unprobed%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 104,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31\nSKU: ATS-SNAPSHOT-25\nScope: GTM quadrant = Hiring, Google Ads not yet probed (ats-snapshot-25:quadrant:hiring_ads_unprobed)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 104 verified rows (rows sha256 dcfe22e9353c379e)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:hiring_ads_unprobed\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-UNPROBED",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:quadrant:paid_ads_no_ats",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "ats-snapshot-25:quadrant:paid_ads_no_ats",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20GTM-ADSONLY%20%C2%B7%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(ats-snapshot-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%208d9720443dcecbdf)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Paid ads, no open ATS roles",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20GTM-ADSONLY%20%7C%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Paid%20ads%2C%20no%20open%20ATS%20roles%20(ats-snapshot-25%3Aquadrant%3Apaid_ads_no_ats)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%208d9720443dcecbdf)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Apaid_ads_no_ats%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 0,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934\nSKU: ATS-SNAPSHOT-25\nScope: GTM quadrant = Paid ads, no open ATS roles (ats-snapshot-25:quadrant:paid_ads_no_ats)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 0 of 0 verified rows (rows sha256 8d9720443dcecbdf)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:paid_ads_no_ats\nRequest: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 0,
+   "scope": "GTM-ADSONLY",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ATS-SNAPSHOT-25#checkout=ats-snapshot-25:quadrant:quiet_verified",
+   "dimension": "quadrant",
+   "dimension_label": "By GTM intent quadrant",
+   "id": "ats-snapshot-25:quadrant:quiet_verified",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150%20%C2%B7%20ATS-SNAPSHOT-25%20%C2%B7%20GTM-QUIET%20%C2%B7%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads&sku=ATS-SNAPSHOT-25%20(%2439%20flat%20%E2%80%94%20up%20to%2025%20company%20job%20boards%2C%2015-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads%20(ats-snapshot-25%3Aquadrant%3Aquiet_verified)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%208d9720443dcecbdf)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Aquiet_verified%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Quiet: no open roles, verified zero ads",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150%20%7C%20Private%20quote%20%7C%20ATS-SNAPSHOT-25%20%7C%20GTM-QUIET%20%7C%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150%0ASKU%3A%20ATS-SNAPSHOT-25%0AScope%3A%20GTM%20quadrant%20%3D%20Quiet%3A%20no%20open%20roles%2C%20verified%20zero%20ads%20(ats-snapshot-25%3Aquadrant%3Aquiet_verified)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%200%20of%200%20verified%20rows%20(rows%20sha256%208d9720443dcecbdf)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dats-snapshot-25%3Aquadrant%3Aquiet_verified%0ARequest%3A%200%20precomputed%20rows%20in%20this%20slice%3B%20please%20quote%20a%20custom%20live%20harvest%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 0,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150\nSKU: ATS-SNAPSHOT-25\nScope: GTM quadrant = Quiet: no open roles, verified zero ads (ats-snapshot-25:quadrant:quiet_verified)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 0 of 0 verified rows (rows sha256 8d9720443dcecbdf)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:quiet_verified\nRequest: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 0,
+   "scope": "GTM-QUIET",
+   "sku": "ATS-SNAPSHOT-25",
+   "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=ADS-RADAR-25#checkout=ads-radar-25:catalog:field14_domain_bound",
+   "dimension": "catalog",
+   "dimension_label": "Full catalog",
+   "id": "ads-radar-25:catalog:field14_domain_bound",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "Field 14 domain-bound US Paid Search Ads creatives",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 20,
+   "request_text": "Self-serve scope ticket: INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA\nSKU: ADS-RADAR-25\nScope: Catalog scope = Field 14 domain-bound US Paid Search Ads creatives (ads-radar-25:catalog:field14_domain_bound)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 20 verified rows (rows sha256 c30b8f5e1da3ccc0)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "ADS-F14",
+   "sku": "ADS-RADAR-25",
+   "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA"
+  },
+  {
+   "checkout_url": "https://tibo-official.github.io/checkout/?sku=B2B-INTENT-MATRIX#checkout=b2b-intent-matrix:catalog:all_quadrants",
+   "dimension": "catalog",
+   "dimension_label": "Full catalog",
+   "id": "b2b-intent-matrix:catalog:all_quadrants",
+   "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&sku=B2B-INTENT-MATRIX%20(%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "label": "All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains)",
+   "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+   "matched_total": 872,
+   "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2\nSKU: B2B-INTENT-MATRIX\nScope: Catalog scope = All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains) (b2b-intent-matrix:catalog:all_quadrants)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 872 verified rows (rows sha256 9f2b0e72bcab40e2)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+   "row_count": 12,
+   "scope": "GTM-ALL",
+   "sku": "B2B-INTENT-MATRIX",
+   "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2"
+  }
+ ],
+ "snapshot_utc": "2026-12-26T12:34:22Z",
+ "sources": {
+  "checkout_slices": "pages/checkout/sample-slices.json",
+  "faq_pack": "2026-12-27-stablecoin-procurement-faq-pack",
+  "faq_pack_file": "01-market-research/campaigns/2026-12-27-stablecoin-procurement-faq-pack/procurement-faq.json"
+ },
+ "totals": {
+  "assets": 8,
+  "categories": 9,
+  "live_count_rewrites": 1,
+  "networks": 5,
+  "objections": 12,
+  "preview_rows_total": 346,
+  "skus": 5,
+  "slices": 33
+ },
+ "treasury_policy": {
+  "receive_address_channel": "private quote reply only",
+  "static_public_receive_addresses": false
+ }
+}
