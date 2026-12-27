@@ -49,7 +49,7 @@
     "skus": 5,
     "slices": 33
   },
-  "descriptor_sha256": "369a916000d3f3ca458a0bc5fc240190c1178dec44db65f037cf5db30c716518",
+  "descriptor_sha256": "2e980331b49fcd303d3d0ffdf9feca78fc10f61d8add9ce479a8bb9d54ed6cec",
   "pricing": {
     "micro_per_unit": 1000000,
     "salt_formula": "1 + int(sha256(seed)[:8], 16) % 9999; nonce bumps on in-tier collision",
@@ -2909,7 +2909,7 @@
     "ai_catalog": {
       "catalog_version": "2026-12-27",
       "path": "01-market-research/campaigns/2026-12-27-sitemap-and-seo-discovery-pack/ai-catalog.json",
-      "sha256": "75c261f9f730bc12d51055483e3ecd0917aed87374c1abcacd0d028df4fffb90"
+      "sha256": "8ff83dd4caefe5920558a3b3a5803a507c5cdba8b057cb6f460518aaee03e019"
     },
     "sample_slices": {
       "path": "03-ops-tools/storefront/pages/checkout/sample-slices.json",
@@ -2917,7 +2917,7 @@
       "sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969"
     }
   },
-  "tool_version": "1.1.0",
+  "tool_version": "1.2.0",
   "tools": [
     {
       "description": "Recompute preview_rows_sha256 = SHA-256 of canonical JSON {\"columns\",\"rows\"} (sort_keys, separators (',',':'), ASCII-escaped) for a downloaded checkout slice and compare with the pinned value in this descriptor (V17-01).",

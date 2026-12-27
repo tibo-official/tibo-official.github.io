@@ -30,7 +30,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests, Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249), 26.88% fee-flip rate, and 54/80 USD-suppressed cells.",
-      "sha256": "14de39f1169c2bbc7206de15b350deef7cffd46a94eb67c76025c5375233c37f",
+      "sha256": "b3ea4c61fb8da0bfc8ceab77d677c3ec1ffe5e017c3ff9d6118db4e4b3e2aa0e",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -48,7 +48,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 across 872 verified / 871 listed domains, 412 v4 ATS boards (13,598 roles), and 13,253 Field-14 creatives.",
-      "sha256": "04e13f82fd00ed9062e1a91f34ddd17e2ea8b631d46f4e6ae8f8198ed03ead5f",
+      "sha256": "f2294f22a1a29c09e6711d6bf17fa1ecdf60d41498f3a1fb3d93cf62379b55eb",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",

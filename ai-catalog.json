@@ -245,8 +245,8 @@
       "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759",
       "verified_metrics": {
         "builtin_issue_urls_email_only_leaks": 0,
-        "builtin_self_tests_passed": 52,
-        "builtin_self_tests_total": 52,
+        "builtin_self_tests_passed": 54,
+        "builtin_self_tests_total": 54,
         "duplicate_pk_archive_defect_codes": [
           "PRIMARY_KEY_DUPLICATE"
         ],
@@ -600,7 +600,7 @@
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
     "doc_bytes": 142023,
-    "doc_sha256": "43031854799cfbf097ea7086f8bd2bcf8dd96193c0276f5f3c0bb6f0f8c80ce5",
+    "doc_sha256": "e4655cba145126bf0eb495c0a59b028b5750f89cb2abcb60f575340b89d8ba9a",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -611,12 +611,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 320,
+    "offline_self_test_checks_total": 328,
     "pinned_cli_gists_count": 6,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 320 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 328 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -645,13 +645,13 @@
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/quote_and_verify.py",
     "runtime": ">=3.9 (stdlib only)",
     "sample_csvs_pinned": 4,
-    "script_bytes": 84939,
-    "script_sha256": "2404e651e5a5bef924c2fba24dadc60116adda3967a5ee3b506758c92db64fb4",
-    "self_test_checks": 23,
+    "script_bytes": 87524,
+    "script_sha256": "3ab8d05ebb15994b40d0d4bc80bdca87195a2cbd2e84d0cf5805dad691db6a0f",
+    "self_test_checks": 26,
     "self_test_command": "python3 -B scripts/quote_and_verify.py --self-test",
     "skus_covered": 5,
     "slices_covered": 33,
-    "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 23 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
+    "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 26 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
     "target_path": "scripts/quote_and_verify.py",
     "title": "polyedge-audit In-Repo Offline Sample Verifier & Stablecoin Quote CLI (scripts/quote_and_verify.py)",
     "tool_version": "1.0.0"
@@ -701,7 +701,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "731de32431ccc63f2d8e3e0daba9c9bf3e6c10a1126f10b65a5a135ceb65adf1",
+      "sha256": "b3ea4c61fb8da0bfc8ceab77d677c3ec1ffe5e017c3ff9d6118db4e4b3e2aa0e",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -751,7 +751,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "aa17bfbf58b2b01bae804c5c4a2f321b6a150f94006801bb470cd2c5b7d46c3a",
+      "sha256": "f2294f22a1a29c09e6711d6bf17fa1ecdf60d41498f3a1fb3d93cf62379b55eb",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -804,7 +804,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.3",
+  "feed_version": "v6.4",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -848,7 +848,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/schema/schema-registry.json",
-      "description": "Copy-ready DuckDB httpfs queries, PostgreSQL/SQLite CREATE TABLE DDL, JSON Schema Draft-2020-12 definitions, and Python Polars/stdlib loaders across all 5 SKUs (4 integration targets, 7 live public feeds).",
+      "description": "Copy-ready DuckDB httpfs queries, PostgreSQL/SQLite CREATE TABLE DDL, JSON Schema Draft-2020-12 definitions, and Python Polars/stdlib loaders across all 5 SKUs (4 integration targets, 8 live public feeds).",
       "id": "schema-ddl-hub",
       "login_required": false,
       "name": "Open Schema, SQL DDL & Live DuckDB/JSON Feed Hub",
@@ -997,6 +997,7 @@
       "record_summary": "Complete delivery column schemas for all 5 SKUs, 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
+        "agent_procurement",
         "bundle_spec",
         "catalog_totals",
         "cloner_cookbook_url",
@@ -1044,7 +1045,7 @@
     },
     {
       "id": "schema-registry",
-      "record_summary": "Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 7 live public feeds, and 33 verified checkout slices",
+      "record_summary": "Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 8 live public feeds, and 33 verified checkout slices",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "bundle_members",
@@ -1138,6 +1139,41 @@
         "totals"
       ],
       "url": "https://tibo-official.github.io/cookbook/cookbook-recipes.json"
+    },
+    {
+      "counts": {
+        "claim_combinations": 528,
+        "quotes": 264,
+        "rails": 8,
+        "skus": 5,
+        "slices": 33
+      },
+      "id": "agent-procurement",
+      "record_summary": "x402/MCP autonomous buyer agent procurement descriptor (tibo-agent-order-protocol/v1): 5 SKUs, 33 slices, 8 rails, 264 penny-salted quotes, 528 claim combinations, and 3 tools (self-verified via descriptor_sha256)",
+      "schema": "tibo-agent-order-protocol/v1",
+      "self_digest_field": "descriptor_sha256",
+      "snapshot_utc": "2026-12-26T12:34:22Z",
+      "tools": [
+        "verify_sample_slice",
+        "compute_salted_quote",
+        "build_settlement_claim"
+      ],
+      "top_level_keys": [
+        "channels",
+        "counts",
+        "descriptor_sha256",
+        "pricing",
+        "provider",
+        "rails",
+        "schema",
+        "skus",
+        "slices",
+        "snapshot_utc",
+        "sources",
+        "tool_version",
+        "tools"
+      ],
+      "url": "https://tibo-official.github.io/agent-procurement.json"
     }
   ],
   "ordering_protocol": {
@@ -1263,7 +1299,7 @@
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
     "doc_bytes": 79127,
-    "doc_sha256": "6ac153497cc7d336ba14d91fdf1a153315a6e58ac31d572c3f05d734894715b5",
+    "doc_sha256": "7eae69ce8b4d9486c6798bfccb9ec3ad14a76ce607b793b351af5f6a62e72089",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",

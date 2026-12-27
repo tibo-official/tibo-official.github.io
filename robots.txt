@@ -1,8 +1,8 @@
 # Tibo Data Tools — Search Engine & AI Web-Search Crawler Discovery Policy
-# Snapshot UTC: 2026-12-26T12:34:22Z | Discovery Catalog Version: 2026-12-27 (v6.3)
-# AI Agent Concise Index (llmstxt.org, v6.3): https://tibo-official.github.io/llms.txt
-# AI Agent Complete Integration Spec (v6.3): https://tibo-official.github.io/llms-full.txt
-# Machine-Readable Product & Slice Catalog (RFC-8259 JSON, v6.3): https://tibo-official.github.io/ai-catalog.json
+# Snapshot UTC: 2026-12-26T12:34:22Z | Discovery Catalog Version: 2026-12-27 (v6.4)
+# AI Agent Concise Index (llmstxt.org, v6.4): https://tibo-official.github.io/llms.txt
+# AI Agent Complete Integration Spec (v6.4): https://tibo-official.github.io/llms-full.txt
+# Machine-Readable Product & Slice Catalog (RFC-8259 JSON, v6.4): https://tibo-official.github.io/ai-catalog.json
 # All 10 public micro-apps (incl. /faq/, /estimator/, and /cookbook/), audit reports, and sanitized CSV/JSON sample feeds are zero-login and open to indexing.
 
 User-agent: Googlebot

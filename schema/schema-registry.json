@@ -60,7 +60,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests, Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249), 26.88% fee-flip rate, and 54/80 USD-suppressed cells.",
-      "sha256": "14de39f1169c2bbc7206de15b350deef7cffd46a94eb67c76025c5375233c37f",
+      "sha256": "b3ea4c61fb8da0bfc8ceab77d677c3ec1ffe5e017c3ff9d6118db4e4b3e2aa0e",
       "skus": [
         "POLY-AUDIT-50"
       ],
@@ -78,7 +78,7 @@
       "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
       "optional_cells": 1,
       "scope": "Zero-install nbformat v4.5 stdlib + optional DuckDB/Polars notebook verifying b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 across 872 verified / 871 listed domains, 412 v4 ATS boards (13,598 roles), and 13,253 Field-14 creatives.",
-      "sha256": "04e13f82fd00ed9062e1a91f34ddd17e2ea8b631d46f4e6ae8f8198ed03ead5f",
+      "sha256": "f2294f22a1a29c09e6711d6bf17fa1ecdf60d41498f3a1fb3d93cf62379b55eb",
       "skus": [
         "ATS-SNAPSHOT-25",
         "ADS-RADAR-25",
@@ -342,6 +342,46 @@
         "B2B-INTENT-MATRIX"
       ],
       "url": "https://tibo-official.github.io/checkout/sample-slices.json"
+    },
+    {
+      "column_count": 13,
+      "columns": [
+        "channels",
+        "counts",
+        "descriptor_sha256",
+        "pricing",
+        "provider",
+        "rails",
+        "schema",
+        "skus",
+        "slices",
+        "snapshot_utc",
+        "sources",
+        "tool_version",
+        "tools"
+      ],
+      "description": "12th static JSON feed (tibo-agent-order-protocol/v1): x402/MCP autonomous buyer agent procurement descriptor covering 5 SKUs, 33 slices, 8 rails, 264 penny-salted quotes, 528 claim combinations, and 3 tools (self-verified via descriptor_sha256).",
+      "feed_rank": 12,
+      "format": "JSON",
+      "name": "agent-procurement.json",
+      "rel_path": "../agent-procurement.json",
+      "row_count": 33,
+      "schema": "tibo-agent-order-protocol/v1",
+      "self_digest_field": "descriptor_sha256",
+      "sha256": null,
+      "skus": [
+        "POLY-AUDIT-50",
+        "ATS-SNAPSHOT-25",
+        "ADS-RADAR-25",
+        "B2B-INTENT-25",
+        "B2B-INTENT-MATRIX"
+      ],
+      "tools": [
+        "verify_sample_slice",
+        "compute_salted_quote",
+        "build_settlement_claim"
+      ],
+      "url": "https://tibo-official.github.io/agent-procurement.json"
     }
   ],
   "integration_targets": [
