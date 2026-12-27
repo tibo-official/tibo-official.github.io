@@ -46,6 +46,7 @@
       <a href="/compare/">Build-vs-Buy ROI</a>
       <a href="/schema/">Open Schema &amp; SQL Hub</a>
       <a href="/checkout/" aria-current="page">Self-Serve Checkout</a>
+      <a href="/faq/">Procurement FAQ</a>
       <a href="/llms.txt">llms.txt</a>
     </nav>
     <h1>Self-Serve Checkout</h1>
@@ -94,11 +95,15 @@
       <div class="actions">
         <button type="button" id="btn-mail" class="primary" disabled>Private Email Quote (auto-reply under 5 minutes)</button>
         <button type="button" id="btn-copy" disabled>Copy request text to clipboard</button>
-        <button type="button" id="btn-issue" disabled>Public GitHub Issue Form</button>
+        <button type="button" id="btn-issue" disabled>Public GitHub Issue Form (reply posted publicly)</button>
       </div>
       <p class="muted">Private email goes to <strong>tibo95271@gmail.com</strong> and needs no GitHub account, so your handle is
-        never exposed. If your browser has no mail app configured, copy the request text and paste it into any
-        mail client. The Issue Form is public.</p>
+        never exposed; the quote comes back by private email only. If your browser has no mail app configured, copy the
+        request text and paste it into any mail client. The Issue Form is public: its quote reply is posted on that
+        public GitHub Issue thread, so use Private Email Quote for private wallet / domain cohorts.</p>
+      <p class="muted">Provenance labels: <code>preview_slice_rows</code> / <code>preview_rows_sha256</code> cover only
+        the 12 preview rows shown above. Catalog-wide slices also cite <code>public_sample_csv_rows</code> /
+        <code>public_sample_csv_sha256</code> (the full public sample CSV file) and <code>catalog_universe_rows</code>.</p>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <pre id="request-text"></pre>
     </section>

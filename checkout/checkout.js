@@ -10,6 +10,8 @@
   var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
   var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "ADS-RADAR-25": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "B2B-INTENT-MATRIX": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"};
   var PAGE_URL = "https://tibo-official.github.io/checkout/";
+  var MAIL_REPLY_LINE = "Reply channel: private email. Please send the quote by private email reply only; no GitHub account or handle needed.";
+  var ISSUE_REPLY_LINE = "Reply channel: public GitHub Issue. The quote reply will be posted on this public GitHub Issue thread, visible to anyone.";
   var DEEP_LINK_LINE = 'Deep link: ';
   var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';
   var SCOPE_SKU_LINE = 'SKU: ';
@@ -64,9 +66,17 @@
       slice.columns.forEach(function (c, i) { o[c] = r[i]; });
       return o;
     });
-    return JSON.stringify({ ticket_request_id: slice.ticket_request_id, sku: slice.sku, slice_id: slice.id, scope: slice.scope,
+    var out = { ticket_request_id: slice.ticket_request_id, sku: slice.sku, slice_id: slice.id, scope: slice.scope,
       snapshot_utc: snapshot, matched_total: slice.matched_total, rows_sha256: slice.rows_sha256,
-      columns: slice.columns, rows: rows }, null, 2) + '\n';
+      preview_slice_rows: slice.preview_slice_rows, preview_rows_sha256: slice.preview_rows_sha256 };
+    // Catalog-wide slices only: the full public sample CSV file digest is never confused with the preview digest.
+    if (typeof slice.public_sample_csv_sha256 === 'string') {
+      ['public_sample_csv', 'public_sample_csv_rows', 'public_sample_csv_sha256', 'catalog_universe_rows',
+        'catalog_universe_unit'].forEach(function (k) { out[k] = slice[k]; });
+    }
+    out.columns = slice.columns;
+    out.rows = rows;
+    return JSON.stringify(out, null, 2) + '\n';
   }
 
   function fileName(slice, ext) { return slice.ticket_request_id.toLowerCase() + '.' + ext; }
@@ -103,6 +113,16 @@
 
   function deepLinkLine(slice) { return '\n' + DEEP_LINK_LINE + PAGE_URL + HASH_PREFIX + slice.id + '\n'; }
 
+  function endsWith(text, tail) { return text.length >= tail.length && text.slice(text.length - tail.length) === tail; }
+
+  // Channel-specific reply promise: mail / clipboard say private email, the public Issue says public thread.
+  function channelsOk(slice, mailBody, issueBody) {
+    var mailTail = '\n' + MAIL_REPLY_LINE;
+    return endsWith(slice.request_text, mailTail) && mailBody === slice.request_text &&
+      slice.request_text.indexOf(ISSUE_REPLY_LINE) < 0 && issueBody.indexOf('\n' + ISSUE_REPLY_LINE + '\n') > 0 &&
+      issueBody.indexOf(MAIL_REPLY_LINE) < 0 && issueBody.indexOf('mailto:' + CONTACT_EMAIL + ' ') > 0;
+  }
+
   function safeUrls(slice) {
     if (!scopeLinesOk(slice) || typeof slice.id !== 'string' || !ID_RE.test(slice.id)) { return false; }
     var head = scopeHeader(slice);
@@ -112,14 +132,16 @@
     return !!m && !!g && m.keys === MAIL_KEYS && g.keys === ISSUE_KEYS &&
       g.vals.template === ISSUE_TEMPLATE && g.vals.sku === ISSUE_SKU_FOR[slice.sku] &&
       m.vals.body.indexOf(head) === 0 && g.vals.targets.indexOf(head) === 0 &&
-      slice.request_text.indexOf(link) > 0 && m.vals.body.indexOf(link) > 0 && g.vals.targets.indexOf(link) > 0;
+      slice.request_text.indexOf(link) > 0 && m.vals.body.indexOf(link) > 0 && g.vals.targets.indexOf(link) > 0 &&
+      channelsOk(slice, m.vals.body, g.vals.targets);
   }
 
   function downloadable(slice) { return !!slice && Array.isArray(slice.rows) && slice.rows.length > 0; }
 
   var api = { parseHash: parseHash, csvCell: csvCell, toCSV: toCSV, toJSON: toJSON, fileName: fileName,
     safeUrls: safeUrls, scopeLinesOk: scopeLinesOk, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL,
-    ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE, PAGE_URL: PAGE_URL };
+    ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE, PAGE_URL: PAGE_URL,
+    MAIL_REPLY_LINE: MAIL_REPLY_LINE, ISSUE_REPLY_LINE: ISSUE_REPLY_LINE };
   if (typeof module === 'object' && module && module.exports) { module.exports = Object.freeze(api); }
   if (typeof document === 'undefined') { return; }
 
