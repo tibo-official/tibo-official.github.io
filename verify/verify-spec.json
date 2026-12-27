@@ -39,8 +39,9 @@
     "b2b_listed_domains": 871,
     "b2b_privacy_withheld": 1,
     "b2b_verified_domains": 872,
-    "checkout_preview_rows_total": 322,
-    "checkout_slices_total": 31,
+    "checkout_preview_rows_total": 346,
+    "checkout_skus_total": 5,
+    "checkout_slices_total": 33,
     "decay_cells_total": 80,
     "decay_published_cells": 26,
     "decay_suppressed_complementary": 6,
@@ -57,6 +58,47 @@
     "poly_survivors_2s": 129,
     "poly_wallets_total": 10216
   },
+  "colab_notebooks": [
+    {
+      "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
+      "filename": "polymarket_slippage_and_fee_audit.ipynb",
+      "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
+      "optional_cells": 1,
+      "scope": "Verifies decay-cohorts.json \u0026 poly-audit-50-sample.csv SHA-256 digests; reproduces Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) at 2,000ms, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.",
+      "sha256": "165df1ec793663440eab79e9008d78fb35fee65694eeed13da1cab8c718a7b34",
+      "skus": [
+        "POLY-AUDIT-50"
+      ],
+      "sources": [
+        "decay-cohorts.json",
+        "poly-audit-50-sample.csv"
+      ],
+      "stdlib_code_cells": 6,
+      "title": "Polymarket Slippage, Execution-Delay \u0026 Fee-Illusion Audit Notebook",
+      "total_cells": 9
+    },
+    {
+      "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
+      "filename": "b2b_hiring_x_google_ads_quadrants.ipynb",
+      "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
+      "optional_cells": 1,
+      "scope": "Verifies b2b-radar-index.json \u0026 b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom watchlists.",
+      "sha256": "99380cf2de3a43e30306430bb4c5153ebd426d048186db4b443ece9738ff0552",
+      "skus": [
+        "ATS-SNAPSHOT-25",
+        "ADS-RADAR-25",
+        "B2B-INTENT-25",
+        "B2B-INTENT-MATRIX"
+      ],
+      "sources": [
+        "b2b-radar-index.json",
+        "b2b-verified-coverage.csv"
+      ],
+      "stdlib_code_cells": 5,
+      "title": "B2B Hiring x Google Ads RPC Field-14 Quadrants Notebook",
+      "total_cells": 8
+    }
+  ],
   "contact": {
     "auto_reply_sla": "under 5 minutes",
     "email": "tibo95271@gmail.com",
@@ -75,6 +117,7 @@
   },
   "default_sku": "POLY-AUDIT-50",
   "default_slice": "poly-audit-50:cohort:latency_2s_resilient",
+  "notebooks_repo_url": "https://github.com/tibo-official/polyedge-audit/tree/main/notebooks",
   "polymarket_key_cohorts": {
     "all|1-200": {
       "conservation_ok": 103,
@@ -181,6 +224,71 @@
       "wallets": 1433
     }
   },
+  "public_gists": [
+    {
+      "filename": "polymarket_word_boundary_classifier.py",
+      "id": "4512c0ee13a391d9e200e0d3cd75f686",
+      "rank": 1,
+      "raw_url": "https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py",
+      "summary": "2-tier slug-prefix + ASCII word-boundary classifier lifting Polymarket coverage from 54.60% to 94.39% (35,178/37,270; 54/54 zero-leak).",
+      "title": "Polymarket 2-Tier Word-Boundary Sector Classifier",
+      "url": "https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686"
+    },
+    {
+      "filename": "polymarket_maker_rebate_mirage_filter.py",
+      "id": "241deb26a9296a2129154d6aa8ab54fd",
+      "rank": 2,
+      "raw_url": "https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py",
+      "summary": "Reproduces share-conservation \u0026 0ms-2,000ms decay filtering (10,216 -\u003e 977 conserved -\u003e 129 2s survivors; 126 rebate farmers avg +$95,301.53 vs -$1,969.28 at 2s).",
+      "title": "Polymarket Maker-Rebate Mirage \u0026 Copy-Latency Decay Filter",
+      "url": "https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd"
+    },
+    {
+      "filename": "multi_ats_33x_delta_poller.py",
+      "id": "75ab24846ce8d27a481a8af49814c977",
+      "rank": 3,
+      "raw_url": "https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py",
+      "summary": "Canonical content-hash delta poller cutting steady-state polling across 412 v4 ATS boards (13,598 roles) from 14,010 naive requests to 421 (33.3x reduction).",
+      "title": "Multi-ATS 33.3x Incremental Delta Poller",
+      "url": "https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977"
+    },
+    {
+      "filename": "google_ads_field14_domain_binder.py",
+      "id": "a6328ec6f3ea69205a4522b9c159a73c",
+      "rank": 4,
+      "raw_url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py",
+      "summary": "Enforces strict Google Ads Transparency RPC field \"14\" binding across 768 probed domains (454 active, 13,253 creatives; 35.9% DBA stem mismatches).",
+      "title": "Google Ads Transparency RPC Field-14 Domain Binder",
+      "url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c"
+    },
+    {
+      "filename": "reproduce_polymarket_decay.py",
+      "id": "0a343c8bba98c93d6e6ade47aa81044f",
+      "rank": 5,
+      "raw_url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py",
+      "summary": "Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% vs Crypto Top-200 0.40%; 26.88% fee-flip).",
+      "title": "Polymarket 80-Cell Execution-Delay \u0026 Fee-Flip Reproducer CLI",
+      "url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f"
+    },
+    {
+      "filename": "verify_tibo_sample_or_bundle.py",
+      "id": "13991cbe6e2676798c55dd29042ff759",
+      "rank": 6,
+      "raw_url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py",
+      "summary": "Verifies all 4 pinned public CSV samples, all 33 checkout slices (346 preview rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (exit 0=VERIFIED / 2=TAMPERED).",
+      "title": "Pre-Purchase CSV Sample \u0026 Paid .tar.gz Bundle Checksum Verifier CLI",
+      "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759"
+    },
+    {
+      "filename": "query_b2b_intent_quadrants.py",
+      "id": "e7c08ac7c05326ce2a2e78b96aa6d03d",
+      "rank": 7,
+      "raw_url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py",
+      "summary": "Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets.",
+      "title": "872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI",
+      "url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d"
+    }
+  ],
   "schema_version": 1,
   "settlement_rails": {
     "arbitrum": {
