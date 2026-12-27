@@ -29,22 +29,23 @@
     .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.72rem; font-weight: 700; }
     .tag.harvest { border-color: var(--warn); color: var(--warn); }
     .status { font-size: 0.8rem; color: var(--muted); }
+    .callout { border-left: 4px solid var(--accent); }
   </style>
   <script src="cookbook.js" defer></script>
 </head>
 <body>
   <main id="cookbook-app">
     <nav id="microapp-nav" class="topnav" aria-label="Storefront apps">
-      <a href="../">Storefront</a>
-      <a href="../simulator/">Copy-Decay Simulator</a>
-      <a href="../b2b-radar/">B2B Stealth Radar</a>
-      <a href="../verify/">Verify Before You Pay</a>
-      <a href="../compare/">Build-vs-Buy ROI</a>
-      <a href="../schema/">Schema &amp; DDL</a>
-      <a href="../checkout/">Self-Serve Checkout</a>
-      <a href="../faq/">Procurement FAQ</a>
-      <a href="../estimator/">Quote Estimator</a>
-      <a href="./" aria-current="page">Cloner Cookbook</a>
+      <a href="../">Catalog</a>
+      <a href="../simulator/">Simulator</a>
+      <a href="../b2b-radar/">B2B Radar</a>
+      <a href="../verify/">Verify</a>
+      <a href="../compare/">Compare &amp; ROI</a>
+      <a href="../schema/">Schema &amp; Feeds</a>
+      <a href="../checkout/">Checkout</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../estimator/">Estimator</a>
+      <a href="./" aria-current="page">Cookbook</a>
     </nav>
 
     <h1>Cloner Cookbook: 5-Minute Terminal Verification</h1>
@@ -57,6 +58,14 @@
       <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
       <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
     </ul>
+
+    <section class="card callout" id="repo-cli-callout" aria-labelledby="cli-h">
+      <h2 id="cli-h">Already cloned polyedge-audit? Quote from the repo, zero network</h2>
+      <p class="muted">The in-repo <code>scripts/quote_and_verify.py</code> is stdlib-only and fully offline: it lists every checkout
+        slice and composes an exact stablecoin quote plus a prefilled Issue link without sending anything.</p>
+      <pre>python3 -B scripts/quote_and_verify.py list-slices
+python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue</pre>
+    </section>
 
     <section class="card" aria-labelledby="filter-h">
       <h2 id="filter-h">Filter recipes</h2>

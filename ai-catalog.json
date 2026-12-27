@@ -620,6 +620,42 @@
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
+  "cloner_quote_cli": {
+    "commands": [
+      "list-slices",
+      "verify-local",
+      "quote",
+      "--self-test"
+    ],
+    "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py",
+    "id": "cloner-quote-and-verify-cli",
+    "linked_tools": [
+      "https://tibo-official.github.io/verify/",
+      "https://tibo-official.github.io/checkout/",
+      "https://tibo-official.github.io/estimator/",
+      "https://tibo-official.github.io/cookbook/",
+      "https://tibo-official.github.io/faq/"
+    ],
+    "live_harvest_slices": 3,
+    "network_imports": 0,
+    "preview_rows_covered": 346,
+    "quickstart_command": "python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices",
+    "quote_combinations": 528,
+    "rails_covered": 8,
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/quote_and_verify.py",
+    "runtime": ">=3.9 (stdlib only)",
+    "sample_csvs_pinned": 4,
+    "script_bytes": 81928,
+    "script_sha256": "72a5f7c5a17a223ae8e674603347319e51a8bc05d4dd1ec426c77424e91681ac",
+    "self_test_checks": 21,
+    "self_test_command": "python3 -B scripts/quote_and_verify.py --self-test",
+    "skus_covered": 5,
+    "slices_covered": 33,
+    "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 21 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
+    "target_path": "scripts/quote_and_verify.py",
+    "title": "polyedge-audit In-Repo Offline Sample Verifier & Stablecoin Quote CLI (scripts/quote_and_verify.py)",
+    "tool_version": "1.0.0"
+  },
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
@@ -768,7 +804,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.2",
+  "feed_version": "v6.3",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",

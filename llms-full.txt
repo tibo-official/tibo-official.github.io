@@ -1,6 +1,6 @@
-# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification (v6.2)
+# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification (v6.3)
 
-> Machine-readable specification (v6.2) for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
+> Machine-readable specification (v6.3) for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
 
 ## 1. Canonical Endpoints & Ground-Truth Coverage (All 10 Live Micro-Apps)
 
@@ -16,7 +16,8 @@
 - **Cloner Cookbook (6 Pinned Gists / 12 Gist Recipes · 33 Slice Recipes / 346 Preview Rows):** https://tibo-official.github.io/cookbook/
 - **Paid Bundle Anatomy Guide (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md
 - **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md
-- **Agent Discovery Index (v6.2):** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
+- **30-Second Cloner Terminal Quickstart (`scripts/quote_and_verify.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py (`python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices` · SHA-256 `72a5f7c5a17a223a`)
+- **Agent Discovery Index (v6.3):** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
 - **Open-Source CLI Repo (MIT):** https://github.com/tibo-official/polyedge-audit
 - **Contact & Automated Quote Desk:** `tibo95271@gmail.com` (auto-reply: under 5 minutes)
 
@@ -44,7 +45,7 @@
 | `faq-data` | https://tibo-official.github.io/faq/faq-data.json | 12 Zero-KYC procurement objections across 9 categories, 8 settlement asset rails across 5 networks, 5-SKU penny-salt quote matrix, and 5-file .tar.gz bundle verifier contract |
 | `pricing-tiers` | https://tibo-official.github.io/estimator/pricing-tiers.json | 5 SKUs x 33 slices x 4 cohort tiers x 2 cadences across 8 settlement rails / 5 networks (291 router-verified request bodies: 33 instant + 258 custom) |
 | `cookbook-recipes` | https://tibo-official.github.io/cookbook/cookbook-recipes.json | 6 SHA-256-pinned public Gists (12 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs |
-| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v6.2) of all 10 micro-apps, 5 SKUs, 33 checkout slices (346 preview rows), 10 live Gists, 2 Colab/Jupyter notebooks, Paid Bundle Anatomy guide, schemas, and prefilled order links |
+| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v6.3) of all 10 micro-apps, 5 SKUs, 33 checkout slices (346 preview rows), 10 live Gists, 2 Colab/Jupyter notebooks, Paid Bundle Anatomy guide, schemas, and prefilled order links |
 
 ## 2. Five Fixed-Price USDC/USDT SKUs & Exact Column Schemas
 
@@ -506,14 +507,16 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 - **Pinned Datasets:** `b2b-radar-index.json`, `b2b-verified-coverage.csv`
 - **Summary:** Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying b2b-radar-index.json & b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom basket quoting.
 
-### Open-Source CLI (`polyedge-audit`, MIT), Paid Bundle Anatomy & 5-Min Cloner Cookbook
+### 30-Second Cloner Terminal Quickstart (`scripts/quote_and_verify.py`), Open-Source CLI (`polyedge-audit`, MIT), Paid Bundle Anatomy & 5-Min Cloner Cookbook
 
+- **In-Repo Offline Sample Verifier & Stablecoin Quote CLI (`scripts/quote_and_verify.py`):** https://github.com/tibo-official/polyedge-audit/blob/main/scripts/quote_and_verify.py (`81,928` bytes · SHA-256 `72a5f7c5a17a223ae8e674603347319e51a8bc05d4dd1ec426c77424e91681ac` · `21` offline self-test checks · `33` slices · `528` quote combinations across `8` rails · zero network imports)
 - **Paid Bundle Anatomy Walkthrough (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (SHA-256 `b35c6dd418ca3561` · 6 demo archives · 8 offline verification checks)
 - **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (SHA-256 `9f844c4c8e8f1116` · 4 recipes · 6 SHA-256-pinned Gist CLIs · 294 offline self-test checks)
 
 ```bash
-git clone https://github.com/tibo-official/polyedge-audit.git
-cd polyedge-audit && python3 -m polyedge_audit.cli --help
+git clone https://github.com/tibo-official/polyedge-audit.git && cd polyedge-audit
+python3 scripts/quote_and_verify.py --self-test && python3 scripts/quote_and_verify.py list-slices
+python3 -m polyedge_audit.cli --help
 python3 -m polyedge_audit.cli audit-leaderboard --limit 10
 python3 -m polyedge_audit.cli probe-book --token-id <CLOB_TOKEN_ID> --side BUY
 ```

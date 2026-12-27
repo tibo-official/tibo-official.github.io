@@ -104,43 +104,43 @@
  "nav": [
   {
    "href": "/",
-   "label": "Storefront"
+   "label": "Catalog"
   },
   {
    "href": "/simulator/",
-   "label": "Copy-Decay Simulator"
+   "label": "Simulator"
   },
   {
    "href": "/b2b-radar/",
-   "label": "B2B Stealth Radar"
+   "label": "B2B Radar"
   },
   {
    "href": "/verify/",
-   "label": "Verify Before You Pay"
+   "label": "Verify"
   },
   {
    "href": "/compare/",
-   "label": "Build-vs-Buy ROI"
+   "label": "Compare & ROI"
   },
   {
    "href": "/schema/",
-   "label": "Schema & DDL"
+   "label": "Schema & Feeds"
   },
   {
    "href": "/checkout/",
-   "label": "Self-Serve Checkout"
+   "label": "Checkout"
   },
   {
    "href": "/faq/",
-   "label": "Procurement FAQ"
+   "label": "FAQ"
   },
   {
    "href": "/estimator/",
-   "label": "Quote Estimator"
+   "label": "Estimator"
   },
   {
    "href": "/cookbook/",
-   "label": "Cloner Cookbook"
+   "label": "Cookbook"
   }
  ],
  "objections": [
