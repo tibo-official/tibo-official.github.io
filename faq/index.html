@@ -78,7 +78,7 @@
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin assets</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> 1-click scope tickets</li>
-      <li><strong>15</strong> runnable public Gists (stdlib Python 3.9+)</li>
+      <li><strong>17</strong> runnable public Gists (stdlib Python 3.9+)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -234,7 +234,7 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
     </section>
 
     <section class="card" aria-labelledby="gist-h">
-      <h2 id="gist-h">4. Reproduce Before You Pay (15 Runnable Public Gists)</h2>
+      <h2 id="gist-h">4. Reproduce Before You Pay (17 Runnable Public Gists)</h2>
       <p class="muted">Each Gist is a single zero-dependency Python 3.9+ stdlib file you can read and run locally
         against the published samples before requesting a quote.</p>
       <ul class="tree" id="gist-list">
@@ -253,6 +253,8 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
         <li><a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c" target="_blank" rel="noopener noreferrer">Gist #13: Polymarket NegRisk Multi-Outcome Arb Fee-Drag &amp; Conservation Auditor CLI</a> &mdash; <code>audit_polymarket_negrisk_fee_drag.py</code> (<a href="https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_negrisk_fee_drag.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a" target="_blank" rel="noopener noreferrer">Gist #14: B2B Stealth ABM Domain Matcher &amp; Hiring/Ad Signal Audit CLI</a> &mdash; <code>match_b2b_abm_stealth_signals.py</code> (<a href="https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_abm_stealth_signals.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d" target="_blank" rel="noopener noreferrer">Gist #15: Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI</a> &mdash; <code>query_tibo_samples_sql.py</code> (<a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py" target="_blank" rel="noopener noreferrer" aria-label="Raw query_tibo_samples_sql.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58" target="_blank" rel="noopener noreferrer">Gist #16: B2B Blitzscaler &amp; Ad-Efficiency Creative-to-Role Imbalance Audit CLI</a> &mdash; <code>audit_b2b_blitzscaler_ad_efficiency.py</code> (<a href="https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_b2b_blitzscaler_ad_efficiency.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1" target="_blank" rel="noopener noreferrer">Gist #17: Polymarket Maker-Rebate &amp; Two-Sided Inventory Copy-Trade Illusion CLI</a> &mdash; <code>audit_polymarket_maker_rebate_illusion.py</code> (<a href="https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_maker_rebate_illusion.py">raw</a>)</li>
       </ul>
       <h3>Zero-clone 8-query SQLite evaluator (Gist #15, <code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
       <pre id="gist15-sql-cmd">(
@@ -265,6 +267,13 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
 )</pre>
       <div class="actions"><button type="button" class="copy" data-copy="gist15-sql-cmd">Copy zero-clone SQLite recipe</button></div>
+      <h3 id="repo-quickstart-h">Already cloned polyedge-audit? 10-second offline quickstart (11/11 checks)</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py" target="_blank" rel="noopener noreferrer"><code>scripts/try_in_10_seconds.py</code></a>
+        verifies the 4 pinned sample CSVs, prints 3 proof numbers and, with <code>--domain</code>, checks your own domain
+        locally before composing a zero-wallet quote link. Stdlib only, zero network.</p>
+      <pre id="repo-quickstart-cmd">python3 -B scripts/try_in_10_seconds.py --self-test
+python3 -B scripts/try_in_10_seconds.py --domain stripe.com</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="repo-quickstart-cmd">Copy quickstart commands</button></div>
     </section>
 
     <section class="card" aria-labelledby="cta-h">

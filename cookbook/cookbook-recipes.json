@@ -326,6 +326,52 @@
    "sha256": "abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f",
    "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Sample Evaluator CLI",
    "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d"
+  },
+  {
+   "bytes": 41518,
+   "filename": "audit_b2b_blitzscaler_ad_efficiency.py",
+   "id": "e8511ce09366e0d1a81cf0c30becfc58",
+   "kind": "cli",
+   "number": 16,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py",
+   "recipes": [
+    {
+     "id": "gist-16-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\nprintf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_blitzscaler_ad_efficiency.py --self-test --json",
+     "title": "Zero-network self-test (45 checks)"
+    },
+    {
+     "id": "gist-16-live",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\nprintf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_blitzscaler_ad_efficiency.py --fetch-live --top 10",
+     "title": "Fetch the pinned B2B coverage CSV and rank the top 10 ad-to-role imbalances"
+    }
+   ],
+   "sha256": "737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7",
+   "title": "B2B Blitzscaler & Ad-Efficiency Creative-to-Role Imbalance Audit CLI",
+   "url": "https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58"
+  },
+  {
+   "bytes": 46405,
+   "filename": "audit_polymarket_maker_rebate_illusion.py",
+   "id": "586f30b31abfe182157b12db100531d1",
+   "kind": "cli",
+   "number": 17,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py",
+   "recipes": [
+    {
+     "id": "gist-17-self-test",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\nprintf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_maker_rebate_illusion.py --self-test --json",
+     "title": "Zero-network self-test (47 checks)"
+    },
+    {
+     "id": "gist-17-live",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\nprintf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_maker_rebate_illusion.py --fetch-live --top 10",
+     "title": "Fetch the pinned Top-200 sample and rank maker-rebate traps vs clean 2s cohorts"
+    }
+   ],
+   "sha256": "f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69",
+   "title": "Polymarket Maker-Rebate & Two-Sided Inventory Copy-Trade Illusion CLI",
+   "url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1"
   }
  ],
  "guards": {
@@ -350,6 +396,15 @@
  ],
  "page_url": "https://tibo-official.github.io/cookbook/",
  "repo_clis": [
+  {
+   "commands": [
+    "python3 -B scripts/try_in_10_seconds.py --self-test",
+    "python3 -B scripts/try_in_10_seconds.py --domain stripe.com"
+   ],
+   "id": "try-in-10-seconds",
+   "path": "scripts/try_in_10_seconds.py",
+   "title": "10-second quickstart: verify the 4 pinned sample CSVs, print 3 proof numbers, check your domain"
+  },
   {
    "commands": [
     "python3 -B scripts/quote_and_verify.py list-slices",
@@ -986,13 +1041,13 @@
  ],
  "snapshot_utc": "2026-12-26T12:34:22Z",
  "totals": {
-  "cli_gists": 11,
+  "cli_gists": 13,
   "custom_live_harvest_slices": 3,
-  "gist_recipes": 26,
-  "gists": 15,
+  "gist_recipes": 30,
+  "gists": 17,
   "preview_rows": 346,
-  "repo_cli_commands": 6,
-  "repo_clis": 3,
+  "repo_cli_commands": 8,
+  "repo_clis": 4,
   "slices": 33,
   "static_gists": 4
  }

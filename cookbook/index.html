@@ -54,17 +54,21 @@
       <code>shasum -a 256 -c</code> and only then runs <code>python3 -B</code>. Zero login, zero form fields, zero wallet
       connect, zero third-party scripts. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
     <ul class="stats" aria-label="Page facts">
-      <li><strong>15</strong> public Gists (<strong>4</strong> static benchmark + <strong>11</strong>
-        executable CLI) &middot; <strong>26</strong> Gist recipes</li>
-      <li><strong>3</strong> in-repo CLIs &middot; <strong>6</strong> clone-root commands</li>
+      <li><strong>17</strong> public Gists (<strong>4</strong> static benchmark + <strong>13</strong>
+        executable CLI) &middot; <strong>30</strong> Gist recipes</li>
+      <li><strong>4</strong> in-repo CLIs &middot; <strong>8</strong> clone-root commands</li>
       <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
       <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
     </ul>
 
     <section class="card callout" id="repo-cli-callout" aria-labelledby="cli-h">
       <h2 id="cli-h">Already cloned polyedge-audit? Run the in-repo CLIs, zero network</h2>
-      <p class="muted">Every <code>scripts/</code> CLI is stdlib-only and fully offline from the clone root: list and
-        quote checkout slices, overlap your own targets, and run the 8 buyer SQL queries without sending anything.</p>
+      <p class="muted">Every <code>scripts/</code> CLI is stdlib-only and fully offline from the clone root: verify the
+        pinned samples in 10 seconds, list and quote checkout slices, overlap your own targets, and run the 8 buyer SQL
+        queries without sending anything.</p>
+      <h3 id="repo-cli-try-in-10-seconds"><code>scripts/try_in_10_seconds.py</code> &mdash; 10-second quickstart: verify the 4 pinned sample CSVs, print 3 proof numbers, check your domain</h3>
+      <pre>python3 -B scripts/try_in_10_seconds.py --self-test
+python3 -B scripts/try_in_10_seconds.py --domain stripe.com</pre>
       <h3 id="repo-cli-quote-and-verify"><code>scripts/quote_and_verify.py</code> &mdash; List every checkout slice and compose an exact stablecoin quote</h3>
       <pre>python3 -B scripts/quote_and_verify.py list-slices
 python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue</pre>

@@ -168,6 +168,20 @@
     "filename": "query_tibo_samples_sql.py",
     "gist_id": "cc30853c178451ef4b33be47d58bf37d",
     "rank": 15
+   },
+   {
+    "anchor": "gist-16",
+    "callout": "B2B Blitzscaler 118.0x Ad-to-Role Imbalance",
+    "filename": "audit_b2b_blitzscaler_ad_efficiency.py",
+    "gist_id": "e8511ce09366e0d1a81cf0c30becfc58",
+    "rank": 16
+   },
+   {
+    "anchor": "gist-17",
+    "callout": "Maker-Rebate Illusion 89.47% Trap Rate",
+    "filename": "audit_polymarket_maker_rebate_illusion.py",
+    "gist_id": "586f30b31abfe182157b12db100531d1",
+    "rank": 17
    }
   ],
   "gists": [
@@ -290,6 +304,22 @@
     "raw_url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py",
     "title": "Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI",
     "url": "https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d"
+   },
+   {
+    "filename": "audit_b2b_blitzscaler_ad_efficiency.py",
+    "gist_id": "e8511ce09366e0d1a81cf0c30becfc58",
+    "rank": 16,
+    "raw_url": "https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py",
+    "title": "B2B Blitzscaler & Ad-Efficiency Creative-to-Role Imbalance Audit CLI",
+    "url": "https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58"
+   },
+   {
+    "filename": "audit_polymarket_maker_rebate_illusion.py",
+    "gist_id": "586f30b31abfe182157b12db100531d1",
+    "rank": 17,
+    "raw_url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py",
+    "title": "Polymarket Maker-Rebate & Two-Sided Inventory Copy-Trade Illusion CLI",
+    "url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1"
    }
   ],
   "notebooks": [
@@ -307,6 +337,13 @@
    }
   ],
   "offline_tools": [
+   {
+    "command": "python3 -B scripts/try_in_10_seconds.py --domain stripe.com",
+    "network_uploads": 0,
+    "note": "10-second quickstart (11/11 self-test): verifies the 4 pinned sample CSVs by SHA-256, prints 3 proof numbers and checks one of your own domains locally before composing a zero-wallet quote link.",
+    "script": "scripts/try_in_10_seconds.py",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py"
+   },
    {
     "command": "python3 -B scripts/match_my_targets.py",
     "network_uploads": 0,
@@ -6658,12 +6695,12 @@
   "cadences": 2,
   "channel_urls": 4656,
   "custom_requests": 258,
-  "gist_callouts": 5,
-  "gists": 15,
+  "gist_callouts": 7,
+  "gists": 17,
   "instant_requests": 33,
   "networks": 5,
   "notebooks": 2,
-  "offline_tools": 2,
+  "offline_tools": 3,
   "rails": 8,
   "requests": 291,
   "skus": 5,
