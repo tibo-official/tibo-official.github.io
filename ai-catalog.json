@@ -893,6 +893,102 @@
         "script_sha256": "c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec",
         "self_test_checks_passed": 40
       }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py | python3 - --domains stripe.com,celonis.com,crusoe.ai,agendapro.com --emit-order-json",
+      "filename": "match_b2b_928_expanded_targets.py",
+      "id": "gist-23-match-b2b-928-expanded-targets",
+      "linked_tools": [
+        "https://tibo-official.github.io/b2b-radar/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/estimator/",
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/cookbook/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py",
+      "runtime": "Python 3.9+ stdlib only (zero network imports, zero external dependencies)",
+      "summary": "Zero-network offline B2B overlap & open-role velocity matcher embedding all 928 verified B2B companies (872 baseline + 56 fresh live HTTP-200 ATS expansion boards across Security/AI-ML/Data/DevTools; 468 ATS boards, 16,124 open roles, 4,973 remote roles, 13,253 Field-14 ad creatives, 18 embedded slices), emitting inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON with V27-01 no_pay fallback and V27-02 zero-wallet hygiene (42/42 offline self-tests).",
+      "title": "Offline 928-Domain B2B Expanded Overlap & Role-Velocity Matcher CLI (match_b2b_928_expanded_targets.py)",
+      "url": "https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4",
+      "verified_metrics": {
+        "ads_creatives_total": 13253,
+        "ats_verified_boards_total": 468,
+        "baseline_verified_domains": 872,
+        "embedded_slices": 18,
+        "expanded_domains_total": 928,
+        "fresh_ats_expansion_domains": 56,
+        "gist_id": "2295d2c809a1ddade62d7d5a4bc91ce4",
+        "gist_rank": 23,
+        "open_roles_total": 16124,
+        "order_request_schema": "polyedge-audit-order-request/v1",
+        "remote_roles_total": 4973,
+        "schema_version": "polyedge-b2b-928-expanded-overlap-gist23/v1",
+        "script_bytes": 70568,
+        "script_sha256": "49c019e7a2809551e451639c64f06b6092043c19276fc6533c0f9694af5b4372",
+        "self_test_checks_passed": 42
+      }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py | python3 - --archetypes latency_2s_resilient@sports:2,negrisk_conv_multi@politics:1,trap_fee_illusion@crypto:1 --emit-order-json",
+      "filename": "audit_polymarket_copy_portfolio.py",
+      "id": "gist-24-audit-polymarket-copy-portfolio",
+      "linked_tools": [
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/cookbook/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py",
+      "runtime": "Python 3.9+ stdlib only (zero network imports, zero external dependencies)",
+      "summary": "Zero-network Polymarket NegRisk copy-portfolio & 100ms/500ms/2,000ms slippage auditor embedding the 10,216-wallet census (128 clean 2s-resilient wallets; 208 NegRisk conversion accounts with 205/208 [98.56%] conservation failures, 99.74% PnL visibility loss, 5.41x inflation, and 0 2s survivors; 13 POLY-AUDIT-50 slices) and emitting inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON with local wallet pseudonymization and V27-01/V27-02 hygiene (39/39 offline self-tests).",
+      "title": "Polymarket NegRisk Copy-Portfolio & 100ms/500ms/2,000ms Slippage Order CLI (audit_polymarket_copy_portfolio.py)",
+      "url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa",
+      "verified_metrics": {
+        "audited_wallets_total": 10216,
+        "clean_2s_resilient_wallets": 128,
+        "embedded_slices": 13,
+        "gist_id": "1a418537fbc442bf8724a6750f2f51aa",
+        "gist_rank": 24,
+        "negrisk_conservation_fail_accounts": 205,
+        "negrisk_conservation_fail_pct": 98.56,
+        "negrisk_conversion_accounts": 208,
+        "negrisk_survivors_2000ms": 0,
+        "order_request_schema": "polyedge-audit-order-request/v1",
+        "schema_version": "polyedge-poly-negrisk-portfolio-order-gist24/v1",
+        "script_bytes": 54169,
+        "script_sha256": "ac34bd479893d6be866c319bf368dc960c96fb0d20b67d572341573f3c6a8d08",
+        "self_test_checks_passed": 39
+      }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py | python3 - --demo --domain stripe.com,anthropic.com --emit-order-json",
+      "filename": "inspect_and_order_from_v080_release.py",
+      "id": "gist-25-inspect-and-order-from-v080-release",
+      "linked_tools": [
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/cookbook/",
+        "https://tibo-official.github.io/faq/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py",
+      "runtime": "Python 3.9+ stdlib only (zero network imports, zero disk extraction)",
+      "summary": "Zero-network in-memory Release v0.8.0 (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz, 9 members, 60 5-SKU preview rows) and v0.7.0 tarball inspector with pinned SHA-256 + internal SHA256SUMS.txt verification, tar-slip/symlink/hardlink/FIFO blocking, embedded 5-SKU --demo mirror across 33 catalog slices, and inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON emission (44/44 offline self-tests).",
+      "title": "Safe Offline Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Order CLI (inspect_and_order_from_v080_release.py)",
+      "url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5",
+      "verified_metrics": {
+        "embedded_demo_preview_rows": 60,
+        "gist_id": "1d3f68205c0f38c51ef3767ee624c9b5",
+        "gist_rank": 25,
+        "order_request_schema": "polyedge-audit-order-request/v1",
+        "pinned_release_v070_sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17",
+        "pinned_release_v080_sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
+        "schema_version": "polyedge-release-v080-tarball-inspector-gist25/v1",
+        "script_bytes": 56879,
+        "script_sha256": "b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536",
+        "self_test_checks_passed": 44,
+        "skus_supported": 5,
+        "slices_supported_count": 33
+      }
     }
   ],
   "bundle_spec": {
@@ -924,12 +1020,12 @@
     "security_gate": "Offline zero-leak scan (release-shield status=CLEAN, findings=0) prior to delivery"
   },
   "buyer_quick_order_guide": {
-    "doc_bytes": 13113,
-    "doc_sha256": "189897e45d5218f47d9ca821b6dd4db4ab0221bba39f1af1f29577beb72806b8",
+    "doc_bytes": 13483,
+    "doc_sha256": "4cc5f4fbd0b352e7ff3386884da2819588a92c090a865d36a410982f9cadc1a4",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/BUYER_QUICK_ORDER_GUIDE.md",
     "id": "buyer-quick-order-guide",
     "lines": 78,
-    "prose_words": 314,
+    "prose_words": 316,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/BUYER_QUICK_ORDER_GUIDE.md",
     "reading_time_seconds": 82,
     "skus_covered": 5,
@@ -1056,8 +1152,8 @@
     "checkout_slices_total": 33,
     "compare_reproducer_gists_total": 17,
     "cookbook_custom_live_harvest_slices_total": 3,
-    "cookbook_gist_recipes_total": 30,
-    "cookbook_gists_total": 17,
+    "cookbook_gist_recipes_total": 44,
+    "cookbook_gists_total": 24,
     "cookbook_preview_rows_total": 346,
     "cookbook_slice_recipes_total": 33,
     "distinct_sellable_targets_total": 11088,
@@ -1065,7 +1161,7 @@
     "estimator_requests_total": 291,
     "estimator_tiers_total": 4,
     "faq_categories_total": 9,
-    "faq_gists_total": 20,
+    "faq_gists_total": 24,
     "faq_objections_total": 12,
     "poly_conservation_excluded": 9239,
     "poly_conservation_ok": 977,
@@ -1090,14 +1186,14 @@
     "schema_reproducer_gists_total": 17,
     "settlement_asset_rails_total": 8,
     "settlement_networks_total": 5,
-    "verify_public_gists_total": 20
+    "verify_public_gists_total": 24
   },
   "catalog_version": "2026-12-27",
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 181996,
-    "doc_sha256": "171a36c11928833a606a9bc5f7daa6d719edd2e3f8553d4dd772ef764cd11e28",
+    "doc_bytes": 188860,
+    "doc_sha256": "087c34550c30442b1982375ab74eaf3075c22279d5e3ec7ad05e19904673e2ad",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -1108,12 +1204,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 973,
-    "pinned_cli_gists_count": 22,
+    "offline_self_test_checks_total": 1054,
+    "pinned_cli_gists_count": 24,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 22 SHA-256-pinned remote CLI Gists (#1-#22; 973 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 24 SHA-256-pinned remote CLI Gists (#1-#24; 1054 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -1131,11 +1227,11 @@
     "quickstart_command": "python3 scripts/try_in_10_seconds.py",
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/try_in_10_seconds.py",
     "runtime": "Python 3.9+ stdlib only (zero network imports)",
-    "script_bytes": 24862,
-    "script_sha256": "14666b2486ce25cc3725a8a1f3d14874f3c1cdf46b88a0b4aa7e134fd013835d",
-    "self_test_checks": 15,
+    "script_bytes": 28536,
+    "script_sha256": "457994d5c62807303aa3f88f69c9f678c4e1e5d3e8759a647ff9fa507daf8a1f",
+    "self_test_checks": 17,
     "self_test_command": "python3 -B scripts/try_in_10_seconds.py --self-test",
-    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 15/15 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching single targets (--domain) or local batch lists (--match-file) offline, writing atomic symlink-safe zero-wallet tibo-order-request/v1 JSON via --emit-order-json, and emitting V10-03 quote links.",
+    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 17/17 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching single targets (--domain) or local batch lists (--match-file) offline, writing atomic symlink-safe zero-wallet tibo-order-request/v1 JSON via --emit-order-json, and emitting V10-03 quote links.",
     "supports_emit_order_json": true,
     "supports_match_file": true,
     "target_path": "scripts/try_in_10_seconds.py",
@@ -1201,7 +1297,7 @@
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
-      "bytes": 119009,
+      "bytes": 129042,
       "cells": {
         "code_cells": 8,
         "markdown_cells": 3,
@@ -1243,7 +1339,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "e64e8e7b5435389d879d66352173738f36d864e182558a562e286ad9e02b7d4c",
+      "sha256": "097eb4a27a46cf636f30fc8103180d945a9e8f25dea9df6c20f206f043d9a666",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -1252,7 +1348,7 @@
       "title": "Polymarket Slippage, Execution-Delay & Fee-Illusion Audit Notebook"
     },
     {
-      "bytes": 126731,
+      "bytes": 138237,
       "cells": {
         "code_cells": 7,
         "markdown_cells": 3,
@@ -1293,7 +1389,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "2fdc7cc719011acf105b41ac1aa5c211d2325fc182f4519974c6f579feafb1a1",
+      "sha256": "2214b7692478ff261cb373789dce4fe3f6094eb43df569ec430f888fab191b55",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -1371,7 +1467,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.9",
+  "feed_version": "v6.10",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -1399,7 +1495,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/verify/verify-spec.json",
-      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 20 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
+      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 24 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
       "id": "zero-trust-verifier",
       "login_required": false,
       "name": "Verify Before You Pay (Zero-Trust Schema & Methodology Verifier)",
@@ -1431,7 +1527,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/faq/faq-data.json",
-      "description": "Searchable 12-objection procurement & compliance hub across 9 categories: Zero-KYC custody boundary, 8 issuer-native settlement rails across 5 networks (Base/Arbitrum/Polygon/Solana/Tron), Zero-Static-Wallet policy, 6-decimal penny-salt quote matrix, 20 live public Gists (#1-#20), and 5-file .tar.gz bundle verification.",
+      "description": "Searchable 12-objection procurement & compliance hub across 9 categories: Zero-KYC custody boundary, 8 issuer-native settlement rails across 5 networks (Base/Arbitrum/Polygon/Solana/Tron), Zero-Static-Wallet policy, 6-decimal penny-salt quote matrix, 24 live public Gists (#1-#24), and 5-file .tar.gz bundle verification.",
       "id": "procurement-compliance-faq",
       "login_required": false,
       "name": "Zero-KYC 8-Rail Settlement & 5-File .tar.gz Bundle Verification FAQ Hub",
@@ -1447,7 +1543,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/cookbook/cookbook-recipes.json",
-      "description": "Zero-login terminal verification recipe hub covering 17 SHA-256-pinned public Gists (30 Gist recipes) and all 33 /checkout/ slices (346 preview rows; 3 zero-row slices routed to custom live harvest) with mktemp -d + curl -fsSL + shasum -a 256 -c pre-execution pinning.",
+      "description": "Zero-login terminal verification recipe hub covering 24 SHA-256-pinned public Gists (44 Gist recipes) and all 33 /checkout/ slices (346 preview rows; 3 zero-row slices routed to custom live harvest) with mktemp -d + curl -fsSL + shasum -a 256 -c pre-execution pinning.",
       "id": "cloner-cookbook",
       "login_required": false,
       "name": "Cloner Cookbook: 5-Minute Terminal Verification",
@@ -1561,7 +1657,7 @@
     },
     {
       "id": "verify-spec",
-      "record_summary": "Complete delivery column schemas for all 5 SKUs, 20 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
+      "record_summary": "Complete delivery column schemas for all 5 SKUs, 24 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "agent_procurement",
@@ -1580,6 +1676,7 @@
         "polymarket_key_cohorts",
         "public_gists",
         "public_gists_registry",
+        "quickstart_release_bundle",
         "sample_slices_sha256",
         "schema_version",
         "settlement_rails",
@@ -1649,7 +1746,7 @@
     },
     {
       "id": "faq-data",
-      "record_summary": "12 Zero-KYC procurement objections across 9 categories, 8 settlement asset rails across 5 networks, 20 live public Gists (#1-#20), 5-SKU penny-salt quote matrix, and 5-file .tar.gz bundle verifier contract",
+      "record_summary": "12 Zero-KYC procurement objections across 9 categories, 8 settlement asset rails across 5 networks, 24 live public Gists (#1-#24), 5-SKU penny-salt quote matrix, and 5-file .tar.gz bundle verifier contract",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "bundle",
@@ -1701,11 +1798,12 @@
     },
     {
       "id": "cookbook-recipes",
-      "record_summary": "17 SHA-256-pinned public Gists (30 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs",
+      "record_summary": "24 SHA-256-pinned public Gists (44 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "contact_email",
         "csp",
+        "demo_release",
         "gists",
         "guards",
         "nav",
@@ -1879,8 +1977,8 @@
     "archive_filename_pattern": "<sku_lower>-<INQUIRY_ID>.tar.gz",
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
-    "doc_bytes": 110828,
-    "doc_sha256": "dcfae15b7ac796d3931a3d09b8eff211ccbde9197a8319431d86ea2064a96153",
+    "doc_bytes": 123867,
+    "doc_sha256": "aac70e98735568e0430a6cfa378a0c9785f7c5e3de86a73a1c95f5bb78505ddb",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",
@@ -1961,6 +2059,39 @@
       "slug": "ai-saas-signals-2026q4"
     }
   ],
+  "quickstart_release_bundle_v080": {
+    "archive_bytes": 34895,
+    "archive_name": "polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz",
+    "archive_sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
+    "b2b_domains_embedded": 872,
+    "catalog_slices_embedded": 33,
+    "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz",
+    "id": "github-release-v080-buyer-quickstart-bundle",
+    "member_count": 9,
+    "members": [
+      "BUYER_QUICK_ORDER_GUIDE.md",
+      "gists_22_quick_index.json",
+      "preview_ads_radar_25.csv",
+      "preview_ats_snapshot_25.csv",
+      "preview_b2b_intent_25.csv",
+      "preview_b2b_intent_matrix.csv",
+      "preview_poly_audit_50.csv",
+      "quickstart_order.py",
+      "SHA256SUMS.txt"
+    ],
+    "order_request_schema": "polyedge-audit-order-request/v1",
+    "preview_rows_total": 60,
+    "quickstart_helper_filename": "quickstart_order.py",
+    "quickstart_helper_self_tests": 29,
+    "quickstart_helper_sha256": "cfa47d9c850cfad552b506d28daee13e16690fe27baec5808121f47b34073123",
+    "raw_wallet_addresses": 0,
+    "release": "v0.8.0",
+    "skus_covered": 5,
+    "summary": "1-click free downloadable GitHub Release v0.8.0 9-file deterministic USTAR .tar.gz all-5-SKU buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz, 34,895 bytes, SHA-256 28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4) bundling 5x12=60 verified SKU preview rows, BUYER_QUICK_ORDER_GUIDE.md, offline quickstart_order.py (872 B2B domains / 33 slices, 29/29 self-tests), and SHA256SUMS.txt (0 raw wallets, inspectable in-memory via Gist #25).",
+    "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0",
+    "title": "GitHub Release v0.8.0 All-5-SKU Buyer Quickstart Bundle (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz)",
+    "verifier_status": "VERIFIED"
+  },
   "schema_version": 1,
   "sku_count": 5,
   "skus": [
