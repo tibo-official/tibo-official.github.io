@@ -558,13 +558,13 @@
       "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
     },
     {
-      "bytes": 227288,
+      "bytes": 243998,
       "filename": "match_b2b_abm_stealth_signals.py",
       "id": "b71aa812a6b9e15db003c57dfca9543a",
       "rank": 14,
       "raw_url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
       "self_test_checks": "67/67",
-      "sha256": "4dfc1a85fc8fb596abd5c0b94effb7a2510865213ce683e37020380f969b2cd5",
+      "sha256": "770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d",
       "summary": "Matches target ABM domain watchlists against 872 verified / 871 listed B2B domains, 100 stealth zero-ad builders, 208 dual blitzscalers, 412 strict-v4 ATS boards (13,598 open roles), and 13,253 Field-14 Google Ads creatives with count-only public Issue CTAs, private V19-03 mailto quotes, reject-all-3xx, and 2 MiB read cap (67/67 self-test checks).",
       "title": "B2B Stealth ABM Domain Matcher \u0026 Hiring/Ad Signal Audit CLI",
       "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
@@ -3153,7 +3153,7 @@
   },
   "snapshot_utc": "2026-12-26T12:34:22Z",
   "stdlib_sql_queries_cli": {
-    "bytes": 28622,
+    "bytes": 29926,
     "commands": {
       "run_all": "python3 scripts/run_stdlib_sql_queries.py --query all",
       "run_roi_ranking": "python3 scripts/run_stdlib_sql_queries.py --query 8 --json",
@@ -3170,7 +3170,7 @@
       {
         "id": 2,
         "row_count": 15,
-        "title": "Top-200 Kelly \u0026 pre-fee overbetting traps"
+        "title": "Top-200 capped ROI-proxy pre-fee overbetting traps"
       },
       {
         "id": 3,
@@ -3206,7 +3206,7 @@
     "query_count": 8,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/run_stdlib_sql_queries.py",
     "self_test_checks": "11/11",
-    "sha256": "8b830619e5187e8bf0db88512e178783c5450f223fdb32f5b3a65c486f29c81d",
+    "sha256": "836c429227598c9a90575364390c176d6fc054542eea9b17e4afe617a09b4f57",
     "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/run_stdlib_sql_queries.py"
   }
 }

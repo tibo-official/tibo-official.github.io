@@ -133,6 +133,36 @@
  },
  "proof": {
   "bundle_anatomy_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md",
+  "gist_callouts": [
+   {
+    "anchor": "gist-11",
+    "callout": "Kelly Drawdown Trap",
+    "filename": "audit_polymarket_kelly_drawdown.py",
+    "gist_id": "71c573082017b0738a98cdd9f61525e2",
+    "rank": 11
+   },
+   {
+    "anchor": "gist-12",
+    "callout": "B2B Eng-to-GTM Velocity",
+    "filename": "audit_b2b_eng_to_gtm_velocity.py",
+    "gist_id": "19481e11d47856992ff1066d5de55a19",
+    "rank": 12
+   },
+   {
+    "anchor": "gist-13",
+    "callout": "NegRisk 98.56% Non-Conservation",
+    "filename": "audit_polymarket_negrisk_fee_drag.py",
+    "gist_id": "f960335da353b442250e1385792b7e0c",
+    "rank": 13
+   },
+   {
+    "anchor": "gist-14",
+    "callout": "B2B Stealth ABM --check-domains Matcher",
+    "filename": "match_b2b_abm_stealth_signals.py",
+    "gist_id": "b71aa812a6b9e15db003c57dfca9543a",
+    "rank": 14
+   }
+  ],
   "gists": [
    {
     "filename": "polymarket_word_boundary_classifier.py",
@@ -213,6 +243,38 @@
     "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
     "title": "Polymarket Sector Bleed Audit CLI",
     "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
+   },
+   {
+    "filename": "audit_polymarket_kelly_drawdown.py",
+    "gist_id": "71c573082017b0738a98cdd9f61525e2",
+    "rank": 11,
+    "raw_url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py",
+    "title": "Polymarket Quarter-Kelly Bankroll Sizing & Drawdown Ruin Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2"
+   },
+   {
+    "filename": "audit_b2b_eng_to_gtm_velocity.py",
+    "gist_id": "19481e11d47856992ff1066d5de55a19",
+    "rank": 12,
+    "raw_url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py",
+    "title": "B2B Engineering-vs-GTM Hiring Ratio & Zero-Ad Stealth Builder Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19"
+   },
+   {
+    "filename": "audit_polymarket_negrisk_fee_drag.py",
+    "gist_id": "f960335da353b442250e1385792b7e0c",
+    "rank": 13,
+    "raw_url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py",
+    "title": "Polymarket NegRisk Multi-Outcome Arb Fee-Drag & Conservation Auditor CLI",
+    "url": "https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c"
+   },
+   {
+    "filename": "match_b2b_abm_stealth_signals.py",
+    "gist_id": "b71aa812a6b9e15db003c57dfca9543a",
+    "rank": 14,
+    "raw_url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py",
+    "title": "B2B Stealth ABM Domain Matcher & Hiring/Ad Signal Audit CLI",
+    "url": "https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a"
    }
   ],
   "notebooks": [
@@ -227,6 +289,22 @@
     "filename": "b2b_hiring_x_google_ads_quadrants.ipynb",
     "jupyter_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
     "title": "B2B Hiring x Google Ads Quadrants Notebook"
+   }
+  ],
+  "offline_tools": [
+   {
+    "command": "python3 -B scripts/match_my_targets.py",
+    "network_uploads": 0,
+    "note": "0-upload local domain / cohort overlap matcher: check your own ABM domain list or Polymarket latency cohort against the catalog on your machine; nothing is uploaded and private target lists never enter a public Issue.",
+    "script": "scripts/match_my_targets.py",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py"
+   },
+   {
+    "command": "python3 -B scripts/run_stdlib_sql_queries.py --query all",
+    "network_uploads": 0,
+    "note": "8 stdlib SQLite buyer queries over the pinned sample CSVs (0 network imports, no DuckDB / pandas needed).",
+    "script": "scripts/run_stdlib_sql_queries.py",
+    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/run_stdlib_sql_queries.py"
    }
   ]
  },
@@ -6557,10 +6635,12 @@
   "cadences": 2,
   "channel_urls": 4656,
   "custom_requests": 258,
-  "gists": 10,
+  "gist_callouts": 4,
+  "gists": 14,
   "instant_requests": 33,
   "networks": 5,
   "notebooks": 2,
+  "offline_tools": 2,
   "rails": 8,
   "requests": 291,
   "skus": 5,
