@@ -114,6 +114,10 @@
   {
    "href": "/estimator/",
    "label": "Quote Estimator"
+  },
+  {
+   "href": "/cookbook/",
+   "label": "Cloner Cookbook"
   }
  ],
  "page_url": "https://tibo-official.github.io/estimator/",

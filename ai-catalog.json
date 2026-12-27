@@ -561,6 +561,11 @@
     "b2b_verified_domains": 872,
     "checkout_preview_rows_total": 346,
     "checkout_slices_total": 33,
+    "cookbook_custom_live_harvest_slices_total": 3,
+    "cookbook_gist_recipes_total": 12,
+    "cookbook_gists_total": 6,
+    "cookbook_preview_rows_total": 346,
+    "cookbook_slice_recipes_total": 33,
     "distinct_sellable_targets_total": 11088,
     "estimator_cadences_total": 2,
     "estimator_requests_total": 291,
@@ -595,7 +600,7 @@
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
     "doc_bytes": 140890,
-    "doc_sha256": "13ce28e056554f183e5f174b75a89ee50e5057a2cc9bbb06bface2733ea2c975",
+    "doc_sha256": "46aa2ba4f30150e82e61641bd7a7cc0ec5f4ae6a0ffb164eb48597f26e447f50",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -603,14 +608,15 @@
       "https://tibo-official.github.io/schema/",
       "https://tibo-official.github.io/compare/",
       "https://tibo-official.github.io/checkout/",
-      "https://tibo-official.github.io/estimator/"
+      "https://tibo-official.github.io/estimator/",
+      "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 256,
+    "offline_self_test_checks_total": 282,
     "pinned_cli_gists_count": 6,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 256 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 282 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -762,7 +768,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.1",
+  "feed_version": "v6.2",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -835,6 +841,14 @@
       "login_required": false,
       "name": "Custom Quote Estimator",
       "url": "https://tibo-official.github.io/estimator/"
+    },
+    {
+      "backing_feed": "https://tibo-official.github.io/cookbook/cookbook-recipes.json",
+      "description": "Zero-login terminal verification recipe hub covering 6 SHA-256-pinned public Gists (12 Gist recipes) and all 33 /checkout/ slices (346 preview rows; 3 zero-row slices routed to custom live harvest) with mktemp -d + curl -fsSL + shasum -a 256 -c pre-execution pinning.",
+      "id": "cloner-cookbook",
+      "login_required": false,
+      "name": "Cloner Cookbook: 5-Minute Terminal Verification",
+      "url": "https://tibo-official.github.io/cookbook/"
     }
   ],
   "json_sample_feeds": [
@@ -1067,6 +1081,27 @@
         "treasury_policy"
       ],
       "url": "https://tibo-official.github.io/estimator/pricing-tiers.json"
+    },
+    {
+      "id": "cookbook-recipes",
+      "record_summary": "6 SHA-256-pinned public Gists (12 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs",
+      "snapshot_utc": "2026-12-26T12:34:22Z",
+      "top_level_keys": [
+        "contact_email",
+        "csp",
+        "gists",
+        "guards",
+        "nav",
+        "page_url",
+        "sample_slices_sha256",
+        "sample_slices_url",
+        "schema_version",
+        "skus",
+        "slices",
+        "snapshot_utc",
+        "totals"
+      ],
+      "url": "https://tibo-official.github.io/cookbook/cookbook-recipes.json"
     }
   ],
   "ordering_protocol": {

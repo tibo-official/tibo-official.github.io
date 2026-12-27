@@ -3,7 +3,7 @@
  "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
  "gists": [
   {
-   "bytes": 59633,
+   "bytes": 82265,
    "filename": "reproduce_polymarket_decay.py",
    "id": "0a343c8bba98c93d6e6ade47aa81044f",
    "number": 5,
@@ -11,16 +11,16 @@
    "recipes": [
     {
      "id": "gist-5-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' 'df2b277fddc967aa7853ab99a8ad4b40ca2b70f2def90cc1bf0ef9610f7041d1' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --self-test --json",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' 'bed7692a6cace088ca69c76a3625772952dd5351d079e765a4fd67d172d0b0bf' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --self-test --json",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-5-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' 'df2b277fddc967aa7853ab99a8ad4b40ca2b70f2def90cc1bf0ef9610f7041d1' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --compare-sectors",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' 'bed7692a6cace088ca69c76a3625772952dd5351d079e765a4fd67d172d0b0bf' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --compare-sectors",
      "title": "Compare 7 sectors on the live decay cohorts"
     }
    ],
-   "sha256": "df2b277fddc967aa7853ab99a8ad4b40ca2b70f2def90cc1bf0ef9610f7041d1",
+   "sha256": "bed7692a6cace088ca69c76a3625772952dd5351d079e765a4fd67d172d0b0bf",
    "title": "Polymarket 80-Cell Execution-Delay Half-Life & Fee-Flip Reproducer CLI",
    "url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f"
   },
@@ -113,7 +113,7 @@
    "url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648"
   },
   {
-   "bytes": 131566,
+   "bytes": 152770,
    "filename": "audit_polymarket_sector_bleed.py",
    "id": "4bc7f5d6ea177d836e025b6079950c03",
    "number": 10,
@@ -121,16 +121,16 @@
    "recipes": [
     {
      "id": "gist-10-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' 'd846190cdb7088e506852a704e547555c0f486bac44ff869675ab7e706971ff1' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --self-test --json",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' 'fdfdca1c49f7414f508101d531d2a2a6707e75e5d0e9d5ee55da47d9cba0386d' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --self-test --json",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-10-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' 'd846190cdb7088e506852a704e547555c0f486bac44ff869675ab7e706971ff1' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --summary",
+     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' 'fdfdca1c49f7414f508101d531d2a2a6707e75e5d0e9d5ee55da47d9cba0386d' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --summary",
      "title": "Live specialist-vs-generalist bleed summary"
     }
    ],
-   "sha256": "d846190cdb7088e506852a704e547555c0f486bac44ff869675ab7e706971ff1",
+   "sha256": "fdfdca1c49f7414f508101d531d2a2a6707e75e5d0e9d5ee55da47d9cba0386d",
    "title": "Polymarket Copy-Trade Slippage Decay & Specialist-vs-Generalist Sector Bleed CLI",
    "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
   }

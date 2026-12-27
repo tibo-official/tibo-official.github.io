@@ -137,6 +137,10 @@
   {
    "href": "/estimator/",
    "label": "Quote Estimator"
+  },
+  {
+   "href": "/cookbook/",
+   "label": "Cloner Cookbook"
   }
  ],
  "objections": [
@@ -335,6 +339,14 @@
     "raw_url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py",
     "title": "Google Ads Transparency Creative Density vs Active Engineering Hiring CLI",
     "url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648"
+   },
+   {
+    "filename": "audit_polymarket_sector_bleed.py",
+    "gist_id": "4bc7f5d6ea177d836e025b6079950c03",
+    "rank": 10,
+    "raw_url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py",
+    "title": "Polymarket Sector Bleed Audit CLI",
+    "url": "https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03"
    }
   ]
  },
@@ -1078,7 +1090,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 9,
+  "gists": 10,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,
