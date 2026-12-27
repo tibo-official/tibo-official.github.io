@@ -24,7 +24,7 @@
   "base_url": "https://tibo-official.github.io",
   "benchmark_gists": [
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py | python3 -",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/polymarket_word_boundary_classifier.py\" \"https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py\"; printf '%s  %s\\n' \"6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5\" \"$dir/polymarket_word_boundary_classifier.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/polymarket_word_boundary_classifier.py\" )",
       "filename": "polymarket_word_boundary_classifier.py",
       "id": "gist-01-polymarket-word-boundary-classifier",
       "linked_tools": [
@@ -58,6 +58,8 @@
         "politics_to_sports_fixes": 11,
         "reclassified_bleed_fixes_n": 112,
         "remaining_unclassified_n": 2092,
+        "script_bytes": 48464,
+        "script_sha256": "6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5",
         "survives_2000ms_baseline_classified_pct": 97.67,
         "survives_2000ms_projected_classified_pct": 100.0,
         "survives_2000ms_residual_baseline_pct": 55.42,
@@ -74,7 +76,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py | python3 -",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/polymarket_maker_rebate_mirage_filter.py\" \"https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py\"; printf '%s  %s\\n' \"e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2\" \"$dir/polymarket_maker_rebate_mirage_filter.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/polymarket_maker_rebate_mirage_filter.py\" )",
       "filename": "polymarket_maker_rebate_mirage_filter.py",
       "id": "gist-02-polymarket-maker-rebate-mirage-filter",
       "linked_tools": [
@@ -120,6 +122,8 @@
         "rebate_farmer_sum_reported_pnl_usd": 12007992.22,
         "rebate_farmer_survives_2000ms": 1,
         "rebate_farmer_wallets": 126,
+        "script_bytes": 17506,
+        "script_sha256": "e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2",
         "sports_fee_flip_pct": 22.76,
         "sports_survival_pct": 6.84,
         "sports_survivors_2s": 98,
@@ -133,7 +137,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py | python3 -",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/multi_ats_33x_delta_poller.py\" \"https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py\"; printf '%s  %s\\n' \"eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e\" \"$dir/multi_ats_33x_delta_poller.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/multi_ats_33x_delta_poller.py\" )",
       "filename": "multi_ats_33x_delta_poller.py",
       "id": "gist-03-multi-ats-33x-delta-poller",
       "linked_tools": [
@@ -161,6 +165,8 @@
         "reduction_factor_2dp": 33.28,
         "reduction_factor_x": 33.3,
         "reduction_pct": 97.0,
+        "script_bytes": 21263,
+        "script_sha256": "eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e",
         "steady_state_list_requests": 421,
         "transient_errors_total": 46,
         "transient_errors_workday": 31,
@@ -171,7 +177,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py | python3 -",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/google_ads_field14_domain_binder.py\" \"https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py\"; printf '%s  %s\\n' \"4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65\" \"$dir/google_ads_field14_domain_binder.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/google_ads_field14_domain_binder.py\" )",
       "filename": "google_ads_field14_domain_binder.py",
       "id": "gist-04-google-ads-field14-domain-binder",
       "linked_tools": [
@@ -201,6 +207,8 @@
         "multi_adv_id_pct": 19.6,
         "paid_ads_no_ats": 246,
         "quiet_verified": 214,
+        "script_bytes": 16962,
+        "script_sha256": "4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65",
         "shared_adv_id_domains": 2,
         "stealth_hiring_zero_ads": 100,
         "stem_mismatch_domains": 163,
@@ -208,7 +216,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py | python3 - --compare-sectors",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/reproduce_polymarket_decay.py\" \"https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py\"; printf '%s  %s\\n' \"75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3\" \"$dir/reproduce_polymarket_decay.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/reproduce_polymarket_decay.py\" --compare-sectors )",
       "filename": "reproduce_polymarket_decay.py",
       "id": "gist-05-reproduce-polymarket-decay",
       "linked_tools": [
@@ -238,6 +246,8 @@
         "published_usd_cells": 26,
         "rebate_dependent_wallets": 1531,
         "rebate_share_pct": 14.99,
+        "script_bytes": 111914,
+        "script_sha256": "75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3",
         "sports_fee_flip_rate_pct": 22.76,
         "sports_share_of_2000ms_survivors_pct": 75.97,
         "sports_survival_pct": 6.84,
@@ -252,7 +262,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py | python3 - self-test --json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/verify_tibo_sample_or_bundle.py\" \"https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py\"; printf '%s  %s\\n' \"f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e\" \"$dir/verify_tibo_sample_or_bundle.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/verify_tibo_sample_or_bundle.py\" self-test --json )",
       "filename": "verify_tibo_sample_or_bundle.py",
       "id": "gist-06-verify-tibo-sample-or-bundle",
       "linked_tools": [
@@ -284,6 +294,8 @@
         "real_sample_csvs_verified": 4,
         "real_slices_rows_total": 346,
         "real_slices_verified": 33,
+        "script_bytes": 290301,
+        "script_sha256": "f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e",
         "tampered_archive_defect_codes": [
           "CELL_MISMATCH",
           "SHA256_MISMATCH"
@@ -308,7 +320,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/query_b2b_intent_quadrants.py\" \"https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py\"; printf '%s  %s\\n' \"c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548\" \"$dir/query_b2b_intent_quadrants.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_b2b_intent_quadrants.py\" --summary )",
       "filename": "query_b2b_intent_quadrants.py",
       "id": "gist-07-query-b2b-intent-quadrants",
       "linked_tools": [
@@ -333,13 +345,15 @@
         "privacy_withheld": 1,
         "remote_ratio_pct": 30.6,
         "remote_roles": 4161,
+        "script_bytes": 183147,
+        "script_sha256": "c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548",
         "stealth_ashby_count": 87,
         "stealth_ashby_share_pct": 87.0,
         "verified_domains": 872
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/benchmark_ats_hiring_signals.py\" \"https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py\"; printf '%s  %s\\n' \"9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef\" \"$dir/benchmark_ats_hiring_signals.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/benchmark_ats_hiring_signals.py\" --summary )",
       "filename": "benchmark_ats_hiring_signals.py",
       "id": "gist-08-benchmark-ats-hiring-signals",
       "linked_tools": [
@@ -363,13 +377,15 @@
         "preview_engineering_role_share_pct": 34.85,
         "remote_role_share_pct": 30.6,
         "remote_roles": 4161,
+        "script_bytes": 179183,
+        "script_sha256": "9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "total_open_jobs": 13598,
         "verified_domains": 872
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_b2b_google_ads_signals.py\" \"https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py\"; printf '%s  %s\\n' \"12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9\" \"$dir/audit_b2b_google_ads_signals.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_b2b_google_ads_signals.py\" --summary )",
       "filename": "audit_b2b_google_ads_signals.py",
       "id": "gist-09-audit-b2b-google-ads-signals",
       "linked_tools": [
@@ -394,13 +410,15 @@
         "dual_covered_domains": 308,
         "listed_domains": 871,
         "privacy_withheld": 1,
+        "script_bytes": 186447,
+        "script_sha256": "12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "total_open_jobs": 13598,
         "verified_domains": 872
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_polymarket_sector_bleed.py\" \"https://gist.github.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py\"; printf '%s  %s\\n' \"2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16\" \"$dir/audit_polymarket_sector_bleed.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_polymarket_sector_bleed.py\" --summary )",
       "filename": "audit_polymarket_sector_bleed.py",
       "id": "gist-10-audit-polymarket-sector-bleed",
       "linked_tools": [
@@ -428,6 +446,8 @@
         "published_usd_cells": 26,
         "rebate_dependent": 1531,
         "rebate_share_pct": 14.99,
+        "script_bytes": 180015,
+        "script_sha256": "2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16",
         "sector_labelled_wallets": 2837,
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "specialist_fee_flip_rate_pct": 27.34,
@@ -440,7 +460,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_polymarket_kelly_drawdown.py\" \"https://gist.github.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py\"; printf '%s  %s\\n' \"82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2\" \"$dir/audit_polymarket_kelly_drawdown.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_polymarket_kelly_drawdown.py\" --summary )",
       "filename": "audit_polymarket_kelly_drawdown.py",
       "id": "gist-11-audit-polymarket-kelly-drawdown",
       "linked_tools": [
@@ -476,6 +496,8 @@
         "sample_naive_overbet_traps": 2,
         "sample_positive_kelly_wallets": 8,
         "sample_wallets_total": 15,
+        "script_bytes": 178340,
+        "script_sha256": "82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "survival_pct_500ms": 1.26,
         "survivors_2000ms": 129,
@@ -484,7 +506,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_b2b_eng_to_gtm_velocity.py\" \"https://gist.github.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py\"; printf '%s  %s\\n' \"09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9\" \"$dir/audit_b2b_eng_to_gtm_velocity.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_b2b_eng_to_gtm_velocity.py\" --summary )",
       "filename": "audit_b2b_eng_to_gtm_velocity.py",
       "id": "gist-12-audit-b2b-eng-to-gtm-velocity",
       "linked_tools": [
@@ -550,6 +572,8 @@
             "verified_domains": 872
           }
         },
+        "script_bytes": 213981,
+        "script_sha256": "09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "stealth_zero_ads_companies": 100,
         "total_open_jobs": 13598,
@@ -557,7 +581,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_polymarket_negrisk_fee_drag.py\" \"https://gist.github.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py\"; printf '%s  %s\\n' \"7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7\" \"$dir/audit_polymarket_negrisk_fee_drag.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_polymarket_negrisk_fee_drag.py\" --summary )",
       "filename": "audit_polymarket_negrisk_fee_drag.py",
       "id": "gist-13-audit-polymarket-negrisk-fee-drag",
       "linked_tools": [
@@ -597,6 +621,8 @@
         "sample_csv_ctf_split_or_merge_wallets": 2,
         "sample_csv_file": "pages/samples/poly-audit-50-sample.csv",
         "sample_csv_sha256": "92b55d43d1032e8d1b958e3911a610d5a07d58d1295201c8fb162f3385088b7d",
+        "script_bytes": 195723,
+        "script_sha256": "7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "survivors_2000ms": 129,
         "survivors_500ms": 129,
@@ -604,7 +630,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py | python3 - --summary",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/match_b2b_abm_stealth_signals.py\" \"https://gist.github.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py\"; printf '%s  %s\\n' \"770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d\" \"$dir/match_b2b_abm_stealth_signals.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/match_b2b_abm_stealth_signals.py\" --summary )",
       "filename": "match_b2b_abm_stealth_signals.py",
       "id": "gist-14-match-b2b-abm-stealth-signals",
       "linked_tools": [
@@ -653,6 +679,8 @@
         "dual_covered_domains": 308,
         "listed_domains": 871,
         "privacy_withheld": 1,
+        "script_bytes": 243998,
+        "script_sha256": "770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d",
         "snapshot_utc": "2026-12-26T12:34:22Z",
         "stealth_zero_ads_companies": 100,
         "total_open_jobs": 13598,
@@ -661,7 +689,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py | python3 - --fetch-live --query all",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/query_tibo_samples_sql.py\" \"https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py\"; printf '%s  %s\\n' \"abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f\" \"$dir/query_tibo_samples_sql.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --fetch-live --query all )",
       "filename": "query_tibo_samples_sql.py",
       "id": "gist-15-query-tibo-samples-sql",
       "linked_tools": [
@@ -690,7 +718,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py | python3 - --fetch-live --top 15",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_b2b_blitzscaler_ad_efficiency.py\" \"https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py\"; printf '%s  %s\\n' \"737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7\" \"$dir/audit_b2b_blitzscaler_ad_efficiency.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_b2b_blitzscaler_ad_efficiency.py\" --fetch-live --top 15 )",
       "filename": "audit_b2b_blitzscaler_ad_efficiency.py",
       "id": "gist-16-audit-b2b-blitzscaler-ad-efficiency",
       "linked_tools": [
@@ -716,7 +744,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py | python3 - --fetch-live --json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_polymarket_maker_rebate_illusion.py\" \"https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py\"; printf '%s  %s\\n' \"f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69\" \"$dir/audit_polymarket_maker_rebate_illusion.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_polymarket_maker_rebate_illusion.py\" --fetch-live --json )",
       "filename": "audit_polymarket_maker_rebate_illusion.py",
       "id": "gist-17-audit-polymarket-maker-rebate-illusion",
       "linked_tools": [
@@ -742,7 +770,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py | python3 - --fetch-live --use-case auto --json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/try_tibo_buyer_fit.py\" \"https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py\"; printf '%s  %s\\n' \"c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a\" \"$dir/try_tibo_buyer_fit.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/try_tibo_buyer_fit.py\" --fetch-live --use-case auto --json )",
       "filename": "try_tibo_buyer_fit.py",
       "id": "gist-18-try-tibo-buyer-fit",
       "linked_tools": [
@@ -770,7 +798,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py | python3 - --fetch-live --domains \"https://jobs.stripe.com,hr@anthropic.com,close.com\" --rail base-usdc",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/match_b2b_872_targets.py\" \"https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py\"; printf '%s  %s\\n' \"1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7\" \"$dir/match_b2b_872_targets.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/match_b2b_872_targets.py\" --fetch-live --domains \"https://jobs.stripe.com,hr@anthropic.com,close.com\" --rail base-usdc )",
       "filename": "match_b2b_872_targets.py",
       "id": "gist-19-match-b2b-872-targets",
       "linked_tools": [
@@ -801,7 +829,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py | python3 - --fetch-live --rail base-usdc --json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/screen_polymarket_followed_wallets.py\" \"https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py\"; printf '%s  %s\\n' \"60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc\" \"$dir/screen_polymarket_followed_wallets.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/screen_polymarket_followed_wallets.py\" --fetch-live --rail base-usdc --json )",
       "filename": "screen_polymarket_followed_wallets.py",
       "id": "gist-20-screen-polymarket-followed-wallets",
       "linked_tools": [
@@ -832,7 +860,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py | python3 - --sku B2B-INTENT-25 --targets stripe.com,linear.app --json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/preview_and_order_tibo_slice.py\" \"https://gist.github.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py\"; printf '%s  %s\\n' \"9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce\" \"$dir/preview_and_order_tibo_slice.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/preview_and_order_tibo_slice.py\" --sku B2B-INTENT-25 --targets stripe.com,linear.app --json )",
       "filename": "preview_and_order_tibo_slice.py",
       "id": "gist-21-preview-and-order-tibo-slice",
       "linked_tools": [
@@ -863,7 +891,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py | python3 - --domains stripe.com,close.com,adaptyvbio.com,vercel.com --emit-order-json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/calc_b2b_abm_signal_roi.py\" \"https://gist.github.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py\"; printf '%s  %s\\n' \"c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec\" \"$dir/calc_b2b_abm_signal_roi.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/calc_b2b_abm_signal_roi.py\" --domains stripe.com,close.com,adaptyvbio.com,vercel.com --emit-order-json )",
       "filename": "calc_b2b_abm_signal_roi.py",
       "id": "gist-22-calc-b2b-abm-signal-roi",
       "linked_tools": [
@@ -895,7 +923,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py | python3 - --domains stripe.com,celonis.com,crusoe.ai,agendapro.com --emit-order-json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/match_b2b_928_expanded_targets.py\" \"https://gist.github.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py\"; printf '%s  %s\\n' \"49c019e7a2809551e451639c64f06b6092043c19276fc6533c0f9694af5b4372\" \"$dir/match_b2b_928_expanded_targets.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/match_b2b_928_expanded_targets.py\" --domains stripe.com,celonis.com,crusoe.ai,agendapro.com --emit-order-json )",
       "filename": "match_b2b_928_expanded_targets.py",
       "id": "gist-23-match-b2b-928-expanded-targets",
       "linked_tools": [
@@ -929,7 +957,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py | python3 - --archetypes latency_2s_resilient@sports:2,negrisk_conv_multi@politics:1,trap_fee_illusion@crypto:1 --emit-order-json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/audit_polymarket_copy_portfolio.py\" \"https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py\"; printf '%s  %s\\n' \"ac34bd479893d6be866c319bf368dc960c96fb0d20b67d572341573f3c6a8d08\" \"$dir/audit_polymarket_copy_portfolio.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/audit_polymarket_copy_portfolio.py\" --archetypes latency_2s_resilient@sports:2,negrisk_conv_multi@politics:1,trap_fee_illusion@crypto:1 --emit-order-json )",
       "filename": "audit_polymarket_copy_portfolio.py",
       "id": "gist-24-audit-polymarket-copy-portfolio",
       "linked_tools": [
@@ -961,7 +989,7 @@
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py | python3 - --demo --domain stripe.com,anthropic.com --emit-order-json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/inspect_and_order_from_v080_release.py\" \"https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py\"; printf '%s  %s\\n' \"25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160\" \"$dir/inspect_and_order_from_v080_release.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/inspect_and_order_from_v080_release.py\" --demo --domain stripe.com,anthropic.com --emit-order-json )",
       "filename": "inspect_and_order_from_v080_release.py",
       "id": "gist-25-inspect-and-order-from-v080-release",
       "linked_tools": [
@@ -972,7 +1000,7 @@
       ],
       "raw_url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py",
       "runtime": "Python 3.9+ stdlib only (zero network imports, zero disk extraction)",
-      "summary": "Zero-network in-memory Release v0.8.0 (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz, 9 members, 60 5-SKU preview rows) and v0.7.0 tarball inspector with pinned SHA-256 + internal SHA256SUMS.txt verification, tar-slip/symlink/hardlink/FIFO blocking, embedded 5-SKU --demo mirror across 33 catalog slices, and inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON emission (44/44 offline self-tests).",
+      "summary": "Zero-network in-memory Release v0.8.0 (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz, 9 members, 60 5-SKU preview rows) and v0.7.0 tarball inspector with pinned SHA-256 + internal SHA256SUMS.txt verification, tar-slip/symlink/hardlink/FIFO blocking, embedded 5-SKU --demo mirror across 33 catalog slices, and inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON emission (48/48 offline self-tests).",
       "title": "Safe Offline Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Order CLI (inspect_and_order_from_v080_release.py)",
       "url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5",
       "verified_metrics": {
@@ -983,15 +1011,15 @@
         "pinned_release_v070_sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17",
         "pinned_release_v080_sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
         "schema_version": "polyedge-release-v080-tarball-inspector-gist25/v1",
-        "script_bytes": 56879,
-        "script_sha256": "b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536",
-        "self_test_checks_passed": 44,
+        "script_bytes": 60875,
+        "script_sha256": "25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160",
+        "self_test_checks_passed": 48,
         "skus_supported": 5,
         "slices_supported_count": 33
       }
     },
     {
-      "cli_command": "curl -sL https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py | python3 - --sector Sports --max-spread 250 --size 5000 --latency 2000 --emit-order-json",
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/screen_active_polymarket_50_cliffs.py\" \"https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py\"; printf '%s  %s\\n' \"ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c\" \"$dir/screen_active_polymarket_50_cliffs.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/screen_active_polymarket_50_cliffs.py\" --sector Sports --max-spread 250 --size 5000 --latency 2000 --emit-order-json )",
       "filename": "screen_active_polymarket_50_cliffs.py",
       "id": "gist-26-screen-active-polymarket-50-cliffs",
       "linked_tools": [
@@ -1027,6 +1055,41 @@
         "self_test_checks_passed": 41,
         "severe_cliff_markets": 29,
         "zero_fee_markets": 12
+      }
+    },
+    {
+      "cli_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; curl -fsSL -o \"$dir/inspect_and_order_from_v090_release.py\" \"https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py\"; printf '%s  %s\\n' \"89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b\" \"$dir/inspect_and_order_from_v090_release.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/inspect_and_order_from_v090_release.py\" --demo --tier SEVERE_CLIFF --emit-order-json )",
+      "filename": "inspect_and_order_from_v090_release.py",
+      "id": "gist-27-inspect-and-order-from-v090-release",
+      "linked_tools": [
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/b2b-radar/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/cookbook/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py",
+      "runtime": "Python 3.9+ stdlib only (zero network imports, zero disk extraction)",
+      "summary": "Zero-network in-memory Release v0.9.0 / v0.8.0 / v0.7.0 tarball inspector with gzip magic, bounded decompression, POSIX ustar checks, internal + external SHA256SUMS.txt verification, embedded 928-B2B (24 preview rows) + 50-market active Polymarket liquidity-cliff (29 SEVERE_CLIFF) --demo mirror across 35 slices (33 catalog + 2 extended), V32-02 canonical LM-B2B/LM-POLY tickets, V32-04 mixed hit+miss no_pay custom_live_harvest fallback, and inquiry_desk.py-parity polyedge-audit-order-request/v1 JSON emission (62/62 offline self-tests).",
+      "title": "Safe Offline Release v0.9.0 / v0.8.0 / v0.7.0 Cliff Bundle Inspector & Order CLI (inspect_and_order_from_v090_release.py)",
+      "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841",
+      "verified_metrics": {
+        "embedded_b2b_928_rows": 24,
+        "embedded_cliff_markets": 50,
+        "embedded_severe_cliff_markets": 29,
+        "gist_id": "5d454b849bafbf9b9c7ac9c79f5f1841",
+        "gist_rank": 27,
+        "order_request_schema": "polyedge-audit-order-request/v1",
+        "pinned_release_v070_sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17",
+        "pinned_release_v080_sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
+        "pinned_release_v090_sha256": "c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4",
+        "schema_version": "polyedge-release-v090-cliff-bundle-inspector-gist27/v1",
+        "script_bytes": 80290,
+        "script_sha256": "89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b",
+        "self_test_checks_passed": 62,
+        "skus_supported": 5,
+        "slices_supported_count": 35,
+        "tool_version": "1.0.1"
       }
     }
   ],
@@ -1191,8 +1254,8 @@
     "checkout_slices_total": 33,
     "compare_reproducer_gists_total": 17,
     "cookbook_custom_live_harvest_slices_total": 3,
-    "cookbook_gist_recipes_total": 44,
-    "cookbook_gists_total": 24,
+    "cookbook_gist_recipes_total": 50,
+    "cookbook_gists_total": 27,
     "cookbook_preview_rows_total": 346,
     "cookbook_slice_recipes_total": 33,
     "distinct_sellable_targets_total": 11088,
@@ -1225,14 +1288,14 @@
     "schema_reproducer_gists_total": 17,
     "settlement_asset_rails_total": 8,
     "settlement_networks_total": 5,
-    "verify_public_gists_total": 24
+    "verify_public_gists_total": 27
   },
   "catalog_version": "2026-12-27",
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 192686,
-    "doc_sha256": "4952f6e9f981c1a8fbd0e062a64c7703655f7ed3dae01e82e10c2eb8a9ea2997",
+    "doc_bytes": 204716,
+    "doc_sha256": "de812da4f272ca57f343ac368339de43f3e8988e8ac865acc7259a75b77c433a",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -1243,12 +1306,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 1098,
-    "pinned_cli_gists_count": 25,
+    "offline_self_test_checks_total": 1205,
+    "pinned_cli_gists_count": 27,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 25 SHA-256-pinned remote CLI Gists (#1-#25; 1098 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 27 SHA-256-pinned remote CLI Gists (#1-#27; 1205 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -1266,15 +1329,16 @@
     "quickstart_command": "python3 scripts/try_in_10_seconds.py",
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/try_in_10_seconds.py",
     "runtime": "Python 3.9+ stdlib only (zero network imports)",
-    "script_bytes": 28536,
-    "script_sha256": "457994d5c62807303aa3f88f69c9f678c4e1e5d3e8759a647ff9fa507daf8a1f",
-    "self_test_checks": 17,
+    "script_bytes": 39620,
+    "script_sha256": "edd8a3ede49de17ab670e3978406c035e6fbbff8f56a8a510dd411b30e2c4e91",
+    "self_test_checks": 27,
     "self_test_command": "python3 -B scripts/try_in_10_seconds.py --self-test",
-    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 17/17 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching single targets (--domain) or local batch lists (--match-file) offline, writing atomic symlink-safe zero-wallet tibo-order-request/v1 JSON via --emit-order-json, and emitting V10-03 quote links.",
+    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 27/27 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching single targets (--domain) or local batch lists (--match-file) offline, writing atomic symlink-safe zero-wallet tibo-order-request/v1 JSON via --emit-order-json, and emitting V10-03 quote links.",
     "supports_emit_order_json": true,
     "supports_match_file": true,
     "target_path": "scripts/try_in_10_seconds.py",
-    "title": "polyedge-audit 10-Second Offline Cloner Quickstart CLI (scripts/try_in_10_seconds.py)"
+    "title": "polyedge-audit 10-Second Offline Cloner Quickstart CLI (scripts/try_in_10_seconds.py)",
+    "verify_command": "( set -euo pipefail; printf '%s  %s\\n' \"edd8a3ede49de17ab670e3978406c035e6fbbff8f56a8a510dd411b30e2c4e91\" \"scripts/try_in_10_seconds.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/try_in_10_seconds.py --self-test )"
   },
   "cloner_quote_cli": {
     "commands": [
@@ -1310,7 +1374,8 @@
     "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 33 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
     "target_path": "scripts/quote_and_verify.py",
     "title": "polyedge-audit In-Repo Offline Sample Verifier & Stablecoin Quote CLI (scripts/quote_and_verify.py)",
-    "tool_version": "1.0.0"
+    "tool_version": "1.0.0",
+    "verify_command": "( set -euo pipefail; printf '%s  %s\\n' \"0d72559d4938e41c2466b98b78decc3f9624f9465265dd60669e22bd0629e6bf\" \"scripts/quote_and_verify.py\" | shasum -a 256 -c -; PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/quote_and_verify.py --self-test && PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/quote_and_verify.py list-slices )"
   },
   "cohort_slice_menu": {
     "b2b_cohorts": 8,
@@ -1499,14 +1564,15 @@
     "summary": "1-click free downloadable GitHub Release v0.7.0 5-file deterministic USTAR .tar.gz demo bundle (polyedge_demo_preview_bundle_v0.7.0.tar.gz, 4,660 bytes, SHA-256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17) containing 15 rows x 32 cols POLY-AUDIT-50 preview (0 raw wallet addresses, verified offline via buyer_bundle_verifier).",
     "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0",
     "title": "GitHub Release v0.7.0 Free Downloadable Demo Preview Bundle (polyedge_demo_preview_bundle_v0.7.0.tar.gz)",
-    "verifier_status": "VERIFIED"
+    "verifier_status": "VERIFIED",
+    "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_demo_preview_bundle_v0.7.0.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz\"; printf '%s  %s\\n' \"2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17\" \"polyedge_demo_preview_bundle_v0.7.0.tar.gz\" | shasum -a 256 -c -; tar -xzf \"polyedge_demo_preview_bundle_v0.7.0.tar.gz\"; shasum -a 256 -c \"SHA256SUMS.txt\" )"
   },
   "discovery_endpoints": {
     "ai_catalog_json": "https://tibo-official.github.io/ai-catalog.json",
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.12",
+  "feed_version": "v6.13",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -1534,7 +1600,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/verify/verify-spec.json",
-      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 24 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
+      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 27 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
       "id": "zero-trust-verifier",
       "login_required": false,
       "name": "Verify Before You Pay (Zero-Trust Schema & Methodology Verifier)",
@@ -1582,7 +1648,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/cookbook/cookbook-recipes.json",
-      "description": "Zero-login terminal verification recipe hub covering 24 SHA-256-pinned public Gists (44 Gist recipes) and all 33 /checkout/ slices (346 preview rows; 3 zero-row slices routed to custom live harvest) with mktemp -d + curl -fsSL + shasum -a 256 -c pre-execution pinning.",
+      "description": "Zero-login terminal verification recipe hub covering 27 SHA-256-pinned public Gists (50 Gist recipes) and all 33 /checkout/ slices (346 preview rows; 3 zero-row slices routed to custom live harvest) with mktemp -d + curl -fsSL + shasum -a 256 -c pre-execution pinning.",
       "id": "cloner-cookbook",
       "login_required": false,
       "name": "Cloner Cookbook: 5-Minute Terminal Verification",
@@ -1696,7 +1762,7 @@
     },
     {
       "id": "verify-spec",
-      "record_summary": "Complete delivery column schemas for all 5 SKUs, 24 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
+      "record_summary": "Complete delivery column schemas for all 5 SKUs, 27 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "agent_procurement",
@@ -1709,6 +1775,8 @@
         "default_sku",
         "default_slice",
         "demo_release_bundle",
+        "github_releases",
+        "latest_release",
         "match_my_targets_cli",
         "notebooks_repo_url",
         "paid_bundle_anatomy_url",
@@ -1819,6 +1887,7 @@
         "default_rail_line",
         "defaults",
         "nav",
+        "order_intake",
         "page_url",
         "pricing_model",
         "proof",
@@ -1837,7 +1906,7 @@
     },
     {
       "id": "cookbook-recipes",
-      "record_summary": "24 SHA-256-pinned public Gists (44 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs",
+      "record_summary": "27 SHA-256-pinned public Gists (50 terminal recipes) + 33 /checkout/ slice recipes (346 preview rows, 3 custom live harvest slices) across all 5 SKUs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "contact_email",
@@ -1847,6 +1916,7 @@
         "guards",
         "nav",
         "page_url",
+        "quickstart_release",
         "repo_clis",
         "sample_slices_sha256",
         "sample_slices_url",
@@ -1854,7 +1924,8 @@
         "skus",
         "slices",
         "snapshot_utc",
-        "totals"
+        "totals",
+        "v090_release"
       ],
       "url": "https://tibo-official.github.io/cookbook/cookbook-recipes.json"
     },
@@ -2088,13 +2159,13 @@
     {
       "page_url": "https://tibo-official.github.io/reports/polymarket-top200-audit/",
       "recompute_bundle_url": "https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit",
-      "recompute_command": "cd reports/polymarket-top200-audit && python3 -I recompute.py",
+      "recompute_command": "( set -euo pipefail; cd reports/polymarket-top200-audit && shasum -a 256 -c 'SHA256SUMS.txt' && PYTHONDONTWRITEBYTECODE=1 python3 -I -B recompute.py )",
       "slug": "polymarket-top200-audit"
     },
     {
       "page_url": "https://tibo-official.github.io/reports/ai-saas-signals-2026q4/",
       "recompute_bundle_url": "https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4",
-      "recompute_command": "cd reports/ai-saas-signals-2026q4 && python3 -I recompute.py",
+      "recompute_command": "( set -euo pipefail; cd reports/ai-saas-signals-2026q4 && shasum -a 256 -c 'SHA256SUMS.txt' && PYTHONDONTWRITEBYTECODE=1 python3 -I -B recompute.py )",
       "slug": "ai-saas-signals-2026q4"
     }
   ],
@@ -2129,7 +2200,8 @@
     "summary": "1-click free downloadable GitHub Release v0.8.0 9-file deterministic USTAR .tar.gz all-5-SKU buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz, 34,895 bytes, SHA-256 28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4) bundling 5x12=60 verified SKU preview rows, BUYER_QUICK_ORDER_GUIDE.md, offline quickstart_order.py (872 B2B domains / 33 slices, 29/29 self-tests), and SHA256SUMS.txt (0 raw wallets, inspectable in-memory via Gist #25).",
     "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0",
     "title": "GitHub Release v0.8.0 All-5-SKU Buyer Quickstart Bundle (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz)",
-    "verifier_status": "VERIFIED"
+    "verifier_status": "VERIFIED",
+    "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz\"; printf '%s  %s\\n' \"28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4\" \"polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz\" | shasum -a 256 -c -; tar -xzf \"polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz\"; shasum -a 256 -c \"SHA256SUMS.txt\"; PYTHONDONTWRITEBYTECODE=1 python3 -B quickstart_order.py --self-test --json )"
   },
   "quickstart_release_bundle_v090": {
     "archive_bytes": 125583,
@@ -2169,11 +2241,56 @@
     "sha256sums_bytes": 113,
     "sha256sums_sha256": "e120f1f9aad85d69397d67d55648249c7c9bb1e4bd7ed588c7cab12fd8aba3ea",
     "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/SHA256SUMS.txt",
-    "summary": "Latest published GitHub Release v0.9.0 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz, 125,583 bytes, SHA-256 c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4, verified via external SHA256SUMS.txt) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (138 self-tests, 12/12 inquiry_desk parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets.",
+    "summary": "Previous published GitHub Release v0.9.0 (superseded by v0.9.1) 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz, 125,583 bytes, SHA-256 c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4, verified via external SHA256SUMS.txt and inspectable in-memory via Gist #27) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (138 self-tests, 12/12 inquiry_desk parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets.",
     "supersedes": "v0.8.0",
     "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.0",
     "title": "GitHub Release v0.9.0 Buyer Quickstart Bundle — 928 B2B Companies + 50 Live Polymarket Liquidity Cliffs (polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz)",
-    "verify_command": "shasum -a 256 -c 'SHA256SUMS.txt'"
+    "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz\"; curl -fsSL -o \"SHA256SUMS.txt\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/SHA256SUMS.txt\"; printf '%s  %s\\n' \"c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4\" \"polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz\" | shasum -a 256 -c -; shasum -a 256 -c \"SHA256SUMS.txt\"; tar -xzf \"polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz\" inspect_and_order.py; PYTHONDONTWRITEBYTECODE=1 python3 -B inspect_and_order.py --bundle \"polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz\" --expect-sha256 \"c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4\" --tier SEVERE_CLIFF )"
+  },
+  "quickstart_release_bundle_v091": {
+    "archive_bytes": 127729,
+    "archive_name": "polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+    "archive_sha256": "6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10",
+    "audit_remediation": "V32-04",
+    "b2b_baseline_domains": 872,
+    "b2b_companies_total": 928,
+    "b2b_fresh_ats_companies": 56,
+    "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+    "id": "github-release-v091-buyer-quickstart-bundle",
+    "inquiry_desk_parity": "15/15",
+    "member_count": 10,
+    "members": [
+      "QUICK_ORDER_1CLICK.md",
+      "gists_25_quick_index.json",
+      "inspect_and_order.py",
+      "match_my_targets.py",
+      "preview_b2b_928_expanded.csv",
+      "preview_b2b_928_expanded.jsonl",
+      "preview_poly_active_cliff_50.csv",
+      "preview_poly_active_cliff_50.jsonl",
+      "try_in_10_seconds.py",
+      "SHA256SUMS.txt"
+    ],
+    "offline_scripts": [
+      "try_in_10_seconds.py",
+      "match_my_targets.py",
+      "inspect_and_order.py"
+    ],
+    "offline_scripts_self_tests_total": 153,
+    "polymarket_active_markets": 50,
+    "polymarket_severe_cliff_markets": 29,
+    "preview_rows_b2b": 24,
+    "preview_rows_polymarket_cliff": 50,
+    "raw_wallet_addresses": 0,
+    "release": "v0.9.1",
+    "sha256sums_bytes": 113,
+    "sha256sums_sha256": "e998c1422fed582f393a0695a81d156c24bb9d0aa444d62808e1be03e0d49f07",
+    "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
+    "summary": "Latest published GitHub Release v0.9.1 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz, 127,729 bytes, SHA-256 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10, verified via external SHA256SUMS.txt) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (153 self-tests, 15/15 inquiry_desk parity, V32-04 mixed hit+miss no_pay custom_live_harvest & mailto Target parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets.",
+    "supersedes": "v0.9.0",
+    "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
+    "title": "GitHub Release v0.9.1 Buyer Quickstart Bundle — 928 B2B Companies + 50 Live Polymarket Liquidity Cliffs + V32-04 Parity (polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz)",
+    "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\"; curl -fsSL -o \"SHA256SUMS.txt\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt\"; printf '%s  %s\\n' \"6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10\" \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" | shasum -a 256 -c -; shasum -a 256 -c \"SHA256SUMS.txt\"; tar -xzf \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" inspect_and_order.py; PYTHONDONTWRITEBYTECODE=1 python3 -B inspect_and_order.py --bundle \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" --expect-sha256 \"6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10\" --tier SEVERE_CLIFF )"
   },
   "schema_version": 1,
   "sku_count": 5,
