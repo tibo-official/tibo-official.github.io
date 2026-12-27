@@ -267,7 +267,7 @@
 
 ## 3. Deterministic 5-File Paid Bundle Anatomy & SHA-256 Verification
 
-- **Paid Bundle Anatomy Walkthrough:** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (`71,413` bytes · SHA-256 `d613d0f6936fb0f25112d02bcbbdf97247af2f37de17cd81f82c9545269840da`)
+- **Paid Bundle Anatomy Walkthrough:** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (`79,127` bytes · SHA-256 `b35c6dd418ca356115d94409cc21f130b73c51a3352f404ccc2379a8f371f1b3`)
 - **Archive Filename & Format:** `<sku_lower>-<INQUIRY_ID>.tar.gz` · `deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)` (max `14.5` MiB).
 - **Paired Post-Settlement Receipts:** `delivery_manifest.json` + `delivery_reply.md` (ship alongside `.tar.gz` so `archive_sha256` has no circular hash dependency).
 - **Offline Verifier Contract:** `8` fail-closed checks via Gist #6 (`https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759`); exit codes `0=VERIFIED`, `1=ERROR`, `2=TAMPERED`; `6` synthetic 3-row demo archives across all 5 SKUs.
@@ -494,7 +494,7 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 
 - **Open in Google Colab:** https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb
 - **GitHub Notebook Source:** https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb
-- **Format & Cells:** `nbformat 4.5` · `9` cells (`6` stdlib Python + `1` optional DuckDB/Polars) · `69,220` bytes · SHA-256 `165df1ec793663440eab79e9008d78fb35fee65694eeed13da1cab8c718a7b34`
+- **Format & Cells:** `nbformat 4.5` · `9` cells (`6` stdlib Python + `1` optional DuckDB/Polars) · `81,592` bytes · SHA-256 `14de39f1169c2bbc7206de15b350deef7cffd46a94eb67c76025c5375233c37f`
 - **Pinned Datasets:** `decay-cohorts.json`, `poly-audit-50-sample.csv`
 - **Summary:** Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying decay-cohorts.json & poly-audit-50-sample.csv SHA-256 digests, reproducing Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) survival, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.
 
@@ -502,14 +502,14 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 
 - **Open in Google Colab:** https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb
 - **GitHub Notebook Source:** https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb
-- **Format & Cells:** `nbformat 4.5` · `8` cells (`5` stdlib Python + `1` optional DuckDB/Polars) · `70,811` bytes · SHA-256 `99380cf2de3a43e30306430bb4c5153ebd426d048186db4b443ece9738ff0552`
+- **Format & Cells:** `nbformat 4.5` · `8` cells (`5` stdlib Python + `1` optional DuckDB/Polars) · `89,515` bytes · SHA-256 `04e13f82fd00ed9062e1a91f34ddd17e2ea8b631d46f4e6ae8f8198ed03ead5f`
 - **Pinned Datasets:** `b2b-radar-index.json`, `b2b-verified-coverage.csv`
 - **Summary:** Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying b2b-radar-index.json & b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom basket quoting.
 
 ### Open-Source CLI (`polyedge-audit`, MIT), Paid Bundle Anatomy & 5-Min Cloner Cookbook
 
-- **Paid Bundle Anatomy Walkthrough (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (SHA-256 `d613d0f6936fb0f2` · 6 demo archives · 8 offline verification checks)
-- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (SHA-256 `46aa2ba4f30150e8` · 4 recipes · 6 SHA-256-pinned Gist CLIs · 282 offline self-test checks)
+- **Paid Bundle Anatomy Walkthrough (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (SHA-256 `b35c6dd418ca3561` · 6 demo archives · 8 offline verification checks)
+- **5-Minute Cloner CLI Cookbook (`docs/CLONER_5MIN_COOKBOOK.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md (SHA-256 `9f844c4c8e8f1116` · 4 recipes · 6 SHA-256-pinned Gist CLIs · 294 offline self-test checks)
 
 ```bash
 git clone https://github.com/tibo-official/polyedge-audit.git

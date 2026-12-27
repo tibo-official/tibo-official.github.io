@@ -245,8 +245,8 @@
       "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759",
       "verified_metrics": {
         "builtin_issue_urls_email_only_leaks": 0,
-        "builtin_self_tests_passed": 45,
-        "builtin_self_tests_total": 45,
+        "builtin_self_tests_passed": 47,
+        "builtin_self_tests_total": 47,
         "duplicate_pk_archive_defect_codes": [
           "PRIMARY_KEY_DUPLICATE"
         ],
@@ -599,8 +599,8 @@
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 140890,
-    "doc_sha256": "46aa2ba4f30150e82e61641bd7a7cc0ec5f4ae6a0ffb164eb48597f26e447f50",
+    "doc_bytes": 141340,
+    "doc_sha256": "9f844c4c8e8f111631d9646e83b86b7eeb29708db50ffdf7d007db8dc94308a6",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -611,19 +611,19 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 282,
+    "offline_self_test_checks_total": 294,
     "pinned_cli_gists_count": 6,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 282 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 294 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
-      "bytes": 69220,
+      "bytes": 81592,
       "cells": {
         "code_cells": 7,
         "markdown_cells": 2,
@@ -665,7 +665,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "165df1ec793663440eab79e9008d78fb35fee65694eeed13da1cab8c718a7b34",
+      "sha256": "14de39f1169c2bbc7206de15b350deef7cffd46a94eb67c76025c5375233c37f",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -674,7 +674,7 @@
       "title": "Polymarket Slippage, Execution-Delay & Fee-Illusion Audit Notebook"
     },
     {
-      "bytes": 70811,
+      "bytes": 89515,
       "cells": {
         "code_cells": 6,
         "markdown_cells": 2,
@@ -715,7 +715,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "99380cf2de3a43e30306430bb4c5153ebd426d048186db4b443ece9738ff0552",
+      "sha256": "04e13f82fd00ed9062e1a91f34ddd17e2ea8b631d46f4e6ae8f8198ed03ead5f",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -1226,8 +1226,8 @@
     "archive_filename_pattern": "<sku_lower>-<INQUIRY_ID>.tar.gz",
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
-    "doc_bytes": 71413,
-    "doc_sha256": "d613d0f6936fb0f25112d02bcbbdf97247af2f37de17cd81f82c9545269840da",
+    "doc_bytes": 79127,
+    "doc_sha256": "b35c6dd418ca356115d94409cc21f130b73c51a3352f404ccc2379a8f371f1b3",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",
