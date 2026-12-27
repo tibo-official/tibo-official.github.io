@@ -483,6 +483,87 @@
     "raw_url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py",
     "title": "Offline Polymarket NegRisk Copy-Portfolio & Slippage Order CLI",
     "url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa"
+   },
+   {
+    "filename": "inspect_and_order_from_v080_release.py",
+    "gist_id": "1d3f68205c0f38c51ef3767ee624c9b5",
+    "rank": 25,
+    "raw_url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py",
+    "title": "Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Zero-Wallet Order CLI",
+    "url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5"
+   },
+   {
+    "filename": "screen_active_polymarket_50_cliffs.py",
+    "gist_id": "2c4e8094400e6666d33326239aa24ebb",
+    "rank": 26,
+    "raw_url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py",
+    "title": "Active Polymarket 50-Market Liquidity-Cliff & 2s Copy-Drag Screener CLI",
+    "url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb"
+   },
+   {
+    "filename": "inspect_and_order_from_v090_release.py",
+    "gist_id": "5d454b849bafbf9b9c7ac9c79f5f1841",
+    "rank": 27,
+    "raw_url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py",
+    "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
+    "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
+   }
+  ],
+  "latest_release": {
+   "archive": "polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "bytes": 127729,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "findings_closed": [
+    "V32-04"
+   ],
+   "helper": "inspect_and_order.py",
+   "helper_self_test_checks": "56/56",
+   "members": 10,
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
+   "sha256": "6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10",
+   "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
+   "supersedes": "v0.9.0",
+   "tag": "v0.9.1",
+   "verify_commands": [
+    "shasum -a 256 -c SHA256SUMS.txt",
+    "printf '%s  %s\\n' 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -",
+    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/inspect_and_order.py\" --self-test)"
+   ],
+   "wallet_strings": 0
+  },
+  "manifest_gists": [
+   {
+    "bytes": 60875,
+    "filename": "inspect_and_order_from_v080_release.py",
+    "gist_id": "1d3f68205c0f38c51ef3767ee624c9b5",
+    "manifest": "01-market-research/campaigns/2026-12-28-release-v080-tarball-inspector-gist25-pack/gist25-manifest.json",
+    "rank": 25,
+    "self_test_checks": "48/48",
+    "sha256": "25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160",
+    "title": "Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Zero-Wallet Order CLI",
+    "v32_04_custom_harvest_no_pay": true
+   },
+   {
+    "bytes": 59800,
+    "filename": "screen_active_polymarket_50_cliffs.py",
+    "gist_id": "2c4e8094400e6666d33326239aa24ebb",
+    "manifest": "01-market-research/campaigns/2026-12-28-active-poly-50market-cliff-gist26-pack/gist26-manifest.json",
+    "rank": 26,
+    "self_test_checks": "41/41",
+    "sha256": "ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c",
+    "title": "Active Polymarket 50-Market Liquidity-Cliff & 2s Copy-Drag Screener CLI",
+    "v32_04_custom_harvest_no_pay": false
+   },
+   {
+    "bytes": 80290,
+    "filename": "inspect_and_order_from_v090_release.py",
+    "gist_id": "5d454b849bafbf9b9c7ac9c79f5f1841",
+    "manifest": "01-market-research/campaigns/2026-12-28-release-v090-cliff-bundle-inspector-gist27-pack/gist27-manifest.json",
+    "rank": 27,
+    "self_test_checks": "62/62",
+    "sha256": "89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b",
+    "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
+    "v32_04_custom_harvest_no_pay": true
    }
   ],
   "quickstart_release": {
@@ -528,6 +609,21 @@
    "self_test_checks": "36/36",
    "sha256": "abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f"
   }
+ },
+ "quote_first_policy": {
+  "copy": "Quote first (V32-04): if any target is unmatched, including mixed lists where some targets hit the catalog and some miss, or the requested slice has zero stock, the order becomes a custom harvest with $0 upfront payment, no payment instructions and no wallet address until you accept a custom quote. Only a request where every target matches an in-stock slice is quoted at the flat SKU price.",
+  "custom_harvest_when": [
+   "unmatched_count > 0 (mixed hit + miss included)",
+   "matched_count == 0",
+   "zero-stock slice"
+  ],
+  "fulfillment_mode": "custom_harvest",
+  "in_stock_when": "matched_count > 0 and unmatched_count == 0",
+  "no_pay": true,
+  "payment_instructions": 0,
+  "rule": "V32-04",
+  "upfront_payment_usd": 0,
+  "wallet_addresses": 0
  },
  "quote_matrix": {
   "ledger_quote_validity_days": 7,
@@ -1269,7 +1365,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 24,
+  "gists": 27,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,
