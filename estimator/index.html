@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Custom Quote Estimator &mdash; Exact USD Price, Schema &amp; Delivery SLA</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; --warn: #9a5b00; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; --warn: #f5b454; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 64px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    h1 { font-size: 1.65rem; margin: 0 0 6px; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    h3 { font-size: 0.98rem; margin: 14px 0 6px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .stats strong { font-size: 1.08rem; }
+    button, .cta { font: inherit; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; font-size: 0.85rem; }
+    button[disabled] { opacity: 0.45; cursor: not-allowed; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+    .pill-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .pill-btn[aria-pressed="true"] .muted { color: #e6ecff; }
+    .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 8px; }
+    .readout div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .readout dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .readout dd { margin: 2px 0 0; font-weight: 600; }
+    .price { font-size: 2rem; color: var(--ok); }
+    .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .action { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .action.recommended { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+    .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.72rem; font-weight: 700; vertical-align: middle; }
+    .ticket { font: 600 0.88rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; margin: 4px 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+    .note { font-size: 0.82rem; margin: 6px 0 0; }
+    .warn { color: var(--warn); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--card); white-space: nowrap; }
+    .tree { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+    .tree li { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 0.86rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
+    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 6px 0 0; }
+    .status { min-height: 1.4em; font-weight: 600; color: var(--ok); margin: 8px 0 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main id="estimator-app">
+    <nav id="microapp-nav" class="topnav" aria-label="Storefront apps">
+      <a href="../">Storefront</a>
+      <a href="../simulator/">Copy-Decay Simulator</a>
+      <a href="../b2b-radar/">B2B Stealth Radar</a>
+      <a href="../verify/">Verify Before You Pay</a>
+      <a href="../compare/">Build-vs-Buy ROI</a>
+      <a href="../schema/">Schema &amp; DDL</a>
+      <a href="../checkout/">Self-Serve Checkout</a>
+      <a href="../faq/">Procurement FAQ</a>
+      <a href="./" aria-current="page">Quote Estimator</a>
+    </nav>
+
+    <h1>Custom Quote Estimator</h1>
+    <p class="muted">Pick a SKU, a published slice, a cohort size, a refresh cadence and a settlement rail. The page
+      instantly shows the exact USD list price, the delivered schema width and the delivery SLA, then hands you two
+      prefilled ways to order. Zero login, zero wallet connect, zero form fields, zero third-party scripts.
+      Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
+    <ul class="stats" aria-label="Page facts">
+      <li><strong>5</strong> SKUs &middot; <strong>33</strong> pre-packaged slices</li>
+      <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin rails</li>
+      <li><strong>291</strong> router-verified request bodies</li>
+      <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
+      <li><strong>0</strong> static treasury addresses on this page</li>
+    </ul>
+
+    <section class="card" aria-labelledby="pick-h">
+      <h2 id="pick-h">1. Configure Your Scope</h2>
+      <h3 id="g-sku">SKU</h3>
+      <div class="pills" role="group" aria-labelledby="g-sku">
+        <button type="button" class="pill-btn" data-group="sku" data-value="POLY-AUDIT-50" aria-pressed="true">POLY-AUDIT-50 &middot; $49</button>
+        <button type="button" class="pill-btn" data-group="sku" data-value="B2B-INTENT-25" aria-pressed="false">B2B-INTENT-25 &middot; $59</button>
+        <button type="button" class="pill-btn" data-group="sku" data-value="ATS-SNAPSHOT-25" aria-pressed="false">ATS-SNAPSHOT-25 &middot; $39</button>
+        <button type="button" class="pill-btn" data-group="sku" data-value="ADS-RADAR-25" aria-pressed="false">ADS-RADAR-25 &middot; $59</button>
+        <button type="button" class="pill-btn" data-group="sku" data-value="B2B-INTENT-MATRIX" aria-pressed="false">B2B-INTENT-MATRIX &middot; $149</button>
+      </div>
+      <h3 id="g-slice">Pre-packaged slice (cohort anchor)</h3>
+      <div class="pills" role="group" aria-labelledby="g-slice">
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:politics" aria-pressed="false" data-sku="POLY-AUDIT-50">Politics <span class="muted">(84 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:macro" aria-pressed="false" data-sku="POLY-AUDIT-50">Macro / Fed <span class="muted">(11 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:crypto" aria-pressed="false" data-sku="POLY-AUDIT-50">Crypto <span class="muted">(306 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:sports" aria-pressed="false" data-sku="POLY-AUDIT-50">Sports <span class="muted">(359 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:tech_ai" aria-pressed="false" data-sku="POLY-AUDIT-50">Tech &amp; AI <span class="muted">(15 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:culture" aria-pressed="false" data-sku="POLY-AUDIT-50">Culture <span class="muted">(5 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:sector:multi_sector" aria-pressed="false" data-sku="POLY-AUDIT-50">Multi-Sector <span class="muted">(14 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:latency_2s_resilient" aria-pressed="true" data-sku="POLY-AUDIT-50">Latency: edge survives 2s copy delay <span class="muted">(128 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:latency_500ms_only" aria-pressed="false" data-sku="POLY-AUDIT-50">Latency: survives 500ms, decays by 2s <span class="muted">(0 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:latency_100ms_fragile" aria-pressed="false" data-sku="POLY-AUDIT-50">Latency: edge gone by 500ms <span class="muted">(19 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:trap_fee_illusion" aria-pressed="false" data-sku="POLY-AUDIT-50">Trap: fee illusion (profit only pre-fee) <span class="muted">(149 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:trap_rebate_farmer" aria-pressed="false" data-sku="POLY-AUDIT-50">Trap: maker-rebate farmer <span class="muted">(126 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="poly-audit-50:cohort:trap_mm_arb_wash" aria-pressed="false" data-sku="POLY-AUDIT-50">Trap: two-sided MM / arb / wash volume <span class="muted">(555 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:platform:ashby" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Ashby <span class="muted">(275 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:platform:greenhouse" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Greenhouse <span class="muted">(107 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:platform:lever" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Lever <span class="muted">(21 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:platform:workday" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Workday <span class="muted">(9 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:quadrant:dual_blitzscaler" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Dual blitzscaler: hiring + active Google Ads <span class="muted">(208 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:quadrant:stealth_hiring_zero_ads" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Stealth hiring: open roles, verified zero ads <span class="muted">(100 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:quadrant:hiring_ads_unprobed" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Hiring, Google Ads not yet probed <span class="muted">(104 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:quadrant:paid_ads_no_ats" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Paid ads, no open ATS roles <span class="muted">(245 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-25:quadrant:quiet_verified" aria-pressed="false" data-sku="B2B-INTENT-25" hidden>Quiet: no open roles, verified zero ads <span class="muted">(214 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:platform:ashby" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Ashby <span class="muted">(275 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:platform:greenhouse" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Greenhouse <span class="muted">(107 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:platform:lever" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Lever <span class="muted">(21 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:platform:workday" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Workday <span class="muted">(9 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:quadrant:dual_blitzscaler" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Dual blitzscaler: hiring + active Google Ads <span class="muted">(208 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:quadrant:stealth_hiring_zero_ads" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Stealth hiring: open roles, verified zero ads <span class="muted">(100 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:quadrant:hiring_ads_unprobed" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Hiring, Google Ads not yet probed <span class="muted">(104 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:quadrant:paid_ads_no_ats" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Paid ads, no open ATS roles <span class="muted">(0 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ats-snapshot-25:quadrant:quiet_verified" aria-pressed="false" data-sku="ATS-SNAPSHOT-25" hidden>Quiet: no open roles, verified zero ads <span class="muted">(0 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="ads-radar-25:catalog:field14_domain_bound" aria-pressed="false" data-sku="ADS-RADAR-25" hidden>Field 14 domain-bound US Paid Search Ads creatives <span class="muted">(454 rows)</span></button>
+        <button type="button" class="pill-btn" data-group="slice" data-value="b2b-intent-matrix:catalog:all_quadrants" aria-pressed="false" data-sku="B2B-INTENT-MATRIX" hidden>All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains) <span class="muted">(872 rows)</span></button>
+      </div>
+      <h3 id="g-tier">Cohort size tier</h3>
+      <div class="pills" role="group" aria-labelledby="g-tier">
+        <button type="button" class="pill-btn" data-group="tier" data-value="standard" aria-pressed="true">Standard Slice</button>
+        <button type="button" class="pill-btn" data-group="tier" data-value="cohort_2x" aria-pressed="false">2x Cohort</button>
+        <button type="button" class="pill-btn" data-group="tier" data-value="extended_4x" aria-pressed="false">4x Extended</button>
+        <button type="button" class="pill-btn" data-group="tier" data-value="full_snapshot" aria-pressed="false">Full Sector Snapshot</button>
+      </div>
+      <h3 id="g-cadence">Refresh cadence</h3>
+      <div class="pills" role="group" aria-labelledby="g-cadence">
+        <button type="button" class="pill-btn" data-group="cadence" data-value="one_time" aria-pressed="true">One-Time Snapshot <span class="muted">(1 delivery)</span></button>
+        <button type="button" class="pill-btn" data-group="cadence" data-value="weekly_delta" aria-pressed="false">Weekly Delta Pack <span class="muted">(4 deliveries)</span></button>
+      </div>
+      <h3 id="g-rail">Preferred settlement rail</h3>
+      <div class="pills" role="group" aria-labelledby="g-rail">
+        <button type="button" class="pill-btn" data-group="rail" data-value="base-usdc" aria-pressed="true">Base — USDC</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="base-usdt" aria-pressed="false">Base — USDT</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="arbitrum-usdc" aria-pressed="false">Arbitrum — USDC</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="arbitrum-usdt" aria-pressed="false">Arbitrum — USDT</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="polygon-usdc" aria-pressed="false">Polygon — USDC</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="polygon-usdt" aria-pressed="false">Polygon — USDT</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="solana-usdc" aria-pressed="false">Solana — USDC</button>
+        <button type="button" class="pill-btn" data-group="rail" data-value="tron-usdt" aria-pressed="false">Tron (TRC-20) — USDT</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="est-h">
+      <h2 id="est-h">2. Instant Transparent Estimate</h2>
+      <dl class="readout" aria-live="polite">
+        <div><dt>Exact USD list price</dt><dd class="price" id="ro-price">$49</dd><dd class="muted" id="ro-formula">1 quote unit x $49 flat x 1 delivery (Standard Slice, One-Time Snapshot)</dd></div>
+        <div><dt>Cohort size</dt><dd id="ro-targets">Up to 50 wallets; 128 verified rows in this slice</dd></div>
+        <div><dt>Schema</dt><dd id="ro-columns">32 delivery columns (CSV + JSONL); 52 incl. deep metrics</dd></div>
+        <div><dt>On-chain settlement</dt><dd id="ro-onchain">USDC on Base: 1 salted transfer totalling 49.000001-49.009999 USDC</dd></div>
+        <div><dt>Cryptographic delivery SLA</dt><dd id="ro-sla">5-file .tar.gz per delivery (data.csv, data.jsonl, summary.json, METHODOLOGY.md, SHA256SUMS.txt), quote auto-reply under 5 minutes</dd></div>
+      </dl>
+      <p class="muted note">Every quote unit is one flat-price inquiry (up to the SKU's target cap) settled as its own
+        transfer of the flat price plus a unique penny salt of <code>0.000001</code>&ndash;<code>0.009999</code>,
+        so the on-chain total is the list price plus at most a cent per transfer.</p>
+    </section>
+
+    <section class="card" aria-labelledby="act-h">
+      <h2 id="act-h">3. Order: Two Side-by-Side Paths</h2>
+      <div class="actions-grid">
+        <article class="action" id="path-a" aria-labelledby="a-h">
+          <h3 id="a-h">A. Instant Pre-Packaged Slice <span class="badge" id="a-badge">Exact match</span></h3>
+          <p class="muted">1 quote unit, one-time snapshot of this slice at <strong id="a-price">$49</strong>.
+            Router-verified 1-click ticket:</p>
+          <p class="ticket" id="a-ticket">INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C</p>
+          <div class="links">
+            <a class="cta primary" id="a-checkout" href="../checkout/?sku=POLY-AUDIT-50#checkout=poly-audit-50:cohort:latency_2s_resilient">Open in Self-Serve Checkout</a>
+            <a class="cta" id="a-mail" href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Private%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20cohort_2000ms%20%7C%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0ARow%20counts%3A%20preview_slice_rows%3D12%3B%20slice_matched_rows%3D128%0ADigests%20(first%2016%20hex)%3A%20preview_rows_sha256%3Dd0704fd6f4a31664%20(preview%20rows%20only)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ASettlement%20network%3A%20Base%20%E2%80%94%20USDC%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0AReply%20channel%3A%20private%20email.%20Please%20send%20the%20quote%20by%20private%20email%20reply%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Private email quote</a>
+            <a class="cta" id="a-issue" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20cohort_2000ms%20%C2%B7%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0ARow%20counts%3A%20preview_slice_rows%3D12%3B%20slice_matched_rows%3D128%0ADigests%20(first%2016%20hex)%3A%20preview_rows_sha256%3Dd0704fd6f4a31664%20(preview%20rows%20only)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0ASettlement%20network%3A%20Base%20%E2%80%94%20USDC%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0AReply%20channel%3A%20public%20GitHub%20Issue.%20The%20quote%20reply%20will%20be%20posted%20on%20this%20public%20GitHub%20Issue%20thread%2C%20visible%20to%20anyone.%0APrivate%20alternative%3A%20for%20private%20wallet%20cohorts%2C%20switch%20to%20mailto%3Atibo95271%40gmail.com%20instead%20of%20this%20public%20Issue.&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">Public GitHub Issue</a>
+          </div>
+          <p class="note muted">Private email: only the desk sees your scope; no GitHub account or handle needed. The receive address and exact salted amount arrive only inside your private confirmed quote.</p>
+          <p class="note muted">Public GitHub Issue: world-readable. Never paste private wallets, confidential domains, keys or payment credentials; the public reply never shows a receive address.</p>
+        </article>
+        <article class="action" id="path-b" aria-labelledby="b-h">
+          <h3 id="b-h">B. Custom Cohort Scoped Quote <span class="badge" id="b-badge" hidden>Exact match</span></h3>
+          <p class="muted">Your configured tier and cadence at <strong id="b-price">$49</strong>, anchored to the
+            same ticket so the auto-reply (under 5 minutes) still carries the instant sample; the desk confirms the multi-unit
+            scope in a private quote.</p>
+          <div class="links">
+            <a class="cta primary" id="b-mail" href="mailto:tibo95271@gmail.com?subject=INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%7C%20Custom%20cohort%20quote%20%7C%20POLY-AUDIT-50%20%7C%20COH-2S%20%7C%20Standard%20Slice%20%7C%20One-Time%20Snapshot&amp;body=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0ARow%20counts%3A%20preview_slice_rows%3D12%3B%20slice_matched_rows%3D128%0ADigests%20(first%2016%20hex)%3A%20preview_rows_sha256%3Dd0704fd6f4a31664%20(preview%20rows%20only)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0AEstimator%3A%20Custom%20Cohort%20Scoped%20Quote%20(https%3A%2F%2Ftibo-official.github.io%2Festimator%2F)%0ACohort%20size%20tier%3A%20Standard%20Slice%20-%20up%20to%2050%20wallets%20(1%20quote%20unit%20x%2050%20wallets)%0ARefresh%20cadence%3A%20One-Time%20Snapshot%20-%201%20delivery%0AList%20price%20(USD)%3A%2049%20%3D%201%20unit%20x%2049%20flat%20x%201%20delivery%0ASchema%3A%2032%20delivery%20columns%20(CSV%20%2B%20JSONL)%2C%205-file%20archive%20per%20delivery%0ASettlement%20network%3A%20Base%20%E2%80%94%20USDC%0ARequest%3A%20please%20confirm%20a%20private%20custom%20cohort%20quote%20for%20this%20cohort%20size%20and%20cadence%20(one%20flat-price%20quote%20unit%20per%20target%20block%20per%20delivery).%0AReply%20channel%3A%20private%20email.%20Please%20send%20the%20quote%20by%20private%20email%20reply%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.">Private email: tibo95271@gmail.com</a>
+            <a class="cta" id="b-issue" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%20%C2%B7%20POLY-AUDIT-50%20%C2%B7%20COH-2S%20%C2%B7%20Custom%20cohort%20quote%20%C2%B7%20Standard%20Slice%20%C2%B7%20One-Time%20Snapshot&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C%0ASKU%3A%20POLY-AUDIT-50%0AScope%3A%20Cohort%20%3D%20Latency%3A%20edge%20survives%202s%20copy%20delay%20(poly-audit-50%3Acohort%3Alatency_2s_resilient)%0ACohort%20marker%3A%20cohort_2000ms%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0ARow%20counts%3A%20preview_slice_rows%3D12%3B%20slice_matched_rows%3D128%0ADigests%20(first%2016%20hex)%3A%20preview_rows_sha256%3Dd0704fd6f4a31664%20(preview%20rows%20only)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dpoly-audit-50%3Acohort%3Alatency_2s_resilient%0AEstimator%3A%20Custom%20Cohort%20Scoped%20Quote%20(https%3A%2F%2Ftibo-official.github.io%2Festimator%2F)%0ACohort%20size%20tier%3A%20Standard%20Slice%20-%20up%20to%2050%20wallets%20(1%20quote%20unit%20x%2050%20wallets)%0ARefresh%20cadence%3A%20One-Time%20Snapshot%20-%201%20delivery%0AList%20price%20(USD)%3A%2049%20%3D%201%20unit%20x%2049%20flat%20x%201%20delivery%0ASchema%3A%2032%20delivery%20columns%20(CSV%20%2B%20JSONL)%2C%205-file%20archive%20per%20delivery%0ASettlement%20network%3A%20Base%20%E2%80%94%20USDC%0ARequest%3A%20please%20confirm%20a%20private%20custom%20cohort%20quote%20for%20this%20cohort%20size%20and%20cadence%20(one%20flat-price%20quote%20unit%20per%20target%20block%20per%20delivery).%0AReply%20channel%3A%20public%20GitHub%20Issue.%20The%20quote%20reply%20will%20be%20posted%20on%20this%20public%20GitHub%20Issue%20thread%2C%20visible%20to%20anyone.%0APrivate%20alternative%3A%20for%20private%20wallet%20cohorts%2C%20switch%20to%20mailto%3Atibo95271%40gmail.com%20instead%20of%20this%20public%20Issue.&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">Public GitHub Issue</a>
+          </div>
+          <p class="note muted">Private email: only the desk sees your scope; no GitHub account or handle needed. The receive address and exact salted amount arrive only inside your private confirmed quote.</p>
+          <p class="note warn">Public GitHub Issue: world-readable. Never paste private wallets, confidential domains, keys or payment credentials; the public reply never shows a receive address.</p>
+        </article>
+      </div>
+      <p id="est-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="rate-h">
+      <h2 id="rate-h">4. Published Rate Card</h2>
+      <div class="table-wrap">
+        <table id="rate-card">
+          <thead><tr><th scope="col">SKU</th><th scope="col">Flat price / quote unit</th><th scope="col">Targets / unit</th><th scope="col">Delivery columns</th><th scope="col">Slices</th><th scope="col">Salted transfer range</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">POLY-AUDIT-50</th><td>$49</td><td>50 wallets</td><td>32</td><td>13</td><td><code>49.000001</code>&ndash;<code>49.009999</code></td></tr>
+            <tr><th scope="row">B2B-INTENT-25</th><td>$59</td><td>25 companies</td><td>22</td><td>9</td><td><code>59.000001</code>&ndash;<code>59.009999</code></td></tr>
+            <tr><th scope="row">ATS-SNAPSHOT-25</th><td>$39</td><td>25 companies</td><td>15</td><td>9</td><td><code>39.000001</code>&ndash;<code>39.009999</code></td></tr>
+            <tr><th scope="row">ADS-RADAR-25</th><td>$59</td><td>25 domains</td><td>13</td><td>1</td><td><code>59.000001</code>&ndash;<code>59.009999</code></td></tr>
+            <tr><th scope="row">B2B-INTENT-MATRIX</th><td>$149</td><td>1000 companies</td><td>22</td><td>1</td><td><code>149.000001</code>&ndash;<code>149.009999</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Settlement rails</h3>
+      <div class="table-wrap">
+        <table id="rail-table">
+          <thead><tr><th scope="col">Rail</th><th scope="col">Chain ID / Family</th><th scope="col">Official token (masked)</th><th scope="col">Finality gate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base — USDC</th><td>8453</td><td><code>0x8335...2913</code></td><td>2 confirmations + 2-RPC operator quorum (mainnet.base.org &amp; base-rpc.publicnode.com)</td></tr>
+            <tr><th scope="row">Base — USDT</th><td>8453</td><td><code>0xfde4...9bb2</code></td><td>2 confirmations + 2-RPC operator quorum (mainnet.base.org &amp; base-rpc.publicnode.com)</td></tr>
+            <tr><th scope="row">Arbitrum — USDC</th><td>42161</td><td><code>0xaf88...5831</code></td><td>2 confirmations (arb1.arbitrum.io/rpc)</td></tr>
+            <tr><th scope="row">Arbitrum — USDT</th><td>42161</td><td><code>0xFd08...Cbb9</code></td><td>2 confirmations (arb1.arbitrum.io/rpc)</td></tr>
+            <tr><th scope="row">Polygon — USDC</th><td>137</td><td><code>0x3c49...3359</code></td><td>10 confirmations (native USDC / USDT only; bridged USDC.e rejected)</td></tr>
+            <tr><th scope="row">Polygon — USDT</th><td>137</td><td><code>0xc213...8e8F</code></td><td>10 confirmations (native USDC / USDT only; bridged USDC.e rejected)</td></tr>
+            <tr><th scope="row">Solana — USDC</th><td>solana</td><td><code>EPjFWd...Dt1v</code></td><td>finalized commitment via getTransaction (postTokenBalances - preTokenBalances)</td></tr>
+            <tr><th scope="row">Tron (TRC-20) — USDT</th><td>tron</td><td><code>TR7NHq...Lj6t</code></td><td>solidified/irreversible block via walletsolidity/gettransactioninfobyid</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted note">Receive addresses are issued only inside your private confirmed quote; this page embeds
+        zero treasury wallet addresses.</p>
+    </section>
+
+    <section class="card" aria-labelledby="bundle-h">
+      <h2 id="bundle-h">5. Delivery Bundle &amp; SLA</h2>
+      <ul class="tree">
+        <li>Quote auto-reply under 5 minutes (private email, sample + locked flat quote for the anchor slice).</li>
+        <li>Paid bundle packaged automatically once on-chain finality confirms your transfer.</li>
+        <li>Every delivery is a deterministic 5-file .tar.gz pinned by SHA256SUMS.txt; verify offline with buyer_bundle_verifier 1.0.0.</li>
+      </ul>
+      <ul class="tree" id="bundle-tree">
+        <li><code>data.csv</code> &mdash; RFC 4180 CSV with leading = + - @ TAB CR LF formula neutralization</li>
+        <li><code>data.jsonl</code> &mdash; Strict RFC 8259 JSON Lines (allow_nan=False) in identical column order</li>
+        <li><code>summary.json</code> &mdash; Sorted-key metadata: scope, row counts, fail-closed exclusions, quote_sha256</li>
+        <li><code>METHODOLOGY.md</code> &mdash; Pinned snapshot UTC, metric basis, exclusion gates, read-only notice</li>
+        <li><code>SHA256SUMS.txt</code> &mdash; POSIX sha256sum digests for data.csv, data.jsonl, summary.json, METHODOLOGY.md</li>
+      </ul>
+      <pre>python3 buyer_bundle_verifier_cli.py verify-archive &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz --expect-sku &lt;SKU&gt; --expect-sha256 &lt;archive_sha256&gt; --json</pre>
+    </section>
+
+    <noscript><p>The estimator pills use JavaScript; the default estimate and both prefilled order paths above work
+      without it. Machine-readable price table: <a href="pricing-tiers.json">pricing-tiers.json</a>.</p></noscript>
+  </main>
+  <script src="estimator.js" defer></script>
+</body>
+</html>
