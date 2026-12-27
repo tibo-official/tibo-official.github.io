@@ -94,6 +94,23 @@ printf &#x27;%s  %s\n&#x27; &#x27;f8e896602bed879df910fb4bfa68c5c22679641b03950d
 python3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json</pre>
     </section>
 
+    <section class="card callout" id="quickstart-release-callout" aria-labelledby="qs-h">
+      <h2 id="qs-h">GitHub Release v0.8.0 buyer quickstart bundle &mdash; verify, preview and order offline, zero wallet</h2>
+      <p class="muted">One SHA-256-pinned archive (<code>polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz</code>, 34895 bytes, 9 flat
+        members, SHA-256 <code>28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4</code>, 0 wallet strings) with 5 preview CSVs, the Gist quick index and the
+        stdlib <code>quickstart_order.py</code> helper (29/29 offline self-test checks). The recipe checks the archive,
+        then every member via <code>SHA256SUMS.txt</code>, then emits a zero-wallet <code>--emit-order-json</code>
+        request. <a class="cta" href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0" rel="noopener noreferrer" target="_blank">Open Release v0.8.0</a></p>
+      <pre>work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
+curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; &amp;&amp; \
+printf &#x27;%s  %s\n&#x27; &#x27;28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4&#x27; &#x27;polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
+tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &amp;&amp; \
+shasum -a 256 -c SHA256SUMS.txt &amp;&amp; \
+python3 -B quickstart_order.py --self-test --json &amp;&amp; \
+python3 -B quickstart_order.py --list-slices &amp;&amp; \
+python3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json</pre>
+    </section>
+
     <section class="card" aria-labelledby="filter-h">
       <h2 id="filter-h">Filter recipes</h2>
       <div id="kind-pills" class="pills" role="group" aria-label="Recipe kind"></div>
