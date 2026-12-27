@@ -1231,8 +1231,8 @@
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 188860,
-    "doc_sha256": "087c34550c30442b1982375ab74eaf3075c22279d5e3ec7ad05e19904673e2ad",
+    "doc_bytes": 192686,
+    "doc_sha256": "4952f6e9f981c1a8fbd0e062a64c7703655f7ed3dae01e82e10c2eb8a9ea2997",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -1243,12 +1243,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 1054,
-    "pinned_cli_gists_count": 24,
+    "offline_self_test_checks_total": 1098,
+    "pinned_cli_gists_count": 25,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 24 SHA-256-pinned remote CLI Gists (#1-#24; 1054 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 25 SHA-256-pinned remote CLI Gists (#1-#25; 1098 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/BUYER_QUICK_ORDER_GUIDE.md, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -1506,7 +1506,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.11",
+  "feed_version": "v6.12",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -2130,6 +2130,50 @@
     "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0",
     "title": "GitHub Release v0.8.0 All-5-SKU Buyer Quickstart Bundle (polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz)",
     "verifier_status": "VERIFIED"
+  },
+  "quickstart_release_bundle_v090": {
+    "archive_bytes": 125583,
+    "archive_name": "polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz",
+    "archive_sha256": "c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4",
+    "b2b_baseline_domains": 872,
+    "b2b_companies_total": 928,
+    "b2b_fresh_ats_companies": 56,
+    "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz",
+    "id": "github-release-v090-buyer-quickstart-bundle",
+    "inquiry_desk_parity": "12/12",
+    "member_count": 10,
+    "members": [
+      "QUICK_ORDER_1CLICK.md",
+      "gists_25_quick_index.json",
+      "inspect_and_order.py",
+      "match_my_targets.py",
+      "preview_b2b_928_expanded.csv",
+      "preview_b2b_928_expanded.jsonl",
+      "preview_poly_active_cliff_50.csv",
+      "preview_poly_active_cliff_50.jsonl",
+      "try_in_10_seconds.py",
+      "SHA256SUMS.txt"
+    ],
+    "offline_scripts": [
+      "try_in_10_seconds.py",
+      "match_my_targets.py",
+      "inspect_and_order.py"
+    ],
+    "offline_scripts_self_tests_total": 138,
+    "polymarket_active_markets": 50,
+    "polymarket_severe_cliff_markets": 29,
+    "preview_rows_b2b": 24,
+    "preview_rows_polymarket_cliff": 50,
+    "raw_wallet_addresses": 0,
+    "release": "v0.9.0",
+    "sha256sums_bytes": 113,
+    "sha256sums_sha256": "e120f1f9aad85d69397d67d55648249c7c9bb1e4bd7ed588c7cab12fd8aba3ea",
+    "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/SHA256SUMS.txt",
+    "summary": "Latest published GitHub Release v0.9.0 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz, 125,583 bytes, SHA-256 c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4, verified via external SHA256SUMS.txt) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (138 self-tests, 12/12 inquiry_desk parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets.",
+    "supersedes": "v0.8.0",
+    "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.0",
+    "title": "GitHub Release v0.9.0 Buyer Quickstart Bundle — 928 B2B Companies + 50 Live Polymarket Liquidity Cliffs (polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz)",
+    "verify_command": "shasum -a 256 -c 'SHA256SUMS.txt'"
   },
   "schema_version": 1,
   "sku_count": 5,
