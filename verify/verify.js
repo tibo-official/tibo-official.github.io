@@ -435,6 +435,7 @@
     $('btn-copy-bundle').addEventListener('click', function () { copyPre('bundle-cmd', 'Archive verification command'); });
     $('btn-copy-request').addEventListener('click', function () { copyPre('request-text', 'Private email request'); });
     $('btn-copy-demo').addEventListener('click', function () { copyPre('demo-release-cmd', 'v0.7.0 demo bundle verification command'); });
+    $('btn-copy-quickstart-release').addEventListener('click', function () { copyPre('quickstart-release-cmd', 'v0.8.0 buyer quickstart bundle verification command'); });
     $('btn-copy-quickstart').addEventListener('click', function () { copyPre('quickstart-cmd', 'try_in_10_seconds.py --match-file command'); });
     $('cta-mail').addEventListener('click', function () {
       status('Opening your mail app\u2026 nothing happened? Click "Copy Request Text" and email ' + CONTACT_EMAIL + '.');
