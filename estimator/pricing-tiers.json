@@ -1587,6 +1587,31 @@
     "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
    }
   ],
+  "latest_release": {
+   "archive": "polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "b2b_companies": 928,
+   "bytes": 127729,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "findings_closed": [
+    "V32-04"
+   ],
+   "helper": "inspect_and_order.py",
+   "helper_self_test_checks": "56/56",
+   "members": 10,
+   "poly_active_cliffs": 50,
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
+   "severe_cliffs": 29,
+   "sha256": "6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10",
+   "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
+   "supersedes": "v0.9.0",
+   "tag": "v0.9.1",
+   "verify_commands": [
+    "shasum -a 256 -c SHA256SUMS.txt",
+    "printf '%s  %s\\n' 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -",
+    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/inspect_and_order.py\" --self-test)"
+   ],
+   "wallet_strings": 0
+  },
   "notebooks": [
    {
     "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
@@ -8032,8 +8057,9 @@
   "order_b2b_domains": 927,
   "order_b2b_index": 928,
   "order_poly_markets": 50,
-  "order_probes": 132,
+  "order_probes": 165,
   "rails": 8,
+  "releases": 4,
   "requests": 291,
   "skus": 5,
   "slices": 33,

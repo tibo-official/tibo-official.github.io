@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.1 index (928 verified B2B domains, 50 live Polymarket cliffs). 100% in-browser, zero backend.">
+  <title>Release Inspector &mdash; see which of your targets are already in stock</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="inspector-app">
+    <nav id="microapp-nav" class="topnav" aria-label="Storefront apps">
+      <a href="/">Catalog</a>
+      <a href="/simulator/">Simulator</a>
+      <a href="/b2b-radar/">B2B Radar</a>
+      <a href="/verify/">Verify</a>
+      <a href="/compare/">Compare &amp; ROI</a>
+      <a href="/schema/">Schema &amp; Feeds</a>
+      <a href="/checkout/">Checkout</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/estimator/">Estimator</a>
+      <a href="/cookbook/">Cookbook</a>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">GitHub Release v0.9.1 &middot; 928 verified B2B domains &middot; 50 live Polymarket liquidity cliffs</p>
+      <h1>Paste your targets. See what is already in stock.</h1>
+      <p class="lede">Drop 1&ndash;100 B2B company domains or Polymarket market slugs and keywords. Matching runs
+        100% in this tab against the release index &mdash; no backend, no account, no third-party request &mdash; then
+        one click sends a scoped request.</p>
+      <ul class="trust">
+        <li><b>0</b> servers touched</li>
+        <li><b>0</b> wallet connections</li>
+        <li><b>0</b> form fields</li>
+        <li><b>$0 due now — custom harvest quote &amp; 10-row sample reply first</b></li>
+      </ul>
+    </header>
+
+    <section id="intake" class="card" aria-labelledby="intake-title">
+      <h2 id="intake-title">1 &middot; Paste your list</h2>
+      <div id="drop-zone" class="drop" tabindex="0" role="region" aria-label="Paste or drop targets here" aria-describedby="drop-help">
+        <p class="drop-big">Press <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>V</kbd> anywhere on this page, or drop text or a .txt / .csv file here</p>
+        <p id="drop-help" class="muted">Domains (<code>stripe.com</code>), careers URLs, Polymarket slugs
+          (<code>nfl-sf-kc-2026-12-27</code>), polymarket.com event links, keywords (<code>bitcoin</code>) or cliff
+          ranks (1&ndash;50), separated by commas, spaces or new lines. Wallet addresses are rejected and
+          never echoed.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-paste" class="primary">Paste from clipboard</button>
+        <button type="button" id="btn-example-b2b">Try a B2B list</button>
+        <button type="button" id="btn-example-poly">Try Polymarket markets</button>
+        <button type="button" id="btn-clear">Clear</button>
+      </div>
+      <div class="pills" role="group" aria-label="Match mode">
+        <span class="chip-label">Match as</span>
+        <button type="button" class="pill" id="mode-auto" aria-pressed="true">Auto-detect</button>
+        <button type="button" class="pill" id="mode-b2b" aria-pressed="false">B2B domains</button>
+        <button type="button" class="pill" id="mode-poly" aria-pressed="false">Polymarket markets</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading the release index&hellip;</p>
+      <p id="input-echo" class="muted small"></p>
+    </section>
+
+    <section id="results" class="card" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">2 &middot; What is already in stock</h2>
+      <ul id="stats" class="stats"></ul>
+      <p id="due-badge" class="badge"></p>
+      <h3>(a) In-stock matches with preview metrics</h3>
+      <div class="table-wrap"><table id="matched-table"><thead id="matched-head"></thead><tbody id="matched-body"></tbody></table></div>
+      <p id="matched-empty" class="muted" hidden>No target is in the release index yet &mdash; the whole list becomes a custom harvest.</p>
+      <h3>(b) Custom harvest targets (not in the index yet)</h3>
+      <ul id="unmatched-list" class="tokens"></ul>
+      <p id="unmatched-empty" class="muted" hidden>None &mdash; every valid target is already in the index.</p>
+      <p id="rejected-note" class="muted small"></p>
+    </section>
+
+    <section id="cta" class="card callout" aria-labelledby="cta-title" hidden>
+      <h2 id="cta-title">3 &middot; (c) Get your scoped quote in one click</h2>
+      <dl id="scope" class="scope"></dl>
+      <div class="actions cta-row">
+        <a id="cta-issue" class="cta primary" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=01-custom-slice-order.yml" target="_blank" rel="noopener noreferrer">Open Pre-Filled GitHub Issue (01-custom-slice-order.yml)</a>
+        <a id="cta-mail" class="cta" href="mailto:tibo95271@gmail.com">Send Private Quote Email</a>
+        <button type="button" id="cta-copy" class="cta">Copy Canonical polyedge-audit-order-request/v1 JSON</button>
+      </div>
+      <p id="cta-status" class="status" role="status" aria-live="polite"></p>
+      <p class="muted small">The public GitHub Issue carries only counts, the scope and a salted cohort hash &mdash;
+        never a target name. The private quote email to tibo95271@gmail.com lists one <code>Target:</code> line per matched
+        target. Neither carries a wallet address or a payment instruction.</p>
+      <pre id="order-json" class="json"></pre>
+      <details>
+        <summary>Router-ready document with the V32-04 order_summary (fulfillment_mode / no_pay)</summary>
+        <div class="actions"><button type="button" id="cta-copy-wrapper">Copy order + order_summary JSON</button></div>
+        <pre id="wrapper-json" class="json"></pre>
+      </details>
+    </section>
+
+    <section id="verify" class="card" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify the release before you trust this page</h2>
+      <p class="muted">Each command runs in a fail-closed <code>( ... )</code> subshell: it downloads into a throwaway
+        <code>mktemp -d</code> folder, stops unless the pinned SHA-256 matches, then runs the offline self-test.</p>
+      <article class="verify-item" id="cmd-v091-box">
+        <h3>GitHub Release v0.9.1 buyer bundle</h3>
+        <p class="muted small"><a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz</a> &middot; 127,729 bytes &middot; 10 files &middot; SHA-256 <code>6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10</code> &middot; helper self-test 56/56</p>
+        <pre id="cmd-v091" class="cmd">( set -euo pipefail
+  d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT; cd "$d"
+  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz'
+  printf '%s  %s\n' 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -
+  mkdir bundle &amp;&amp; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C bundle
+  (cd bundle &amp;&amp; shasum -a 256 -c SHA256SUMS.txt)
+  PYTHONDONTWRITEBYTECODE=1 python3 -B bundle/inspect_and_order.py --self-test
+)</pre>
+        <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-v091">Copy command</button></div>
+      </article>
+      <article class="verify-item" id="cmd-gist27-box">
+        <h3>Gist #27 inspect_and_order_from_v090_release.py</h3>
+        <p class="muted small"><a href="https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841" target="_blank" rel="noopener noreferrer">Gist #27</a> &middot; <code>inspect_and_order_from_v090_release.py</code> &middot; SHA-256 <code>89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b</code> &middot; self-test 62/62</p>
+        <pre id="cmd-gist27" class="cmd">( set -euo pipefail
+  d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+  curl -fsSL -o "$d/inspect_and_order_from_v090_release.py" 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py'
+  printf '%s  %s\n' 89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b "$d/inspect_and_order_from_v090_release.py" | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B "$d/inspect_and_order_from_v090_release.py" --self-test --json
+)</pre>
+        <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-gist27">Copy command</button></div>
+      </article>
+      <article class="verify-item" id="cmd-gist25-box">
+        <h3>Gist #25 inspect_and_order_from_v080_release.py</h3>
+        <p class="muted small"><a href="https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5" target="_blank" rel="noopener noreferrer">Gist #25</a> &middot; <code>inspect_and_order_from_v080_release.py</code> &middot; SHA-256 <code>25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160</code> &middot; self-test 48/48</p>
+        <pre id="cmd-gist25" class="cmd">( set -euo pipefail
+  d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+  curl -fsSL -o "$d/inspect_and_order_from_v080_release.py" 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py'
+  printf '%s  %s\n' 25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160 "$d/inspect_and_order_from_v080_release.py" | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B "$d/inspect_and_order_from_v080_release.py" --self-test --json
+)</pre>
+        <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-gist25">Copy command</button></div>
+      </article>
+    </section>
+
+    <footer class="muted small">
+      <p>Index <code>inspector-index.json</code> &middot; schema storefront-release-inspector-index/v1 &middot; snapshot <code>2026-12-26T12:34:22Z</code>
+        &middot; 927 orderable of 928 B2B domains (872 verified baseline + 56 fresh
+        live ATS) &middot; 50 Polymarket cliffs (29 SEVERE_CLIFF). Your list stays in this tab:
+        nothing is uploaded, stored or sent until you click a button above.</p>
+    </footer>
+  </main>
+</body>
+</html>

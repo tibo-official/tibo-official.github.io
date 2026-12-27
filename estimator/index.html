@@ -82,6 +82,7 @@
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle (<a href="#demo-release-h">free v0.7.0 demo</a>)</li>
       <li><strong>9</strong>-file buyer quickstart (<a href="#quickstart-release-h">Release v0.8.0</a>, 0 wallet strings)</li>
       <li><strong>928</strong> verified B2B companies + <strong>50</strong> active Polymarket cliffs (<a href="#buyer-release-h">Release v0.9.0</a>)</li>
+      <li>Latest: <a href="#latest-release-h">Release v0.9.1</a> (V32-04 closed: mixed / unmatched targets are <code>no_pay</code> custom harvests)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -204,7 +205,7 @@
 
     <section class="card" id="targets" aria-labelledby="targets-h">
       <h2 id="targets-h">4. Your Target List &rarr; Zero-Wallet Order Request</h2>
-      <p class="muted">Match your own targets against the Release v0.9.0 index (928 verified B2B companies,
+      <p class="muted">Match your own targets against the Release v0.9.1 index (same data as v0.9.0: 928 verified B2B companies,
         927 orderable domains, and 50 active Polymarket liquidity-cliff markets) entirely inside this browser.
         This page has no text fields: paste a list from your clipboard, or append
         <code>#targets=stripe.com,your-company.io</code> to this page's URL (a URL fragment never leaves your browser).
@@ -363,6 +364,19 @@
         target lists into a public Issue.</p>
       <pre id="order-json-cmd">python3 -B scripts/match_my_targets.py --self-test
 python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.txt --emit-order-json order.json</pre>
+      <h3 id="latest-release-h">Latest buyer bundle: GitHub Release v0.9.1 (supersedes v0.9.0, closes V32-04)</h3>
+      <p class="muted note"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz</code></a>
+        (127,729 bytes, SHA-256 <code>6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10</code>) packs 10 flat files with the same 928-company B2B
+        and 50-market cliff data as v0.9.0; <code>inspect_and_order.py</code> (56/56 offline self-test checks)
+        turns any unmatched or mixed matched + unmatched target list into a <code>custom_harvest</code> order with
+        <code>no_pay: true</code>, one <code>Target:</code> line per matched domain in the private email and 0 wallet
+        addresses. Verify against the release
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer"><code>SHA256SUMS.txt</code></a>.
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="latest-release-cmd">shasum -a 256 -c SHA256SUMS.txt
+printf &#x27;%s  %s\n&#x27; 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -
+(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/inspect_and_order.py&quot; --self-test)</pre>
+      <p class="muted note">All 4 public releases stay downloadable side by side:</p>
       <h3 id="demo-release-h">Free demo bundle: GitHub Release v0.7.0</h3>
       <p class="muted note"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_demo_preview_bundle_v0.7.0.tar.gz</code></a>
         (4,660 bytes, SHA-256 <code>2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17</code>) is the same 5-file archive format as a paid bundle,
