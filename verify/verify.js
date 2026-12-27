@@ -25,6 +25,8 @@
     catalog: 'Catalog scope'
   };
   var TICKET_RE = /^INQ-SELF-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
+  var MAIL_REPLY_LINE = 'Reply channel: private email. Please send the quote by private email reply only; no GitHub account or handle needed.';
+  var ISSUE_REPLY_LINE = 'Reply channel: public GitHub Issue. The quote reply will be posted on this public GitHub Issue thread, visible to anyone.';
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
   function enc(v) { return encodeURIComponent(String(v)); }
@@ -60,13 +62,39 @@
       lines.push('Cohort marker: ' + slice.cohort_marker);
     }
     lines.push('Catalog snapshot (UTC): ' + snapshot);
-    lines.push('Preview seen: ' + slice.row_count + ' of ' + slice.matched_total +
-      ' verified rows (rows sha256 ' + slice.rows_sha256.slice(0, 16) + ')');
+    if (slice.source === 'catalog' || typeof slice.public_sample_csv_rows === 'number') {
+      var pRows = typeof slice.preview_slice_rows === 'number'
+        ? slice.preview_slice_rows
+        : (typeof slice.checkout_preview_row_count === 'number' ? slice.checkout_preview_row_count : slice.row_count);
+      var pSha = slice.preview_rows_sha256 || slice.checkout_preview_rows_sha256 || slice.rows_sha256;
+      var cRows = typeof slice.public_sample_csv_rows === 'number' ? slice.public_sample_csv_rows : slice.row_count;
+      var cSha = slice.public_sample_csv_sha256 || slice.rows_sha256;
+      var uRows = typeof slice.catalog_universe_rows === 'number' ? slice.catalog_universe_rows : slice.matched_total;
+      var uUnit = slice.catalog_universe_unit || (slice.sku === 'ADS-RADAR-25' ? 'Field-14 active ad domains' : 'verified B2B domains');
+      lines.push('Row counts: preview_slice_rows=' + pRows + '; public_sample_csv_rows=' + cRows +
+        '; catalog_universe_rows=' + uRows + ' (' + uUnit + ')');
+      lines.push('Digests (first 16 hex): preview_rows_sha256=' + pSha.slice(0, 16) +
+        ' (preview rows only); public_sample_csv_sha256=' + cSha.slice(0, 16) + ' (full public sample CSV file bytes)');
+    } else {
+      lines.push('Row counts: preview_slice_rows=' + slice.row_count + '; slice_matched_rows=' + slice.matched_total);
+      lines.push('Digests (first 16 hex): preview_rows_sha256=' + slice.rows_sha256.slice(0, 16) + ' (preview rows only)');
+    }
     lines.push('Deep link: ' + (slice.checkout_hash ? ('https://tibo-official.github.io/checkout/' + slice.checkout_hash) : ('https://tibo-official.github.io/verify/#verify=slice:' + slice.id)));
     lines.push(slice.row_count > 0
       ? 'Request: please quote the full slice delivery for this ticket.'
       : 'Request: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.');
-    lines.push('Privacy: reply by email only; no GitHub account or handle needed.');
+    lines.push(MAIL_REPLY_LINE);
+    return lines.join('\n');
+  }
+
+  function buildIssueTargets(slice, snapshot) {
+    var lines = buildRequestText(slice, snapshot).split('\n');
+    if (lines.length && lines[lines.length - 1] === MAIL_REPLY_LINE) {
+      lines.pop();
+    }
+    var cohort = slice.sku === 'POLY-AUDIT-50' ? 'wallet' : 'domain';
+    lines.push(ISSUE_REPLY_LINE);
+    lines.push('Private alternative: for private ' + cohort + ' cohorts, switch to mailto:' + CONTACT_EMAIL + ' instead of this public Issue.');
     return lines.join('\n');
   }
 
@@ -90,13 +118,14 @@
       return null;
     }
     var body = buildRequestText(slice, snapshot);
+    var issueTargets = buildIssueTargets(slice, snapshot);
     var subject = buildMailSubject(slice);
     var title = buildIssueTitle(slice);
     var mailto = 'mailto:' + CONTACT_EMAIL + '?subject=' + enc(subject) + '&body=' + enc(body);
     var issue = ISSUE_BASE + '?template=' + enc(ISSUE_TEMPLATE) + '&title=' + enc(title) +
-      '&sku=' + enc(ISSUE_SKU_FOR[slice.sku]) + '&targets=' + enc(body);
+      '&sku=' + enc(ISSUE_SKU_FOR[slice.sku]) + '&targets=' + enc(issueTargets);
     var checkout = slice.checkout_hash ? (CHECKOUT_BASE + slice.checkout_hash) : CHECKOUT_BASE;
-    return { body: body, subject: subject, title: title, mailto: mailto, issue: issue, checkout: checkout };
+    return { body: body, issueTargets: issueTargets, subject: subject, title: title, mailto: mailto, issue: issue, checkout: checkout };
   }
 
   function buildChecksumCommand(sku, slice) {

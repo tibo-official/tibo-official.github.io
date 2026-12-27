@@ -3,7 +3,7 @@
 # AI Agent Concise Index (llmstxt.org, v5): https://tibo-official.github.io/llms.txt
 # AI Agent Complete Integration Spec (v5): https://tibo-official.github.io/llms-full.txt
 # Machine-Readable Product & Slice Catalog (RFC-8259 JSON, v5): https://tibo-official.github.io/ai-catalog.json
-# All 8 public micro-apps (incl. /faq/), audit reports, and sanitized CSV/JSON sample feeds are zero-login and open to indexing.
+# All 9 public micro-apps (incl. /faq/ and /estimator/), audit reports, and sanitized CSV/JSON sample feeds are zero-login and open to indexing.
 
 User-agent: Googlebot
 Allow: /

@@ -103,6 +103,7 @@
       "b2b_radar": "https://tibo-official.github.io/b2b-radar/",
       "checkout": "https://tibo-official.github.io/checkout/",
       "compare": "https://tibo-official.github.io/compare/",
+      "estimator": "https://tibo-official.github.io/estimator/",
       "faq": "https://tibo-official.github.io/faq/",
       "home": "https://tibo-official.github.io/",
       "schema": "https://tibo-official.github.io/schema/",
@@ -313,7 +314,7 @@
       "url": "https://tibo-official.github.io/samples/instant-preview-index.json"
     },
     {
-      "bytes": 182969,
+      "bytes": 208418,
       "column_count": 12,
       "columns": [
         "contact",
@@ -330,7 +331,7 @@
       "name": "sample-slices.json",
       "rel_path": "../checkout/sample-slices.json",
       "row_count": 33,
-      "sha256": "a175405fc0aef55086798bf090afdbc1943f6bf396bbb883c085cf8583d3700f",
+      "sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
       "skus": [
         "POLY-AUDIT-50",
         "ATS-SNAPSHOT-25",
@@ -441,6 +442,15 @@
       "summary": "Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday).",
       "title": "ATS Platform Hiring Velocity \u0026 Paid-Search Overlap Benchmark CLI",
       "url": "https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109"
+    },
+    {
+      "filename": "audit_b2b_google_ads_signals.py",
+      "id": "596669ff84cecf1ad56b161143359648",
+      "rank": 9,
+      "raw_url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py",
+      "summary": "Audits Field-14 domain-bound Google Ads creative density vs active engineering hiring across 872 verified / 871 listed B2B domains (454 active ad domains, 13,253 creatives, 412 ATS boards).",
+      "title": "Google Ads Transparency Creative Density vs Active Engineering Hiring CLI",
+      "url": "https://gist.github.com/tibo-official/596669ff84cecf1ad56b161143359648"
     }
   ],
   "schema_version": 1,
@@ -2056,6 +2066,8 @@
   ],
   "slices": {
     "ads-radar-25:catalog:field14_active": {
+      "catalog_universe_rows": 454,
+      "catalog_universe_unit": "Field-14 active ad domains",
       "checkout_hash": "#checkout=ads-radar-25:catalog:field14_domain_bound",
       "cohort_marker": null,
       "columns": [
@@ -2077,6 +2089,10 @@
       "id": "ads-radar-25:catalog:field14_active",
       "label": "Field \"14\" domain-bound US creatives (454 active / 768 probed)",
       "matched_total": 454,
+      "preview_rows_sha256": "c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe",
+      "preview_slice_rows": 12,
+      "public_sample_csv_rows": 20,
+      "public_sample_csv_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
       "row_count": 20,
       "rows_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
       "scope": "ADS-F14",
@@ -2608,6 +2624,8 @@
       "value": "stealth_hiring_zero_ads"
     },
     "b2b-intent-matrix:catalog:all_quadrants": {
+      "catalog_universe_rows": 872,
+      "catalog_universe_unit": "verified B2B domains",
       "checkout_hash": "#checkout=b2b-intent-matrix:catalog:all_quadrants",
       "cohort_marker": null,
       "columns": [
@@ -2625,6 +2643,10 @@
       "id": "b2b-intent-matrix:catalog:all_quadrants",
       "label": "Full 872-domain verified B2B GTM matrix (871 publicly listed + 1 privacy-withheld)",
       "matched_total": 872,
+      "preview_rows_sha256": "9f2b0e72bcab40e2cc7a993e25c2d64f2a4070351c16d34beeb768dda2fb65f0",
+      "preview_slice_rows": 12,
+      "public_sample_csv_rows": 872,
+      "public_sample_csv_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
       "row_count": 871,
       "rows_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
       "scope": "GTM-ALL",

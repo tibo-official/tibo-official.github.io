@@ -12,6 +12,7 @@
   var PAGE_URL = "https://tibo-official.github.io/checkout/";
   var MAIL_REPLY_LINE = "Reply channel: private email. Please send the quote by private email reply only; no GitHub account or handle needed.";
   var ISSUE_REPLY_LINE = "Reply channel: public GitHub Issue. The quote reply will be posted on this public GitHub Issue thread, visible to anyone.";
+  var PREVIEW_SCOPE = {"max": 12, "static": "up to 12 preview rows shown above", "many": "the {n} preview rows shown above", "one": "the 1 preview row shown above", "zero": "0 preview rows (none shown above: this narrow slice has no precomputed rows \u2014 click Private Email Quote for a custom live harvest scope quote)"};
   var DEEP_LINK_LINE = 'Deep link: ';
   var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';
   var SCOPE_SKU_LINE = 'SKU: ';
@@ -138,8 +139,16 @@
 
   function downloadable(slice) { return !!slice && Array.isArray(slice.rows) && slice.rows.length > 0; }
 
+  // Exact provenance phrase for n shown preview rows; anything out of range keeps the static "up to" wording.
+  function previewScope(n) {
+    if (typeof n !== 'number' || n % 1 !== 0 || n < 0 || n > PREVIEW_SCOPE.max) { return PREVIEW_SCOPE['static']; }
+    if (n === 0) { return PREVIEW_SCOPE.zero; }
+    return n === 1 ? PREVIEW_SCOPE.one : PREVIEW_SCOPE.many.replace('{n}', String(n));
+  }
+
   var api = { parseHash: parseHash, csvCell: csvCell, toCSV: toCSV, toJSON: toJSON, fileName: fileName,
-    safeUrls: safeUrls, scopeLinesOk: scopeLinesOk, downloadable: downloadable, CONTACT_EMAIL: CONTACT_EMAIL,
+    safeUrls: safeUrls, scopeLinesOk: scopeLinesOk, downloadable: downloadable, previewScope: previewScope,
+    CONTACT_EMAIL: CONTACT_EMAIL,
     ISSUE_BASE: ISSUE_BASE, ISSUE_TEMPLATE: ISSUE_TEMPLATE, EMPTY_NOTE: EMPTY_NOTE, PAGE_URL: PAGE_URL,
     MAIL_REPLY_LINE: MAIL_REPLY_LINE, ISSUE_REPLY_LINE: ISSUE_REPLY_LINE };
   if (typeof module === 'object' && module && module.exports) { module.exports = Object.freeze(api); }
@@ -212,6 +221,7 @@
     renderTable(s);
     var empty = !downloadable(s);
     $('slice-note').textContent = (empty ? EMPTY_NOTE + '.' : s.note) + ' Snapshot ' + doc.snapshot_utc + '.';
+    $('preview-row-scope').textContent = previewScope(Array.isArray(s.rows) ? s.rows.length : -1);
     $('ticket').textContent = s.ticket_request_id;
     $('request-text').textContent = s.request_text;
     var ok = safeUrls(s);

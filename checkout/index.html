@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Self-Serve Checkout — Instant 12-Row Slice Preview</title>
+  <title>Self-Serve Checkout — Instant Slice Preview (up to 12 rows)</title>
   <style>
     :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; }
     @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; } }
@@ -47,10 +47,11 @@
       <a href="/schema/">Open Schema &amp; SQL Hub</a>
       <a href="/checkout/" aria-current="page">Self-Serve Checkout</a>
       <a href="/faq/">Procurement FAQ</a>
+      <a href="/estimator/">Quote Estimator</a>
       <a href="/llms.txt">llms.txt</a>
     </nav>
     <h1>Self-Serve Checkout</h1>
-    <p class="muted">Pick a slice, preview 12 verified rows in your browser, download them as CSV or JSON, then
+    <p class="muted">Pick a slice, preview up to 12 verified rows in your browser, download them as CSV or JSON, then
       request the full delivery with one click. No login, no account, nothing to type.
       Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong> · 33 slices.</p>
 
@@ -80,7 +81,7 @@
     </section>
 
     <section class="card" aria-labelledby="preview-h">
-      <h2 id="preview-h">2. Instant 12-row preview</h2>
+      <h2 id="preview-h">2. Instant preview (up to 12 rows)</h2>
       <p id="slice-note" class="muted">Loading verified slices…</p>
       <div class="table-wrap"><table id="preview-table"><thead></thead><tbody></tbody></table></div>
       <div class="actions">
@@ -102,8 +103,9 @@
         request text and paste it into any mail client. The Issue Form is public: its quote reply is posted on that
         public GitHub Issue thread, so use Private Email Quote for private wallet / domain cohorts.</p>
       <p class="muted">Provenance labels: <code>preview_slice_rows</code> / <code>preview_rows_sha256</code> cover only
-        the 12 preview rows shown above. Catalog-wide slices also cite <code>public_sample_csv_rows</code> /
-        <code>public_sample_csv_sha256</code> (the full public sample CSV file) and <code>catalog_universe_rows</code>.</p>
+        <span id="preview-row-scope">up to 12 preview rows shown above</span>.
+        Catalog-wide slices also cite <code>public_sample_csv_rows</code> / <code>public_sample_csv_sha256</code>
+        (the full public sample CSV file) and <code>catalog_universe_rows</code>.</p>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <pre id="request-text"></pre>
     </section>
