@@ -989,6 +989,45 @@
         "skus_supported": 5,
         "slices_supported_count": 33
       }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py | python3 - --sector Sports --max-spread 250 --size 5000 --latency 2000 --emit-order-json",
+      "filename": "screen_active_polymarket_50_cliffs.py",
+      "id": "gist-26-screen-active-polymarket-50-cliffs",
+      "linked_tools": [
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/cookbook/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py",
+      "runtime": "Python 3.9+ stdlib only (zero network imports, zero external dependencies)",
+      "summary": "Zero-network offline Polymarket CLOB liquidity-cliff screener & order CLI embedding all 50 live active markets (Gamma + CLOB HTTP 200 across Politics/Macro/Crypto/Sports/Tech/AI; $78.08M volume, $16.42M liquidity; 29 SEVERE_CLIFF, 12 ELEVATED_DRAG, 7 MODERATE_DRAG, 2 RESILIENT_BOOK; 500ms -> 2,000ms mean drag 2,294.45 -> 3,183.35 bps, +888.89 bps cliff delta; 38 fee-enabled / 12 zero-fee; 16 NegRisk; 13 POLY-AUDIT-50 slices) emitting 4-parser-compatible polyedge-audit-order-request/v1 JSON with V27-01 no_pay fallback and V27-02 zero-wallet hygiene (41/41 offline self-tests).",
+      "title": "Offline Active 50-Market Polymarket Liquidity-Cliff Screener & Order CLI (screen_active_polymarket_50_cliffs.py)",
+      "url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb",
+      "verified_metrics": {
+        "active_markets_count": 50,
+        "elevated_drag_markets": 12,
+        "embedded_slices": 13,
+        "fees_enabled_markets": 38,
+        "gist_id": "2c4e8094400e6666d33326239aa24ebb",
+        "gist_rank": 26,
+        "mean_cliff_delta_bps": 888.89,
+        "mean_drag_2000ms_bps": 3183.35,
+        "mean_drag_500ms_bps": 2294.45,
+        "mean_spread_bps": 494.02,
+        "moderate_drag_markets": 7,
+        "neg_risk_markets": 16,
+        "order_request_schema": "polyedge-audit-order-request/v1",
+        "resilient_book_markets": 2,
+        "schema_version": "polyedge-active-poly-50market-cliff-gist26/v1",
+        "script_bytes": 59800,
+        "script_sha256": "ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c",
+        "sectors_covered": 5,
+        "self_test_checks_passed": 41,
+        "severe_cliff_markets": 29,
+        "zero_fee_markets": 12
+      }
     }
   ],
   "bundle_spec": {
@@ -1297,7 +1336,7 @@
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
-      "bytes": 129042,
+      "bytes": 132946,
       "cells": {
         "code_cells": 8,
         "markdown_cells": 3,
@@ -1339,7 +1378,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "097eb4a27a46cf636f30fc8103180d945a9e8f25dea9df6c20f206f043d9a666",
+      "sha256": "a389efd732a9afe78ba6614164bcfbe9274a7d4560651bc071550634a79bd518",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -1348,7 +1387,7 @@
       "title": "Polymarket Slippage, Execution-Delay & Fee-Illusion Audit Notebook"
     },
     {
-      "bytes": 138237,
+      "bytes": 141520,
       "cells": {
         "code_cells": 7,
         "markdown_cells": 3,
@@ -1389,7 +1428,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "2214b7692478ff261cb373789dce4fe3f6094eb43df569ec430f888fab191b55",
+      "sha256": "e7f4dc2836c37ee325cf6aa9e4f397a6a645d4706d04a367db305dfa0fa47d7e",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -1467,7 +1506,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.10",
+  "feed_version": "v6.11",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -1977,8 +2016,8 @@
     "archive_filename_pattern": "<sku_lower>-<INQUIRY_ID>.tar.gz",
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
-    "doc_bytes": 123867,
-    "doc_sha256": "aac70e98735568e0430a6cfa378a0c9785f7c5e3de86a73a1c95f5bb78505ddb",
+    "doc_bytes": 127652,
+    "doc_sha256": "f5d37913ed282d2b67b8f33e96da33d290dceeb53670ea3d07a520cda90b430a",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",
