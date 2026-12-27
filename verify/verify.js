@@ -116,11 +116,16 @@
     }
     var safePath = safeSampleHref(sku.sample_csv_path);
     var fname = safePath ? safePath.split('/').pop() : 'sample.csv';
-    return [
+    var lines = [
+      '# Full public sample CSV SHA-256 (' + slice.row_count + '-row public sample CSV / ' + slice.matched_total + '-company universe' +
+        (slice.checkout_preview_rows_sha256
+          ? '; distinct from ' + slice.checkout_preview_row_count + '-row /checkout/ slice preview rows_sha256 ' + slice.checkout_preview_rows_sha256
+          : '') + ')',
       'curl -fsSL https://tibo-official.github.io/samples/' + fname + ' -o ' + fname,
       'shasum -a 256 ' + fname,
-      '# Expected: ' + sku.sample_csv_sha256 + '  ' + fname
-    ].join('\n');
+      '# Expected full public sample CSV SHA-256: ' + sku.sample_csv_sha256 + '  ' + fname
+    ];
+    return lines.join('\n');
   }
 
   function findSkuDefaultSlice(code, doc) {
@@ -315,7 +320,18 @@
     $('spot-cmd').textContent = sku.spot_check_cmd;
     $('checksum-cmd').textContent = buildChecksumCommand(sku, slice);
     $('slice-digest').textContent = slice.rows_sha256;
-    $('slice-coverage').textContent = slice.row_count + ' preview / ' + slice.matched_total + ' matched (' + slice.scope + ')';
+    if (slice.source === 'catalog') {
+      $('slice-coverage').textContent = slice.row_count + '-row public sample CSV / ' + slice.matched_total +
+        '-company universe (' + slice.scope + ') vs ' + slice.checkout_preview_row_count + '-row /checkout/ slice preview';
+      $('slice-digest-label').textContent = 'Full Public Sample CSV SHA-256 (' + slice.sample_csv_filename + '): ';
+      $('slice-digest-note').textContent = 'Full public sample CSV SHA-256 above is distinct from the ' +
+        slice.checkout_preview_row_count + '-row /checkout/ slice preview (' + slice.checkout_slice_id +
+        ') canonical JSON rows_sha256: ' + slice.checkout_preview_rows_sha256 + '.';
+    } else {
+      $('slice-coverage').textContent = slice.row_count + ' preview / ' + slice.matched_total + ' matched (' + slice.scope + ')';
+      $('slice-digest-label').textContent = 'Expected /checkout/ Slice Preview SHA-256: ';
+      $('slice-digest-note').textContent = 'Matches canonical JSON rows_sha256 in /checkout/sample-slices.json (distinct from full public sample CSV SHA-256: ' + sku.sample_csv_sha256 + ').';
+    }
     var sampleHref = safeSampleHref(sku.sample_csv_path);
     var sampleLink = $('sample-csv-link');
     if (sampleHref) {

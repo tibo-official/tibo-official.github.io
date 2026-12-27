@@ -73,6 +73,7 @@
       "b2b_radar": "https://tibo-official.github.io/b2b-radar/",
       "checkout": "https://tibo-official.github.io/checkout/",
       "compare": "https://tibo-official.github.io/compare/",
+      "faq": "https://tibo-official.github.io/faq/",
       "home": "https://tibo-official.github.io/",
       "schema": "https://tibo-official.github.io/schema/",
       "simulator": "https://tibo-official.github.io/simulator/",
@@ -224,6 +225,7 @@
       "verified_catalog_domains": 872
     }
   ],
+  "paid_bundle_anatomy_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md",
   "rates": [
     {
       "id": 50,
@@ -242,6 +244,42 @@
     }
   ],
   "reproducer_gists": [
+    {
+      "filename": "polymarket_word_boundary_classifier.py",
+      "id": "4512c0ee13a391d9e200e0d3cd75f686",
+      "rank": 1,
+      "raw_url": "https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py",
+      "summary": "2-tier slug-prefix + ASCII word-boundary classifier lifting Polymarket coverage from 54.60% to 94.39% (35,178/37,270; 54/54 zero-leak).",
+      "title": "Polymarket 2-Tier Word-Boundary Sector Classifier",
+      "url": "https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686"
+    },
+    {
+      "filename": "polymarket_maker_rebate_mirage_filter.py",
+      "id": "241deb26a9296a2129154d6aa8ab54fd",
+      "rank": 2,
+      "raw_url": "https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py",
+      "summary": "Reproduces share-conservation \u0026 0ms-2,000ms decay filtering (10,216 -\u003e 977 conserved -\u003e 129 2s survivors; 126 rebate farmers avg +$95,301.53 vs -$1,969.28 at 2s).",
+      "title": "Polymarket Maker-Rebate Mirage \u0026 Copy-Latency Decay Filter",
+      "url": "https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd"
+    },
+    {
+      "filename": "multi_ats_33x_delta_poller.py",
+      "id": "75ab24846ce8d27a481a8af49814c977",
+      "rank": 3,
+      "raw_url": "https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py",
+      "summary": "Canonical content-hash delta poller cutting steady-state polling across 412 v4 ATS boards (13,598 roles) from 14,010 naive requests to 421 (33.3x reduction).",
+      "title": "Multi-ATS 33.3x Incremental Delta Poller",
+      "url": "https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977"
+    },
+    {
+      "filename": "google_ads_field14_domain_binder.py",
+      "id": "a6328ec6f3ea69205a4522b9c159a73c",
+      "rank": 4,
+      "raw_url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py",
+      "summary": "Enforces strict Google Ads Transparency RPC field \"14\" binding across 768 probed domains (454 active, 13,253 creatives; 35.9% DBA stem mismatches).",
+      "title": "Google Ads Transparency RPC Field-14 Domain Binder",
+      "url": "https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c"
+    },
     {
       "filename": "reproduce_polymarket_decay.py",
       "id": "0a343c8bba98c93d6e6ade47aa81044f",
@@ -268,6 +306,15 @@
       "summary": "Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets.",
       "title": "872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI",
       "url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d"
+    },
+    {
+      "filename": "benchmark_ats_hiring_signals.py",
+      "id": "0df665aa8f1d24114ab6ad8bb2d71109",
+      "rank": 8,
+      "raw_url": "https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py",
+      "summary": "Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday).",
+      "title": "ATS Platform Hiring Velocity \u0026 Paid-Search Overlap Benchmark CLI",
+      "url": "https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109"
     }
   ],
   "schema_version": 1,

@@ -1,8 +1,8 @@
-# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification
+# Tibo Data Tools — Complete Technical Integration & Zero-Account Ordering Specification (v5)
 
-> Machine-readable specification for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
+> Machine-readable specification (v5) for AI coding assistants (Claude Code, Codex, Cursor, Windsurf), autonomous trading/research agents, and CLI developers inspecting `https://tibo-official.github.io/` or `https://github.com/tibo-official/polyedge-audit`. All figures and tickets below are generated deterministically from live storefront ground truth (snapshot `2026-12-26T12:34:22Z`).
 
-## 1. Canonical Endpoints & Ground-Truth Coverage
+## 1. Canonical Endpoints & Ground-Truth Coverage (All 8 Live Micro-Apps)
 
 - **Storefront Root (Explorer):** https://tibo-official.github.io/
 - **Copy-Latency Decay Simulator:** https://tibo-official.github.io/simulator/
@@ -10,8 +10,10 @@
 - **Verify Before You Pay (Zero-Trust Schema & Methodology Verifier):** https://tibo-official.github.io/verify/
 - **Build-vs-Buy ROI Calculator:** https://tibo-official.github.io/compare/
 - **Open Schema, SQL DDL & Live DuckDB/JSON Feed Hub:** https://tibo-official.github.io/schema/
-- **Zero-Account Self-Serve Checkout:** https://tibo-official.github.io/checkout/
-- **Agent Discovery Index:** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
+- **Zero-Account Self-Serve Checkout (33 Slices / 346 Preview Rows Across All 5 SKUs):** https://tibo-official.github.io/checkout/
+- **Zero-KYC 8-Rail Settlement & 5-File `.tar.gz` Bundle Verification FAQ Hub:** https://tibo-official.github.io/faq/
+- **Paid Bundle Anatomy Guide (`docs/PAID_BUNDLE_ANATOMY.md`):** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md
+- **Agent Discovery Index (v5):** https://tibo-official.github.io/llms.txt · https://tibo-official.github.io/llms-full.txt · https://tibo-official.github.io/ai-catalog.json
 - **Open-Source CLI Repo (MIT):** https://github.com/tibo-official/polyedge-audit
 - **Contact & Automated Quote Desk:** `tibo95271@gmail.com` (auto-reply: under 5 minutes)
 
@@ -22,20 +24,22 @@
 - **Polymarket Trap Rates:** `154/573` pre-fee winners flip negative after conservative fee drag; `1,531/10,216` lean on maker rebates.
 - **B2B Hiring x Paid-Search Matrix (`evidence_version = 4`):** `872` verified domains (`871` publicly listed, `1` privacy-withheld), `412` strict v4 ATS boards (Ashby `275`, Greenhouse `107`, Lever `21`, Workday `9`), `13,598` open roles (`4,161` remote), `768` Ads-probed domains (`454` active, `13,253` field-`"14"` creatives), `308` dual-covered ATS+Ads domains.
 - **B2B 5-Quadrant Partition:** `dual_blitzscaler` `208` · `stealth_hiring_zero_ads` `100` · `hiring_ads_unprobed` `104` · `paid_ads_no_ats` `246` · `quiet_verified` `214`.
+- **Self-Serve Checkout & Procurement FAQ:** `33` precomputed slices across all `5` SKUs (`346` verified preview rows); `12` Zero-KYC objections across `9` categories and `8` issuer-native settlement rails across `5` networks.
 
-### Machine-Readable JSON Sample Feeds (Direct HTTP 200, Zero Auth)
+### Machine-Readable JSON Sample Feeds (9 Direct HTTP 200 Feeds, Zero Auth)
 
 | Feed | URL | Contents |
 | --- | --- | --- |
 | `instant-preview-index` | https://tibo-official.github.io/samples/instant-preview-index.json | 871 listed B2B domains (872 verified) + 120 anonymized Polymarket profiles + 256 wallet-prefix buckets |
 | `decay-cohorts` | https://tibo-official.github.io/simulator/decay-cohorts.json | 80 sector x rank-band cells at 0ms/100ms/500ms/2000ms + 6 callouts + INQ-SIM-* quote tickets |
 | `b2b-radar-index` | https://tibo-official.github.io/b2b-radar/b2b-radar-index.json | 871 listed B2B domains (872 verified) across 5 GTM quadrants and 4 ATS platforms (10 columns) |
-| `sample-slices` | https://tibo-official.github.io/checkout/sample-slices.json | 33 precomputed slices, 346 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets |
+| `sample-slices` | https://tibo-official.github.io/checkout/sample-slices.json | 33 precomputed slices across all 5 SKUs, 346 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets |
 | `catalog-coverage` | https://tibo-official.github.io/samples/catalog-coverage.json | Aggregate 11,088-target pool counts, 8-board Polymarket conservation metrics, and HTTP 200 CSV sample SHA-256 digests |
 | `verify-spec` | https://tibo-official.github.io/verify/verify-spec.json | Complete delivery column schemas for all 5 SKUs, 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs |
 | `compare-scenarios` | https://tibo-official.github.io/compare/compare-scenarios.json | 4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, and 5 flat-rate packs |
 | `schema-registry` | https://tibo-official.github.io/schema/schema-registry.json | Machine-readable schema registry for all 5 SKUs: PostgreSQL/SQLite DDL, JSON Schema Draft-2020-12, DuckDB httpfs queries, Python Polars/stdlib loaders, 7 live public feeds, and 33 verified checkout slices |
-| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v4) of all 5 SKUs, 31 slices + 2 catalog checkout deep links, 7 live Gists, 2 Colab/Jupyter notebooks, schemas, and prefilled order links |
+| `faq-data` | https://tibo-official.github.io/faq/faq-data.json | 12 Zero-KYC procurement objections across 9 categories, 8 settlement asset rails across 5 networks, 5-SKU penny-salt quote matrix, and 5-file .tar.gz bundle verifier contract |
+| `ai-catalog` | https://tibo-official.github.io/ai-catalog.json | Structured RFC-8259 catalog (v5) of all 8 micro-apps, 5 SKUs, 33 checkout slices (346 preview rows), 8 live Gists, 2 Colab/Jupyter notebooks, Paid Bundle Anatomy guide, schemas, and prefilled order links |
 
 ## 2. Five Fixed-Price USDC/USDT SKUs & Exact Column Schemas
 
@@ -118,7 +122,7 @@
 | 51 | `wash_anomaly_flag` | `int(0|1)` | 1 iff wash-trading anomaly threshold is tripped. |
 | 52 | `deep_tier` | `string` | Deterministic cohort tier (tier_a_2s_resilient .. conservation_excluded). |
 
-- **Checkout 12-Row Preview Columns (`sample-slices.json`):** `anon_id`, `rank_tier`, `sector`, `deep_tier`, `post_fee_net_pnl_usd`, `post_fee_roi_pct`, `net_win_rate_pct`, `copy_pnl_500ms_usd`, `copy_pnl_2000ms_usd`, `fee_illusion_flag`, `maker_rebate_dependent_flag`, `wash_anomaly_flag`
+- **Checkout Preview Columns (`sample-slices.json`):** `anon_id`, `rank_tier`, `sector`, `deep_tier`, `post_fee_net_pnl_usd`, `post_fee_roi_pct`, `net_win_rate_pct`, `copy_pnl_500ms_usd`, `copy_pnl_2000ms_usd`, `fee_illusion_flag`, `maker_rebate_dependent_flag`, `wash_anomaly_flag`
 
 ### SKU `ATS-SNAPSHOT-25` — $39 Flat USDC/USDT
 
@@ -149,7 +153,7 @@
 | 14 | `job_url` | `string` | Canonical public job posting URL (tracking query params stripped). |
 | 15 | `content_hash` | `string(hex64)` | 64-hex SHA-256 digest of normalized job fields (excluding dedup_key and content_hash). |
 
-- **Checkout 12-Row Preview Columns (`sample-slices.json`):** `company_domain`, `ats_platform`, `ats_binding_method`, `gtm_quadrant`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `engineering_roles_sampled`, `gtm_roles_sampled`, `sampled_rows_count`, `sample_role_title`, `sample_location`
+- **Checkout Preview Columns (`sample-slices.json`):** `company_domain`, `ats_platform`, `ats_binding_method`, `gtm_quadrant`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `engineering_roles_sampled`, `gtm_roles_sampled`, `sampled_rows_count`, `sample_role_title`, `sample_location`
 
 ### SKU `ADS-RADAR-25` — $59 Flat USDC/USDT
 
@@ -178,7 +182,7 @@
 | 12 | `content_hash` | `string(hex64)` | 64-hex SHA-256 digest of stable creative fields (scraped_at excluded). |
 | 13 | `scraped_at` | `string` | ISO-8601 UTC snapshot capture timestamp. |
 
-- **Checkout 12-Row Preview Columns (`sample-slices.json`):** `target_domain`, `matched_domain_f14`, `field14_domain_bound`, `advertiser_region`, `creative_format`, `first_shown_iso`, `last_shown_iso`, `scraped_at`
+- **Checkout Preview Columns (`sample-slices.json`):** `target_domain`, `matched_domain_f14`, `field14_domain_bound`, `advertiser_region`, `creative_format`, `first_shown_iso`, `last_shown_iso`, `scraped_at`
 
 ### SKU `B2B-INTENT-25` — $59 Flat USDC/USDT
 
@@ -216,7 +220,7 @@
 | 21 | `snapshot_utc` | `string` | ISO-8601 UTC catalog snapshot timestamp for this domain record. |
 | 22 | `row_sha256` | `string(hex64)` | 64-hex SHA-256 digest of sorted-key compact JSON of columns 1-21. |
 
-- **Checkout 12-Row Preview Columns (`sample-slices.json`):** `company_domain`, `gtm_quadrant`, `ats_platform`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `engineering_roles_sampled`, `gtm_roles_sampled`, `ads_probed`, `ads_domain_bound_creatives`, `combined_intent_score`, `roles_per_ad_creative`
+- **Checkout Preview Columns (`sample-slices.json`):** `company_domain`, `gtm_quadrant`, `ats_platform`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `engineering_roles_sampled`, `gtm_roles_sampled`, `ads_probed`, `ads_domain_bound_creatives`, `combined_intent_score`, `roles_per_ad_creative`
 
 ### SKU `B2B-INTENT-MATRIX` — $149 Flat USDC/USDT
 
@@ -254,11 +258,14 @@
 | 21 | `snapshot_utc` | `string` | ISO-8601 UTC catalog snapshot timestamp for this domain record. |
 | 22 | `row_sha256` | `string(hex64)` | 64-hex SHA-256 digest of sorted-key compact JSON of columns 1-21. |
 
-- **Checkout 12-Row Preview Columns (`sample-slices.json`):** `company_domain`, `gtm_quadrant`, `ats_platform`, `ats_binding_method`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `ads_probed`, `ads_active`, `ads_domain_bound_creatives`, `combined_intent_score`, `roles_per_ad_creative`
+- **Checkout Preview Columns (`sample-slices.json`):** `company_domain`, `gtm_quadrant`, `ats_platform`, `ats_binding_method`, `open_roles_count`, `remote_roles_count`, `remote_ratio`, `ads_probed`, `ads_active`, `ads_domain_bound_creatives`, `combined_intent_score`, `roles_per_ad_creative`
 
-## 3. Deterministic 5-File Archive Contract & SHA-256 Verification
+## 3. Deterministic 5-File Paid Bundle Anatomy & SHA-256 Verification
 
-- **Archive Format:** `deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)` (max `14.5` MiB).
+- **Paid Bundle Anatomy Walkthrough:** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md (`55,351` bytes · SHA-256 `9af2af3a0b806a6c3db0e6bb1a723ff673d08f2b11442f4f27c68ede56edd5b4`)
+- **Archive Filename & Format:** `<sku_lower>-<INQUIRY_ID>.tar.gz` · `deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)` (max `14.5` MiB).
+- **Paired Post-Settlement Receipts:** `delivery_manifest.json` + `delivery_reply.md` (ship alongside `.tar.gz` so `archive_sha256` has no circular hash dependency).
+- **Offline Verifier Contract:** `8` fail-closed checks via Gist #6 (`https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759`); exit codes `0=VERIFIED`, `1=ERROR`, `2=TAMPERED`; `6` synthetic 3-row demo archives across all 5 SKUs.
 - **Pre-Delivery Security Gate:** Offline zero-leak scan (release-shield status=CLEAN, findings=0) prior to delivery.
 
 | Member | Purpose |
@@ -288,7 +295,7 @@ for name, expected in sorted(cov["sample_files_sha256"].items()):
 '
 ```
 
-## 4. All 31 Precomputed Self-Serve Slices & Verified `INQ-SELF-*` Tickets
+## 4. All 33 Precomputed Self-Serve Slices Across All 5 SKUs (346 Preview Rows)
 
 Every slice below exists verbatim in `https://tibo-official.github.io/checkout/sample-slices.json` and `https://tibo-official.github.io/ai-catalog.json`. Use the exact `ticket_request_id` to trigger an automated `<5m` up-to-15-row instant sample (or exact available rows on narrow slices; `<5m` custom-harvest scope quote on 0-row narrow slices) + locked quote reply.
 
@@ -328,7 +335,7 @@ Every slice below exists verbatim in `https://tibo-official.github.io/checkout/s
 | `poly-audit-50:sector:sports` | `POLY-AUDIT-50` | `INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65` | 359 | 12 | `f8c27d20d6963759` | https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:sports |
 | `poly-audit-50:sector:tech_ai` | `POLY-AUDIT-50` | `INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D` | 15 | 12 | `125a1c799ccd87d5` | https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:tech_ai |
 
-### Native Catalog Checkout Deep Links (`ADS-RADAR-25` & `B2B-INTENT-MATRIX`)
+### Native Catalog Checkout Cross-References (`ADS-RADAR-25` & `B2B-INTENT-MATRIX`)
 
 | Catalog Slice ID | SKU | Scope Ticket (`INQ-SELF-*`) | Matched | Preview Rows | `rows_sha256` (16-hex) | Canonical Checkout Deep Link |
 | --- | --- | --- | ---: | ---: | --- | --- |
@@ -341,7 +348,7 @@ Every slice below exists verbatim in `https://tibo-official.github.io/checkout/s
 
 - **Recipient:** `tibo95271@gmail.com`
 - **Auto-Reply SLA:** `under 5 minutes` (deterministic up-to-15-row sanitized instant CSV sample — or exact available rows on narrow slices; `<5m` custom-harvest scope quote on 0-row narrow slices — plus SHA-256, locked flat USDC/USDT quote, and point-to-point receive instructions).
-- **Option A1 (Precomputed Slice Ticket):** Fetch `mailto_url` or `request_text` for any of the 31 slices from `/ai-catalog.json` or `/checkout/sample-slices.json` and email it as-is.
+- **Option A1 (Precomputed Slice Ticket):** Fetch `mailto_url` or `request_text` for any of the 33 slices from `/ai-catalog.json` or `/checkout/sample-slices.json` and email it as-is.
 - **Option A2 (Custom Target List):** Email `SKU`, newline/comma-separated targets (public domains, ATS board URLs, or public Polymarket wallet addresses), and preferred settlement network.
 
 #### Verbatim Wire Example (Default Slice `poly-audit-50:cohort:latency_2s_resilient`)
@@ -373,8 +380,9 @@ Privacy: reply by email only; no GitHub account or handle needed.
   - `B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)`
 - **Public Visibility Boundary:** GitHub Issues are world-readable. Never post confidential target domains, private wallets, private keys, or signing secrets in an Issue; use private email to `tibo95271@gmail.com` for any private scope or private tx-hash handoff.
 
-## 6. Non-Custodial 5-Chain Settlement & Tx-Hash Verification
+## 6. Non-Custodial 8-Rail / 5-Chain Settlement & Tx-Hash Verification
 
+- **Interactive Procurement & Compliance FAQ Hub:** https://tibo-official.github.io/faq/ (JSON feed: https://tibo-official.github.io/faq/faq-data.json)
 - **Custody Boundary:** Zero wallet connect, zero browser signing, zero ERC-20 approve, zero Permit2, never shares or requests private keys.
 - **Zero-Static-Wallet Policy:** No static public receive addresses are published; point-to-point receive instructions are issued inside confirmed quotes only.
 - **Anti-Replay & Exact Amount Matching:** Each (network, tx_hash) is bound once in an atomic SQLite ledger (fulfilled_txs); penny-salted integer micro-unit quotes (e.g. 49.00xxxx USDC) prevent cross-order collision.
@@ -394,9 +402,9 @@ Privacy: reply by email only; no GitHub account or handle needed.
 2. **Trigger `<5m` Sample + Locked Quote:** Send the selected `INQ-SELF-*` ticket (or custom scope) to `tibo95271@gmail.com` or via `sample-quote-request.yml`.
 3. **Review Sample & Quote:** Verify the returned up-to-15-row instant sample CSV (or exact available rows on narrow slices; `<5m` custom-harvest scope quote on 0-row narrow slices) and note the locked unique 6-decimal quote amount (e.g., `49.00xxxx USDC`) and point-to-point receive address on your chosen chain.
 4. **Settle & Submit Public Tx Hash:** Broadcast a standard transfer on Base, Arbitrum, Polygon (native USDC/USDT only — bridged USDC.e is rejected), Solana, or Tron TRC-20, then reply to your quote thread (or pass `tx` + `INQ-*` reference) with the **public transaction hash only**.
-5. **Verify Delivery:** Once on-chain finality is confirmed, verify the delivered 5-file `.tar.gz` with `sha256sum -c SHA256SUMS.txt`.
+5. **Verify Delivery:** Once on-chain finality is confirmed, verify the delivered 5-file `.tar.gz` with `sha256sum -c SHA256SUMS.txt` or Gist #6 (`verify_tibo_sample_or_bundle.py`); see https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md for the full 8-check offline contract.
 
-## 7. All 7 Public Runnable Benchmark Gists & Open-Source CLI
+## 7. All 8 Public Runnable Benchmark Gists & Open-Source CLI
 
 Every Gist below runs offline or against public APIs using Python 3.9+ standard library only (zero `pip install`, zero credentials):
 
@@ -439,7 +447,7 @@ Every Gist below runs offline or against public APIs using Python 3.9+ standard 
 
 - **Gist Page:** https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759
 - **Raw Script:** https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py
-- **Summary:** Verifies all 4 pinned public CSV samples, all 31 checkout slices (322 rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (SHA256SUMS.txt, CSV/JSONL parity, conservation_unknown_ratio <= 0.20, exit 0=VERIFIED / 1=ERROR / 2=TAMPERED; 32/32 self-tests).
+- **Summary:** Verifies all 4 pinned public CSV samples, all 33 checkout slices across all 5 SKUs (346 preview rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (SHA256SUMS.txt, CSV/JSONL parity, conservation_unknown_ratio <= 0.20, exit 0=VERIFIED / 1=ERROR / 2=TAMPERED; 32/32 self-tests).
 - **Run Command:** `curl -sL https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py | python3 - self-test --json`
 
 ### Gist 7: 872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI (query_b2b_intent_quadrants.py)
@@ -449,6 +457,13 @@ Every Gist below runs offline or against public APIs using Python 3.9+ standard 
 - **Summary:** Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed HIRING_ADS_UNPROBED) and 4 strict-v4 ATS platforms (412 boards, 13,598 roles, 13,253 Field-14 creatives; 208 BLITZSCALING, 100 STEALTH_BUILD [87.0% Ashby], 246 CASH_COW_ADS, 214 QUIET_LEAN) with origin pinning, 2 MiB cap, and private-email-only custom baskets.
 - **Run Command:** `curl -sL https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py | python3 - --summary`
 
+### Gist 8: ATS Platform Hiring Velocity & Paid-Search Overlap Benchmark CLI (benchmark_ats_hiring_signals.py)
+
+- **Gist Page:** https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109
+- **Raw Script:** https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py
+- **Summary:** Benchmarks all 412 strict-v4 ATS boards (13,598 open roles, 4,161 remote [30.6%], 62 .ai domains [15.05%], 208/308 [67.53%] paid-ads overlap) across Greenhouse (107 boards / 8,554 roles / 84.62% ads overlap), Ashby (275 boards / 4,451 roles / 55.58% remote / 20.36% .ai), Lever (21 boards / 294 roles), and Workday (9 boards / 299 roles / 47.94% sampled eng share) with origin pinning, reject-all-3xx, 2 MiB single-stream cap, and private-email-only custom watchlists.
+- **Run Command:** `curl -sL https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py | python3 - --summary`
+
 ## 8. 2 Verified Zero-Install Google Colab & Jupyter Buyer Notebooks
 
 Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional DuckDB/Polars cell) with origin-pinned HTTPS (`https://tibo-official.github.io`, `2 MiB` read cap), SHA-256 verification, and zero raw 40-hex wallets or Google Ads `AR/CR` IDs:
@@ -457,7 +472,7 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 
 - **Open in Google Colab:** https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb
 - **GitHub Notebook Source:** https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb
-- **Format & Cells:** `nbformat 4.5` · `9` cells (`6` stdlib Python + `1` optional DuckDB/Polars) · `62,035` bytes · SHA-256 `bcaf9f2bfa798eddebd2b911084a53bb7212a70bc8a0ed41d907ebdc341fe0d9`
+- **Format & Cells:** `nbformat 4.5` · `9` cells (`6` stdlib Python + `1` optional DuckDB/Polars) · `69,220` bytes · SHA-256 `165df1ec793663440eab79e9008d78fb35fee65694eeed13da1cab8c718a7b34`
 - **Pinned Datasets:** `decay-cohorts.json`, `poly-audit-50-sample.csv`
 - **Summary:** Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying decay-cohorts.json & poly-audit-50-sample.csv SHA-256 digests, reproducing Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) survival, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.
 
@@ -465,11 +480,13 @@ Self-contained `nbformat v4.5` notebooks (pure Python 3.9+ stdlib + optional Duc
 
 - **Open in Google Colab:** https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb
 - **GitHub Notebook Source:** https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb
-- **Format & Cells:** `nbformat 4.5` · `8` cells (`5` stdlib Python + `1` optional DuckDB/Polars) · `63,353` bytes · SHA-256 `8fefefcc92c6dff180ca66687275d7ab22b186f0d538c746a4a09b7800f21400`
+- **Format & Cells:** `nbformat 4.5` · `8` cells (`5` stdlib Python + `1` optional DuckDB/Polars) · `70,811` bytes · SHA-256 `99380cf2de3a43e30306430bb4c5153ebd426d048186db4b443ece9738ff0552`
 - **Pinned Datasets:** `b2b-radar-index.json`, `b2b-verified-coverage.csv`
 - **Summary:** Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying b2b-radar-index.json & b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom basket quoting.
 
-### Open-Source CLI (`polyedge-audit`, MIT)
+### Open-Source CLI (`polyedge-audit`, MIT) & Paid Bundle Anatomy
+
+- **Paid Bundle Anatomy Walkthrough:** https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md
 
 ```bash
 git clone https://github.com/tibo-official/polyedge-audit.git

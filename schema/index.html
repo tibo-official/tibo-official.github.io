@@ -57,6 +57,7 @@
       <a href="../compare/">Build-vs-Buy ROI</a>
       <a href="./" aria-current="page">Open Schema &amp; SQL Hub</a>
       <a href="../checkout/">Self-Serve Checkout</a>
+      <a href="../faq/">Procurement FAQ</a>
     </nav>
 
     <h1>Open Schema, SQL DDL &amp; Live DuckDB/JSON Feed Hub</h1>
@@ -341,8 +342,8 @@ Privacy: reply by email only; no GitHub account or handle needed.</pre>
     </section>
 
     <section class="card" aria-labelledby="notebooks-h">
-      <h2 id="notebooks-h">8. Zero-Install Colab/Jupyter Notebooks &amp; Runnable Reproducer Gists (#5 / #6 / #7)</h2>
-      <p class="muted">Run zero-install <code>nbformat v4.5</code> notebooks from <a href="https://github.com/tibo-official/polyedge-audit/tree/main/notebooks" target="_blank" rel="noopener noreferrer"><code>polyedge-audit/notebooks</code></a> (stdlib Python 3.9+ with optional DuckDB/Polars cells) or verify schemas, samples, and paid <code>.tar.gz</code> bundles directly with Gists <code>#5</code>, <code>#6</code>, and <code>#7</code>. External links open only on click (zero third-party page requests).</p>
+      <h2 id="notebooks-h">8. All 8 Runnable Public Gists, 2 Colab/Jupyter Notebooks &amp; Paid Bundle Anatomy</h2>
+      <p class="muted">Run zero-install <code>nbformat v4.5</code> notebooks from <a href="https://github.com/tibo-official/polyedge-audit/tree/main/notebooks" target="_blank" rel="noopener noreferrer"><code>polyedge-audit/notebooks</code></a> (stdlib Python 3.9+ with optional DuckDB/Polars cells), inspect the exact 5-file <code>.tar.gz</code> archive walkthrough in <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer"><code>docs/PAID_BUNDLE_ANATOMY.md</code></a>, or run all <strong>8</strong> zero-dependency public Gists (<code>#1</code>–<code>#8</code>, including <code>#8 benchmark_ats_hiring_signals.py</code>). External links open only on click (zero third-party page requests).</p>
       <h3>2 Zero-Install Colab &amp; Jupyter Buyer Notebooks</h3>
       <div class="table-wrap">
         <table id="notebooks-table">
@@ -360,7 +361,7 @@ Privacy: reply by email only; no GitHub account or handle needed.</pre>
           </tbody>
         </table>
       </div>
-      <h3>Runnable Public Verification &amp; Reproducer Gists (#5 / #6 / #7)</h3>
+      <h3>All 8 Runnable Public Verification &amp; Reproducer Gists (#1–#8)</h3>
       <div class="table-wrap">
         <table id="gists-table">
           <thead>
@@ -372,9 +373,14 @@ Privacy: reply by email only; no GitHub account or handle needed.</pre>
             </tr>
           </thead>
           <tbody>
+            <tr><td><strong>#1</strong></td><td><strong>Polymarket 2-Tier Word-Boundary Sector Classifier</strong><br><code>polymarket_word_boundary_classifier.py</code></td><td><a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>2-tier slug-prefix + ASCII word-boundary classifier lifting Polymarket coverage from 54.60% to 94.39% (35,178/37,270; 54/54 zero-leak).</td></tr>
+            <tr><td><strong>#2</strong></td><td><strong>Polymarket Maker-Rebate Mirage &amp; Copy-Latency Decay Filter</strong><br><code>polymarket_maker_rebate_mirage_filter.py</code></td><td><a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Reproduces share-conservation &amp; 0ms-2,000ms decay filtering (10,216 -&gt; 977 conserved -&gt; 129 2s survivors; 126 rebate farmers avg +$95,301.53 vs -$1,969.28 at 2s).</td></tr>
+            <tr><td><strong>#3</strong></td><td><strong>Multi-ATS 33.3x Incremental Delta Poller</strong><br><code>multi_ats_33x_delta_poller.py</code></td><td><a href="https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Canonical content-hash delta poller cutting steady-state polling across 412 v4 ATS boards (13,598 roles) from 14,010 naive requests to 421 (33.3x reduction).</td></tr>
+            <tr><td><strong>#4</strong></td><td><strong>Google Ads Transparency RPC Field-14 Domain Binder</strong><br><code>google_ads_field14_domain_binder.py</code></td><td><a href="https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Enforces strict Google Ads Transparency RPC field "14" binding across 768 probed domains (454 active, 13,253 creatives; 35.9% DBA stem mismatches).</td></tr>
             <tr><td><strong>#5</strong></td><td><strong>Polymarket 80-Cell Execution-Delay &amp; Fee-Flip Reproducer CLI</strong><br><code>reproduce_polymarket_decay.py</code></td><td><a href="https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% vs Crypto Top-200 0.40%; 26.88% fee-flip).</td></tr>
             <tr><td><strong>#6</strong></td><td><strong>Pre-Purchase CSV Sample &amp; Paid .tar.gz Bundle Checksum Verifier CLI</strong><br><code>verify_tibo_sample_or_bundle.py</code></td><td><a href="https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Verifies all 4 pinned public sample CSVs, all 33 checkout slices (346 preview rows + INQ-SELF-* bindings), and paid 5-file .tar.gz bundles (exit 0=VERIFIED / 2=TAMPERED).</td></tr>
             <tr><td><strong>#7</strong></td><td><strong>872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI</strong><br><code>query_b2b_intent_quadrants.py</code></td><td><a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets.</td></tr>
+            <tr><td><strong>#8</strong></td><td><strong>ATS Platform Hiring Velocity &amp; Paid-Search Overlap Benchmark CLI</strong><br><code>benchmark_ats_hiring_signals.py</code></td><td><a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday).</td></tr>
           </tbody>
         </table>
       </div>

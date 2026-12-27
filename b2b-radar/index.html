@@ -47,6 +47,8 @@
     .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
     .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
     .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .proof-links { margin: 0; padding-left: 18px; }
+    .proof-links li { margin: 4px 0; }
   </style>
 </head>
 <body>
@@ -59,7 +61,7 @@
       <a href="/compare/">Build-vs-Buy ROI</a>
       <a href="/schema/">Open Schema &amp; SQL Hub</a>
       <a href="/checkout/">Self-Serve Checkout</a>
-      <a href="/llms.txt">llms.txt</a>
+      <a href="/faq/">Procurement FAQ</a>
     </nav>
     <h1>B2B Stealth Radar</h1>
     <p class="muted">Verified Ashby / Greenhouse / Lever / Workday job boards joined with Google Ads Transparency
@@ -236,6 +238,16 @@ Targets (top 10 matched, B2B-INTENT-25-covered): stripe.com, databricks.com, ant
 Deep link: https://tibo-official.github.io/b2b-radar/#radar=q:all;p:all;v:all;r:all;s:intent;k:B2B-INTENT-25
 Request: please quote the full delivery for these targets.
 Privacy: reply by email only; no GitHub account or handle needed.</pre>
+    </section>
+
+    <section class="card" id="radar-proof" aria-labelledby="proof-h">
+      <h2 id="proof-h">Developer proof: reproduce the quadrants before you pay</h2>
+      <ul class="proof-links">
+        <li><a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb" target="_blank" rel="noopener noreferrer">B2B Hiring x Google Ads Quadrants Notebook (Jupyter / Colab)</a></li>
+        <li><a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d" target="_blank" rel="noopener noreferrer">Gist #7: B2B Intent Quadrant Explorer CLI</a></li>
+        <li><a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109" target="_blank" rel="noopener noreferrer">Gist #8: ATS Hiring Velocity Benchmark CLI</a></li>
+        <li><a href="/checkout/">33-Slice Self-Serve Checkout</a></li>
+      </ul>
     </section>
 
     <noscript><p>Filters, basket and CSV need JavaScript. The full public index is available as

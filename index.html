@@ -592,6 +592,9 @@
     .microapp-nav a:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
     .microapp-nav a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     @media (max-width: 640px) { .microapp-nav { flex-wrap: nowrap; overflow-x: auto; } .microapp-nav a { white-space: nowrap; } }
+    .explorer-proof { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; }
+    .explorer-proof-row { margin: 4px 0; font-size: 13px; color: var(--text-muted); }
+    .explorer-proof-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
     /* explorer:end */
   </style>
 </head>
@@ -620,7 +623,7 @@
       <a href="/compare/">Build-vs-Buy ROI</a>
       <a href="/schema/">Open Schema &amp; SQL Hub</a>
       <a href="/checkout/">Self-Serve Checkout</a>
-      <a href="/llms.txt">llms.txt</a>
+      <a href="/faq/">Procurement FAQ</a>
     </nav>
   </header>
 
@@ -1082,6 +1085,10 @@
             <li><strong>ADS-RADAR-25 ($59 flat · up to 25 domains)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20ADS-RADAR-25%20%C2%B7%2025%20targets%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&amp;targets=anthropic.com%0Astripe.com%0Adatabricks.com%0Acloudflare.com%0Amongodb.com%0Adatadoghq.com%0Aelastic.co%0Aokta.com%0Abrex.com%0Aflexport.com%0Acoinbase.com%0Asierra.ai%0Afivetran.com%0Alegionhealth.com%0Afigma.com%0Acohere.com%0Abaseten.co%0Aasana.com%0Atailscale.com%0Afireworks.ai%0Alangchain.com%0Atemporal.io%0Agrafana.com%0Ajfrog.com%0Atrmlabs.com&amp;network=Base%20%E2%80%94%20USDC%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ADS-RADAR-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ADS-RADAR-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20sierra.ai%2C%20fivetran.com%2C%20legionhealth.com%2C%20figma.com%2C%20cohere.com%2C%20baseten.co%2C%20asana.com%2C%20tailscale.com%2C%20fireworks.ai%2C%20langchain.com%2C%20temporal.io%2C%20grafana.com%2C%20jfrog.com%2C%20trmlabs.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
             <li><strong>POLY-AUDIT-50 ($49 flat · up to 50 wallets)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&amp;title=%5BSample%20%26%20Quote%5D%3A%20POLY-AUDIT-50%20%C2%B7%20cohort_all%20%C2%B7%20top%20catalog%20rows%20%C2%B7%20Base%20%E2%80%94%20USDC&amp;sku=POLY-AUDIT-50%20(%2449%20flat%20%E2%80%94%20up%20to%2050%20Polymarket%20wallets%2C%2032-col%20CSV%20%2B%20JSONL)&amp;targets=&amp;network=Base%20%E2%80%94%20USDC%20(default)&amp;copy_eligible=No%20%E2%80%94%20include%20all%20share-conserved%20rows%20(default)" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20POLY-AUDIT-50%20(top%20catalog%20rows%2C%20Base%20%E2%80%94%20USDC%2C%20cohort_all)&amp;body=SKU%3A%20POLY-AUDIT-50%0ATargets%3A%20(none%20%E2%80%94%20preview%20top%20pre-audited%20catalog%20rows)%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%0ACopy-Eligible%20Only%3A%20No%0ACohort%3A%20cohort_all">Email Scope</a></li>
           </ul>
+        </div>
+        <div class="explorer-proof" id="explorer-proof">
+          <p class="explorer-proof-row" id="explorer-proof-poly"><span class="explorer-proof-title">Polymarket Audit Proof:</span> <a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb" target="_blank" rel="noopener noreferrer">Polymarket Slippage &amp; Fee-Illusion Audit Notebook (Jupyter / Colab)</a> &middot; <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer">Paid Bundle Anatomy (PAID_BUNDLE_ANATOMY.md)</a> &middot; <a href="/faq/">Procurement FAQ</a></p>
+          <p class="explorer-proof-row" id="explorer-proof-b2b"><span class="explorer-proof-title">B2B Intent Proof:</span> <a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb" target="_blank" rel="noopener noreferrer">B2B Hiring x Google Ads Quadrants Notebook (Jupyter / Colab)</a> &middot; <a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d" target="_blank" rel="noopener noreferrer">Gist #7: B2B Intent Quadrant Explorer CLI</a> &middot; <a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109" target="_blank" rel="noopener noreferrer">Gist #8: ATS Hiring Velocity Benchmark CLI</a> &middot; <a href="/checkout/">33-Slice Self-Serve Checkout</a></p>
         </div>
       </div>
     </section>

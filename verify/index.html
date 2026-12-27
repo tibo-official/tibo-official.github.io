@@ -54,6 +54,7 @@
       <a href="../compare/">Build-vs-Buy ROI</a>
       <a href="../schema/">Schema &amp; DDL</a>
       <a href="../checkout/">Self-Serve Checkout</a>
+      <a href="../faq/">Procurement FAQ</a>
     </nav>
 
     <h1>Verify Before You Pay</h1>
@@ -136,7 +137,8 @@ print(f"events={len(events)} trades={len(trades)} conversions={conversions} usdc
       </div>
 
       <h3>SHA-256 Checksum Verification for Selected Slice</h3>
-      <p class="muted">Coverage: <strong id="slice-coverage">12 preview / 128 matched (COH-2S)</strong> · Expected SHA-256: <code id="slice-digest">d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0</code></p>
+      <p class="muted">Coverage: <strong id="slice-coverage">12 preview / 128 matched (COH-2S)</strong> · <span id="slice-digest-label">Expected /checkout/ Slice Preview SHA-256: </span><code id="slice-digest">d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0</code></p>
+      <p id="slice-digest-note" class="muted">Matches canonical JSON <code>rows_sha256</code> in <code>/checkout/sample-slices.json</code> (distinct from full public sample CSV SHA-256: <code>92b55d43d1032e8d1b958e3911a610d5a07d58d1295201c8fb162f3385088b7d</code>).</p>
       <pre id="checksum-cmd">curl -fsSL https://tibo-official.github.io/checkout/sample-slices.json | python3 -c '
 import hashlib, json, sys
 doc = json.load(sys.stdin)
@@ -150,11 +152,14 @@ print("OK: exact SHA-256 match")
       <div class="actions">
         <button type="button" id="btn-copy-checksum">Copy SHA-256 Check Command</button>
       </div>
+      <p class="muted"><strong>Full Public Sample CSV SHA-256 vs 12-Row <code>/checkout/</code> Slice Preview SHA-256:</strong>
+        <code>ADS-RADAR-25</code> verifies the full <strong>20-row public sample CSV / 454-company universe</strong> (<code>ads-radar-25-sample.csv</code>, SHA-256 <code>4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa</code>), distinct from the <strong>12-row <code>/checkout/</code> slice preview</strong> (<code>ads-radar-25:catalog:field14_domain_bound</code>, JSON <code>rows_sha256</code> <code>c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe</code>).
+        <code>B2B-INTENT-MATRIX</code> verifies the full <strong>871-row public sample CSV / 872-company universe</strong> (<code>b2b-verified-coverage.csv</code>, SHA-256 <code>df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7</code>), distinct from the <strong>12-row <code>/checkout/</code> slice preview</strong> (<code>b2b-intent-matrix:catalog:all_quadrants</code>, JSON <code>rows_sha256</code> <code>9f2b0e72bcab40e2cc7a993e25c2d64f2a4070351c16d34beeb768dda2fb65f0</code>).</p>
     </section>
 
     <section class="card" id="panel-bundle" role="tabpanel" aria-labelledby="tab-bundle" hidden>
       <h2>2B. Exact Paid <code>.tar.gz</code> Delivery Bundle Inspector</h2>
-      <p class="muted">Deterministic USTAR <code>.tar.gz</code> (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644, cap 14.5 MiB) scanned offline with <code>release-shield</code> (<code>status=CLEAN, findings=0</code>) prior to delivery.</p>
+      <p class="muted">Deterministic USTAR <code>.tar.gz</code> (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644, cap 14.5 MiB) scanned offline with <code>release-shield</code> (<code>status=CLEAN, findings=0</code>) prior to delivery. Full synthetic 3-row walkthrough &amp; offline verifier contract: <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer"><code>docs/PAID_BUNDLE_ANATOMY.md</code></a>.</p>
       <h3>5-File Archive Tree</h3>
       <ul class="tree">
         <li><code>data.csv</code> — RFC 4180 CSV with leading = + - @ TAB CR LF formula neutralization</li>
@@ -272,9 +277,9 @@ Privacy: reply by email only; no GitHub account or handle needed.</pre>
     </section>
 
     <section class="card" aria-labelledby="gists-h">
-      <h2 id="gists-h">4. All 7 Runnable Public Gists &amp; 2 Zero-Install Colab/Jupyter Notebooks</h2>
-      <p class="muted">Zero-dependency stdlib Python 3.9+ verification Gists (including <code>#6 verify_tibo_sample_or_bundle.py</code> and <code>#7 query_b2b_intent_quadrants.py</code>) plus zero-install <code>nbformat v4.5</code> notebooks in <a href="https://github.com/tibo-official/polyedge-audit/tree/main/notebooks" target="_blank" rel="noopener noreferrer"><code>polyedge-audit/notebooks</code></a>. External links open only when clicked (zero third-party page requests).</p>
-      <h3>7 Live Runnable Public Gists (Stdlib Python 3.9+)</h3>
+      <h2 id="gists-h">4. All 8 Runnable Public Gists, 2 Colab/Jupyter Notebooks &amp; Paid Bundle Anatomy</h2>
+      <p class="muted">Zero-dependency stdlib Python 3.9+ verification Gists (<code>#1</code>–<code>#8</code>, including <code>#6 verify_tibo_sample_or_bundle.py</code>, <code>#7 query_b2b_intent_quadrants.py</code>, and <code>#8 benchmark_ats_hiring_signals.py</code>), zero-install <code>nbformat v4.5</code> notebooks in <a href="https://github.com/tibo-official/polyedge-audit/tree/main/notebooks" target="_blank" rel="noopener noreferrer"><code>polyedge-audit/notebooks</code></a>, and the exact 5-file <code>.tar.gz</code> walkthrough in <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer"><code>docs/PAID_BUNDLE_ANATOMY.md</code></a>. External links open only when clicked (zero third-party page requests).</p>
+      <h3>8 Live Runnable Public Gists (Stdlib Python 3.9+)</h3>
       <div class="table-wrap">
         <table id="gists-table">
           <thead><tr><th scope="col">#</th><th scope="col">Gist &amp; Script</th><th scope="col">Direct Links</th><th scope="col">Verified Audit Scope</th></tr></thead>
@@ -286,6 +291,7 @@ Privacy: reply by email only; no GitHub account or handle needed.</pre>
             <tr><td><strong>#5</strong></td><td><strong>Polymarket 80-Cell Execution-Delay &amp; Fee-Flip Reproducer CLI</strong><br><code>reproduce_polymarket_decay.py</code></td><td><a href="https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% vs Crypto Top-200 0.40%; 26.88% fee-flip).</td></tr>
             <tr><td><strong>#6</strong></td><td><strong>Pre-Purchase CSV Sample &amp; Paid .tar.gz Bundle Checksum Verifier CLI</strong><br><code>verify_tibo_sample_or_bundle.py</code></td><td><a href="https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Verifies all 4 pinned public CSV samples, all 33 checkout slices (346 preview rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (exit 0=VERIFIED / 2=TAMPERED).</td></tr>
             <tr><td><strong>#7</strong></td><td><strong>872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI</strong><br><code>query_b2b_intent_quadrants.py</code></td><td><a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed unprobed) and 4 strict-v4 ATS platforms with private-email-only custom baskets.</td></tr>
+            <tr><td><strong>#8</strong></td><td><strong>ATS Platform Hiring Velocity &amp; Paid-Search Overlap Benchmark CLI</strong><br><code>benchmark_ats_hiring_signals.py</code></td><td><a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109" target="_blank" rel="noopener noreferrer">View Gist</a> · <a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py" target="_blank" rel="noopener noreferrer">Raw .py</a></td><td>Benchmarks hiring velocity, remote share, .ai density, and Field-14 paid-search overlap across all 4 strict-v4 ATS platforms (412 boards / 13,598 roles: Greenhouse, Lever, Ashby, Workday).</td></tr>
           </tbody>
         </table>
       </div>

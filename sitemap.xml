@@ -31,13 +31,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tibo-official.github.io/schema/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://tibo-official.github.io/checkout/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tibo-official.github.io/schema/</loc>
+    <loc>https://tibo-official.github.io/faq/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -133,13 +139,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://tibo-official.github.io/schema/schema-registry.json</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://tibo-official.github.io/checkout/sample-slices.json</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tibo-official.github.io/schema/schema-registry.json</loc>
+    <loc>https://tibo-official.github.io/faq/faq-data.json</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
