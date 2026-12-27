@@ -16,8 +16,15 @@
     'B2B-INTENT-25': 'B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)',
     'B2B-INTENT-MATRIX': 'B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)'
   };
-  var SAFE_SAMPLE_REL_RE = /^\.\.\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
-  var SAFE_SAMPLE_URL_RE = /^https:\/\/tibo-official\.github\.io\/samples\/[a-z0-9._-]+\.(?:csv|json)$/;
+  // Exact registered public sample CSV filenames only (rejects unregistered .csv and all .json paths).
+  var ALLOWED_SAMPLE_FILES = {
+    'poly-audit-50-sample.csv': true,
+    'ats-snapshot-25-sample.csv': true,
+    'ads-radar-25-sample.csv': true,
+    'b2b-verified-coverage.csv': true
+  };
+  var SAMPLE_REL_PREFIX = '../samples/';
+  var SAMPLE_URL_PREFIX = 'https://tibo-official.github.io/samples/';
   var DIM_LABEL = {
     sector: 'Sector',
     cohort: 'Cohort',
@@ -32,8 +39,12 @@
 
   function isAllowedSamplePath(href) {
     if (typeof href !== 'string') { return false; }
-    if (SAFE_SAMPLE_REL_RE.test(href)) { return href.indexOf('..', 2) === -1; }
-    if (SAFE_SAMPLE_URL_RE.test(href)) { return href.indexOf('..') === -1; }
+    if (href.indexOf(SAMPLE_REL_PREFIX) === 0) {
+      return has(ALLOWED_SAMPLE_FILES, href.slice(SAMPLE_REL_PREFIX.length));
+    }
+    if (href.indexOf(SAMPLE_URL_PREFIX) === 0) {
+      return has(ALLOWED_SAMPLE_FILES, href.slice(SAMPLE_URL_PREFIX.length));
+    }
     return false;
   }
 

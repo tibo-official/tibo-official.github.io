@@ -8,7 +8,7 @@
   var ISSUE_BASE = "https://github.com/tibo-official/polyedge-audit/issues/new";
   var ISSUE_TEMPLATE = "sample-quote-request.yml";
   var EMPTY_NOTE = "0 precomputed rows in this narrow slice \u2014 click Private Email Quote for custom live harvest";
-  var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)"};
+  var ISSUE_SKU_FOR = {"POLY-AUDIT-50": "POLY-AUDIT-50 ($49 flat \u2014 up to 50 Polymarket wallets, 32-col CSV + JSONL)", "B2B-INTENT-25": "B2B-INTENT-25 ($59 flat \u2014 up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)", "ATS-SNAPSHOT-25": "ATS-SNAPSHOT-25 ($39 flat \u2014 up to 25 company job boards, 15-col CSV + JSONL)", "ADS-RADAR-25": "ADS-RADAR-25 ($59 flat \u2014 up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)", "B2B-INTENT-MATRIX": "B2B-INTENT-MATRIX ($149 flat \u2014 full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)"};
   var PAGE_URL = "https://tibo-official.github.io/checkout/";
   var DEEP_LINK_LINE = 'Deep link: ';
   var SCOPE_TICKET_LINE = 'Self-serve scope ticket: ';
@@ -18,13 +18,26 @@
   var ISSUE_KEYS = 'template,title,sku,targets';
   var VALUE_RE = /^[A-Za-z0-9\-_.!~*'()%]*$/;
   var ID_RE = /^[a-z0-9-]+:[a-z]+:[a-z0-9_]+$/;
+  var SKU_HASH_RE = /^sku:([A-Za-z0-9-]+)((?:;[a-z]+:[a-z0-9_]+)*)$/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 
-  function parseHash(hash, slices) {
+  // Exact slice id, or sku:<CODE>[;<dim>:<value>]... (the form /verify/, /compare/ and /schema/ cards link to).
+  function parseHash(hash, slices, skus) {
     if (typeof hash !== 'string' || hash.indexOf(HASH_PREFIX) !== 0 || !slices) { return null; }
     var id;
     try { id = decodeURIComponent(hash.slice(HASH_PREFIX.length)); } catch (err) { return null; }
-    return ID_RE.test(id) && has(slices, id) ? id : null;
+    if (ID_RE.test(id)) { return has(slices, id) ? id : null; }
+    var m = SKU_HASH_RE.exec(id);
+    if (!m || !Array.isArray(skus)) { return null; }
+    var code = m[1].toUpperCase();
+    var sku = skus.filter(function (s) { return s && s.code === code; })[0];
+    if (!sku) { return null; }
+    var segs = m[2].split(';').slice(1);
+    for (var i = 0; i < segs.length; i++) {
+      var sid = code.toLowerCase() + ':' + segs[i];
+      if (has(slices, sid)) { return sid; }
+    }
+    return typeof sku.default_slice === 'string' && has(slices, sku.default_slice) ? sku.default_slice : null;
   }
 
   function csvCell(v) {
@@ -262,7 +275,7 @@
       root.open(s.issue_url, '_blank', 'noopener,noreferrer');
     });
     root.addEventListener('hashchange', function () {
-      var id = parseHash(root.location.hash, doc.slices);
+      var id = parseHash(root.location.hash, doc.slices, doc.skus);
       if (id && id !== current) { select(id, false); }
     });
   }
@@ -275,7 +288,7 @@
       if (!d || d.schema_version !== 1 || !d.slices || !d.skus) { throw new Error('unexpected data'); }
       doc = d;
       wire();
-      var id = parseHash(root.location.hash, doc.slices) || (has(doc.slices, doc.default_slice) ? doc.default_slice
+      var id = parseHash(root.location.hash, doc.slices, doc.skus) || (has(doc.slices, doc.default_slice) ? doc.default_slice
         : doc.skus[0].dimensions[0].slices[0]);
       select(id, false);
     }).catch(function () {

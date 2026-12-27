@@ -270,7 +270,7 @@
       "url": "https://tibo-official.github.io/samples/instant-preview-index.json"
     },
     {
-      "bytes": 169284,
+      "bytes": 182969,
       "column_count": 12,
       "columns": [
         "contact",
@@ -286,8 +286,8 @@
       "format": "JSON",
       "name": "sample-slices.json",
       "rel_path": "../checkout/sample-slices.json",
-      "row_count": 31,
-      "sha256": "09f026519b409994a1b5546eebd6f89012cd1f1b05ec23d27453844449093a20",
+      "row_count": 33,
+      "sha256": "a175405fc0aef55086798bf090afdbc1943f6bf396bbb883c085cf8583d3700f",
       "skus": [
         "POLY-AUDIT-50",
         "ATS-SNAPSHOT-25",
@@ -1935,7 +1935,7 @@
   ],
   "slices": {
     "ads-radar-25:catalog:field14_active": {
-      "checkout_hash": "",
+      "checkout_hash": "#checkout=ads-radar-25:catalog:field14_domain_bound",
       "cohort_marker": null,
       "columns": [
         "target_domain",
@@ -2487,7 +2487,7 @@
       "value": "stealth_hiring_zero_ads"
     },
     "b2b-intent-matrix:catalog:all_quadrants": {
-      "checkout_hash": "",
+      "checkout_hash": "#checkout=b2b-intent-matrix:catalog:all_quadrants",
       "cohort_marker": null,
       "columns": [
         "domain",

@@ -184,6 +184,132 @@
         "stem_mismatch_domains": 163,
         "stem_mismatch_pct": 35.9
       }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py | python3 - --compare-sectors",
+      "filename": "reproduce_polymarket_decay.py",
+      "id": "gist-05-reproduce-polymarket-decay",
+      "linked_tools": [
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/checkout/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py",
+      "runtime": "Python 3.9+ stdlib only (zero external dependencies)",
+      "summary": "Reproduces all 80 sector x rank-band cells at 0ms/100ms/500ms/2,000ms from decay-cohorts.json (Sports 75.97% [98/129]; Crypto Top-200 0.40% [1/249] vs #201+ 4.22% [22/521]; 26.88% fee-flip rate; 54/80 privacy-suppressed USD cells) with redirect-hop origin pinning and 2 MiB read cap.",
+      "title": "Polymarket 80-Cell Execution-Delay Half-Life & Fee-Flip Reproducer CLI (reproduce_polymarket_decay.py)",
+      "url": "https://gist.github.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f",
+      "verified_metrics": {
+        "all_survivors_2000ms": 129,
+        "all_wallets": 10216,
+        "copy_gate_wallets": 169,
+        "crypto_fee_flip_rate_pct": 34.72,
+        "crypto_rank201_survival_pct": 4.22,
+        "crypto_rank201_survivors": 22,
+        "crypto_rank201_wallets": 521,
+        "crypto_top200_request_id_ms2000": "INQ-SIM-CRYPTO-R1-200-L2000-7C78FA3C",
+        "crypto_top200_survival_pct": 0.4,
+        "crypto_top200_survivors": 1,
+        "crypto_top200_wallets": 249,
+        "fee_flip_rate_pct": 26.88,
+        "fee_illusion_flips": 154,
+        "pre_fee_winners": 573,
+        "published_usd_cells": 26,
+        "rebate_dependent_wallets": 1531,
+        "rebate_share_pct": 14.99,
+        "sports_fee_flip_rate_pct": 22.76,
+        "sports_share_of_2000ms_survivors_pct": 75.97,
+        "sports_survival_pct": 6.84,
+        "sports_survivors_2000ms": 98,
+        "sports_wallets": 1433,
+        "suppressed_complementary_cells": 6,
+        "suppressed_lt5_contributor_cells": 51,
+        "suppressed_primary_lt3_cells": 48,
+        "suppressed_usd_cells_total": 54,
+        "total_cells": 80,
+        "usd_min_copy_gate": 3
+      }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py | python3 - self-test --json",
+      "filename": "verify_tibo_sample_or_bundle.py",
+      "id": "gist-06-verify-tibo-sample-or-bundle",
+      "linked_tools": [
+        "https://tibo-official.github.io/verify/",
+        "https://tibo-official.github.io/checkout/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py",
+      "runtime": "Python 3.9+ stdlib only (zero external dependencies)",
+      "summary": "Verifies all 4 pinned public CSV samples, all 31 checkout slices (322 rows + INQ-SELF-* CRC-32 bindings), and offline 5-file .tar.gz bundles (SHA256SUMS.txt, CSV/JSONL parity, conservation_unknown_ratio <= 0.20, exit 0=VERIFIED / 1=ERROR / 2=TAMPERED; 32/32 self-tests).",
+      "title": "Pre-Purchase CSV Sample & Paid .tar.gz Bundle Checksum Verifier CLI (verify_tibo_sample_or_bundle.py)",
+      "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759",
+      "verified_metrics": {
+        "builtin_self_tests_passed": 32,
+        "builtin_self_tests_total": 32,
+        "duplicate_pk_archive_defect_codes": [
+          "PRIMARY_KEY_DUPLICATE"
+        ],
+        "duplicate_pk_archive_exit_code": 2,
+        "high_conservation_archive_defect_codes": [
+          "CONSERVATION_RATIO_COUNT_MISMATCH",
+          "CONSERVATION_UNKNOWN_RATIO_GT_0.20"
+        ],
+        "high_conservation_archive_exit_code": 2,
+        "quote_slices_listed": 33,
+        "real_sample_csvs_verified": 4,
+        "real_slices_rows_total": 346,
+        "real_slices_verified": 33,
+        "tampered_archive_defect_codes": [
+          "CELL_MISMATCH",
+          "SHA256_MISMATCH"
+        ],
+        "tampered_archive_exit_code": 2,
+        "tampered_archive_status": "TAMPERED",
+        "tampered_sample_csv_defect_codes": [
+          "SAMPLE_SHA256_MISMATCH"
+        ],
+        "tampered_sample_csv_exit_code": 2,
+        "tampered_slices_defect_codes": [
+          "ROWS_SHA256_MISMATCH"
+        ],
+        "tampered_slices_exit_code": 2,
+        "tar_slip_archive_defect_codes": [
+          "TAR_PATH_TRAVERSAL"
+        ],
+        "tar_slip_archive_exit_code": 2,
+        "valid_archive_exit_code": 0,
+        "valid_archive_status": "VERIFIED"
+      }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py | python3 - --summary",
+      "filename": "query_b2b_intent_quadrants.py",
+      "id": "gist-07-query-b2b-intent-quadrants",
+      "linked_tools": [
+        "https://tibo-official.github.io/b2b-radar/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/verify/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py",
+      "runtime": "Python 3.9+ stdlib only (zero external dependencies)",
+      "summary": "Queries all 872 verified / 871 listed B2B domains across 4 core GTM quadrants (+ fail-closed HIRING_ADS_UNPROBED) and 4 strict-v4 ATS platforms (412 boards, 13,598 roles, 13,253 Field-14 creatives; 208 BLITZSCALING, 100 STEALTH_BUILD [87.0% Ashby], 246 CASH_COW_ADS, 214 QUIET_LEAN) with origin pinning, 2 MiB cap, and private-email-only custom baskets.",
+      "title": "872-Domain B2B ATS Hiring x Google Ads RPC Quadrant Explorer CLI (query_b2b_intent_quadrants.py)",
+      "url": "https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d",
+      "verified_metrics": {
+        "ads_active_domains": 454,
+        "ads_creatives_listed": 13213,
+        "ads_creatives_verified": 13253,
+        "ads_probed_domains": 768,
+        "ats_boards": 412,
+        "dual_covered": 308,
+        "listed_domains": 871,
+        "open_roles": 13598,
+        "privacy_withheld": 1,
+        "remote_ratio_pct": 30.6,
+        "remote_roles": 4161,
+        "stealth_ashby_count": 87,
+        "stealth_ashby_share_pct": 87.0,
+        "verified_domains": 872
+      }
     }
   ],
   "bundle_spec": {
@@ -214,6 +340,80 @@
     ],
     "security_gate": "Offline zero-leak scan (release-shield status=CLEAN, findings=0) prior to delivery"
   },
+  "catalog_slice_count": 2,
+  "catalog_slices": {
+    "ads-radar-25:catalog:field14_active": {
+      "checkout_hash": "#checkout=ads-radar-25:catalog:field14_domain_bound",
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound",
+      "delivery_columns": [
+        "target_domain",
+        "matched_domain_f14",
+        "advertiser_id",
+        "advertiser_name",
+        "advertiser_region",
+        "creative_id",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "preview_url",
+        "transparency_url",
+        "content_hash",
+        "scraped_at"
+      ],
+      "dimension": "catalog",
+      "id": "ads-radar-25:catalog:field14_active",
+      "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29&sku=ADS-RADAR-25%20%28%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL%29&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29%20%28ads-radar-25%3Acatalog%3Afield14_active%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20%28rows%20sha256%204f9049ba5d4ee8a7%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "label": "Field \"14\" domain-bound US creatives (454 active / 768 probed)",
+      "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29%20%28ads-radar-25%3Acatalog%3Afield14_active%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20%28rows%20sha256%204f9049ba5d4ee8a7%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "matched_total": 454,
+      "preview_row_count": 20,
+      "rows_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
+      "scope": "ADS-F14",
+      "sku": "ADS-RADAR-25",
+      "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
+      "value": "field14_active"
+    },
+    "b2b-intent-matrix:catalog:all_quadrants": {
+      "checkout_hash": "#checkout=b2b-intent-matrix:catalog:all_quadrants",
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants",
+      "delivery_columns": [
+        "company_domain",
+        "gtm_quadrant",
+        "ats_verified",
+        "ats_platform",
+        "ats_slug",
+        "ats_binding_method",
+        "open_roles_count",
+        "remote_roles_count",
+        "remote_ratio",
+        "engineering_roles_sampled",
+        "gtm_roles_sampled",
+        "sampled_rows_count",
+        "top_locations",
+        "sample_role_titles",
+        "ads_probed",
+        "ads_zero_verified",
+        "ads_domain_bound_creatives",
+        "ads_active_formats",
+        "combined_intent_score",
+        "roles_per_ad_creative",
+        "snapshot_utc",
+        "row_sha256"
+      ],
+      "dimension": "catalog",
+      "id": "b2b-intent-matrix:catalog:all_quadrants",
+      "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&sku=B2B-INTENT-MATRIX%20%28%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL%29&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%20%28b2b-intent-matrix%3Acatalog%3Aall_quadrants%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20%28rows%20sha256%20df27e7d2339c9da4%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "label": "Full 872-domain verified B2B GTM matrix (871 publicly listed + 1 privacy-withheld)",
+      "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%20%28b2b-intent-matrix%3Acatalog%3Aall_quadrants%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20%28rows%20sha256%20df27e7d2339c9da4%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "matched_total": 872,
+      "preview_row_count": 871,
+      "rows_sha256": "df27e7d2339c9da4a27cff949777d74486fc8983620bfe6bfdc5db6272f79ef7",
+      "scope": "GTM-ALL",
+      "sku": "B2B-INTENT-MATRIX",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2",
+      "value": "all_quadrants"
+    }
+  },
   "catalog_totals": {
     "b2b_ads_active_domains": 454,
     "b2b_ads_creatives_total": 13253,
@@ -238,8 +438,8 @@
     },
     "b2b_remote_roles": 4161,
     "b2b_verified_domains": 872,
-    "checkout_preview_rows_total": 322,
-    "checkout_slices_total": 31,
+    "checkout_preview_rows_total": 346,
+    "checkout_slices_total": 33,
     "distinct_sellable_targets_total": 11088,
     "poly_conservation_excluded": 9239,
     "poly_conservation_ok": 977,
@@ -263,6 +463,110 @@
     "poly_wallets_total": 10216
   },
   "catalog_version": "2026-12-27",
+  "colab_notebook_count": 2,
+  "colab_notebooks": [
+    {
+      "bytes": 62035,
+      "cells": {
+        "code_cells": 7,
+        "markdown_cells": 2,
+        "optional_cells": 1,
+        "stdlib_code_cells": 6,
+        "total_cells": 9
+      },
+      "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
+      "filename": "polymarket_slippage_and_fee_audit.ipynb",
+      "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb",
+      "id": "polymarket-slippage-and-fee-audit",
+      "linked_skus": [
+        "POLY-AUDIT-50"
+      ],
+      "linked_tools": [
+        "https://tibo-official.github.io/simulator/",
+        "https://tibo-official.github.io/checkout/"
+      ],
+      "nbformat": "4.5",
+      "router_tickets": {
+        "self_tickets": [
+          "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C",
+          "INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B",
+          "INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC",
+          "INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552",
+          "INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F",
+          "INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3",
+          "INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626",
+          "INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65",
+          "INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D"
+        ],
+        "sim_tickets": [
+          "INQ-SIM-ALL-ALL-L2000-C0B1A525",
+          "INQ-SIM-ALL-R201P-L2000-889E1186",
+          "INQ-SIM-CRYPTO-R1-200-L2000-7C78FA3C",
+          "INQ-SIM-CRYPTO-R201P-L2000-DCE95280",
+          "INQ-SIM-POLITICS-ALL-L2000-C4DF0DA0",
+          "INQ-SIM-SPORTS-ALL-L2000-C5AA6FD8"
+        ]
+      },
+      "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
+      "sha256": "bcaf9f2bfa798eddebd2b911084a53bb7212a70bc8a0ed41d907ebdc341fe0d9",
+      "sources": [
+        "decay-cohorts.json",
+        "poly-audit-50-sample.csv"
+      ],
+      "summary": "Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying decay-cohorts.json & poly-audit-50-sample.csv SHA-256 digests, reproducing Sports 75.97% (98/129) vs Crypto Top-200 0.40% (1/249) survival, 26.88% fee-flip rate, 14.99% rebate share, and 54/80 USD-suppressed cells.",
+      "title": "Polymarket Slippage, Execution-Delay & Fee-Illusion Audit Notebook"
+    },
+    {
+      "bytes": 63353,
+      "cells": {
+        "code_cells": 6,
+        "markdown_cells": 2,
+        "optional_cells": 1,
+        "stdlib_code_cells": 5,
+        "total_cells": 8
+      },
+      "colab_url": "https://colab.research.google.com/github/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
+      "filename": "b2b_hiring_x_google_ads_quadrants.ipynb",
+      "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb",
+      "id": "b2b-hiring-x-google-ads-quadrants",
+      "linked_skus": [
+        "ATS-SNAPSHOT-25",
+        "ADS-RADAR-25",
+        "B2B-INTENT-25",
+        "B2B-INTENT-MATRIX"
+      ],
+      "linked_tools": [
+        "https://tibo-official.github.io/b2b-radar/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/verify/"
+      ],
+      "nbformat": "4.5",
+      "private_basket_policy": "private_email_only_no_public_issue_url",
+      "router_tickets": {
+        "self_tickets": [
+          "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
+          "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8",
+          "INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673",
+          "INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051",
+          "INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3",
+          "INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99",
+          "INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6",
+          "INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB",
+          "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F",
+          "INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37",
+          "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2"
+        ]
+      },
+      "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
+      "sha256": "8fefefcc92c6dff180ca66687275d7ab22b186f0d538c746a4a09b7800f21400",
+      "sources": [
+        "b2b-radar-index.json",
+        "b2b-verified-coverage.csv"
+      ],
+      "summary": "Zero-install nbformat v4.5 stdlib notebook (optional DuckDB/Polars cell) verifying b2b-radar-index.json & b2b-verified-coverage.csv SHA-256 digests across 872 verified / 871 listed domains, 412 strict-v4 ATS boards (13,598 roles), 13,253 Field-14 creatives, and private-email-only custom basket quoting.",
+      "title": "B2B Hiring x Google Ads RPC Field-14 Quadrants Notebook"
+    }
+  ],
   "csv_samples": [
     {
       "columns": 32,
@@ -307,6 +611,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
+  "feed_version": "v4",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -439,7 +744,7 @@
     },
     {
       "id": "sample-slices",
-      "record_summary": "31 precomputed slices, 322 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets",
+      "record_summary": "33 precomputed slices, 346 verified preview rows, exact rows_sha256 & INQ-SELF-* tickets",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "contact",
@@ -1182,16 +1487,18 @@
       "title": "ATS-SNAPSHOT-25 ($39 flat · up to 25 companies · 15 cols)"
     },
     {
-      "checkout_slice_count": 0,
-      "checkout_slice_ids": [],
-      "checkout_url": "https://tibo-official.github.io/verify/#verify=sku:ADS-RADAR-25",
+      "checkout_slice_count": 1,
+      "checkout_slice_ids": [
+        "ads-radar-25:catalog:field14_domain_bound"
+      ],
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound",
       "code": "ADS-RADAR-25",
       "currency": "USDC/USDT",
       "deep_column_count": 0,
       "deep_columns": [],
       "deep_schema": [],
-      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20ADS-RADAR-25%20%C2%B7%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29&sku=ADS-RADAR-25%20%28%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL%29&network=Base%20%E2%80%94%20USDC%20%28default%29",
-      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20ADS-RADAR-25%20%7C%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29&body=SKU%3A%20ADS-RADAR-25%0AScope%3A%20Field%2014%20domain-bound%20US%20paid-search%20creatives%20%28up%20to%2025%20domains%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20an%20up-to-15-row%20sanitized%20instant%20sample%20%28or%20exact%20available%20rows%20on%20narrow%20slices%3B%20%3C5m%20custom-harvest%20scope%20quote%20on%200-row%20narrow%20slices%29%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29&sku=ADS-RADAR-25%20%28%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL%29&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29%20%28ads-radar-25%3Acatalog%3Afield14_active%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20%28rows%20sha256%204f9049ba5d4ee8a7%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%20%2214%22%20domain-bound%20US%20creatives%20%28454%20active%20%2F%20768%20probed%29%20%28ads-radar-25%3Acatalog%3Afield14_active%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2020%20of%20454%20verified%20rows%20%28rows%20sha256%204f9049ba5d4ee8a7%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
       "delivery_column_count": 13,
       "delivery_columns": [
         "target_domain",
@@ -1277,7 +1584,16 @@
       ],
       "issue_sku_option": "ADS-RADAR-25 ($59 flat — up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)",
       "max_targets": 25,
-      "preview_columns": [],
+      "preview_columns": [
+        "target_domain",
+        "matched_domain_f14",
+        "field14_domain_bound",
+        "advertiser_region",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "scraped_at"
+      ],
       "price_usd": 59,
       "pricing_model": "flat",
       "sample_csv_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
@@ -1469,16 +1785,18 @@
       "title": "B2B-INTENT-25 ($59 flat · up to 25 domains · 22 cols)"
     },
     {
-      "checkout_slice_count": 0,
-      "checkout_slice_ids": [],
-      "checkout_url": "https://tibo-official.github.io/verify/#verify=sku:B2B-INTENT-MATRIX",
+      "checkout_slice_count": 1,
+      "checkout_slice_ids": [
+        "b2b-intent-matrix:catalog:all_quadrants"
+      ],
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants",
       "code": "B2B-INTENT-MATRIX",
       "currency": "USDC/USDT",
       "deep_column_count": 0,
       "deep_columns": [],
       "deep_schema": [],
-      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20B2B-INTENT-MATRIX%20%C2%B7%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&sku=B2B-INTENT-MATRIX%20%28%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL%29&network=Base%20%E2%80%94%20USDC%20%28default%29",
-      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=Private%20Sample%20%26%20Quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&body=SKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Full%20872-domain%20verified%20B2B%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%20%28default%3B%20or%20specify%20Arbitrum%2C%20Polygon%2C%20Solana%2C%20Tron%20TRC-20%29%0ATargets%3A%20%28paste%20up%20to%20limit%20or%20leave%20blank%20for%20top%20pre-verified%20catalog%20preview%29%0ARequest%3A%20please%20send%20an%20up-to-15-row%20sanitized%20instant%20sample%20%28or%20exact%20available%20rows%20on%20narrow%20slices%3B%20%3C5m%20custom-harvest%20scope%20quote%20on%200-row%20narrow%20slices%29%20and%20flat%20USDC%2FUSDT%20quote.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&sku=B2B-INTENT-MATRIX%20%28%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL%29&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%20%28b2b-intent-matrix%3Acatalog%3Aall_quadrants%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20%28rows%20sha256%20df27e7d2339c9da4%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "default_mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20Full%20872-domain%20verified%20B2B%20GTM%20matrix%20%28871%20publicly%20listed%20%2B%201%20privacy-withheld%29%20%28b2b-intent-matrix%3Acatalog%3Aall_quadrants%29%0ACatalog%20snapshot%20%28UTC%29%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%20871%20of%20872%20verified%20rows%20%28rows%20sha256%20df27e7d2339c9da4%29%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
       "delivery_column_count": 22,
       "delivery_columns": [
         "company_domain",
@@ -1618,7 +1936,20 @@
       ],
       "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)",
       "max_targets": 1000,
-      "preview_columns": [],
+      "preview_columns": [
+        "company_domain",
+        "gtm_quadrant",
+        "ats_platform",
+        "ats_binding_method",
+        "open_roles_count",
+        "remote_roles_count",
+        "remote_ratio",
+        "ads_probed",
+        "ads_active",
+        "ads_domain_bound_creatives",
+        "combined_intent_score",
+        "roles_per_ad_creative"
+      ],
       "price_usd": 149,
       "pricing_model": "flat",
       "public_listed_domains": 871,
@@ -1630,8 +1961,50 @@
       "verified_catalog_domains": 872
     }
   ],
-  "slice_count": 31,
+  "slice_count": 33,
   "slices": {
+    "ads-radar-25:catalog:field14_domain_bound": {
+      "checkout_hash": "#checkout=ads-radar-25:catalog:field14_domain_bound",
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound",
+      "columns": [
+        "target_domain",
+        "matched_domain_f14",
+        "field14_domain_bound",
+        "advertiser_region",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "scraped_at"
+      ],
+      "delivery_columns": [
+        "target_domain",
+        "matched_domain_f14",
+        "advertiser_id",
+        "advertiser_name",
+        "advertiser_region",
+        "creative_id",
+        "creative_format",
+        "first_shown_iso",
+        "last_shown_iso",
+        "preview_url",
+        "transparency_url",
+        "content_hash",
+        "scraped_at"
+      ],
+      "dimension": "catalog",
+      "id": "ads-radar-25:catalog:field14_domain_bound",
+      "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%C2%B7%20ADS-RADAR-25%20%C2%B7%20ADS-F14%20%C2%B7%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&sku=ADS-RADAR-25%20(%2459%20flat%20%E2%80%94%20up%20to%2025%20Google%20Ads%20Transparency%20domains%2C%2013-col%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "label": "Field 14 domain-bound US Paid Search Ads creatives",
+      "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%20%7C%20Private%20quote%20%7C%20ADS-RADAR-25%20%7C%20ADS-F14%20%7C%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA%0ASKU%3A%20ADS-RADAR-25%0AScope%3A%20Catalog%20scope%20%3D%20Field%2014%20domain-bound%20US%20Paid%20Search%20Ads%20creatives%20(ads-radar-25%3Acatalog%3Afield14_domain_bound)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%2020%20verified%20rows%20(rows%20sha256%20c30b8f5e1da3ccc0)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Dads-radar-25%3Acatalog%3Afield14_domain_bound%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "matched_total": 20,
+      "preview_row_count": 12,
+      "request_text": "Self-serve scope ticket: INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA\nSKU: ADS-RADAR-25\nScope: Catalog scope = Field 14 domain-bound US Paid Search Ads creatives (ads-radar-25:catalog:field14_domain_bound)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 20 verified rows (rows sha256 c30b8f5e1da3ccc0)\nDeep link: https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+      "rows_sha256": "c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe",
+      "scope": "ADS-F14",
+      "sku": "ADS-RADAR-25",
+      "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
+      "value": "field14_domain_bound"
+    },
     "ats-snapshot-25:platform:ashby": {
       "checkout_hash": "#checkout=ats-snapshot-25:platform:ashby",
       "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:ashby",
@@ -2558,6 +2931,61 @@
       "sku": "B2B-INTENT-25",
       "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F",
       "value": "stealth_hiring_zero_ads"
+    },
+    "b2b-intent-matrix:catalog:all_quadrants": {
+      "checkout_hash": "#checkout=b2b-intent-matrix:catalog:all_quadrants",
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants",
+      "columns": [
+        "company_domain",
+        "gtm_quadrant",
+        "ats_platform",
+        "ats_binding_method",
+        "open_roles_count",
+        "remote_roles_count",
+        "remote_ratio",
+        "ads_probed",
+        "ads_active",
+        "ads_domain_bound_creatives",
+        "combined_intent_score",
+        "roles_per_ad_creative"
+      ],
+      "delivery_columns": [
+        "company_domain",
+        "gtm_quadrant",
+        "ats_verified",
+        "ats_platform",
+        "ats_slug",
+        "ats_binding_method",
+        "open_roles_count",
+        "remote_roles_count",
+        "remote_ratio",
+        "engineering_roles_sampled",
+        "gtm_roles_sampled",
+        "sampled_rows_count",
+        "top_locations",
+        "sample_role_titles",
+        "ads_probed",
+        "ads_zero_verified",
+        "ads_domain_bound_creatives",
+        "ads_active_formats",
+        "combined_intent_score",
+        "roles_per_ad_creative",
+        "snapshot_utc",
+        "row_sha256"
+      ],
+      "dimension": "catalog",
+      "id": "b2b-intent-matrix:catalog:all_quadrants",
+      "issue_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml&title=%5BSample%20%26%20Quote%5D%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%C2%B7%20B2B-INTENT-MATRIX%20%C2%B7%20GTM-ALL%20%C2%B7%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&sku=B2B-INTENT-MATRIX%20(%24149%20flat%20%E2%80%94%20full%20872-domain%20verified%20ATS%20%2B%20US%20Paid%20Search%20Ads%20matrix%2C%20CSV%20%2B%20JSONL)&targets=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "label": "All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains)",
+      "mailto_url": "mailto:tibo95271@gmail.com?subject=INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%20%7C%20Private%20quote%20%7C%20B2B-INTENT-MATRIX%20%7C%20GTM-ALL%20%7C%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)&body=Self-serve%20scope%20ticket%3A%20INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2%0ASKU%3A%20B2B-INTENT-MATRIX%0AScope%3A%20Catalog%20scope%20%3D%20All%205%20GTM%20quadrants%20(preview%3A%20top%2012%20dual-covered%20ATS%20%2B%20Ads%20domains)%20(b2b-intent-matrix%3Acatalog%3Aall_quadrants)%0ACatalog%20snapshot%20(UTC)%3A%202026-12-26T12%3A34%3A22Z%0APreview%20seen%3A%2012%20of%20872%20verified%20rows%20(rows%20sha256%209f2b0e72bcab40e2)%0ADeep%20link%3A%20https%3A%2F%2Ftibo-official.github.io%2Fcheckout%2F%23checkout%3Db2b-intent-matrix%3Acatalog%3Aall_quadrants%0ARequest%3A%20please%20quote%20the%20full%20slice%20delivery%20for%20this%20ticket.%0APrivacy%3A%20reply%20by%20email%20only%3B%20no%20GitHub%20account%20or%20handle%20needed.",
+      "matched_total": 872,
+      "preview_row_count": 12,
+      "request_text": "Self-serve scope ticket: INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2\nSKU: B2B-INTENT-MATRIX\nScope: Catalog scope = All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains) (b2b-intent-matrix:catalog:all_quadrants)\nCatalog snapshot (UTC): 2026-12-26T12:34:22Z\nPreview seen: 12 of 872 verified rows (rows sha256 9f2b0e72bcab40e2)\nDeep link: https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants\nRequest: please quote the full slice delivery for this ticket.\nPrivacy: reply by email only; no GitHub account or handle needed.",
+      "rows_sha256": "9f2b0e72bcab40e2cc7a993e25c2d64f2a4070351c16d34beeb768dda2fb65f0",
+      "scope": "GTM-ALL",
+      "sku": "B2B-INTENT-MATRIX",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2",
+      "value": "all_quadrants"
     },
     "poly-audit-50:cohort:latency_100ms_fragile": {
       "checkout_hash": "#checkout=poly-audit-50:cohort:latency_100ms_fragile",
