@@ -11,9 +11,10 @@
     }).join("\n");
   }
 
-  function issueBody(body, mailReplyLine, issueReplyLines) {
-    var lines = body.split("\n");
-    if (lines.length && lines[lines.length - 1] === mailReplyLine) { lines.pop(); }
+  function issueBody(body, channels, issueReplyLines) {
+    var req = channels.custom_request_lines;
+    var lines = body.split("\n").map(function (ln) { return ln === req.email ? req.github_issue : ln; });
+    if (lines.length && lines[lines.length - 1] === channels.mail_reply_line) { lines.pop(); }
     return lines.concat(issueReplyLines).join("\n");
   }
 
@@ -31,7 +32,27 @@
     var body = railBody(req.body, rail, data.default_rail_line);
     return { mail: mailtoUrl(data.contact.email, req.subject, body),
              issue: issueUrl(data.contact, req.title, sku.issue_sku_option,
-                             issueBody(body, data.channels.mail_reply_line, slice.issue_reply_lines), rail) };
+                             issueBody(body, data.channels, slice.issue_reply_lines), rail) };
+  }
+
+  function pathStatus(data, slice, q, tier, cadence) {
+    var live = slice.universe_rows === 0 || q.basis === "custom_live_harvest";
+    var exact = !live && tier === "standard" && cadence === "one_time";
+    var L = data.status_labels;
+    return { live: live, exact: exact,
+             a_badge: live ? L.live_harvest : L.exact, a_hidden: !(exact || live),
+             b_badge: live ? L.live_harvest_quote : L.exact, b_hidden: exact };
+  }
+
+  function safeDecode(v) {
+    try { return decodeURIComponent(String(v).replace(/\+/g, " ")); } catch (e) { return ""; }
+  }
+
+  function queryPairs(search) {
+    return String(search || "").replace(/^\?/, "").split("&").map(function (kv) {
+      var i = kv.indexOf("=");
+      return i < 0 ? [safeDecode(kv), ""] : [safeDecode(kv.slice(0, i)), safeDecode(kv.slice(i + 1))];
+    });
   }
 
   function plural(n, word) {
@@ -60,7 +81,8 @@
   }
 
   var core = { enc: enc, railBody: railBody, issueBody: issueBody, mailtoUrl: mailtoUrl, issueUrl: issueUrl,
-               links: links, readout: readout, plural: plural };
+               queryPairs: queryPairs,
+               links: links, readout: readout, plural: plural, pathStatus: pathStatus, safeDecode: safeDecode };
   if (typeof module === "object" && module && module.exports) { module.exports = core; }
   if (!root || !root.document) { return; }
 
@@ -102,13 +124,13 @@
     setHref("a-checkout", "../checkout/" + c.slice.checkout_url.split("/checkout/")[1]);
     setHref("a-mail", a.mail); setHref("a-issue", a.issue);
     setText("b-price", ro.price); setHref("b-mail", b.mail); setHref("b-issue", b.issue);
-    var exact = state.tier === "standard" && state.cadence === "one_time";
+    var st = pathStatus(data, c.slice, c.quote, state.tier, state.cadence);
     var pa = doc.getElementById("path-a"), pb = doc.getElementById("path-b");
-    if (pa) { pa.classList.toggle("recommended", exact); }
-    if (pb) { pb.classList.toggle("recommended", !exact); }
+    if (pa) { pa.classList.toggle("recommended", st.exact); }
+    if (pb) { pb.classList.toggle("recommended", !st.exact); }
     var ba = doc.getElementById("a-badge"), bb = doc.getElementById("b-badge");
-    if (ba) { ba.hidden = !exact; }
-    if (bb) { bb.hidden = exact; }
+    if (ba) { ba.textContent = st.a_badge; ba.hidden = st.a_hidden; ba.classList.toggle("badge-warn", st.live); }
+    if (bb) { bb.textContent = st.b_badge; bb.hidden = st.b_hidden; }
     say(ro.price + " \u00b7 " + c.slice.ticket_request_id + " \u00b7 " + c.rail.label);
   }
 
@@ -129,14 +151,13 @@
   }
 
   function preselect() {
-    var q = (root.location.search || "").replace(/^\?/, "").split("&");
-    q.forEach(function (kv) {
-      var parts = kv.split("="), k = decodeURIComponent(parts[0] || ""), v = decodeURIComponent(parts[1] || "");
-      if (k === "sku" && byKey(data.skus, "code", v)) { state.sku = v; state.slice = byKey(data.skus, "code", v).default_slice; }
+    var q = queryPairs(root.location.search);
+    q.forEach(function (p) {
+      var sku = p[0] === "sku" ? byKey(data.skus, "code", p[1]) : null;
+      if (sku) { state.sku = sku.code; state.slice = sku.default_slice; }
     });
-    q.forEach(function (kv) {
-      var parts = kv.split("="), k = decodeURIComponent(parts[0] || ""), v = decodeURIComponent(parts[1] || "");
-      var s = k === "slice" ? byKey(data.slices, "id", v) : null;
+    q.forEach(function (p) {
+      var s = p[0] === "slice" ? byKey(data.slices, "id", p[1]) : null;
       if (s) { state.sku = s.sku; state.slice = s.id; }
     });
   }
@@ -145,10 +166,12 @@
     data = json;
     state = { sku: data.defaults.sku, slice: data.defaults.slice, tier: data.defaults.tier,
               cadence: data.defaults.cadence, rail: data.defaults.rail };
-    preselect();
     all("button.pill-btn").forEach(function (btn) {
       btn.addEventListener("click", function () { choose(btn.getAttribute("data-group"), btn.getAttribute("data-value")); });
     });
+    try { preselect(); } catch (e) {
+      state.sku = data.defaults.sku; state.slice = data.defaults.slice;
+    }
     render();
   }
 

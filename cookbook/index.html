@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Cloner Cookbook &mdash; 5-Minute Terminal Sample Verification</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; --ok: #12805c; --warn: #b54708; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; --ok: #4cc38a; --warn: #fdb022; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 64px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    h1 { font-size: 1.65rem; margin: 0 0 6px; }
+    h2 { font-size: 1.12rem; margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 10px 0 0; }
+    button, .cta { font: inherit; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; font-size: 0.85rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .pill-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 0.8rem; white-space: pre; }
+    code { font-size: 0.85em; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); font-size: 0.72rem; font-weight: 700; }
+    .tag.harvest { border-color: var(--warn); color: var(--warn); }
+    .status { font-size: 0.8rem; color: var(--muted); }
+  </style>
+  <script src="cookbook.js" defer></script>
+</head>
+<body>
+  <main id="cookbook-app">
+    <nav id="microapp-nav" class="topnav" aria-label="Storefront apps">
+      <a href="../">Storefront</a>
+      <a href="../simulator/">Copy-Decay Simulator</a>
+      <a href="../b2b-radar/">B2B Stealth Radar</a>
+      <a href="../verify/">Verify Before You Pay</a>
+      <a href="../compare/">Build-vs-Buy ROI</a>
+      <a href="../schema/">Schema &amp; DDL</a>
+      <a href="../checkout/">Self-Serve Checkout</a>
+      <a href="../faq/">Procurement FAQ</a>
+      <a href="../estimator/">Quote Estimator</a>
+      <a href="./" aria-current="page">Cloner Cookbook</a>
+    </nav>
+
+    <h1>Cloner Cookbook: 5-Minute Terminal Verification</h1>
+    <p class="muted">Copy-paste terminal recipes for every public Gist and every published /checkout/ slice. Each recipe
+      downloads into a fresh <code>mktemp -d</code> folder with <code>curl -fsSL</code>, checks the pinned SHA-256 with
+      <code>shasum -a 256 -c</code> and only then runs <code>python3 -B</code>. Zero login, zero form fields, zero wallet
+      connect, zero third-party scripts. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
+    <ul class="stats" aria-label="Page facts">
+      <li><strong>6</strong> runnable public Gists &middot; <strong>12</strong> Gist recipes</li>
+      <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
+      <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
+    </ul>
+
+    <section class="card" aria-labelledby="filter-h">
+      <h2 id="filter-h">Filter recipes</h2>
+      <div id="kind-pills" class="pills" role="group" aria-label="Recipe kind"></div>
+      <div id="sku-pills" class="pills" role="group" aria-label="SKU"></div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading cookbook-recipes.json&hellip;</p>
+    </section>
+
+    <section id="recipes" aria-label="Recipes"></section>
+
+    <noscript><p class="card">JavaScript is off: every recipe is in <a href="cookbook-recipes.json">cookbook-recipes.json</a>.</p></noscript>
+
+    <section class="card">
+      <h2>Reply channels</h2>
+      <p class="muted">Public GitHub Issue links get a public thread reply &mdash; never paste confidential wallets or
+        domains there. Private email links get a private email reply. No wallet address is ever shown on this page:
+        a per-ticket settlement address arrives with the quote.</p>
+    </section>
+  </main>
+</body>
+</html>
