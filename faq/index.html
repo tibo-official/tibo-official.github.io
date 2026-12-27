@@ -78,7 +78,7 @@
       <li><strong>5</strong> chains &middot; <strong>8</strong> stablecoin assets</li>
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> 1-click scope tickets</li>
-      <li><strong>17</strong> runnable public Gists (stdlib Python 3.9+)</li>
+      <li><strong>20</strong> runnable public Gists (stdlib Python 3.9+)</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -234,7 +234,7 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
     </section>
 
     <section class="card" aria-labelledby="gist-h">
-      <h2 id="gist-h">4. Reproduce Before You Pay (17 Runnable Public Gists)</h2>
+      <h2 id="gist-h">4. Reproduce Before You Pay (20 Runnable Public Gists)</h2>
       <p class="muted">Each Gist is a single zero-dependency Python 3.9+ stdlib file you can read and run locally
         against the published samples before requesting a quote.</p>
       <ul class="tree" id="gist-list">
@@ -255,6 +255,9 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
         <li><a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d" target="_blank" rel="noopener noreferrer">Gist #15: Zero-Clone Stdlib SQLite 8-Query Buyer Evaluator CLI</a> &mdash; <code>query_tibo_samples_sql.py</code> (<a href="https://gist.github.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py" target="_blank" rel="noopener noreferrer" aria-label="Raw query_tibo_samples_sql.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58" target="_blank" rel="noopener noreferrer">Gist #16: B2B Blitzscaler &amp; Ad-Efficiency Creative-to-Role Imbalance Audit CLI</a> &mdash; <code>audit_b2b_blitzscaler_ad_efficiency.py</code> (<a href="https://gist.github.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_b2b_blitzscaler_ad_efficiency.py">raw</a>)</li>
         <li><a href="https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1" target="_blank" rel="noopener noreferrer">Gist #17: Polymarket Maker-Rebate &amp; Two-Sided Inventory Copy-Trade Illusion CLI</a> &mdash; <code>audit_polymarket_maker_rebate_illusion.py</code> (<a href="https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py" target="_blank" rel="noopener noreferrer" aria-label="Raw audit_polymarket_maker_rebate_illusion.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9" target="_blank" rel="noopener noreferrer">Gist #18: Zero-Clone 15-Second Buyer Fit &amp; Quote-Link Router CLI</a> &mdash; <code>try_tibo_buyer_fit.py</code> (<a href="https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py" target="_blank" rel="noopener noreferrer" aria-label="Raw try_tibo_buyer_fit.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e" target="_blank" rel="noopener noreferrer">Gist #19: B2B 872-Domain Batch Target Overlap &amp; ABM ROI Scorer CLI</a> &mdash; <code>match_b2b_872_targets.py</code> (<a href="https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw match_b2b_872_targets.py">raw</a>)</li>
+        <li><a href="https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5" target="_blank" rel="noopener noreferrer">Gist #20: Polymarket Followed-Wallet Trap &amp; 2s-Latency Fee-Cliff Batch Screener CLI</a> &mdash; <code>screen_polymarket_followed_wallets.py</code> (<a href="https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py" target="_blank" rel="noopener noreferrer" aria-label="Raw screen_polymarket_followed_wallets.py">raw</a>)</li>
       </ul>
       <h3>Zero-clone 8-query SQLite evaluator (Gist #15, <code>--fetch-live</code>, SHA-256 pinned, 36/36 checks)</h3>
       <pre id="gist15-sql-cmd">(
@@ -267,13 +270,31 @@ tar -xzf &lt;sku&gt;-&lt;inquiry-id&gt;.tar.gz &amp;&amp; sha256sum -c SHA256SUM
   PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$dir/query_tibo_samples_sql.py&quot; --fetch-live --query all
 )</pre>
       <div class="actions"><button type="button" class="copy" data-copy="gist15-sql-cmd">Copy zero-clone SQLite recipe</button></div>
-      <h3 id="repo-quickstart-h">Already cloned polyedge-audit? 10-second offline quickstart (11/11 checks)</h3>
+      <h3 id="repo-quickstart-h">Already cloned polyedge-audit? 10-second offline quickstart (13/13 checks)</h3>
       <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py" target="_blank" rel="noopener noreferrer"><code>scripts/try_in_10_seconds.py</code></a>
         verifies the 4 pinned sample CSVs, prints 3 proof numbers and, with <code>--domain</code>, checks your own domain
-        locally before composing a zero-wallet quote link. Stdlib only, zero network.</p>
+        locally before composing a zero-wallet quote link. With <code>--match-file</code> it matches a local
+        <code>.txt</code>/<code>.csv</code>/<code>.jsonl</code> target list offline. Stdlib only, zero network.</p>
       <pre id="repo-quickstart-cmd">python3 -B scripts/try_in_10_seconds.py --self-test
-python3 -B scripts/try_in_10_seconds.py --domain stripe.com</pre>
+python3 -B scripts/try_in_10_seconds.py --domain stripe.com
+python3 -B scripts/try_in_10_seconds.py --match-file my-targets.txt</pre>
       <div class="actions"><button type="button" class="copy" data-copy="repo-quickstart-cmd">Copy quickstart commands</button></div>
+      <h3 id="repo-matcher-h">Batch-match your targets and emit a zero-wallet order request (28/28 checks)</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py" target="_blank" rel="noopener noreferrer"><code>scripts/match_my_targets.py</code></a>
+        <code>--emit-order-json</code> writes a deterministic order request (recommended SKU, flat price, at most 25
+        matched domains, pinned demo bundle SHA-256, zero wallet addresses, no payment due now) next to the normal output.</p>
+      <pre id="repo-matcher-cmd">python3 -B scripts/match_my_targets.py --self-test
+python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.txt --emit-order-json order.json</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="repo-matcher-cmd">Copy matcher commands</button></div>
+      <h3 id="gist20-h">Gist #20 pin: <code>screen_polymarket_followed_wallets.py</code> (56,956 bytes, 44/44 self-test checks)</h3>
+      <p class="muted">SHA-256 <code>60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc</code></p>
+      <h3 id="demo-release-h">Free demo bundle: GitHub Release v0.7.0</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_demo_preview_bundle_v0.7.0.tar.gz</code></a>
+        (4,660 bytes, SHA-256 <code>2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17</code>) is the same 5-file archive format as a paid bundle,
+        free to download and verify offline. <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="demo-release-cmd">printf &#x27;%s  %s\n&#x27; 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 polyedge_demo_preview_bundle_v0.7.0.tar.gz | shasum -a 256 -c -
+python3 -B buyer_bundle_verifier_cli.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="demo-release-cmd">Copy demo verify commands</button></div>
     </section>
 
     <section class="card" aria-labelledby="cta-h">

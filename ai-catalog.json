@@ -1,4 +1,26 @@
 {
+  "b2b_872_benchmark": {
+    "ads_active_domains": 454,
+    "ats_verified_domains": 412,
+    "custom_harvest_no_pay_enforced": true,
+    "doc_bytes": 32875,
+    "doc_sha256": "0aaf6bc6a91c037d9e7291106b789cddeef817411448caf8a79ae5c8f37cebb8",
+    "dual_signal_domains": 208,
+    "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/B2B_872_DOMAIN_BENCHMARK.md",
+    "high_intensity_dual_blitzscalers": 63,
+    "id": "b2b-872-domain-vertical-benchmark",
+    "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/B2B_872_DOMAIN_BENCHMARK.md",
+    "summary": "Deterministic B2B ABM vertical benchmark across 872 verified domains (412 ATS boards / 13,598 open roles, 454 active US Google Ads advertisers / 13,253 Field-14 creatives, 208 dual-signal domains, 63 high-intensity blitzscalers led by close.com at 118.0x; 0 Workable precomputed boards disclosed as no_pay per V27-01).",
+    "target_path": "docs/B2B_872_DOMAIN_BENCHMARK.md",
+    "title": "B2B 872-Domain Verified ABM Vertical Benchmark (docs/B2B_872_DOMAIN_BENCHMARK.md)",
+    "top_ad_to_hiring_domain": "close.com",
+    "top_ad_to_hiring_ratio": 118.0,
+    "total_ad_creatives": 13253,
+    "total_open_roles": 13598,
+    "total_remote_roles": 4161,
+    "total_verified_domains": 872,
+    "workable_precomputed_boards": 0
+  },
   "base_url": "https://tibo-official.github.io",
   "benchmark_gists": [
     {
@@ -746,6 +768,37 @@
         "script_sha256": "c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a",
         "self_test_checks_passed": 34
       }
+    },
+    {
+      "cli_command": "curl -sL https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py | python3 - --fetch-live --domains \"https://jobs.stripe.com,hr@anthropic.com,close.com\" --rail base-usdc",
+      "filename": "match_b2b_872_targets.py",
+      "id": "gist-19-match-b2b-872-targets",
+      "linked_tools": [
+        "https://tibo-official.github.io/b2b-radar/",
+        "https://tibo-official.github.io/cookbook/",
+        "https://tibo-official.github.io/checkout/",
+        "https://tibo-official.github.io/estimator/",
+        "https://tibo-official.github.io/verify/"
+      ],
+      "raw_url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py",
+      "runtime": "Python 3.9+ stdlib only (zero external dependencies)",
+      "summary": "Matches up to 10,000 buyer ABM target domains (--domains / --domains-file) against 872 verified B2B domains (412 ATS boards / 13,598 roles; 454 Field-14 US Google Ads / 13,253 creatives; 33 slices / 346 preview rows), scores T1 (63) / T2 (145) / T3 (209) / T4 (241) / T5 (214) blitzscaling tiers, recommends lowest-cost $59-$179 B2B SKUs or automatic no_pay free custom harvest when coverage gap >50%, and pins 4 storefront SHA-256 digests before parsing (46/46 offline self-tests).",
+      "title": "B2B 872-Domain Batch Target Overlap & ABM ROI Scorer CLI (match_b2b_872_targets.py)",
+      "url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e",
+      "verified_metrics": {
+        "catalog_preview_rows_expected": 346,
+        "catalog_slices_expected": 33,
+        "gist_id": "ab8214601086f3c452dfcc50aa15368e",
+        "gist_rank": 19,
+        "max_batch_targets": 10000,
+        "pinned_artifacts": 4,
+        "schema_version": "polyedge-b2b-batch-abm-overlap-gist19/v1",
+        "script_bytes": 53374,
+        "script_sha256": "1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7",
+        "self_test_checks_passed": 46,
+        "tier_t1_dual_blitzscaler": 63,
+        "tier_t2_dual_active": 145
+      }
     }
   ],
   "bundle_spec": {
@@ -891,7 +944,7 @@
     "b2b_verified_domains": 872,
     "checkout_preview_rows_total": 346,
     "checkout_slices_total": 33,
-    "compare_reproducer_gists_total": 15,
+    "compare_reproducer_gists_total": 17,
     "cookbook_custom_live_harvest_slices_total": 3,
     "cookbook_gist_recipes_total": 30,
     "cookbook_gists_total": 17,
@@ -927,14 +980,14 @@
     "schema_reproducer_gists_total": 15,
     "settlement_asset_rails_total": 8,
     "settlement_networks_total": 5,
-    "verify_public_gists_total": 15
+    "verify_public_gists_total": 17
   },
   "catalog_version": "2026-12-27",
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 170489,
-    "doc_sha256": "cd149cb6b5e82a5de7cd05576ab22446cee9f8b34088f78c48f8c80bb0573247",
+    "doc_bytes": 173418,
+    "doc_sha256": "5abf78118fa0e300e209422b47ec171d6460ca166b428eeafaa298272bb36e32",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -945,12 +998,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 805,
-    "pinned_cli_gists_count": 18,
+    "offline_self_test_checks_total": 851,
+    "pinned_cli_gists_count": 19,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 18 SHA-256-pinned remote CLI Gists (#1-#18; 805 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/COHORT_SLICE_MENU.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 19 SHA-256-pinned remote CLI Gists (#1-#19; 851 offline self-test checks), 2 Colab/Jupyter notebooks, free Release v0.7.0 demo .tar.gz bundle, docs/COHORT_SLICE_MENU.md, docs/B2B_872_DOMAIN_BENCHMARK.md, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -969,9 +1022,10 @@
     "runtime": "Python 3.9+ stdlib only (zero network imports)",
     "script_bytes": 21025,
     "script_sha256": "9e74b7eb0b2a4dda73eaa0fa20a76d5a23af5f27107224a0dc23218c8c63b6a9",
-    "self_test_checks": 11,
+    "self_test_checks": 13,
     "self_test_command": "python3 -B scripts/try_in_10_seconds.py --self-test",
-    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 11/11 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching target domains offline, and emitting V10-03 quote links.",
+    "summary": "10-second zero-network quickstart CLI (scripts/try_in_10_seconds.py, 13/13 offline self-tests) verifying all 4 pinned sample CSVs, printing 3 empirical proofs (8/15 Polymarket post-fee survivors, 0 NegRisk conversions, 208/872 dual-blitzscaler B2B domains), matching single targets (--domain) or local batch lists (--match-file) offline, and emitting V10-03 quote links.",
+    "supports_match_file": true,
     "target_path": "scripts/try_in_10_seconds.py",
     "title": "polyedge-audit 10-Second Offline Cloner Quickstart CLI (scripts/try_in_10_seconds.py)"
   },
@@ -1035,7 +1089,7 @@
   "colab_notebook_count": 2,
   "colab_notebooks": [
     {
-      "bytes": 101252,
+      "bytes": 106486,
       "cells": {
         "code_cells": 7,
         "markdown_cells": 3,
@@ -1077,7 +1131,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "8438cb9829aa613c08bd01f1a74cc47ecd35f2eb9a360e7036e0792c116b52bc",
+      "sha256": "dcd5e33d4eb761c13153e78ab402742ef607459ca1cd1ce31cd18f4b8968d2d7",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -1086,7 +1140,7 @@
       "title": "Polymarket Slippage, Execution-Delay & Fee-Illusion Audit Notebook"
     },
     {
-      "bytes": 108848,
+      "bytes": 114089,
       "cells": {
         "code_cells": 6,
         "markdown_cells": 3,
@@ -1127,7 +1181,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "db2a231e20f29cf92889858d8592f69a2892bae2fbf2ba2aaccea2352c14e801",
+      "sha256": "aadf978d845c753a2cab73031e02223debeb6dafd30d1df5d0809403945bdaaa",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -1205,7 +1259,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.6",
+  "feed_version": "v6.7",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -1233,7 +1287,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/verify/verify-spec.json",
-      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 15 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
+      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 17 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
       "id": "zero-trust-verifier",
       "login_required": false,
       "name": "Verify Before You Pay (Zero-Trust Schema & Methodology Verifier)",
@@ -1241,7 +1295,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/compare/compare-scenarios.json",
-      "description": "Interactive engineering cost & ROI calculator comparing 4 DIY data pipelines (24-36h build + 6 empirical data-corruption traps each) against flat $39-$149 SHA-256 packs, backed by all 15 live reproducer Gists (#1-#15).",
+      "description": "Interactive engineering cost & ROI calculator comparing 4 DIY data pipelines (24-36h build + 6 empirical data-corruption traps each) against flat $39-$149 SHA-256 packs, backed by all 17 live reproducer Gists (#1-#15).",
       "id": "build-vs-buy-roi",
       "login_required": false,
       "name": "Build-vs-Buy ROI Calculator",
@@ -1395,22 +1449,25 @@
     },
     {
       "id": "verify-spec",
-      "record_summary": "Complete delivery column schemas for all 5 SKUs, 15 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
+      "record_summary": "Complete delivery column schemas for all 5 SKUs, 17 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "agent_procurement",
         "bundle_spec",
         "catalog_totals",
         "cloner_cookbook_url",
+        "cloner_quickstart_cli",
         "colab_notebooks",
         "contact",
         "default_sku",
         "default_slice",
+        "demo_release_bundle",
         "match_my_targets_cli",
         "notebooks_repo_url",
         "paid_bundle_anatomy_url",
         "polymarket_key_cohorts",
         "public_gists",
+        "public_gists_registry",
         "sample_slices_sha256",
         "schema_version",
         "settlement_rails",
@@ -1424,7 +1481,7 @@
     },
     {
       "id": "compare-scenarios",
-      "record_summary": "4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, 5 flat-rate packs, and 15 reproducer Gists (#1-#15)",
+      "record_summary": "4 Build-vs-Buy workflows (24 empirical traps), 3 hourly rates, 3 refresh cadences, 5 flat-rate packs, and 17 reproducer Gists (#1-#15)",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "cadences",
@@ -1432,6 +1489,8 @@
         "colab_notebooks",
         "contact",
         "defaults",
+        "demo_release",
+        "gist_registry",
         "match_my_targets_cli",
         "metrics",
         "notebooks_repo_url",
@@ -1444,6 +1503,7 @@
         "slices",
         "snapshot_utc",
         "stdlib_sql_queries_cli",
+        "try_in_10_seconds",
         "workflows"
       ],
       "url": "https://tibo-official.github.io/compare/compare-scenarios.json"
@@ -1705,8 +1765,8 @@
     "archive_filename_pattern": "<sku_lower>-<INQUIRY_ID>.tar.gz",
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
-    "doc_bytes": 99960,
-    "doc_sha256": "5bfd6bd2e52cd407d83d7b4d9d2c9f343f27a250f308a1b6832a7da292f7dd4f",
+    "doc_bytes": 105842,
+    "doc_sha256": "1700196fbf683f6f034240c553c340af9071b0bea7cba76ca64123e0abdb25ae",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",

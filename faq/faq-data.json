@@ -271,6 +271,26 @@
  "page_url": "https://tibo-official.github.io/faq/",
  "proof": {
   "bundle_anatomy_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md",
+  "demo_release": {
+   "archive": "polyedge_demo_preview_bundle_v0.7.0.tar.gz",
+   "bytes": 4660,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz",
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0",
+   "sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17",
+   "tag": "v0.7.0",
+   "verify_commands": [
+    "printf '%s  %s\\n' 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 polyedge_demo_preview_bundle_v0.7.0.tar.gz | shasum -a 256 -c -",
+    "python3 -B buyer_bundle_verifier_cli.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json"
+   ]
+  },
+  "gist20": {
+   "bytes": 56956,
+   "filename": "screen_polymarket_followed_wallets.py",
+   "gist_id": "13f9fbc071c698f33c4d5b93cc28fce5",
+   "gist_rank": 20,
+   "self_test_checks": "44/44",
+   "sha256": "60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc"
+  },
   "gists": [
    {
     "filename": "polymarket_word_boundary_classifier.py",
@@ -407,15 +427,49 @@
     "raw_url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py",
     "title": "Polymarket Maker-Rebate & Two-Sided Inventory Copy-Trade Illusion CLI",
     "url": "https://gist.github.com/tibo-official/586f30b31abfe182157b12db100531d1"
+   },
+   {
+    "filename": "try_tibo_buyer_fit.py",
+    "gist_id": "71e140c87cfc23acb8daf3b025cb67a9",
+    "rank": 18,
+    "raw_url": "https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py",
+    "title": "Zero-Clone 15-Second Buyer Fit & Quote-Link Router CLI",
+    "url": "https://gist.github.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9"
+   },
+   {
+    "filename": "match_b2b_872_targets.py",
+    "gist_id": "ab8214601086f3c452dfcc50aa15368e",
+    "rank": 19,
+    "raw_url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py",
+    "title": "B2B 872-Domain Batch Target Overlap & ABM ROI Scorer CLI",
+    "url": "https://gist.github.com/tibo-official/ab8214601086f3c452dfcc50aa15368e"
+   },
+   {
+    "filename": "screen_polymarket_followed_wallets.py",
+    "gist_id": "13f9fbc071c698f33c4d5b93cc28fce5",
+    "rank": 20,
+    "raw_url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py",
+    "title": "Polymarket Followed-Wallet Trap & 2s-Latency Fee-Cliff Batch Screener CLI",
+    "url": "https://gist.github.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5"
    }
   ],
+  "repo_matcher": {
+   "commands": [
+    "python3 -B scripts/match_my_targets.py --self-test",
+    "python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.txt --emit-order-json order.json"
+   ],
+   "path": "scripts/match_my_targets.py",
+   "self_test_checks": "28/28",
+   "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/match_my_targets.py"
+  },
   "repo_quickstart": {
    "commands": [
     "python3 -B scripts/try_in_10_seconds.py --self-test",
-    "python3 -B scripts/try_in_10_seconds.py --domain stripe.com"
+    "python3 -B scripts/try_in_10_seconds.py --domain stripe.com",
+    "python3 -B scripts/try_in_10_seconds.py --match-file my-targets.txt"
    ],
    "path": "scripts/try_in_10_seconds.py",
-   "self_test_checks": "11/11",
+   "self_test_checks": "13/13",
    "url": "https://github.com/tibo-official/polyedge-audit/blob/main/scripts/try_in_10_seconds.py"
   },
   "zero_clone_sql_recipe": {
@@ -1167,7 +1221,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 17,
+  "gists": 20,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,
