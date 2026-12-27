@@ -50,36 +50,69 @@
 
     <h1>Cloner Cookbook: 5-Minute Terminal Verification</h1>
     <p class="muted">Copy-paste terminal recipes for every public Gist and every published /checkout/ slice. Each recipe
-      downloads into a fresh <code>mktemp -d</code> folder with <code>curl -fsSL</code>, checks the pinned SHA-256 with
+      runs inside a fail-closed <code>( set -eu &hellip; )</code> subshell: it downloads into a fresh
+      <code>mktemp -d</code> folder with <code>curl -fsSL</code>, checks the pinned SHA-256 with
       <code>shasum -a 256 -c</code> and only then runs <code>python3 -B</code>. Zero login, zero form fields, zero wallet
       connect, zero third-party scripts. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
     <ul class="stats" aria-label="Page facts">
-      <li><strong>24</strong> public Gists (<strong>4</strong> static benchmark + <strong>20</strong>
-        executable CLI) &middot; <strong>44</strong> Gist recipes</li>
+      <li><strong>27</strong> public Gists (<strong>4</strong> static benchmark + <strong>23</strong>
+        executable CLI) &middot; <strong>50</strong> Gist recipes</li>
       <li><strong>4</strong> in-repo CLIs &middot; <strong>10</strong> clone-root commands</li>
       <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
       <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
+      <li>Latest Release <strong>v0.9.0</strong>: <strong>928</strong> B2B companies +
+        <strong>50</strong> active Polymarket cliffs</li>
     </ul>
 
     <section class="card callout" id="repo-cli-callout" aria-labelledby="cli-h">
       <h2 id="cli-h">Already cloned polyedge-audit? Run the in-repo CLIs, zero network</h2>
       <p class="muted">Every <code>scripts/</code> CLI is stdlib-only and fully offline from the clone root: verify the
         pinned samples in 10 seconds, list and quote checkout slices, overlap your own targets, emit a zero-wallet
-        <code>--emit-order-json</code> request, and run the 8 buyer SQL queries without sending anything.</p>
+        <code>--emit-order-json</code> request, and run the 8 buyer SQL queries without sending anything. Each block
+        is a fail-closed subshell that stops at the first failing command.</p>
       <h3 id="repo-cli-try-in-10-seconds"><code>scripts/try_in_10_seconds.py</code> &mdash; 10-second quickstart: verify the 4 pinned sample CSVs, check your domain, emit a zero-wallet order JSON</h3>
-      <pre>python3 -B scripts/try_in_10_seconds.py --self-test
-python3 -B scripts/try_in_10_seconds.py --domain stripe.com
-python3 -B scripts/try_in_10_seconds.py --match-file my-targets.txt --emit-order-json order.json</pre>
+      <pre>( set -eu
+  python3 -B scripts/try_in_10_seconds.py --self-test &amp;&amp; \
+  python3 -B scripts/try_in_10_seconds.py --domain stripe.com &amp;&amp; \
+  python3 -B scripts/try_in_10_seconds.py --match-file my-targets.txt --emit-order-json order.json
+)</pre>
       <h3 id="repo-cli-quote-and-verify"><code>scripts/quote_and_verify.py</code> &mdash; List every checkout slice and compose an exact stablecoin quote</h3>
-      <pre>python3 -B scripts/quote_and_verify.py list-slices
-python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue</pre>
+      <pre>( set -eu
+  python3 -B scripts/quote_and_verify.py list-slices &amp;&amp; \
+  python3 -B scripts/quote_and_verify.py quote --slice poly-audit-50:cohort:latency_2s_resilient --rail base-usdc --channel issue
+)</pre>
       <h3 id="repo-cli-match-my-targets"><code>scripts/match_my_targets.py</code> &mdash; Overlap your own target domains offline and emit a zero-wallet order JSON</h3>
-      <pre>python3 -B scripts/match_my_targets.py --self-test
-python3 -B scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com --json
-python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.txt --emit-order-json order.json</pre>
+      <pre>( set -eu
+  python3 -B scripts/match_my_targets.py --self-test &amp;&amp; \
+  python3 -B scripts/match_my_targets.py match-domains --domains stripe.com,vercel.com --json &amp;&amp; \
+  python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.txt --emit-order-json order.json
+)</pre>
       <h3 id="repo-cli-run-stdlib-sql-queries"><code>scripts/run_stdlib_sql_queries.py</code> &mdash; Run the 8 buyer SQL queries on the sample CSVs with stdlib sqlite3</h3>
-      <pre>python3 -B scripts/run_stdlib_sql_queries.py --self-test --json
-python3 -B scripts/run_stdlib_sql_queries.py --query all</pre>
+      <pre>( set -eu
+  python3 -B scripts/run_stdlib_sql_queries.py --self-test --json &amp;&amp; \
+  python3 -B scripts/run_stdlib_sql_queries.py --query all
+)</pre>
+    </section>
+
+    <section class="card callout" id="v090-release-callout" aria-labelledby="v090-h">
+      <h2 id="v090-h">GitHub Release v0.9.0 buyer bundle &mdash; 928 B2B companies + 50 active
+        Polymarket cliffs, verify and order offline, zero wallet</h2>
+      <p class="muted">One SHA-256-pinned archive (<code>polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz</code>, 125583 bytes, 10
+        flat members, SHA-256 <code>c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4</code>, 0 wallet strings) with the 928-company B2B preview, all
+        50 active Polymarket liquidity-cliff markets (29 <code>SEVERE_CLIFF</code>) and three
+        stdlib helpers (<code>inspect_and_order.py</code>, <code>match_my_targets.py</code>, <code>try_in_10_seconds.py</code>). The recipe checks the archive, then every member via
+        <code>SHA256SUMS.txt</code>, then emits zero-wallet <code>--emit-order-json</code> requests.
+        <a class="cta" href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.0" rel="noopener noreferrer" target="_blank">Open Release v0.9.0</a></p>
+      <pre>( set -eu
+  work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
+  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz&#x27; &amp;&amp; \
+  printf &#x27;%s  %s\n&#x27; &#x27;c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4&#x27; &#x27;polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
+  tar -xzf polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz &amp;&amp; \
+  shasum -a 256 -c SHA256SUMS.txt &amp;&amp; \
+  python3 -B inspect_and_order.py --self-test &amp;&amp; \
+  python3 -B match_my_targets.py --targets stripe.com,linear.app,celonis.com --emit-order-json order-b2b.json &amp;&amp; \
+  python3 -B inspect_and_order.py --tier SEVERE_CLIFF --emit-order-json order-poly.json
+)</pre>
     </section>
 
     <section class="card callout" id="demo-release-callout" aria-labelledby="demo-h">
@@ -87,11 +120,13 @@ python3 -B scripts/run_stdlib_sql_queries.py --query all</pre>
       <p class="muted">Inspect a real 5-member delivered archive (<code>polyedge_demo_preview_bundle_v0.7.0.tar.gz</code>, 4660 bytes,
         SKU <code>POLY-AUDIT-50</code>, SHA-256 <code>2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17</code>, 0 wallet strings) before ever requesting a
         paid quote. <a class="cta" href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0" rel="noopener noreferrer" target="_blank">Open Release v0.7.0</a></p>
-      <pre>work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
-curl -fsSL -o verify_tibo_sample_or_bundle.py &#x27;https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py&#x27; &amp;&amp; \
-curl -fsSL -o polyedge_demo_preview_bundle_v0.7.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz&#x27; &amp;&amp; \
-printf &#x27;%s  %s\n&#x27; &#x27;f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e&#x27; &#x27;verify_tibo_sample_or_bundle.py&#x27; &#x27;2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17&#x27; &#x27;polyedge_demo_preview_bundle_v0.7.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
-python3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json</pre>
+      <pre>( set -eu
+  work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
+  curl -fsSL -o verify_tibo_sample_or_bundle.py &#x27;https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py&#x27; &amp;&amp; \
+  curl -fsSL -o polyedge_demo_preview_bundle_v0.7.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz&#x27; &amp;&amp; \
+  printf &#x27;%s  %s\n&#x27; &#x27;f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e&#x27; &#x27;verify_tibo_sample_or_bundle.py&#x27; &#x27;2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17&#x27; &#x27;polyedge_demo_preview_bundle_v0.7.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
+  python3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json
+)</pre>
     </section>
 
     <section class="card callout" id="quickstart-release-callout" aria-labelledby="qs-h">
@@ -101,14 +136,16 @@ python3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_
         stdlib <code>quickstart_order.py</code> helper (29/29 offline self-test checks). The recipe checks the archive,
         then every member via <code>SHA256SUMS.txt</code>, then emits a zero-wallet <code>--emit-order-json</code>
         request. <a class="cta" href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0" rel="noopener noreferrer" target="_blank">Open Release v0.8.0</a></p>
-      <pre>work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
-curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; &amp;&amp; \
-printf &#x27;%s  %s\n&#x27; &#x27;28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4&#x27; &#x27;polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
-tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &amp;&amp; \
-shasum -a 256 -c SHA256SUMS.txt &amp;&amp; \
-python3 -B quickstart_order.py --self-test --json &amp;&amp; \
-python3 -B quickstart_order.py --list-slices &amp;&amp; \
-python3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json</pre>
+      <pre>( set -eu
+  work=&quot;$(mktemp -d)&quot; &amp;&amp; cd &quot;$work&quot; &amp;&amp; \
+  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; &amp;&amp; \
+  printf &#x27;%s  %s\n&#x27; &#x27;28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4&#x27; &#x27;polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz&#x27; | shasum -a 256 -c - &amp;&amp; \
+  tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz &amp;&amp; \
+  shasum -a 256 -c SHA256SUMS.txt &amp;&amp; \
+  python3 -B quickstart_order.py --self-test --json &amp;&amp; \
+  python3 -B quickstart_order.py --list-slices &amp;&amp; \
+  python3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json
+)</pre>
     </section>
 
     <section class="card" aria-labelledby="filter-h">

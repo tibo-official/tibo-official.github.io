@@ -7,7 +7,7 @@
   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz",
   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.7.0",
   "sha256": "2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17",
-  "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o polyedge_demo_preview_bundle_v0.7.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17' 'polyedge_demo_preview_bundle_v0.7.0.tar.gz' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json",
+  "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o polyedge_demo_preview_bundle_v0.7.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.7.0/polyedge_demo_preview_bundle_v0.7.0.tar.gz' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17' 'polyedge_demo_preview_bundle_v0.7.0.tar.gz' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json\n)",
   "sku": "POLY-AUDIT-50",
   "tag": "v0.7.0",
   "wallet_strings": 0
@@ -23,7 +23,7 @@
    "recipes": [
     {
      "id": "gist-1-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o polymarket_word_boundary_classifier.py 'https://gist.githubusercontent.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py' && \\\nprintf '%s  %s\\n' '6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5' 'polymarket_word_boundary_classifier.py' | shasum -a 256 -c - && \\\npython3 -B polymarket_word_boundary_classifier.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o polymarket_word_boundary_classifier.py 'https://gist.githubusercontent.com/tibo-official/4512c0ee13a391d9e200e0d3cd75f686/raw/polymarket_word_boundary_classifier.py' && \\\n  printf '%s  %s\\n' '6d8b324e099296d71f77c05af910ca6487f773a08c99c5dfe3acede15c5f67c5' 'polymarket_word_boundary_classifier.py' | shasum -a 256 -c - && \\\n  python3 -B polymarket_word_boundary_classifier.py --self-test --json\n)",
      "title": "Zero-network adversarial benchmark"
     }
    ],
@@ -41,7 +41,7 @@
    "recipes": [
     {
      "id": "gist-2-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o polymarket_maker_rebate_mirage_filter.py 'https://gist.githubusercontent.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py' && \\\nprintf '%s  %s\\n' 'e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2' 'polymarket_maker_rebate_mirage_filter.py' | shasum -a 256 -c - && \\\npython3 -B polymarket_maker_rebate_mirage_filter.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o polymarket_maker_rebate_mirage_filter.py 'https://gist.githubusercontent.com/tibo-official/241deb26a9296a2129154d6aa8ab54fd/raw/polymarket_maker_rebate_mirage_filter.py' && \\\n  printf '%s  %s\\n' 'e9d885bce1485a9b9d7d230bb66f42030485ffe6a21b99e44275be1a9df1a6f2' 'polymarket_maker_rebate_mirage_filter.py' | shasum -a 256 -c - && \\\n  python3 -B polymarket_maker_rebate_mirage_filter.py --self-test --json\n)",
      "title": "Zero-network adversarial benchmark"
     }
    ],
@@ -59,7 +59,7 @@
    "recipes": [
     {
      "id": "gist-3-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o multi_ats_33x_delta_poller.py 'https://gist.githubusercontent.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py' && \\\nprintf '%s  %s\\n' 'eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e' 'multi_ats_33x_delta_poller.py' | shasum -a 256 -c - && \\\npython3 -B multi_ats_33x_delta_poller.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o multi_ats_33x_delta_poller.py 'https://gist.githubusercontent.com/tibo-official/75ab24846ce8d27a481a8af49814c977/raw/multi_ats_33x_delta_poller.py' && \\\n  printf '%s  %s\\n' 'eea87e349f2265fac406eeda437576c1f08f226ad9182379a755d35bccfa1b1e' 'multi_ats_33x_delta_poller.py' | shasum -a 256 -c - && \\\n  python3 -B multi_ats_33x_delta_poller.py --self-test --json\n)",
      "title": "Zero-network adversarial benchmark"
     }
    ],
@@ -77,7 +77,7 @@
    "recipes": [
     {
      "id": "gist-4-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o google_ads_field14_domain_binder.py 'https://gist.githubusercontent.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py' && \\\nprintf '%s  %s\\n' '4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65' 'google_ads_field14_domain_binder.py' | shasum -a 256 -c - && \\\npython3 -B google_ads_field14_domain_binder.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o google_ads_field14_domain_binder.py 'https://gist.githubusercontent.com/tibo-official/a6328ec6f3ea69205a4522b9c159a73c/raw/google_ads_field14_domain_binder.py' && \\\n  printf '%s  %s\\n' '4f534830c03470b0c8e674890dda080732fe4174a03231c71b38619d9e6b2c65' 'google_ads_field14_domain_binder.py' | shasum -a 256 -c - && \\\n  python3 -B google_ads_field14_domain_binder.py --self-test --json\n)",
      "title": "Zero-network adversarial benchmark"
     }
    ],
@@ -95,12 +95,12 @@
    "recipes": [
     {
      "id": "gist-5-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' '75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\n  printf '%s  %s\\n' '75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\n  python3 -B reproduce_polymarket_decay.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-5-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\nprintf '%s  %s\\n' '75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\npython3 -B reproduce_polymarket_decay.py --compare-sectors",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o reproduce_polymarket_decay.py 'https://gist.githubusercontent.com/tibo-official/0a343c8bba98c93d6e6ade47aa81044f/raw/reproduce_polymarket_decay.py' && \\\n  printf '%s  %s\\n' '75453bbbfd32c7551dd0126b2ca062fb29c9a759f0524ea59c0203ef5b34f6b3' 'reproduce_polymarket_decay.py' | shasum -a 256 -c - && \\\n  python3 -B reproduce_polymarket_decay.py --compare-sectors\n)",
      "title": "Compare 7 sectors on the live decay cohorts"
     }
    ],
@@ -118,12 +118,12 @@
    "recipes": [
     {
      "id": "gist-6-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-6-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-samples --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-samples --json\n)",
      "title": "Verify the 4 public sample CSVs against pinned SHA-256"
     }
    ],
@@ -141,12 +141,12 @@
    "recipes": [
     {
      "id": "gist-7-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_b2b_intent_quadrants.py 'https://gist.githubusercontent.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py' && \\\nprintf '%s  %s\\n' 'c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548' 'query_b2b_intent_quadrants.py' | shasum -a 256 -c - && \\\npython3 -B query_b2b_intent_quadrants.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o query_b2b_intent_quadrants.py 'https://gist.githubusercontent.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py' && \\\n  printf '%s  %s\\n' 'c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548' 'query_b2b_intent_quadrants.py' | shasum -a 256 -c - && \\\n  python3 -B query_b2b_intent_quadrants.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-7-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_b2b_intent_quadrants.py 'https://gist.githubusercontent.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py' && \\\nprintf '%s  %s\\n' 'c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548' 'query_b2b_intent_quadrants.py' | shasum -a 256 -c - && \\\npython3 -B query_b2b_intent_quadrants.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o query_b2b_intent_quadrants.py 'https://gist.githubusercontent.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d/raw/query_b2b_intent_quadrants.py' && \\\n  printf '%s  %s\\n' 'c813097970af16b166944856f2055b11e78354854898ee3c6e780582f6c51548' 'query_b2b_intent_quadrants.py' | shasum -a 256 -c - && \\\n  python3 -B query_b2b_intent_quadrants.py --summary\n)",
      "title": "Live 5-quadrant summary"
     }
    ],
@@ -164,12 +164,12 @@
    "recipes": [
     {
      "id": "gist-8-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o benchmark_ats_hiring_signals.py 'https://gist.githubusercontent.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py' && \\\nprintf '%s  %s\\n' '9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef' 'benchmark_ats_hiring_signals.py' | shasum -a 256 -c - && \\\npython3 -B benchmark_ats_hiring_signals.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o benchmark_ats_hiring_signals.py 'https://gist.githubusercontent.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py' && \\\n  printf '%s  %s\\n' '9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef' 'benchmark_ats_hiring_signals.py' | shasum -a 256 -c - && \\\n  python3 -B benchmark_ats_hiring_signals.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-8-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o benchmark_ats_hiring_signals.py 'https://gist.githubusercontent.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py' && \\\nprintf '%s  %s\\n' '9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef' 'benchmark_ats_hiring_signals.py' | shasum -a 256 -c - && \\\npython3 -B benchmark_ats_hiring_signals.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o benchmark_ats_hiring_signals.py 'https://gist.githubusercontent.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109/raw/benchmark_ats_hiring_signals.py' && \\\n  printf '%s  %s\\n' '9aea4ba847048bed8d6de53688e74eaff8702e0b8941cace699ed71beec5caef' 'benchmark_ats_hiring_signals.py' | shasum -a 256 -c - && \\\n  python3 -B benchmark_ats_hiring_signals.py --summary\n)",
      "title": "Live 4-platform ATS benchmark summary"
     }
    ],
@@ -187,12 +187,12 @@
    "recipes": [
     {
      "id": "gist-9-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_google_ads_signals.py 'https://gist.githubusercontent.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py' && \\\nprintf '%s  %s\\n' '12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9' 'audit_b2b_google_ads_signals.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_google_ads_signals.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_google_ads_signals.py 'https://gist.githubusercontent.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py' && \\\n  printf '%s  %s\\n' '12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9' 'audit_b2b_google_ads_signals.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_google_ads_signals.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-9-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_google_ads_signals.py 'https://gist.githubusercontent.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py' && \\\nprintf '%s  %s\\n' '12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9' 'audit_b2b_google_ads_signals.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_google_ads_signals.py --ads-active-only --top 10",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_google_ads_signals.py 'https://gist.githubusercontent.com/tibo-official/596669ff84cecf1ad56b161143359648/raw/audit_b2b_google_ads_signals.py' && \\\n  printf '%s  %s\\n' '12043abd4523cd8952a25861a6d7fb9104972f1af0897d3aa5374515f3cdb0d9' 'audit_b2b_google_ads_signals.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_google_ads_signals.py --ads-active-only --top 10\n)",
      "title": "Top 10 active-ads x hiring domains"
     }
    ],
@@ -210,12 +210,12 @@
    "recipes": [
     {
      "id": "gist-10-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' '2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\n  printf '%s  %s\\n' '2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_sector_bleed.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-10-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\nprintf '%s  %s\\n' '2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_sector_bleed.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_sector_bleed.py 'https://gist.githubusercontent.com/tibo-official/4bc7f5d6ea177d836e025b6079950c03/raw/audit_polymarket_sector_bleed.py' && \\\n  printf '%s  %s\\n' '2abdd17f1e77e2d212e0f9cc059a5fc6f1979a00b6df521440a9727f626add16' 'audit_polymarket_sector_bleed.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_sector_bleed.py --summary\n)",
      "title": "Live specialist-vs-generalist bleed summary"
     }
    ],
@@ -233,12 +233,12 @@
    "recipes": [
     {
      "id": "gist-11-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_kelly_drawdown.py 'https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py' && \\\nprintf '%s  %s\\n' '82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2' 'audit_polymarket_kelly_drawdown.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_kelly_drawdown.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_kelly_drawdown.py 'https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py' && \\\n  printf '%s  %s\\n' '82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2' 'audit_polymarket_kelly_drawdown.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_kelly_drawdown.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-11-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_kelly_drawdown.py 'https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py' && \\\nprintf '%s  %s\\n' '82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2' 'audit_polymarket_kelly_drawdown.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_kelly_drawdown.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_kelly_drawdown.py 'https://gist.githubusercontent.com/tibo-official/71c573082017b0738a98cdd9f61525e2/raw/audit_polymarket_kelly_drawdown.py' && \\\n  printf '%s  %s\\n' '82da33bf1de62592516f44d60e5a31d26c68d4545cdd8b2545c20e44eaf9d4f2' 'audit_polymarket_kelly_drawdown.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_kelly_drawdown.py --summary\n)",
      "title": "Live Kelly sizing & drawdown summary"
     }
    ],
@@ -256,12 +256,12 @@
    "recipes": [
     {
      "id": "gist-12-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_eng_to_gtm_velocity.py 'https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py' && \\\nprintf '%s  %s\\n' '09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9' 'audit_b2b_eng_to_gtm_velocity.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_eng_to_gtm_velocity.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_eng_to_gtm_velocity.py 'https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py' && \\\n  printf '%s  %s\\n' '09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9' 'audit_b2b_eng_to_gtm_velocity.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_eng_to_gtm_velocity.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-12-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_eng_to_gtm_velocity.py 'https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py' && \\\nprintf '%s  %s\\n' '09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9' 'audit_b2b_eng_to_gtm_velocity.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_eng_to_gtm_velocity.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_eng_to_gtm_velocity.py 'https://gist.githubusercontent.com/tibo-official/19481e11d47856992ff1066d5de55a19/raw/audit_b2b_eng_to_gtm_velocity.py' && \\\n  printf '%s  %s\\n' '09497f19295365343481e31a58ecea457021ea01d8521e973b0c31b187bcbcb9' 'audit_b2b_eng_to_gtm_velocity.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_eng_to_gtm_velocity.py --summary\n)",
      "title": "Live engineering-vs-GTM ratio summary"
     }
    ],
@@ -279,12 +279,12 @@
    "recipes": [
     {
      "id": "gist-13-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\nprintf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_negrisk_fee_drag.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\n  printf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_negrisk_fee_drag.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-13-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\nprintf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_negrisk_fee_drag.py --summary",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_negrisk_fee_drag.py 'https://gist.githubusercontent.com/tibo-official/f960335da353b442250e1385792b7e0c/raw/audit_polymarket_negrisk_fee_drag.py' && \\\n  printf '%s  %s\\n' '7d8ff188284d5a648c1eba05d84d425ee29bff4a7beb6f27ea4970c6d6b0d2f7' 'audit_polymarket_negrisk_fee_drag.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_negrisk_fee_drag.py --summary\n)",
      "title": "Live NegRisk fee-drag summary"
     }
    ],
@@ -302,12 +302,12 @@
    "recipes": [
     {
      "id": "gist-14-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\n  printf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_abm_stealth_signals.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-14-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\nprintf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_abm_stealth_signals.py --check-domains stripe.com,cloudflare.com,skyways.com",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_abm_stealth_signals.py 'https://gist.githubusercontent.com/tibo-official/b71aa812a6b9e15db003c57dfca9543a/raw/match_b2b_abm_stealth_signals.py' && \\\n  printf '%s  %s\\n' '770192c1dec8aff6d5360d36fe03441d5e113c3ebc15f5118fa2ef8b260c208d' 'match_b2b_abm_stealth_signals.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_abm_stealth_signals.py --check-domains stripe.com,cloudflare.com,skyways.com\n)",
      "title": "Check public example domains against the live radar"
     }
    ],
@@ -325,12 +325,12 @@
    "recipes": [
     {
      "id": "gist-15-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\nprintf '%s  %s\\n' 'abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\npython3 -B query_tibo_samples_sql.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\n  printf '%s  %s\\n' 'abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\n  python3 -B query_tibo_samples_sql.py --self-test --json\n)",
      "title": "Zero-network self-test"
     },
     {
      "id": "gist-15-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\nprintf '%s  %s\\n' 'abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\npython3 -B query_tibo_samples_sql.py --fetch-live --query all",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o query_tibo_samples_sql.py 'https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py' && \\\n  printf '%s  %s\\n' 'abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f' 'query_tibo_samples_sql.py' | shasum -a 256 -c - && \\\n  python3 -B query_tibo_samples_sql.py --fetch-live --query all\n)",
      "title": "Fetch the 4 pinned sample CSVs and run all 8 SQL queries"
     }
    ],
@@ -348,12 +348,12 @@
    "recipes": [
     {
      "id": "gist-16-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\nprintf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_blitzscaler_ad_efficiency.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\n  printf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_blitzscaler_ad_efficiency.py --self-test --json\n)",
      "title": "Zero-network self-test (45 checks)"
     },
     {
      "id": "gist-16-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\nprintf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\npython3 -B audit_b2b_blitzscaler_ad_efficiency.py --fetch-live --top 10",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_b2b_blitzscaler_ad_efficiency.py 'https://gist.githubusercontent.com/tibo-official/e8511ce09366e0d1a81cf0c30becfc58/raw/audit_b2b_blitzscaler_ad_efficiency.py' && \\\n  printf '%s  %s\\n' '737cb996a78b9d2fe1eeb0499d7379d0cedecf14e962c5aa8237ab2f701798d7' 'audit_b2b_blitzscaler_ad_efficiency.py' | shasum -a 256 -c - && \\\n  python3 -B audit_b2b_blitzscaler_ad_efficiency.py --fetch-live --top 10\n)",
      "title": "Fetch the pinned B2B coverage CSV and rank the top 10 ad-to-role imbalances"
     }
    ],
@@ -371,12 +371,12 @@
    "recipes": [
     {
      "id": "gist-17-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\nprintf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_maker_rebate_illusion.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\n  printf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_maker_rebate_illusion.py --self-test --json\n)",
      "title": "Zero-network self-test (47 checks)"
     },
     {
      "id": "gist-17-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\nprintf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_maker_rebate_illusion.py --fetch-live --top 10",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_maker_rebate_illusion.py 'https://gist.githubusercontent.com/tibo-official/586f30b31abfe182157b12db100531d1/raw/audit_polymarket_maker_rebate_illusion.py' && \\\n  printf '%s  %s\\n' 'f1cb289133a5e72d298f2f4b141ba1331ff5cac3ec541497aff9831b48942b69' 'audit_polymarket_maker_rebate_illusion.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_maker_rebate_illusion.py --fetch-live --top 10\n)",
      "title": "Fetch the pinned Top-200 sample and rank maker-rebate traps vs clean 2s cohorts"
     }
    ],
@@ -394,12 +394,12 @@
    "recipes": [
     {
      "id": "gist-18-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o try_tibo_buyer_fit.py 'https://gist.githubusercontent.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py' && \\\nprintf '%s  %s\\n' 'c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a' 'try_tibo_buyer_fit.py' | shasum -a 256 -c - && \\\npython3 -B try_tibo_buyer_fit.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o try_tibo_buyer_fit.py 'https://gist.githubusercontent.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py' && \\\n  printf '%s  %s\\n' 'c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a' 'try_tibo_buyer_fit.py' | shasum -a 256 -c - && \\\n  python3 -B try_tibo_buyer_fit.py --self-test --json\n)",
      "title": "Zero-network self-test (34 checks)"
     },
     {
      "id": "gist-18-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o try_tibo_buyer_fit.py 'https://gist.githubusercontent.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py' && \\\nprintf '%s  %s\\n' 'c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a' 'try_tibo_buyer_fit.py' | shasum -a 256 -c - && \\\npython3 -B try_tibo_buyer_fit.py --fetch-live --use-case auto --rail base-usdc",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o try_tibo_buyer_fit.py 'https://gist.githubusercontent.com/tibo-official/71e140c87cfc23acb8daf3b025cb67a9/raw/try_tibo_buyer_fit.py' && \\\n  printf '%s  %s\\n' 'c8e2d428d78ad1d8cec0940f059ed24d37d3913af32a64d58478598f4dbe168a' 'try_tibo_buyer_fit.py' | shasum -a 256 -c - && \\\n  python3 -B try_tibo_buyer_fit.py --fetch-live --use-case auto --rail base-usdc\n)",
      "title": "Fetch pinned samples and run 15-second buyer fit & quote router"
     }
    ],
@@ -417,12 +417,12 @@
    "recipes": [
     {
      "id": "gist-19-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_872_targets.py 'https://gist.githubusercontent.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py' && \\\nprintf '%s  %s\\n' '1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7' 'match_b2b_872_targets.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_872_targets.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_872_targets.py 'https://gist.githubusercontent.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py' && \\\n  printf '%s  %s\\n' '1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7' 'match_b2b_872_targets.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_872_targets.py --self-test --json\n)",
      "title": "Zero-network self-test (46 checks)"
     },
     {
      "id": "gist-19-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_872_targets.py 'https://gist.githubusercontent.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py' && \\\nprintf '%s  %s\\n' '1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7' 'match_b2b_872_targets.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_872_targets.py --fetch-live --domains stripe.com,anthropic.com,close.com --rail base-usdc",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_872_targets.py 'https://gist.githubusercontent.com/tibo-official/ab8214601086f3c452dfcc50aa15368e/raw/match_b2b_872_targets.py' && \\\n  printf '%s  %s\\n' '1ad6e062bb256a0b7694e575b40056e8568b2e20b29b56eab9974d8f3d8915c7' 'match_b2b_872_targets.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_872_targets.py --fetch-live --domains stripe.com,anthropic.com,close.com --rail base-usdc\n)",
      "title": "Fetch the pinned 872-domain B2B coverage CSV and score batch ABM overlap"
     }
    ],
@@ -440,12 +440,12 @@
    "recipes": [
     {
      "id": "gist-20-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o screen_polymarket_followed_wallets.py 'https://gist.githubusercontent.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py' && \\\nprintf '%s  %s\\n' '60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc' 'screen_polymarket_followed_wallets.py' | shasum -a 256 -c - && \\\npython3 -B screen_polymarket_followed_wallets.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o screen_polymarket_followed_wallets.py 'https://gist.githubusercontent.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py' && \\\n  printf '%s  %s\\n' '60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc' 'screen_polymarket_followed_wallets.py' | shasum -a 256 -c - && \\\n  python3 -B screen_polymarket_followed_wallets.py --self-test --json\n)",
      "title": "Zero-network self-test (44 checks)"
     },
     {
      "id": "gist-20-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o screen_polymarket_followed_wallets.py 'https://gist.githubusercontent.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py' && \\\nprintf '%s  %s\\n' '60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc' 'screen_polymarket_followed_wallets.py' | shasum -a 256 -c - && \\\npython3 -B screen_polymarket_followed_wallets.py --fetch-live --rail base-usdc",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o screen_polymarket_followed_wallets.py 'https://gist.githubusercontent.com/tibo-official/13f9fbc071c698f33c4d5b93cc28fce5/raw/screen_polymarket_followed_wallets.py' && \\\n  printf '%s  %s\\n' '60d1b38085059f100237811995298b2b236712a4dd88ec8223e66e9a19587afc' 'screen_polymarket_followed_wallets.py' | shasum -a 256 -c - && \\\n  python3 -B screen_polymarket_followed_wallets.py --fetch-live --rail base-usdc\n)",
      "title": "Fetch the pinned Top-200 Polymarket sample and screen 2s-latency fee-cliff traps"
     }
    ],
@@ -463,12 +463,12 @@
    "recipes": [
     {
      "id": "gist-21-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o preview_and_order_tibo_slice.py 'https://gist.githubusercontent.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py' && \\\nprintf '%s  %s\\n' '9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce' 'preview_and_order_tibo_slice.py' | shasum -a 256 -c - && \\\npython3 -B preview_and_order_tibo_slice.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o preview_and_order_tibo_slice.py 'https://gist.githubusercontent.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py' && \\\n  printf '%s  %s\\n' '9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce' 'preview_and_order_tibo_slice.py' | shasum -a 256 -c - && \\\n  python3 -B preview_and_order_tibo_slice.py --self-test --json\n)",
      "title": "Zero-network self-test (38 checks)"
     },
     {
      "id": "gist-21-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o preview_and_order_tibo_slice.py 'https://gist.githubusercontent.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py' && \\\nprintf '%s  %s\\n' '9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce' 'preview_and_order_tibo_slice.py' | shasum -a 256 -c - && \\\npython3 -B preview_and_order_tibo_slice.py --list",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o preview_and_order_tibo_slice.py 'https://gist.githubusercontent.com/tibo-official/0b493f11432aac008e8f81efbfdb8a03/raw/preview_and_order_tibo_slice.py' && \\\n  printf '%s  %s\\n' '9fd5d9e7030d6eeaecba57acc6517e26069e64c09a1bb9ec926bf7ca1ce404ce' 'preview_and_order_tibo_slice.py' | shasum -a 256 -c - && \\\n  python3 -B preview_and_order_tibo_slice.py --list\n)",
      "title": "List all 5 SKUs and preview embedded sanitized rows offline"
     }
    ],
@@ -486,12 +486,12 @@
    "recipes": [
     {
      "id": "gist-22-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o calc_b2b_abm_signal_roi.py 'https://gist.githubusercontent.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py' && \\\nprintf '%s  %s\\n' 'c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec' 'calc_b2b_abm_signal_roi.py' | shasum -a 256 -c - && \\\npython3 -B calc_b2b_abm_signal_roi.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o calc_b2b_abm_signal_roi.py 'https://gist.githubusercontent.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py' && \\\n  printf '%s  %s\\n' 'c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec' 'calc_b2b_abm_signal_roi.py' | shasum -a 256 -c - && \\\n  python3 -B calc_b2b_abm_signal_roi.py --self-test --json\n)",
      "title": "Zero-network self-test (40 checks)"
     },
     {
      "id": "gist-22-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o calc_b2b_abm_signal_roi.py 'https://gist.githubusercontent.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py' && \\\nprintf '%s  %s\\n' 'c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec' 'calc_b2b_abm_signal_roi.py' | shasum -a 256 -c - && \\\npython3 -B calc_b2b_abm_signal_roi.py --domains stripe.com,close.com,adaptyvbio.com,vercel.com",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o calc_b2b_abm_signal_roi.py 'https://gist.githubusercontent.com/tibo-official/3d2c8d50df374dce7b93f92731a15c73/raw/calc_b2b_abm_signal_roi.py' && \\\n  printf '%s  %s\\n' 'c77daeaac78f94bd58fb26632908032072819857a72266e4498103d5344bdbec' 'calc_b2b_abm_signal_roi.py' | shasum -a 256 -c - && \\\n  python3 -B calc_b2b_abm_signal_roi.py --domains stripe.com,close.com,adaptyvbio.com,vercel.com\n)",
      "title": "Score B2B ABM signal ROI on public sample domains offline"
     }
    ],
@@ -509,12 +509,12 @@
    "recipes": [
     {
      "id": "gist-23-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_928_expanded_targets.py 'https://gist.githubusercontent.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py' && \\\nprintf '%s  %s\\n' '37430595d9218d9c294c62106336e90e3475211c7fe4bf1cdce516f61588c8a9' 'match_b2b_928_expanded_targets.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_928_expanded_targets.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_928_expanded_targets.py 'https://gist.githubusercontent.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py' && \\\n  printf '%s  %s\\n' '37430595d9218d9c294c62106336e90e3475211c7fe4bf1cdce516f61588c8a9' 'match_b2b_928_expanded_targets.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_928_expanded_targets.py --self-test --json\n)",
      "title": "Zero-network self-test (42 checks)"
     },
     {
      "id": "gist-23-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o match_b2b_928_expanded_targets.py 'https://gist.githubusercontent.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py' && \\\nprintf '%s  %s\\n' '37430595d9218d9c294c62106336e90e3475211c7fe4bf1cdce516f61588c8a9' 'match_b2b_928_expanded_targets.py' | shasum -a 256 -c - && \\\npython3 -B match_b2b_928_expanded_targets.py --domains stripe.com,celonis.com,crusoe.ai,agendapro.com",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o match_b2b_928_expanded_targets.py 'https://gist.githubusercontent.com/tibo-official/2295d2c809a1ddade62d7d5a4bc91ce4/raw/match_b2b_928_expanded_targets.py' && \\\n  printf '%s  %s\\n' '37430595d9218d9c294c62106336e90e3475211c7fe4bf1cdce516f61588c8a9' 'match_b2b_928_expanded_targets.py' | shasum -a 256 -c - && \\\n  python3 -B match_b2b_928_expanded_targets.py --domains stripe.com,celonis.com,crusoe.ai,agendapro.com\n)",
      "title": "Overlap public sample domains against the 928-domain expanded index offline"
     }
    ],
@@ -532,18 +532,87 @@
    "recipes": [
     {
      "id": "gist-24-self-test",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_copy_portfolio.py 'https://gist.githubusercontent.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py' && \\\nprintf '%s  %s\\n' '60cdb2e81808b0487d7bda585eab8144d3ec74c9a921d17efc72295457de5c5e' 'audit_polymarket_copy_portfolio.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_copy_portfolio.py --self-test --json",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_copy_portfolio.py 'https://gist.githubusercontent.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py' && \\\n  printf '%s  %s\\n' '60cdb2e81808b0487d7bda585eab8144d3ec74c9a921d17efc72295457de5c5e' 'audit_polymarket_copy_portfolio.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_copy_portfolio.py --self-test --json\n)",
      "title": "Zero-network self-test (39 checks)"
     },
     {
      "id": "gist-24-live",
-     "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o audit_polymarket_copy_portfolio.py 'https://gist.githubusercontent.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py' && \\\nprintf '%s  %s\\n' '60cdb2e81808b0487d7bda585eab8144d3ec74c9a921d17efc72295457de5c5e' 'audit_polymarket_copy_portfolio.py' | shasum -a 256 -c - && \\\npython3 -B audit_polymarket_copy_portfolio.py --archetypes latency_2s_resilient@sports:2,negrisk_conv_multi@politics:1,trap_fee_illusion@crypto:1",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o audit_polymarket_copy_portfolio.py 'https://gist.githubusercontent.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa/raw/audit_polymarket_copy_portfolio.py' && \\\n  printf '%s  %s\\n' '60cdb2e81808b0487d7bda585eab8144d3ec74c9a921d17efc72295457de5c5e' 'audit_polymarket_copy_portfolio.py' | shasum -a 256 -c - && \\\n  python3 -B audit_polymarket_copy_portfolio.py --archetypes latency_2s_resilient@sports:2,negrisk_conv_multi@politics:1,trap_fee_illusion@crypto:1\n)",
      "title": "Audit a sample Polymarket archetype basket at 2000ms latency offline"
     }
    ],
    "sha256": "60cdb2e81808b0487d7bda585eab8144d3ec74c9a921d17efc72295457de5c5e",
    "title": "Offline Polymarket NegRisk Copy-Portfolio & Slippage Order CLI",
    "url": "https://gist.github.com/tibo-official/1a418537fbc442bf8724a6750f2f51aa"
+  },
+  {
+   "bytes": 56879,
+   "filename": "inspect_and_order_from_v080_release.py",
+   "id": "1d3f68205c0f38c51ef3767ee624c9b5",
+   "kind": "cli",
+   "number": 25,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py",
+   "recipes": [
+    {
+     "id": "gist-25-self-test",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' 'b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --self-test --json\n)",
+     "title": "Zero-network self-test (44 checks)"
+    },
+    {
+     "id": "gist-25-live",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v080_release.py 'https://gist.githubusercontent.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5/raw/inspect_and_order_from_v080_release.py' && \\\n  printf '%s  %s\\n' 'b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536' 'inspect_and_order_from_v080_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v080_release.py --demo --domain stripe.com,anthropic.com --emit-order-json\n)",
+     "title": "Filter the embedded v0.8.0 mirror by domain and emit a zero-wallet order JSON offline"
+    }
+   ],
+   "sha256": "b95cee62fc6e2b48045160c1d7422763e0cd1c6c30215d3469e8818a19bfc536",
+   "title": "Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Zero-Wallet Order CLI",
+   "url": "https://gist.github.com/tibo-official/1d3f68205c0f38c51ef3767ee624c9b5"
+  },
+  {
+   "bytes": 59800,
+   "filename": "screen_active_polymarket_50_cliffs.py",
+   "id": "2c4e8094400e6666d33326239aa24ebb",
+   "kind": "cli",
+   "number": 26,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py",
+   "recipes": [
+    {
+     "id": "gist-26-self-test",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o screen_active_polymarket_50_cliffs.py 'https://gist.githubusercontent.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py' && \\\n  printf '%s  %s\\n' 'ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c' 'screen_active_polymarket_50_cliffs.py' | shasum -a 256 -c - && \\\n  python3 -B screen_active_polymarket_50_cliffs.py --self-test --json\n)",
+     "title": "Zero-network self-test (41 checks)"
+    },
+    {
+     "id": "gist-26-live",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o screen_active_polymarket_50_cliffs.py 'https://gist.githubusercontent.com/tibo-official/2c4e8094400e6666d33326239aa24ebb/raw/screen_active_polymarket_50_cliffs.py' && \\\n  printf '%s  %s\\n' 'ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c' 'screen_active_polymarket_50_cliffs.py' | shasum -a 256 -c - && \\\n  python3 -B screen_active_polymarket_50_cliffs.py --sector Sports --max-spread 250 --size 5000 --latency 2000\n)",
+     "title": "Screen the 10 embedded Sports cliff markets for a $5,000 copy at 2000ms offline"
+    }
+   ],
+   "sha256": "ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c",
+   "title": "Active Polymarket 50-Market Liquidity-Cliff & 2s Copy-Drag Screener CLI",
+   "url": "https://gist.github.com/tibo-official/2c4e8094400e6666d33326239aa24ebb"
+  },
+  {
+   "bytes": 74108,
+   "filename": "inspect_and_order_from_v090_release.py",
+   "id": "5d454b849bafbf9b9c7ac9c79f5f1841",
+   "kind": "cli",
+   "number": 27,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py",
+   "recipes": [
+    {
+     "id": "gist-27-self-test",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --self-test --json\n)",
+     "title": "Zero-network self-test (55 checks)"
+    },
+    {
+     "id": "gist-27-live",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_order_from_v090_release.py 'https://gist.githubusercontent.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py' && \\\n  printf '%s  %s\\n' '0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4' 'inspect_and_order_from_v090_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_order_from_v090_release.py --demo --tier SEVERE_CLIFF --emit-order-json\n)",
+     "title": "Pick the 29 SEVERE_CLIFF markets from the embedded v0.9.0 mirror and emit a zero-wallet order JSON"
+    }
+   ],
+   "sha256": "0f46b267c11c566d2075df53972b683cb8180ee7cbd2640c4ca2cde462dffbb4",
+   "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
+   "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
   }
  ],
  "guards": {
@@ -551,9 +620,10 @@
   "V13-02": "no public Issue URL with email-only or private custom cohort wording",
   "V13-04": "3 zero-row slices labeled custom live harvest",
   "V13-05": "try/catch URL query decoding",
-  "V14-01": "curl -fsSL to mktemp dir + shasum -a 256 -c before python3 -B",
+  "V14-01": "fail-closed ( set -eu ... ) subshell: curl -fsSL to mktemp dir + shasum -a 256 -c before python3 -B",
   "V14-03": "zero angle brackets in shell snippets",
-  "V27-02": "zero wallet strings in Release v0.7.0 demo, Release v0.8.0 buyer quickstart bundle and --emit-order-json recipes"
+  "V27-02": "zero wallet strings in Release v0.7.0 demo, Release v0.8.0 buyer quickstart bundle, Release v0.9.0 buyer bundle and --emit-order-json recipes",
+  "XSS-01": "textContent-only DOM writes: zero HTML-string or code-eval sinks, no inline script or on* handlers"
  },
  "nav": [
   "/",
@@ -578,7 +648,7 @@
   "members": 9,
   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.8.0",
   "sha256": "28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4",
-  "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' && \\\nprintf '%s  %s\\n' '28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4' 'polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' | shasum -a 256 -c - && \\\ntar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz && \\\nshasum -a 256 -c SHA256SUMS.txt && \\\npython3 -B quickstart_order.py --self-test --json && \\\npython3 -B quickstart_order.py --list-slices && \\\npython3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json",
+  "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' && \\\n  printf '%s  %s\\n' '28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4' 'polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' | shasum -a 256 -c - && \\\n  tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz && \\\n  shasum -a 256 -c SHA256SUMS.txt && \\\n  python3 -B quickstart_order.py --self-test --json && \\\n  python3 -B quickstart_order.py --list-slices && \\\n  python3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json\n)",
   "tag": "v0.8.0",
   "wallet_strings": 0
  },
@@ -647,7 +717,7 @@
    "preview_rows_sha256": "c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ads-radar-25:catalog:field14_domain_bound' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ads-radar-25:catalog:field14_domain_bound' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ads-radar-25:catalog:field14_domain_bound' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ads-radar-25:catalog:field14_domain_bound' --local-slices sample-slices.json\n)",
    "sku": "ADS-RADAR-25",
    "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA"
   },
@@ -665,7 +735,7 @@
    "preview_rows_sha256": "47cd7ce955b9421de8ac4bc7b8ea01b242337ce16169478fe54915c7f08abde2",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:ashby' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:ashby' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:ashby' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:ashby' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8"
   },
@@ -683,7 +753,7 @@
    "preview_rows_sha256": "5da7a79acc5aab8207e7c038dc4e3d14b6a0fcaff2445fff99b14dfc483ada1c",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:greenhouse' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:greenhouse' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:greenhouse' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:greenhouse' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673"
   },
@@ -701,7 +771,7 @@
    "preview_rows_sha256": "15e31318a306cafa8b4109a1dc3589fbb50a939e8119482617f36da42d33e0ee",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:lever' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:lever' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:lever' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:lever' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051"
   },
@@ -719,7 +789,7 @@
    "preview_rows_sha256": "254ae4abe7648fef0bd83af62251be23c08664777b1d8c79389ad3765927a1f6",
    "price_usd": 39,
    "row_count": 9,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:workday' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:workday' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:platform:workday' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:platform:workday' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3"
   },
@@ -737,7 +807,7 @@
    "preview_rows_sha256": "20eb354d92ed548fa3d22a7132044102b9dbb00f3dfb04f173126e076e37d8d4",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:dual_blitzscaler' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:dual_blitzscaler' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:dual_blitzscaler' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:dual_blitzscaler' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174"
   },
@@ -755,7 +825,7 @@
    "preview_rows_sha256": "dcfe22e9353c379e698f4f92507b0036882682e5088fddabd6ce42525e24d76f",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:hiring_ads_unprobed' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:hiring_ads_unprobed' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:hiring_ads_unprobed' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:hiring_ads_unprobed' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31"
   },
@@ -773,7 +843,7 @@
    "preview_rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
    "price_usd": 39,
    "row_count": 0,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:paid_ads_no_ats' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:paid_ads_no_ats' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:paid_ads_no_ats' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:paid_ads_no_ats' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934"
   },
@@ -791,7 +861,7 @@
    "preview_rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
    "price_usd": 39,
    "row_count": 0,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:quiet_verified' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:quiet_verified' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:quiet_verified' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:quiet_verified' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150"
   },
@@ -809,7 +879,7 @@
    "preview_rows_sha256": "d05eb3603623d9d4f53e10040c1075b362ec0531f7c5017f58721f62b022093e",
    "price_usd": 39,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:stealth_hiring_zero_ads' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:stealth_hiring_zero_ads' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'ats-snapshot-25:quadrant:stealth_hiring_zero_ads' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'ats-snapshot-25:quadrant:stealth_hiring_zero_ads' --local-slices sample-slices.json\n)",
    "sku": "ATS-SNAPSHOT-25",
    "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A"
   },
@@ -827,7 +897,7 @@
    "preview_rows_sha256": "4f4b6442a965ad5c137f7080b42119a700c6e050863ab6c129fa4b93f5ee5f6d",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:ashby' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:ashby' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:ashby' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:ashby' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02"
   },
@@ -845,7 +915,7 @@
    "preview_rows_sha256": "586daac3200ab376de799ad32dbbbf171ffa5d14b310fbc7fc07e5029e0f9ed8",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:greenhouse' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:greenhouse' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:greenhouse' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:greenhouse' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B"
   },
@@ -863,7 +933,7 @@
    "preview_rows_sha256": "edfff4418c7c40977a2639d970dd6a08996dc6c9becfd8c1f6cd66ac5c798b23",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:lever' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:lever' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:lever' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:lever' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F"
   },
@@ -881,7 +951,7 @@
    "preview_rows_sha256": "ffaa73430104b967f9c0254c33f9645d43a9c1aff845435271447b1ff489b3fe",
    "price_usd": 59,
    "row_count": 9,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:workday' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:workday' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:platform:workday' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:platform:workday' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33"
   },
@@ -899,7 +969,7 @@
    "preview_rows_sha256": "f6493aa5410762c42f27b36a7b650d3e09453f6f24c0cdae8dc263fc2afa3f56",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:dual_blitzscaler' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:dual_blitzscaler' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:dual_blitzscaler' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:dual_blitzscaler' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6"
   },
@@ -917,7 +987,7 @@
    "preview_rows_sha256": "2087b33f3d6334831ea59d294c048424b6ee39d83f354a24f3338579bbdc2fed",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:hiring_ads_unprobed' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:hiring_ads_unprobed' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:hiring_ads_unprobed' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:hiring_ads_unprobed' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37"
   },
@@ -935,7 +1005,7 @@
    "preview_rows_sha256": "95e9e828c8964cc1272b36f9f5361e69d763fcb35234d9e940d1f16b67f8dc9f",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:paid_ads_no_ats' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:paid_ads_no_ats' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:paid_ads_no_ats' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:paid_ads_no_ats' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99"
   },
@@ -953,7 +1023,7 @@
    "preview_rows_sha256": "d5dbe1b7bb659f8ffba38e54363fd0ee2a905c7519b0c116f6e2fe88e28e3c4a",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:quiet_verified' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:quiet_verified' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:quiet_verified' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:quiet_verified' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB"
   },
@@ -971,7 +1041,7 @@
    "preview_rows_sha256": "8082cc27fe59a6fc7b43f05e8362feded92b65b50b6f0e7e53576640bab82424",
    "price_usd": 59,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:stealth_hiring_zero_ads' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:stealth_hiring_zero_ads' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-25:quadrant:stealth_hiring_zero_ads' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-25:quadrant:stealth_hiring_zero_ads' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-25",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F"
   },
@@ -989,7 +1059,7 @@
    "preview_rows_sha256": "9f2b0e72bcab40e2cc7a993e25c2d64f2a4070351c16d34beeb768dda2fb65f0",
    "price_usd": 149,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-matrix:catalog:all_quadrants' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-matrix:catalog:all_quadrants' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'b2b-intent-matrix:catalog:all_quadrants' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'b2b-intent-matrix:catalog:all_quadrants' --local-slices sample-slices.json\n)",
    "sku": "B2B-INTENT-MATRIX",
    "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2"
   },
@@ -1007,7 +1077,7 @@
    "preview_rows_sha256": "6f9abe67623858d9a1ec50562d74ee2aadabc6b730b16f4c6a0904e11b484bc4",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_100ms_fragile' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_100ms_fragile' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_100ms_fragile' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_100ms_fragile' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019"
   },
@@ -1025,7 +1095,7 @@
    "preview_rows_sha256": "d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_2s_resilient' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_2s_resilient' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_2s_resilient' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_2s_resilient' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C"
   },
@@ -1043,7 +1113,7 @@
    "preview_rows_sha256": "abbe9680aacd18881c0907a7a8865e9b73144e13e896f5e30abee958b2c13043",
    "price_usd": 49,
    "row_count": 0,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_500ms_only' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_500ms_only' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:latency_500ms_only' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:latency_500ms_only' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A"
   },
@@ -1061,7 +1131,7 @@
    "preview_rows_sha256": "6366f0f37a070012a28bb84f35fcbcef8c5435adf5cf17d67b8f1892bcb47a4c",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_fee_illusion' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_fee_illusion' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_fee_illusion' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_fee_illusion' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B"
   },
@@ -1079,7 +1149,7 @@
    "preview_rows_sha256": "925f66e3a321da29cb060122633ec20121def5b103d272ac9a50a6308175d34f",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_mm_arb_wash' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_mm_arb_wash' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_mm_arb_wash' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_mm_arb_wash' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D"
   },
@@ -1097,7 +1167,7 @@
    "preview_rows_sha256": "213d70bdb726215a310e959075247716cac2d62b8ca969e69ea911fc3c50d7e0",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_rebate_farmer' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_rebate_farmer' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:cohort:trap_rebate_farmer' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:cohort:trap_rebate_farmer' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC"
   },
@@ -1115,7 +1185,7 @@
    "preview_rows_sha256": "b8ca79194c4be293cf973d0827f0e0ebd83e49e03fbe7511ac1784dc40ea011c",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:crypto' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:crypto' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:crypto' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:crypto' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552"
   },
@@ -1133,7 +1203,7 @@
    "preview_rows_sha256": "71701f96618b6e51d378dd3123f605f9aa052171f0be9da98c17deeaf0869ca3",
    "price_usd": 49,
    "row_count": 5,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:culture' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:culture' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:culture' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:culture' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F"
   },
@@ -1151,7 +1221,7 @@
    "preview_rows_sha256": "7ea9cfafbe59d48fe896c2d3746bd6c2f3b84984ac7d1d67f92f0795db1d66e2",
    "price_usd": 49,
    "row_count": 11,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:macro' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:macro' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:macro' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:macro' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3"
   },
@@ -1169,7 +1239,7 @@
    "preview_rows_sha256": "290132f100c3d339ab8d3dd35d8d79d60dd59c1e5b045670fa54e0fd74178dc7",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:multi_sector' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:multi_sector' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:multi_sector' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:multi_sector' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC"
   },
@@ -1187,7 +1257,7 @@
    "preview_rows_sha256": "7ea2f659c11be605ae047351aff67d46b86ddb6413e6f27ceb5afc730f10dc89",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:politics' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:politics' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:politics' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:politics' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626"
   },
@@ -1205,7 +1275,7 @@
    "preview_rows_sha256": "f8c27d20d69637596784d128ce3720e3e1c7581547850d8e1613f3dd008a29a6",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:sports' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:sports' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:sports' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:sports' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65"
   },
@@ -1223,21 +1293,40 @@
    "preview_rows_sha256": "125a1c799ccd87d5c504e57d300f39761879ac436376f04d37673c938538fb79",
    "price_usd": 49,
    "row_count": 12,
-   "shell": "work=\"$(mktemp -d)\" && cd \"$work\" && \\\ncurl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\ncurl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\nprintf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\npython3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:tech_ai' --json && \\\npython3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:tech_ai' --local-slices sample-slices.json",
+   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o verify_tibo_sample_or_bundle.py 'https://gist.githubusercontent.com/tibo-official/13991cbe6e2676798c55dd29042ff759/raw/verify_tibo_sample_or_bundle.py' && \\\n  curl -fsSL -o sample-slices.json 'https://tibo-official.github.io/checkout/sample-slices.json' && \\\n  printf '%s  %s\\n' 'f8e896602bed879df910fb4bfa68c5c22679641b03950d5e724e3e249d4faf4e' 'verify_tibo_sample_or_bundle.py' '4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969' 'sample-slices.json' | shasum -a 256 -c - && \\\n  python3 -B verify_tibo_sample_or_bundle.py verify-slices --local-slices sample-slices.json --slice 'poly-audit-50:sector:tech_ai' --json && \\\n  python3 -B verify_tibo_sample_or_bundle.py quote-slice 'poly-audit-50:sector:tech_ai' --local-slices sample-slices.json\n)",
    "sku": "POLY-AUDIT-50",
    "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D"
   }
  ],
  "snapshot_utc": "2026-12-26T12:34:22Z",
  "totals": {
-  "cli_gists": 20,
+  "cli_gists": 23,
   "custom_live_harvest_slices": 3,
-  "gist_recipes": 44,
-  "gists": 24,
+  "gist_recipes": 50,
+  "gists": 27,
   "preview_rows": 346,
   "repo_cli_commands": 10,
   "repo_clis": 4,
   "slices": 33,
   "static_gists": 4
+ },
+ "v090_release": {
+  "archive": "polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz",
+  "b2b_companies": 928,
+  "bytes": 125583,
+  "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz",
+  "helpers": [
+   "inspect_and_order.py",
+   "match_my_targets.py",
+   "try_in_10_seconds.py"
+  ],
+  "members": 10,
+  "poly_active_cliffs": 50,
+  "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.0",
+  "severe_cliffs": 29,
+  "sha256": "c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4",
+  "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.0/polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz' && \\\n  printf '%s  %s\\n' 'c40193eda23ae4cd693349e1abfa28e23081588bdbaad2793ff99d3d864549e4' 'polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz' | shasum -a 256 -c - && \\\n  tar -xzf polyedge_buyer_quickstart_bundle_v0.9.0.tar.gz && \\\n  shasum -a 256 -c SHA256SUMS.txt && \\\n  python3 -B inspect_and_order.py --self-test && \\\n  python3 -B match_my_targets.py --targets stripe.com,linear.app,celonis.com --emit-order-json order-b2b.json && \\\n  python3 -B inspect_and_order.py --tier SEVERE_CLIFF --emit-order-json order-poly.json\n)",
+  "tag": "v0.9.0",
+  "wallet_strings": 0
  }
 }
