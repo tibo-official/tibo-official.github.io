@@ -1,0 +1,3153 @@
+{
+  "channels": {
+    "email": {
+      "address": "tibo95271@gmail.com",
+      "query_params": [
+        "subject",
+        "body"
+      ],
+      "reply_text": "Reply channel: private email. Please send the quote by private email reply only; no GitHub account or handle needed.",
+      "rule": "V10-03 private email: mailto to the single desk address; private email reply only, no public thread promise.",
+      "uri_scheme": "mailto",
+      "visibility": "private"
+    },
+    "issue": {
+      "base_url": "https://github.com/tibo-official/polyedge-audit/issues/new",
+      "forbidden_terms": [
+        "mailto",
+        "@",
+        "e-mail",
+        "private email",
+        "email only",
+        "email reply",
+        "reply by email",
+        "private quote",
+        "private reply",
+        "private custom cohort"
+      ],
+      "query_params": [
+        "template",
+        "title",
+        "sku",
+        "targets",
+        "network",
+        "tx"
+      ],
+      "reply_text": "Reply channel: public GitHub Issue. The quote reply will be posted on this public GitHub Issue thread, visible to anyone.",
+      "rule": "V10-03/V13-02 public GitHub Issue: public thread reply only; never private/email wording, never a receive address, never private keys.",
+      "safety_text": "Public thread: never paste private keys, seed phrases, wallet connections or confidential target lists here.",
+      "template": "sample-quote-request.yml",
+      "title_prefix": "[Sample & Quote]: ",
+      "visibility": "public"
+    },
+    "single_amount_rule": "V16-02 each payment instruction and each prefilled URL carries exactly one 6-decimal amount bound to one network and one asset."
+  },
+  "counts": {
+    "claim_combinations": 528,
+    "quotes": 264,
+    "rails": 8,
+    "skus": 5,
+    "slices": 33
+  },
+  "descriptor_sha256": "369a916000d3f3ca458a0bc5fc240190c1178dec44db65f037cf5db30c716518",
+  "pricing": {
+    "micro_per_unit": 1000000,
+    "salt_formula": "1 + int(sha256(seed)[:8], 16) % 9999; nonce bumps on in-tier collision",
+    "salt_max_micro": 9999,
+    "salt_min_micro": 1,
+    "salt_seed": "<ticket_request_id>|<sku>|<slice_id>|<network>/<asset>[|<nonce>]",
+    "unit": "micro"
+  },
+  "provider": {
+    "contact_email": "tibo95271@gmail.com",
+    "custody_policy": "Zero wallet connect, zero browser signing, zero ERC-20 approve, zero Permit2, never shares or requests private keys.",
+    "issue_form_url": "https://github.com/tibo-official/polyedge-audit/issues/new?template=sample-quote-request.yml",
+    "static_wallet_policy": "No static public receive addresses are published; point-to-point receive instructions are issued inside confirmed quotes only."
+  },
+  "rails": [
+    {
+      "asset": "USDC",
+      "chain_id": 8453,
+      "chain_label": "Base",
+      "contract_address_masked": "0x8335...2913",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "2 confirmations + 2-RPC operator quorum (mainnet.base.org & base-rpc.publicnode.com)",
+      "issue_option": "Base — USDC (default)",
+      "key": "base-usdc",
+      "label": "Base — USDC",
+      "min_confirmations": 2,
+      "network": "base",
+      "rpc_quorum": 2
+    },
+    {
+      "asset": "USDT",
+      "chain_id": 8453,
+      "chain_label": "Base",
+      "contract_address_masked": "0xfde4...9bb2",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "2 confirmations + 2-RPC operator quorum (mainnet.base.org & base-rpc.publicnode.com)",
+      "issue_option": "Base — USDT",
+      "key": "base-usdt",
+      "label": "Base — USDT",
+      "min_confirmations": 2,
+      "network": "base",
+      "rpc_quorum": 2
+    },
+    {
+      "asset": "USDC",
+      "chain_id": 42161,
+      "chain_label": "Arbitrum One",
+      "contract_address_masked": "0xaf88...5831",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "2 confirmations (arb1.arbitrum.io/rpc)",
+      "issue_option": "Arbitrum — USDC",
+      "key": "arbitrum-usdc",
+      "label": "Arbitrum — USDC",
+      "min_confirmations": 2,
+      "network": "arbitrum",
+      "rpc_quorum": 1
+    },
+    {
+      "asset": "USDT",
+      "chain_id": 42161,
+      "chain_label": "Arbitrum One",
+      "contract_address_masked": "0xFd08...Cbb9",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "2 confirmations (arb1.arbitrum.io/rpc)",
+      "issue_option": "Arbitrum — USDT",
+      "key": "arbitrum-usdt",
+      "label": "Arbitrum — USDT",
+      "min_confirmations": 2,
+      "network": "arbitrum",
+      "rpc_quorum": 1
+    },
+    {
+      "asset": "USDC",
+      "chain_id": 137,
+      "chain_label": "Polygon PoS",
+      "contract_address_masked": "0x3c49...3359",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "10 confirmations (native USDC / USDT only; bridged USDC.e rejected)",
+      "issue_option": "Polygon — USDC",
+      "key": "polygon-usdc",
+      "label": "Polygon — USDC",
+      "min_confirmations": 10,
+      "network": "polygon",
+      "rpc_quorum": 1
+    },
+    {
+      "asset": "USDT",
+      "chain_id": 137,
+      "chain_label": "Polygon PoS",
+      "contract_address_masked": "0xc213...8e8F",
+      "decimals": 6,
+      "family": "evm",
+      "finality": "10 confirmations (native USDC / USDT only; bridged USDC.e rejected)",
+      "issue_option": "Polygon — USDT",
+      "key": "polygon-usdt",
+      "label": "Polygon — USDT",
+      "min_confirmations": 10,
+      "network": "polygon",
+      "rpc_quorum": 1
+    },
+    {
+      "asset": "USDC",
+      "chain_id": null,
+      "chain_label": "Solana",
+      "contract_address_masked": "EPjFWd...Dt1v",
+      "decimals": 6,
+      "family": "solana",
+      "finality": "finalized commitment via getTransaction (postTokenBalances - preTokenBalances)",
+      "issue_option": "Solana — USDC",
+      "key": "solana-usdc",
+      "label": "Solana — USDC",
+      "min_confirmations": null,
+      "network": "solana",
+      "rpc_quorum": 1
+    },
+    {
+      "asset": "USDT",
+      "chain_id": null,
+      "chain_label": "Tron (TRC-20)",
+      "contract_address_masked": "TR7NHq...Lj6t",
+      "decimals": 6,
+      "family": "tron",
+      "finality": "solidified/irreversible block via walletsolidity/gettransactioninfobyid",
+      "issue_option": "Tron (TRC-20) — USDT",
+      "key": "tron-usdt",
+      "label": "Tron (TRC-20) — USDT",
+      "min_confirmations": null,
+      "network": "tron",
+      "rpc_quorum": 1
+    }
+  ],
+  "schema": "tibo-agent-order-protocol/v1",
+  "skus": [
+    {
+      "code": "ADS-RADAR-25",
+      "issue_sku_option": "ADS-RADAR-25 ($59 flat — up to 25 Google Ads Transparency domains, 13-col CSV + JSONL)",
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "slice_ids": [
+        "ads-radar-25:catalog:field14_domain_bound"
+      ]
+    },
+    {
+      "code": "ATS-SNAPSHOT-25",
+      "issue_sku_option": "ATS-SNAPSHOT-25 ($39 flat — up to 25 company job boards, 15-col CSV + JSONL)",
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "slice_ids": [
+        "ats-snapshot-25:platform:ashby",
+        "ats-snapshot-25:platform:greenhouse",
+        "ats-snapshot-25:platform:lever",
+        "ats-snapshot-25:platform:workday",
+        "ats-snapshot-25:quadrant:dual_blitzscaler",
+        "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+        "ats-snapshot-25:quadrant:paid_ads_no_ats",
+        "ats-snapshot-25:quadrant:quiet_verified",
+        "ats-snapshot-25:quadrant:stealth_hiring_zero_ads"
+      ]
+    },
+    {
+      "code": "B2B-INTENT-25",
+      "issue_sku_option": "B2B-INTENT-25 ($59 flat — up to 25 dual ATS + US Paid Search Ads domains, 22-col CSV + JSONL)",
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "slice_ids": [
+        "b2b-intent-25:platform:ashby",
+        "b2b-intent-25:platform:greenhouse",
+        "b2b-intent-25:platform:lever",
+        "b2b-intent-25:platform:workday",
+        "b2b-intent-25:quadrant:dual_blitzscaler",
+        "b2b-intent-25:quadrant:hiring_ads_unprobed",
+        "b2b-intent-25:quadrant:paid_ads_no_ats",
+        "b2b-intent-25:quadrant:quiet_verified",
+        "b2b-intent-25:quadrant:stealth_hiring_zero_ads"
+      ]
+    },
+    {
+      "code": "B2B-INTENT-MATRIX",
+      "issue_sku_option": "B2B-INTENT-MATRIX ($149 flat — full 872-domain verified ATS + US Paid Search Ads matrix, CSV + JSONL)",
+      "price_micro": 149000000,
+      "price_usd": 149,
+      "slice_ids": [
+        "b2b-intent-matrix:catalog:all_quadrants"
+      ]
+    },
+    {
+      "code": "POLY-AUDIT-50",
+      "issue_sku_option": "POLY-AUDIT-50 ($49 flat — up to 50 Polymarket wallets, 32-col CSV + JSONL)",
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "slice_ids": [
+        "poly-audit-50:cohort:latency_100ms_fragile",
+        "poly-audit-50:cohort:latency_2s_resilient",
+        "poly-audit-50:cohort:latency_500ms_only",
+        "poly-audit-50:cohort:trap_fee_illusion",
+        "poly-audit-50:cohort:trap_mm_arb_wash",
+        "poly-audit-50:cohort:trap_rebate_farmer",
+        "poly-audit-50:sector:crypto",
+        "poly-audit-50:sector:culture",
+        "poly-audit-50:sector:macro",
+        "poly-audit-50:sector:multi_sector",
+        "poly-audit-50:sector:politics",
+        "poly-audit-50:sector:sports",
+        "poly-audit-50:sector:tech_ai"
+      ]
+    }
+  ],
+  "slices": [
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ads-radar-25:catalog:field14_domain_bound",
+      "id": "ads-radar-25:catalog:field14_domain_bound",
+      "label": "Field 14 domain-bound US Paid Search Ads creatives",
+      "matched_total": 20,
+      "preview_rows_sha256": "c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.007229",
+          "amount_due_micro": 59007229,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-482E2B56A52F",
+          "salt_micro": 7229,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.008376",
+          "amount_due_micro": 59008376,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-E715E209AED0",
+          "salt_micro": 8376,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.008154",
+          "amount_due_micro": 59008154,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-4CA5141A48C8",
+          "salt_micro": 8154,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.007792",
+          "amount_due_micro": 59007792,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-EC1DD9F79F38",
+          "salt_micro": 7792,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.005399",
+          "amount_due_micro": 59005399,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-A75BBACE52E8",
+          "salt_micro": 5399,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.007260",
+          "amount_due_micro": 59007260,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-BB1CF6DA20B5",
+          "salt_micro": 7260,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.002082",
+          "amount_due_micro": 59002082,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-780E3D282EDC",
+          "salt_micro": 2082,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.007734",
+          "amount_due_micro": 59007734,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-FBF62A7F9FC7",
+          "salt_micro": 7734,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ADS-F14",
+      "sku": "ADS-RADAR-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:ashby",
+      "id": "ats-snapshot-25:platform:ashby",
+      "label": "Ashby",
+      "matched_total": 275,
+      "preview_rows_sha256": "47cd7ce955b9421de8ac4bc7b8ea01b242337ce16169478fe54915c7f08abde2",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.002535",
+          "amount_due_micro": 39002535,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-51D739B5A778",
+          "salt_micro": 2535,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.004109",
+          "amount_due_micro": 39004109,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-BAB44550FF9E",
+          "salt_micro": 4109,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.008844",
+          "amount_due_micro": 39008844,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-7C02EED67075",
+          "salt_micro": 8844,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.002589",
+          "amount_due_micro": 39002589,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-D19B826576A4",
+          "salt_micro": 2589,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.008605",
+          "amount_due_micro": 39008605,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-9D5D14027AEE",
+          "salt_micro": 8605,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.002671",
+          "amount_due_micro": 39002671,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-A5023563AD92",
+          "salt_micro": 2671,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.007141",
+          "amount_due_micro": 39007141,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-919083C1C71E",
+          "salt_micro": 7141,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.004147",
+          "amount_due_micro": 39004147,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-16328D231160",
+          "salt_micro": 4147,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-ASHBY",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-ASHBY-490CB3C8"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:greenhouse",
+      "id": "ats-snapshot-25:platform:greenhouse",
+      "label": "Greenhouse",
+      "matched_total": 107,
+      "preview_rows_sha256": "5da7a79acc5aab8207e7c038dc4e3d14b6a0fcaff2445fff99b14dfc483ada1c",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.006138",
+          "amount_due_micro": 39006138,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-9B86154C8532",
+          "salt_micro": 6138,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.008261",
+          "amount_due_micro": 39008261,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-C0623BBF8C36",
+          "salt_micro": 8261,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.007038",
+          "amount_due_micro": 39007038,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-77092D4B2320",
+          "salt_micro": 7038,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.009765",
+          "amount_due_micro": 39009765,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-A737B436C098",
+          "salt_micro": 9765,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.001315",
+          "amount_due_micro": 39001315,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-386D18A40556",
+          "salt_micro": 1315,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.002516",
+          "amount_due_micro": 39002516,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-AF35A6FA863F",
+          "salt_micro": 2516,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.002837",
+          "amount_due_micro": 39002837,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-8605171B5166",
+          "salt_micro": 2837,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.006658",
+          "amount_due_micro": 39006658,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-5DB450A0CCCF",
+          "salt_micro": 6658,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-GREENHOUSE",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-GREENHOUSE-6AF51673"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:lever",
+      "id": "ats-snapshot-25:platform:lever",
+      "label": "Lever",
+      "matched_total": 21,
+      "preview_rows_sha256": "15e31318a306cafa8b4109a1dc3589fbb50a939e8119482617f36da42d33e0ee",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.004077",
+          "amount_due_micro": 39004077,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-1025BB30D88B",
+          "salt_micro": 4077,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.003841",
+          "amount_due_micro": 39003841,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-996991E1E93E",
+          "salt_micro": 3841,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.009380",
+          "amount_due_micro": 39009380,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-356D46E267C5",
+          "salt_micro": 9380,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.000009",
+          "amount_due_micro": 39000009,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-B608869B5E29",
+          "salt_micro": 9,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.007909",
+          "amount_due_micro": 39007909,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-AD065C6056F3",
+          "salt_micro": 7909,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.001276",
+          "amount_due_micro": 39001276,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-AC1B9DC042AD",
+          "salt_micro": 1276,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.004671",
+          "amount_due_micro": 39004671,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-E2F81CCC68B7",
+          "salt_micro": 4671,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.000483",
+          "amount_due_micro": 39000483,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-8FFE68D60237",
+          "salt_micro": 483,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-LEVER",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-LEVER-FB449051"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:platform:workday",
+      "id": "ats-snapshot-25:platform:workday",
+      "label": "Workday",
+      "matched_total": 9,
+      "preview_rows_sha256": "254ae4abe7648fef0bd83af62251be23c08664777b1d8c79389ad3765927a1f6",
+      "preview_slice_rows": 9,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.009084",
+          "amount_due_micro": 39009084,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-7AB19E6FCF94",
+          "salt_micro": 9084,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.002495",
+          "amount_due_micro": 39002495,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-A09FCB7FEDFF",
+          "salt_micro": 2495,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.004469",
+          "amount_due_micro": 39004469,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-1DB566CE39E5",
+          "salt_micro": 4469,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.005225",
+          "amount_due_micro": 39005225,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-8FF2A67C6FA1",
+          "salt_micro": 5225,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.007526",
+          "amount_due_micro": 39007526,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-C3C8FA96C790",
+          "salt_micro": 7526,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.007737",
+          "amount_due_micro": 39007737,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-09E34B8EE1D9",
+          "salt_micro": 7737,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.001356",
+          "amount_due_micro": 39001356,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-805454032F07",
+          "salt_micro": 1356,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.007802",
+          "amount_due_micro": 39007802,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-25FD24A447C0",
+          "salt_micro": 7802,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-WORKDAY",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-ATS-WORKDAY-B9BB60C3"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:dual_blitzscaler",
+      "id": "ats-snapshot-25:quadrant:dual_blitzscaler",
+      "label": "Dual blitzscaler: hiring + active Google Ads",
+      "matched_total": 208,
+      "preview_rows_sha256": "20eb354d92ed548fa3d22a7132044102b9dbb00f3dfb04f173126e076e37d8d4",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.004486",
+          "amount_due_micro": 39004486,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-B735CC8C219D",
+          "salt_micro": 4486,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.008863",
+          "amount_due_micro": 39008863,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-FD656C3A03F9",
+          "salt_micro": 8863,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.004670",
+          "amount_due_micro": 39004670,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-49B0759DFBF2",
+          "salt_micro": 4670,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.002257",
+          "amount_due_micro": 39002257,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-99AF29BBCD8C",
+          "salt_micro": 2257,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.002857",
+          "amount_due_micro": 39002857,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-CBAF3D182E08",
+          "salt_micro": 2857,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.004357",
+          "amount_due_micro": 39004357,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-436C130B5CF1",
+          "salt_micro": 4357,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.001147",
+          "amount_due_micro": 39001147,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-D3DA7F32F249",
+          "salt_micro": 1147,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.008961",
+          "amount_due_micro": 39008961,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-28D9E52856B2",
+          "salt_micro": 8961,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-DUAL",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-DUAL-CDCA5174"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:hiring_ads_unprobed",
+      "id": "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+      "label": "Hiring, Google Ads not yet probed",
+      "matched_total": 104,
+      "preview_rows_sha256": "dcfe22e9353c379e698f4f92507b0036882682e5088fddabd6ce42525e24d76f",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.004148",
+          "amount_due_micro": 39004148,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-75372199D0AC",
+          "salt_micro": 4148,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.006548",
+          "amount_due_micro": 39006548,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-820AFCF2B5EA",
+          "salt_micro": 6548,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.005897",
+          "amount_due_micro": 39005897,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-F6D34DEDF2B4",
+          "salt_micro": 5897,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.001467",
+          "amount_due_micro": 39001467,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-5C363D26654F",
+          "salt_micro": 1467,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.007383",
+          "amount_due_micro": 39007383,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-E1D7FC0EECEF",
+          "salt_micro": 7383,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.006359",
+          "amount_due_micro": 39006359,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-08D5298A7C8A",
+          "salt_micro": 6359,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.009036",
+          "amount_due_micro": 39009036,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-306623C35AB9",
+          "salt_micro": 9036,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.000341",
+          "amount_due_micro": 39000341,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-2AFA901A2385",
+          "salt_micro": 341,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-UNPROBED",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-UNPROBED-461D6C31"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:paid_ads_no_ats",
+      "id": "ats-snapshot-25:quadrant:paid_ads_no_ats",
+      "label": "Paid ads, no open ATS roles",
+      "matched_total": 0,
+      "preview_rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
+      "preview_slice_rows": 0,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.003722",
+          "amount_due_micro": 39003722,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-148748457B3F",
+          "salt_micro": 3722,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.009801",
+          "amount_due_micro": 39009801,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-7AE40349CC88",
+          "salt_micro": 9801,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.003535",
+          "amount_due_micro": 39003535,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-C634D6E1C40E",
+          "salt_micro": 3535,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.001529",
+          "amount_due_micro": 39001529,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-DD25793FC1E9",
+          "salt_micro": 1529,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.007300",
+          "amount_due_micro": 39007300,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-43753B3A7701",
+          "salt_micro": 7300,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.003531",
+          "amount_due_micro": 39003531,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-617F2A8210F6",
+          "salt_micro": 3531,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.006754",
+          "amount_due_micro": 39006754,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-81600809AB5A",
+          "salt_micro": 6754,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.003898",
+          "amount_due_micro": 39003898,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-1547CC24332A",
+          "salt_micro": 3898,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-ADSONLY",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_harvest",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-ADSONLY-0D983934"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:quiet_verified",
+      "id": "ats-snapshot-25:quadrant:quiet_verified",
+      "label": "Quiet: no open roles, verified zero ads",
+      "matched_total": 0,
+      "preview_rows_sha256": "8d9720443dcecbdf37a1ebfa3f1bef2da5bd936615cf99b38e61bec4de22412b",
+      "preview_slice_rows": 0,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.007531",
+          "amount_due_micro": 39007531,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-CBC09F8E5DD5",
+          "salt_micro": 7531,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.003858",
+          "amount_due_micro": 39003858,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-2120F8A45EC1",
+          "salt_micro": 3858,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.002391",
+          "amount_due_micro": 39002391,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-86481CD52963",
+          "salt_micro": 2391,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.000505",
+          "amount_due_micro": 39000505,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-02C5E7602C70",
+          "salt_micro": 505,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.008835",
+          "amount_due_micro": 39008835,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-566A1B8FED59",
+          "salt_micro": 8835,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.006179",
+          "amount_due_micro": 39006179,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-4CD2813ED38D",
+          "salt_micro": 6179,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.002067",
+          "amount_due_micro": 39002067,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-300EE17C992A",
+          "salt_micro": 2067,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.006177",
+          "amount_due_micro": 39006177,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-40BB0A52A7B0",
+          "salt_micro": 6177,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-QUIET",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_harvest",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-QUIET-A05B4150"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+      "id": "ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+      "label": "Stealth hiring: open roles, verified zero ads",
+      "matched_total": 100,
+      "preview_rows_sha256": "d05eb3603623d9d4f53e10040c1075b362ec0531f7c5017f58721f62b022093e",
+      "preview_slice_rows": 12,
+      "price_micro": 39000000,
+      "price_usd": 39,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "39.002667",
+          "amount_due_micro": 39002667,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-DEE01F437052",
+          "salt_micro": 2667,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "39.007754",
+          "amount_due_micro": 39007754,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-C8B9A0FD0AF2",
+          "salt_micro": 7754,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "39.002835",
+          "amount_due_micro": 39002835,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-1BB7D4AD6482",
+          "salt_micro": 2835,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "39.001304",
+          "amount_due_micro": 39001304,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-71505FE4ABB5",
+          "salt_micro": 1304,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "39.007794",
+          "amount_due_micro": 39007794,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-C96E724A9766",
+          "salt_micro": 7794,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "39.000576",
+          "amount_due_micro": 39000576,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-090E9568B6AC",
+          "salt_micro": 576,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "39.005519",
+          "amount_due_micro": 39005519,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-3E5CF321DA43",
+          "salt_micro": 5519,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "39.007552",
+          "amount_due_micro": 39007552,
+          "base_amount_micro": 39000000,
+          "quote_ref": "Q-B5ACF951A4BA",
+          "salt_micro": 7552,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-STEALTH",
+      "sku": "ATS-SNAPSHOT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-ATS-SNAPSHOT-25-GTM-STEALTH-1CDCB95A"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:ashby",
+      "id": "b2b-intent-25:platform:ashby",
+      "label": "Ashby",
+      "matched_total": 275,
+      "preview_rows_sha256": "4f4b6442a965ad5c137f7080b42119a700c6e050863ab6c129fa4b93f5ee5f6d",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.004814",
+          "amount_due_micro": 59004814,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-0B400CABB6CB",
+          "salt_micro": 4814,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.008577",
+          "amount_due_micro": 59008577,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-16C8FCE988BC",
+          "salt_micro": 8577,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.004564",
+          "amount_due_micro": 59004564,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-F55EC521CF62",
+          "salt_micro": 4564,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.002524",
+          "amount_due_micro": 59002524,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-6976537AE9EF",
+          "salt_micro": 2524,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.002957",
+          "amount_due_micro": 59002957,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-46F590B17DB9",
+          "salt_micro": 2957,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.005870",
+          "amount_due_micro": 59005870,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-B0DFC05C3E4E",
+          "salt_micro": 5870,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.003638",
+          "amount_due_micro": 59003638,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-B6D491556DC4",
+          "salt_micro": 3638,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.009062",
+          "amount_due_micro": 59009062,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-22A900FA57A8",
+          "salt_micro": 9062,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-ASHBY",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-ASHBY-77123A02"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:greenhouse",
+      "id": "b2b-intent-25:platform:greenhouse",
+      "label": "Greenhouse",
+      "matched_total": 107,
+      "preview_rows_sha256": "586daac3200ab376de799ad32dbbbf171ffa5d14b310fbc7fc07e5029e0f9ed8",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.003084",
+          "amount_due_micro": 59003084,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-F55AB2D29340",
+          "salt_micro": 3084,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.000181",
+          "amount_due_micro": 59000181,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-44D5C1DF3D07",
+          "salt_micro": 181,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.001223",
+          "amount_due_micro": 59001223,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-272256CEACDC",
+          "salt_micro": 1223,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.001112",
+          "amount_due_micro": 59001112,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-02A0330E78B8",
+          "salt_micro": 1112,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.007876",
+          "amount_due_micro": 59007876,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-60A3331AE234",
+          "salt_micro": 7876,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.003711",
+          "amount_due_micro": 59003711,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-9E08FB019B95",
+          "salt_micro": 3711,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.009299",
+          "amount_due_micro": 59009299,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-E2303335EDDC",
+          "salt_micro": 9299,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.008162",
+          "amount_due_micro": 59008162,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-8CECAA70D5F4",
+          "salt_micro": 8162,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-GREENHOUSE",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-GREENHOUSE-B1CF688B"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:lever",
+      "id": "b2b-intent-25:platform:lever",
+      "label": "Lever",
+      "matched_total": 21,
+      "preview_rows_sha256": "edfff4418c7c40977a2639d970dd6a08996dc6c9becfd8c1f6cd66ac5c798b23",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.004101",
+          "amount_due_micro": 59004101,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-490C73AEC0D6",
+          "salt_micro": 4101,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.005873",
+          "amount_due_micro": 59005873,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-1449547E2994",
+          "salt_micro": 5873,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.005084",
+          "amount_due_micro": 59005084,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-96B8FCC65AAC",
+          "salt_micro": 5084,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.006281",
+          "amount_due_micro": 59006281,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-E3EF8793A792",
+          "salt_micro": 6281,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.002301",
+          "amount_due_micro": 59002301,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-5E0F73F23AF1",
+          "salt_micro": 2301,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.003266",
+          "amount_due_micro": 59003266,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-ADB2863C3B6F",
+          "salt_micro": 3266,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.002252",
+          "amount_due_micro": 59002252,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-D16A829A3DCA",
+          "salt_micro": 2252,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.004400",
+          "amount_due_micro": 59004400,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-901CF0EA00D8",
+          "salt_micro": 4400,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-LEVER",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-LEVER-67D76A9F"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:platform:workday",
+      "id": "b2b-intent-25:platform:workday",
+      "label": "Workday",
+      "matched_total": 9,
+      "preview_rows_sha256": "ffaa73430104b967f9c0254c33f9645d43a9c1aff845435271447b1ff489b3fe",
+      "preview_slice_rows": 9,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.002707",
+          "amount_due_micro": 59002707,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-4024F96E8B5B",
+          "salt_micro": 2707,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.002002",
+          "amount_due_micro": 59002002,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-7CA9E3A18528",
+          "salt_micro": 2002,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.006589",
+          "amount_due_micro": 59006589,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-D2763581EDE6",
+          "salt_micro": 6589,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.001622",
+          "amount_due_micro": 59001622,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-3BD3CD53F8E2",
+          "salt_micro": 1622,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.003373",
+          "amount_due_micro": 59003373,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-4B4AB5C0448E",
+          "salt_micro": 3373,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.004475",
+          "amount_due_micro": 59004475,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-1B5C48A5DDA1",
+          "salt_micro": 4475,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.004102",
+          "amount_due_micro": 59004102,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-AE072D7AE1B9",
+          "salt_micro": 4102,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.002453",
+          "amount_due_micro": 59002453,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-D08A565A71B4",
+          "salt_micro": 2453,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "ATS-WORKDAY",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-ATS-WORKDAY-654A9F33"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:dual_blitzscaler",
+      "id": "b2b-intent-25:quadrant:dual_blitzscaler",
+      "label": "Dual blitzscaler: hiring + active Google Ads",
+      "matched_total": 208,
+      "preview_rows_sha256": "f6493aa5410762c42f27b36a7b650d3e09453f6f24c0cdae8dc263fc2afa3f56",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.005920",
+          "amount_due_micro": 59005920,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-2E1770E3DE48",
+          "salt_micro": 5920,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.003837",
+          "amount_due_micro": 59003837,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-72C7DA53A35D",
+          "salt_micro": 3837,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.009646",
+          "amount_due_micro": 59009646,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-383CF6BC258F",
+          "salt_micro": 9646,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.000743",
+          "amount_due_micro": 59000743,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-1394EEF2E528",
+          "salt_micro": 743,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.008501",
+          "amount_due_micro": 59008501,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-C353933D00CB",
+          "salt_micro": 8501,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.000730",
+          "amount_due_micro": 59000730,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-2CC2113D5FFF",
+          "salt_micro": 730,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.001516",
+          "amount_due_micro": 59001516,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-748A90289811",
+          "salt_micro": 1516,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.003866",
+          "amount_due_micro": 59003866,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-F5997D583ADC",
+          "salt_micro": 3866,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-DUAL",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-DUAL-F17715D6"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:hiring_ads_unprobed",
+      "id": "b2b-intent-25:quadrant:hiring_ads_unprobed",
+      "label": "Hiring, Google Ads not yet probed",
+      "matched_total": 104,
+      "preview_rows_sha256": "2087b33f3d6334831ea59d294c048424b6ee39d83f354a24f3338579bbdc2fed",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.009262",
+          "amount_due_micro": 59009262,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-1C4369BBDF95",
+          "salt_micro": 9262,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.007679",
+          "amount_due_micro": 59007679,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-2CF9E9F339A9",
+          "salt_micro": 7679,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.005269",
+          "amount_due_micro": 59005269,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-D523C8697FD4",
+          "salt_micro": 5269,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.000889",
+          "amount_due_micro": 59000889,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-7E3228B9B14B",
+          "salt_micro": 889,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.004941",
+          "amount_due_micro": 59004941,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-CBFB5E27F981",
+          "salt_micro": 4941,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.000773",
+          "amount_due_micro": 59000773,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-0FEE8974A4B2",
+          "salt_micro": 773,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.008528",
+          "amount_due_micro": 59008528,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-176FDE381A5B",
+          "salt_micro": 8528,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.004527",
+          "amount_due_micro": 59004527,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-F43140E404F9",
+          "salt_micro": 4527,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-UNPROBED",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-UNPROBED-72F51B37"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:paid_ads_no_ats",
+      "id": "b2b-intent-25:quadrant:paid_ads_no_ats",
+      "label": "Paid ads, no open ATS roles",
+      "matched_total": 245,
+      "preview_rows_sha256": "95e9e828c8964cc1272b36f9f5361e69d763fcb35234d9e940d1f16b67f8dc9f",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.000475",
+          "amount_due_micro": 59000475,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-00F6EC70C5DA",
+          "salt_micro": 475,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.001740",
+          "amount_due_micro": 59001740,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-22302EE36E8D",
+          "salt_micro": 1740,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.008581",
+          "amount_due_micro": 59008581,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-EB121E12E766",
+          "salt_micro": 8581,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.000540",
+          "amount_due_micro": 59000540,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-70F3EF8A1AF5",
+          "salt_micro": 540,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.005864",
+          "amount_due_micro": 59005864,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-78C094AE8C2D",
+          "salt_micro": 5864,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.005068",
+          "amount_due_micro": 59005068,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-BB3A2484B8AF",
+          "salt_micro": 5068,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.002694",
+          "amount_due_micro": 59002694,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-CCAA60BF038D",
+          "salt_micro": 2694,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.007767",
+          "amount_due_micro": 59007767,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-B0CB55F4C3EF",
+          "salt_micro": 7767,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-ADSONLY",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-ADSONLY-F46BDB99"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:quiet_verified",
+      "id": "b2b-intent-25:quadrant:quiet_verified",
+      "label": "Quiet: no open roles, verified zero ads",
+      "matched_total": 214,
+      "preview_rows_sha256": "d5dbe1b7bb659f8ffba38e54363fd0ee2a905c7519b0c116f6e2fe88e28e3c4a",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.009065",
+          "amount_due_micro": 59009065,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-2E648885557E",
+          "salt_micro": 9065,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.008206",
+          "amount_due_micro": 59008206,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-C7AABC397193",
+          "salt_micro": 8206,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.009417",
+          "amount_due_micro": 59009417,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-609B2AB7597B",
+          "salt_micro": 9417,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.000186",
+          "amount_due_micro": 59000186,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-CC66B97EED17",
+          "salt_micro": 186,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.009069",
+          "amount_due_micro": 59009069,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-80DF087004E4",
+          "salt_micro": 9069,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.009401",
+          "amount_due_micro": 59009401,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-6E5D75D18F16",
+          "salt_micro": 9401,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.002926",
+          "amount_due_micro": 59002926,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-DFF612606C9D",
+          "salt_micro": 2926,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.009339",
+          "amount_due_micro": 59009339,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-15ADFE0AE948",
+          "salt_micro": 9339,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-QUIET",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-QUIET-392442FB"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+      "id": "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+      "label": "Stealth hiring: open roles, verified zero ads",
+      "matched_total": 100,
+      "preview_rows_sha256": "8082cc27fe59a6fc7b43f05e8362feded92b65b50b6f0e7e53576640bab82424",
+      "preview_slice_rows": 12,
+      "price_micro": 59000000,
+      "price_usd": 59,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "59.002770",
+          "amount_due_micro": 59002770,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-036BF86F92E3",
+          "salt_micro": 2770,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "59.009328",
+          "amount_due_micro": 59009328,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-0AD2EEA77E5A",
+          "salt_micro": 9328,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "59.007111",
+          "amount_due_micro": 59007111,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-623972B1579A",
+          "salt_micro": 7111,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "59.002684",
+          "amount_due_micro": 59002684,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-BAA8D41570C4",
+          "salt_micro": 2684,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "59.001768",
+          "amount_due_micro": 59001768,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-39115F3722A7",
+          "salt_micro": 1768,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "59.008981",
+          "amount_due_micro": 59008981,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-D6F4D50D7727",
+          "salt_micro": 8981,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "59.006585",
+          "amount_due_micro": 59006585,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-F87495B41BD9",
+          "salt_micro": 6585,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "59.008180",
+          "amount_due_micro": 59008180,
+          "base_amount_micro": 59000000,
+          "quote_ref": "Q-8FD42FA1C78D",
+          "salt_micro": 8180,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-STEALTH",
+      "sku": "B2B-INTENT-25",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-25-GTM-STEALTH-E8D1120F"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=b2b-intent-matrix:catalog:all_quadrants",
+      "id": "b2b-intent-matrix:catalog:all_quadrants",
+      "label": "All 5 GTM quadrants (preview: top 12 dual-covered ATS + Ads domains)",
+      "matched_total": 872,
+      "preview_rows_sha256": "9f2b0e72bcab40e2cc7a993e25c2d64f2a4070351c16d34beeb768dda2fb65f0",
+      "preview_slice_rows": 12,
+      "price_micro": 149000000,
+      "price_usd": 149,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "149.000980",
+          "amount_due_micro": 149000980,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-E9895FAD019F",
+          "salt_micro": 980,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "149.009964",
+          "amount_due_micro": 149009964,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-8A7FBA49C7ED",
+          "salt_micro": 9964,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "149.008182",
+          "amount_due_micro": 149008182,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-D60F8283A633",
+          "salt_micro": 8182,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "149.002744",
+          "amount_due_micro": 149002744,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-42E56D4D6870",
+          "salt_micro": 2744,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "149.009725",
+          "amount_due_micro": 149009725,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-025A3D1C0F40",
+          "salt_micro": 9725,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "149.001474",
+          "amount_due_micro": 149001474,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-1B5078B3CCAB",
+          "salt_micro": 1474,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "149.009193",
+          "amount_due_micro": 149009193,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-AA82B7884A47",
+          "salt_micro": 9193,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "149.001222",
+          "amount_due_micro": 149001222,
+          "base_amount_micro": 149000000,
+          "quote_ref": "Q-7DAFA3A244C0",
+          "salt_micro": 1222,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "GTM-ALL",
+      "sku": "B2B-INTENT-MATRIX",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-B2B-INTENT-MATRIX-GTM-ALL-DF27E7D2"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_100ms_fragile",
+      "id": "poly-audit-50:cohort:latency_100ms_fragile",
+      "label": "Latency: edge gone by 500ms",
+      "matched_total": 19,
+      "preview_rows_sha256": "6f9abe67623858d9a1ec50562d74ee2aadabc6b730b16f4c6a0904e11b484bc4",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.008138",
+          "amount_due_micro": 49008138,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-8D5E2D59ED9E",
+          "salt_micro": 8138,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.008435",
+          "amount_due_micro": 49008435,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C9B3AC897B90",
+          "salt_micro": 8435,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.008927",
+          "amount_due_micro": 49008927,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-4D8118FE30F1",
+          "salt_micro": 8927,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.009881",
+          "amount_due_micro": 49009881,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-EE6F23692B7E",
+          "salt_micro": 9881,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.003291",
+          "amount_due_micro": 49003291,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-8FF155C896AC",
+          "salt_micro": 3291,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.007147",
+          "amount_due_micro": 49007147,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A3DF3AC981E5",
+          "salt_micro": 7147,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.000547",
+          "amount_due_micro": 49000547,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-3E9991D10531",
+          "salt_micro": 547,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.001020",
+          "amount_due_micro": 49001020,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-CD22B20EE7DA",
+          "salt_micro": 1020,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-100MS",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-100MS-FBAD4019"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_2s_resilient",
+      "id": "poly-audit-50:cohort:latency_2s_resilient",
+      "label": "Latency: edge survives 2s copy delay",
+      "matched_total": 128,
+      "preview_rows_sha256": "d0704fd6f4a31664cd113a391f5f3f989e76a564129ff4667ed79a55203270c0",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.007656",
+          "amount_due_micro": 49007656,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C05A548135D5",
+          "salt_micro": 7656,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.003949",
+          "amount_due_micro": 49003949,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-5B6CDFF1E94F",
+          "salt_micro": 3949,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.003156",
+          "amount_due_micro": 49003156,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-1CA57C00D073",
+          "salt_micro": 3156,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.009074",
+          "amount_due_micro": 49009074,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-41EE586C2E9B",
+          "salt_micro": 9074,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.006999",
+          "amount_due_micro": 49006999,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-1C1A1A764C16",
+          "salt_micro": 6999,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.009570",
+          "amount_due_micro": 49009570,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B13B695FEF85",
+          "salt_micro": 9570,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.006701",
+          "amount_due_micro": 49006701,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C03BDD4885BA",
+          "salt_micro": 6701,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.007230",
+          "amount_due_micro": 49007230,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-527C174A4C87",
+          "salt_micro": 7230,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-2S",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-2S-A501746C"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:latency_500ms_only",
+      "id": "poly-audit-50:cohort:latency_500ms_only",
+      "label": "Latency: survives 500ms, decays by 2s",
+      "matched_total": 0,
+      "preview_rows_sha256": "abbe9680aacd18881c0907a7a8865e9b73144e13e896f5e30abee958b2c13043",
+      "preview_slice_rows": 0,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.006545",
+          "amount_due_micro": 49006545,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B6EE8E0EE6B5",
+          "salt_micro": 6545,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.009706",
+          "amount_due_micro": 49009706,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-83EA2AEC05A6",
+          "salt_micro": 9706,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.007490",
+          "amount_due_micro": 49007490,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C809B50E18A7",
+          "salt_micro": 7490,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.000157",
+          "amount_due_micro": 49000157,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-E5D239B1B31D",
+          "salt_micro": 157,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.009053",
+          "amount_due_micro": 49009053,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-D0D996781713",
+          "salt_micro": 9053,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.001714",
+          "amount_due_micro": 49001714,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-BDB8C8B3E909",
+          "salt_micro": 1714,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.002832",
+          "amount_due_micro": 49002832,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-BEB4FDDE16B3",
+          "salt_micro": 2832,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.007177",
+          "amount_due_micro": 49007177,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-78167AE804B5",
+          "salt_micro": 7177,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-500MS",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_harvest",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-500MS-765DA19A"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_fee_illusion",
+      "id": "poly-audit-50:cohort:trap_fee_illusion",
+      "label": "Trap: fee illusion (profit only pre-fee)",
+      "matched_total": 149,
+      "preview_rows_sha256": "6366f0f37a070012a28bb84f35fcbcef8c5435adf5cf17d67b8f1892bcb47a4c",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.004974",
+          "amount_due_micro": 49004974,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-3EEC30F69019",
+          "salt_micro": 4974,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.009543",
+          "amount_due_micro": 49009543,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-034070B6CB9D",
+          "salt_micro": 9543,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.002943",
+          "amount_due_micro": 49002943,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-89ED7F8DC915",
+          "salt_micro": 2943,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.002747",
+          "amount_due_micro": 49002747,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-335CF2150ACF",
+          "salt_micro": 2747,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.000435",
+          "amount_due_micro": 49000435,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-D32C0A09D568",
+          "salt_micro": 435,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.009658",
+          "amount_due_micro": 49009658,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-58D5E76AD3F8",
+          "salt_micro": 9658,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.004054",
+          "amount_due_micro": 49004054,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-113C4107DE38",
+          "salt_micro": 4054,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.001265",
+          "amount_due_micro": 49001265,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-E6F43BBCB0A9",
+          "salt_micro": 1265,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-FEE",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-FEE-2C7C0E2B"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_mm_arb_wash",
+      "id": "poly-audit-50:cohort:trap_mm_arb_wash",
+      "label": "Trap: two-sided MM / arb / wash volume",
+      "matched_total": 555,
+      "preview_rows_sha256": "925f66e3a321da29cb060122633ec20121def5b103d272ac9a50a6308175d34f",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.001354",
+          "amount_due_micro": 49001354,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-818706A43A19",
+          "salt_micro": 1354,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.009374",
+          "amount_due_micro": 49009374,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-CAC27617B178",
+          "salt_micro": 9374,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.009577",
+          "amount_due_micro": 49009577,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-30998B17EEE4",
+          "salt_micro": 9577,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.008768",
+          "amount_due_micro": 49008768,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-970BF82EB7A2",
+          "salt_micro": 8768,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.008119",
+          "amount_due_micro": 49008119,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-FC5651901280",
+          "salt_micro": 8119,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.004633",
+          "amount_due_micro": 49004633,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C01C934CF043",
+          "salt_micro": 4633,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.003826",
+          "amount_due_micro": 49003826,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-41ED7EB9FA63",
+          "salt_micro": 3826,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.005120",
+          "amount_due_micro": 49005120,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-E9F508E3C53F",
+          "salt_micro": 5120,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-MMWASH",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-MMWASH-5D8F6A3D"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:cohort:trap_rebate_farmer",
+      "id": "poly-audit-50:cohort:trap_rebate_farmer",
+      "label": "Trap: maker-rebate farmer",
+      "matched_total": 126,
+      "preview_rows_sha256": "213d70bdb726215a310e959075247716cac2d62b8ca969e69ea911fc3c50d7e0",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.009906",
+          "amount_due_micro": 49009906,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B2B16F2943FB",
+          "salt_micro": 9906,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.005882",
+          "amount_due_micro": 49005882,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-DE2D41D2AC92",
+          "salt_micro": 5882,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.007768",
+          "amount_due_micro": 49007768,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-F78A0EBDD809",
+          "salt_micro": 7768,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.007423",
+          "amount_due_micro": 49007423,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-3F2FF2FCA91C",
+          "salt_micro": 7423,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.005147",
+          "amount_due_micro": 49005147,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-6D6B930E1F02",
+          "salt_micro": 5147,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.003375",
+          "amount_due_micro": 49003375,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-BB86B26C1C5C",
+          "salt_micro": 3375,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.002631",
+          "amount_due_micro": 49002631,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-5092C1F0D260",
+          "salt_micro": 2631,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.007648",
+          "amount_due_micro": 49007648,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-9C70645A44F9",
+          "salt_micro": 7648,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "COH-REBATE",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-COH-REBATE-866783CC"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:crypto",
+      "id": "poly-audit-50:sector:crypto",
+      "label": "Crypto",
+      "matched_total": 306,
+      "preview_rows_sha256": "b8ca79194c4be293cf973d0827f0e0ebd83e49e03fbe7511ac1784dc40ea011c",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.007484",
+          "amount_due_micro": 49007484,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A5D7DA96C3AE",
+          "salt_micro": 7484,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.004920",
+          "amount_due_micro": 49004920,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A3B7A6EB848A",
+          "salt_micro": 4920,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.001351",
+          "amount_due_micro": 49001351,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A4CBA1804B70",
+          "salt_micro": 1351,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.002339",
+          "amount_due_micro": 49002339,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B8B916546DDD",
+          "salt_micro": 2339,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.003394",
+          "amount_due_micro": 49003394,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-0468230DC6A1",
+          "salt_micro": 3394,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.004842",
+          "amount_due_micro": 49004842,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-471B59FA2938",
+          "salt_micro": 4842,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.008271",
+          "amount_due_micro": 49008271,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A665F5EC74EE",
+          "salt_micro": 8271,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.000742",
+          "amount_due_micro": 49000742,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-27377235FA40",
+          "salt_micro": 742,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-CRYPTO",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CRYPTO-4B0A7552"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:culture",
+      "id": "poly-audit-50:sector:culture",
+      "label": "Culture",
+      "matched_total": 5,
+      "preview_rows_sha256": "71701f96618b6e51d378dd3123f605f9aa052171f0be9da98c17deeaf0869ca3",
+      "preview_slice_rows": 5,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.007356",
+          "amount_due_micro": 49007356,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-5E90A55155B4",
+          "salt_micro": 7356,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.007745",
+          "amount_due_micro": 49007745,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-38AF7AD98A56",
+          "salt_micro": 7745,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.007859",
+          "amount_due_micro": 49007859,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-99ED3B15207E",
+          "salt_micro": 7859,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.008209",
+          "amount_due_micro": 49008209,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-DD93AFDD7E75",
+          "salt_micro": 8209,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.006852",
+          "amount_due_micro": 49006852,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-2C3C55E9E159",
+          "salt_micro": 6852,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.004456",
+          "amount_due_micro": 49004456,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-4758A134155C",
+          "salt_micro": 4456,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.000001",
+          "amount_due_micro": 49000001,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-6963A4F73EC5",
+          "salt_micro": 1,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.005383",
+          "amount_due_micro": 49005383,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-BE7F9DF52B0B",
+          "salt_micro": 5383,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-CULTURE",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-CULTURE-BDBD1C4F"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:macro",
+      "id": "poly-audit-50:sector:macro",
+      "label": "Macro / Fed",
+      "matched_total": 11,
+      "preview_rows_sha256": "7ea9cfafbe59d48fe896c2d3746bd6c2f3b84984ac7d1d67f92f0795db1d66e2",
+      "preview_slice_rows": 11,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.009751",
+          "amount_due_micro": 49009751,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-1F5D2A49DE4F",
+          "salt_micro": 9751,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.002684",
+          "amount_due_micro": 49002684,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-F9F70B346892",
+          "salt_micro": 2684,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.007872",
+          "amount_due_micro": 49007872,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-C21FD16D0B5F",
+          "salt_micro": 7872,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.001705",
+          "amount_due_micro": 49001705,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B98341D67DDD",
+          "salt_micro": 1705,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.009044",
+          "amount_due_micro": 49009044,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-6F0D782D4F63",
+          "salt_micro": 9044,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.002725",
+          "amount_due_micro": 49002725,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-BBA670A68883",
+          "salt_micro": 2725,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.008421",
+          "amount_due_micro": 49008421,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-30C2B671138F",
+          "salt_micro": 8421,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.001447",
+          "amount_due_micro": 49001447,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A25C970C8265",
+          "salt_micro": 1447,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-MACRO",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MACRO-572833C3"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:multi_sector",
+      "id": "poly-audit-50:sector:multi_sector",
+      "label": "Multi-Sector",
+      "matched_total": 14,
+      "preview_rows_sha256": "290132f100c3d339ab8d3dd35d8d79d60dd59c1e5b045670fa54e0fd74178dc7",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.003315",
+          "amount_due_micro": 49003315,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B7F04E631050",
+          "salt_micro": 3315,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.009588",
+          "amount_due_micro": 49009588,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-8BB69763303D",
+          "salt_micro": 9588,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.002940",
+          "amount_due_micro": 49002940,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-E8BEA402A56F",
+          "salt_micro": 2940,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.004976",
+          "amount_due_micro": 49004976,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-5BF679FFAD8D",
+          "salt_micro": 4976,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.000112",
+          "amount_due_micro": 49000112,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-AA328F482790",
+          "salt_micro": 112,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.002760",
+          "amount_due_micro": 49002760,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-499BAA0A175E",
+          "salt_micro": 2760,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.005759",
+          "amount_due_micro": 49005759,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-8B4D598105AD",
+          "salt_micro": 5759,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.005095",
+          "amount_due_micro": 49005095,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-502C9DA41FEF",
+          "salt_micro": 5095,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-MULTI",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-MULTI-BA51F0AC"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:politics",
+      "id": "poly-audit-50:sector:politics",
+      "label": "Politics",
+      "matched_total": 84,
+      "preview_rows_sha256": "7ea2f659c11be605ae047351aff67d46b86ddb6413e6f27ceb5afc730f10dc89",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.007806",
+          "amount_due_micro": 49007806,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-6693C57F5C0C",
+          "salt_micro": 7806,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.001081",
+          "amount_due_micro": 49001081,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-1322B86B8228",
+          "salt_micro": 1081,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.001989",
+          "amount_due_micro": 49001989,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-8E3DED6C436E",
+          "salt_micro": 1989,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.007931",
+          "amount_due_micro": 49007931,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-43FD9A2DBB65",
+          "salt_micro": 7931,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.009285",
+          "amount_due_micro": 49009285,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-411784C4C20E",
+          "salt_micro": 9285,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.008321",
+          "amount_due_micro": 49008321,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-3051265FF032",
+          "salt_micro": 8321,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.009662",
+          "amount_due_micro": 49009662,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A58FBB6AD1A8",
+          "salt_micro": 9662,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.002554",
+          "amount_due_micro": 49002554,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-20BF125B7E88",
+          "salt_micro": 2554,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-POLITICS",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-POLITICS-9FA04626"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:sports",
+      "id": "poly-audit-50:sector:sports",
+      "label": "Sports",
+      "matched_total": 359,
+      "preview_rows_sha256": "f8c27d20d69637596784d128ce3720e3e1c7581547850d8e1613f3dd008a29a6",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.004187",
+          "amount_due_micro": 49004187,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-9BAA32761054",
+          "salt_micro": 4187,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.000261",
+          "amount_due_micro": 49000261,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B910DF9FA9C6",
+          "salt_micro": 261,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.001075",
+          "amount_due_micro": 49001075,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-F2455706EBA6",
+          "salt_micro": 1075,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.009596",
+          "amount_due_micro": 49009596,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-75B30CE49A88",
+          "salt_micro": 9596,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.006168",
+          "amount_due_micro": 49006168,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-CA0C4DEA3F1C",
+          "salt_micro": 6168,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.005571",
+          "amount_due_micro": 49005571,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-0D33B7056C68",
+          "salt_micro": 5571,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.006066",
+          "amount_due_micro": 49006066,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-50E3C924C1C0",
+          "salt_micro": 6066,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.009016",
+          "amount_due_micro": 49009016,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-2CE7693E2800",
+          "salt_micro": 9016,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-SPORTS",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-SPORTS-26651E65"
+    },
+    {
+      "checkout_url": "https://tibo-official.github.io/checkout/#checkout=poly-audit-50:sector:tech_ai",
+      "id": "poly-audit-50:sector:tech_ai",
+      "label": "Tech & AI",
+      "matched_total": 15,
+      "preview_rows_sha256": "125a1c799ccd87d5c504e57d300f39761879ac436376f04d37673c938538fb79",
+      "preview_slice_rows": 12,
+      "price_micro": 49000000,
+      "price_usd": 49,
+      "quotes": {
+        "arbitrum-usdc": {
+          "amount_due": "49.004315",
+          "amount_due_micro": 49004315,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-73A07C5692CC",
+          "salt_micro": 4315,
+          "salt_nonce": 0
+        },
+        "arbitrum-usdt": {
+          "amount_due": "49.002662",
+          "amount_due_micro": 49002662,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A8A7EE4E188E",
+          "salt_micro": 2662,
+          "salt_nonce": 0
+        },
+        "base-usdc": {
+          "amount_due": "49.005172",
+          "amount_due_micro": 49005172,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-B66CCCD439E4",
+          "salt_micro": 5172,
+          "salt_nonce": 0
+        },
+        "base-usdt": {
+          "amount_due": "49.005854",
+          "amount_due_micro": 49005854,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-96A144CE6145",
+          "salt_micro": 5854,
+          "salt_nonce": 0
+        },
+        "polygon-usdc": {
+          "amount_due": "49.009151",
+          "amount_due_micro": 49009151,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A76F2B557F9B",
+          "salt_micro": 9151,
+          "salt_nonce": 0
+        },
+        "polygon-usdt": {
+          "amount_due": "49.006997",
+          "amount_due_micro": 49006997,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-6B4F28E3B908",
+          "salt_micro": 6997,
+          "salt_nonce": 0
+        },
+        "solana-usdc": {
+          "amount_due": "49.009525",
+          "amount_due_micro": 49009525,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-FB5D5B8D39FA",
+          "salt_micro": 9525,
+          "salt_nonce": 0
+        },
+        "tron-usdt": {
+          "amount_due": "49.009608",
+          "amount_due_micro": 49009608,
+          "base_amount_micro": 49000000,
+          "quote_ref": "Q-A950CB826C33",
+          "salt_micro": 9608,
+          "salt_nonce": 0
+        }
+      },
+      "scope": "SEC-TECHAI",
+      "sku": "POLY-AUDIT-50",
+      "stock_status": "live_stock",
+      "ticket_request_id": "INQ-SELF-POLY-AUDIT-50-SEC-TECHAI-30D5439D"
+    }
+  ],
+  "snapshot_utc": "2026-12-26T12:34:22Z",
+  "sources": {
+    "ai_catalog": {
+      "catalog_version": "2026-12-27",
+      "path": "01-market-research/campaigns/2026-12-27-sitemap-and-seo-discovery-pack/ai-catalog.json",
+      "sha256": "75c261f9f730bc12d51055483e3ecd0917aed87374c1abcacd0d028df4fffb90"
+    },
+    "sample_slices": {
+      "path": "03-ops-tools/storefront/pages/checkout/sample-slices.json",
+      "pinned_sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969",
+      "sha256": "4404f0ff1ab013f0bf088dd450583aaa965a1cb2c58ab9b30f9a47a9126f2969"
+    }
+  },
+  "tool_version": "1.1.0",
+  "tools": [
+    {
+      "description": "Recompute preview_rows_sha256 = SHA-256 of canonical JSON {\"columns\",\"rows\"} (sort_keys, separators (',',':'), ASCII-escaped) for a downloaded checkout slice and compare with the pinned value in this descriptor (V17-01).",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "preview_rows_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "slice_id": {
+            "description": "Checkout slice id (sample-slices.json key).",
+            "enum": [
+              "ads-radar-25:catalog:field14_domain_bound",
+              "ats-snapshot-25:platform:ashby",
+              "ats-snapshot-25:platform:greenhouse",
+              "ats-snapshot-25:platform:lever",
+              "ats-snapshot-25:platform:workday",
+              "ats-snapshot-25:quadrant:dual_blitzscaler",
+              "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+              "ats-snapshot-25:quadrant:paid_ads_no_ats",
+              "ats-snapshot-25:quadrant:quiet_verified",
+              "ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-25:platform:ashby",
+              "b2b-intent-25:platform:greenhouse",
+              "b2b-intent-25:platform:lever",
+              "b2b-intent-25:platform:workday",
+              "b2b-intent-25:quadrant:dual_blitzscaler",
+              "b2b-intent-25:quadrant:hiring_ads_unprobed",
+              "b2b-intent-25:quadrant:paid_ads_no_ats",
+              "b2b-intent-25:quadrant:quiet_verified",
+              "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-matrix:catalog:all_quadrants",
+              "poly-audit-50:cohort:latency_100ms_fragile",
+              "poly-audit-50:cohort:latency_2s_resilient",
+              "poly-audit-50:cohort:latency_500ms_only",
+              "poly-audit-50:cohort:trap_fee_illusion",
+              "poly-audit-50:cohort:trap_mm_arb_wash",
+              "poly-audit-50:cohort:trap_rebate_farmer",
+              "poly-audit-50:sector:crypto",
+              "poly-audit-50:sector:culture",
+              "poly-audit-50:sector:macro",
+              "poly-audit-50:sector:multi_sector",
+              "poly-audit-50:sector:politics",
+              "poly-audit-50:sector:sports",
+              "poly-audit-50:sector:tech_ai"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "slice_id",
+          "preview_rows_sha256"
+        ],
+        "type": "object"
+      },
+      "name": "verify_sample_slice",
+      "output_fields": [
+        "verified",
+        "expected_preview_rows_sha256",
+        "matched_total",
+        "preview_slice_rows",
+        "price_usd"
+      ],
+      "source": "sample_slices.sha256 + slices[].preview_rows_sha256"
+    },
+    {
+      "description": "Look up the deterministic penny-salted micro-unit amount for one slice on one rail (base = price_usd * 1e6, salt in [1, 9999] micro-units, unique per price tier).",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "rail": {
+            "description": "Stablecoin settlement rail <network>-<asset>.",
+            "enum": [
+              "base-usdc",
+              "base-usdt",
+              "arbitrum-usdc",
+              "arbitrum-usdt",
+              "polygon-usdc",
+              "polygon-usdt",
+              "solana-usdc",
+              "tron-usdt"
+            ],
+            "type": "string"
+          },
+          "slice_id": {
+            "description": "Checkout slice id (sample-slices.json key).",
+            "enum": [
+              "ads-radar-25:catalog:field14_domain_bound",
+              "ats-snapshot-25:platform:ashby",
+              "ats-snapshot-25:platform:greenhouse",
+              "ats-snapshot-25:platform:lever",
+              "ats-snapshot-25:platform:workday",
+              "ats-snapshot-25:quadrant:dual_blitzscaler",
+              "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+              "ats-snapshot-25:quadrant:paid_ads_no_ats",
+              "ats-snapshot-25:quadrant:quiet_verified",
+              "ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-25:platform:ashby",
+              "b2b-intent-25:platform:greenhouse",
+              "b2b-intent-25:platform:lever",
+              "b2b-intent-25:platform:workday",
+              "b2b-intent-25:quadrant:dual_blitzscaler",
+              "b2b-intent-25:quadrant:hiring_ads_unprobed",
+              "b2b-intent-25:quadrant:paid_ads_no_ats",
+              "b2b-intent-25:quadrant:quiet_verified",
+              "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-matrix:catalog:all_quadrants",
+              "poly-audit-50:cohort:latency_100ms_fragile",
+              "poly-audit-50:cohort:latency_2s_resilient",
+              "poly-audit-50:cohort:latency_500ms_only",
+              "poly-audit-50:cohort:trap_fee_illusion",
+              "poly-audit-50:cohort:trap_mm_arb_wash",
+              "poly-audit-50:cohort:trap_rebate_farmer",
+              "poly-audit-50:sector:crypto",
+              "poly-audit-50:sector:culture",
+              "poly-audit-50:sector:macro",
+              "poly-audit-50:sector:multi_sector",
+              "poly-audit-50:sector:politics",
+              "poly-audit-50:sector:sports",
+              "poly-audit-50:sector:tech_ai"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "slice_id",
+          "rail"
+        ],
+        "type": "object"
+      },
+      "name": "compute_salted_quote",
+      "output_fields": [
+        "quote_ref",
+        "base_amount_micro",
+        "salt_micro",
+        "amount_due_micro",
+        "amount_due",
+        "asset",
+        "decimals"
+      ],
+      "source": "slices[].quotes[rail]"
+    },
+    {
+      "cli": "python3 03-ops-tools/storefront/agent_order_protocol_cli.py build-claim --slice SLICE_ID --rail RAIL_ID --channel {issue,email} [--tx-hash HASH]",
+      "description": "Build the V16-02 single-amount payment instruction plus a V10-03/V13-02 channel-separated public GitHub Issue URL or private mailto URI; with tx_hash it becomes a settlement claim for the desk to verify on-chain.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": [
+              "issue",
+              "email"
+            ],
+            "type": "string"
+          },
+          "rail": {
+            "description": "Stablecoin settlement rail <network>-<asset>.",
+            "enum": [
+              "base-usdc",
+              "base-usdt",
+              "arbitrum-usdc",
+              "arbitrum-usdt",
+              "polygon-usdc",
+              "polygon-usdt",
+              "solana-usdc",
+              "tron-usdt"
+            ],
+            "type": "string"
+          },
+          "slice_id": {
+            "description": "Checkout slice id (sample-slices.json key).",
+            "enum": [
+              "ads-radar-25:catalog:field14_domain_bound",
+              "ats-snapshot-25:platform:ashby",
+              "ats-snapshot-25:platform:greenhouse",
+              "ats-snapshot-25:platform:lever",
+              "ats-snapshot-25:platform:workday",
+              "ats-snapshot-25:quadrant:dual_blitzscaler",
+              "ats-snapshot-25:quadrant:hiring_ads_unprobed",
+              "ats-snapshot-25:quadrant:paid_ads_no_ats",
+              "ats-snapshot-25:quadrant:quiet_verified",
+              "ats-snapshot-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-25:platform:ashby",
+              "b2b-intent-25:platform:greenhouse",
+              "b2b-intent-25:platform:lever",
+              "b2b-intent-25:platform:workday",
+              "b2b-intent-25:quadrant:dual_blitzscaler",
+              "b2b-intent-25:quadrant:hiring_ads_unprobed",
+              "b2b-intent-25:quadrant:paid_ads_no_ats",
+              "b2b-intent-25:quadrant:quiet_verified",
+              "b2b-intent-25:quadrant:stealth_hiring_zero_ads",
+              "b2b-intent-matrix:catalog:all_quadrants",
+              "poly-audit-50:cohort:latency_100ms_fragile",
+              "poly-audit-50:cohort:latency_2s_resilient",
+              "poly-audit-50:cohort:latency_500ms_only",
+              "poly-audit-50:cohort:trap_fee_illusion",
+              "poly-audit-50:cohort:trap_mm_arb_wash",
+              "poly-audit-50:cohort:trap_rebate_farmer",
+              "poly-audit-50:sector:crypto",
+              "poly-audit-50:sector:culture",
+              "poly-audit-50:sector:macro",
+              "poly-audit-50:sector:multi_sector",
+              "poly-audit-50:sector:politics",
+              "poly-audit-50:sector:sports",
+              "poly-audit-50:sector:tech_ai"
+            ],
+            "type": "string"
+          },
+          "tx_hash": {
+            "description": "EVM 0x+64 hex, Tron 64 hex, Solana base58 signature.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slice_id",
+          "rail",
+          "channel"
+        ],
+        "type": "object"
+      },
+      "name": "build_settlement_claim",
+      "output_fields": [
+        "claim_id",
+        "quote_ref",
+        "amount_due",
+        "payment_instruction",
+        "url_kind",
+        "url"
+      ]
+    }
+  ]
+}

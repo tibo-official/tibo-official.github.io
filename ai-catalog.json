@@ -245,8 +245,8 @@
       "url": "https://gist.github.com/tibo-official/13991cbe6e2676798c55dd29042ff759",
       "verified_metrics": {
         "builtin_issue_urls_email_only_leaks": 0,
-        "builtin_self_tests_passed": 47,
-        "builtin_self_tests_total": 47,
+        "builtin_self_tests_passed": 52,
+        "builtin_self_tests_total": 52,
         "duplicate_pk_archive_defect_codes": [
           "PRIMARY_KEY_DUPLICATE"
         ],
@@ -599,8 +599,8 @@
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 141340,
-    "doc_sha256": "9f844c4c8e8f111631d9646e83b86b7eeb29708db50ffdf7d007db8dc94308a6",
+    "doc_bytes": 142023,
+    "doc_sha256": "43031854799cfbf097ea7086f8bd2bcf8dd96193c0276f5f3c0bb6f0f8c80ce5",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -611,12 +611,12 @@
       "https://tibo-official.github.io/estimator/",
       "https://tibo-official.github.io/cookbook/"
     ],
-    "offline_self_test_checks_total": 294,
+    "offline_self_test_checks_total": 320,
     "pinned_cli_gists_count": 6,
     "pre_exec_sha256_verified": true,
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/docs/CLONER_5MIN_COOKBOOK.md",
     "recipes_count": 4,
-    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 294 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
+    "summary": "5-minute (300s) terminal verification cookbook for repo cloners: 4 recipes covering all 4 pinned public sample CSVs, all 33 /checkout/ slices (346 preview rows), 6 SHA-256-pinned remote CLI Gists (#5-#10; 320 offline self-test checks), 2 Colab/Jupyter notebooks, docs/PAID_BUNDLE_ANATOMY.md, and V10-03 channel-specific ordering.",
     "title": "polyedge-audit 5-Minute Cloner CLI Cookbook — SHA-256-Pinned Terminal Verification & Ordering Recipes",
     "total_duration_seconds": 300
   },
@@ -645,13 +645,13 @@
     "raw_url": "https://raw.githubusercontent.com/tibo-official/polyedge-audit/main/scripts/quote_and_verify.py",
     "runtime": ">=3.9 (stdlib only)",
     "sample_csvs_pinned": 4,
-    "script_bytes": 81928,
-    "script_sha256": "72a5f7c5a17a223ae8e674603347319e51a8bc05d4dd1ec426c77424e91681ac",
-    "self_test_checks": 21,
+    "script_bytes": 84939,
+    "script_sha256": "2404e651e5a5bef924c2fba24dadc60116adda3967a5ee3b506758c92db64fb4",
+    "self_test_checks": 23,
     "self_test_command": "python3 -B scripts/quote_and_verify.py --self-test",
     "skus_covered": 5,
     "slices_covered": 33,
-    "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 21 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
+    "summary": "In-repo zero-dependency offline CLI (scripts/quote_and_verify.py, zero network imports, 23 offline self-test checks) covering all 5 SKUs, 33 slices (346 preview rows, 3 live-harvest slices), 4 pinned CSVs, and 528 slice x rail x channel quote combinations across 8 rails.",
     "target_path": "scripts/quote_and_verify.py",
     "title": "polyedge-audit In-Repo Offline Sample Verifier & Stablecoin Quote CLI (scripts/quote_and_verify.py)",
     "tool_version": "1.0.0"
@@ -701,7 +701,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "14de39f1169c2bbc7206de15b350deef7cffd46a94eb67c76025c5375233c37f",
+      "sha256": "731de32431ccc63f2d8e3e0daba9c9bf3e6c10a1126f10b65a5a135ceb65adf1",
       "sources": [
         "decay-cohorts.json",
         "poly-audit-50-sample.csv"
@@ -751,7 +751,7 @@
         ]
       },
       "runtime": "Google Colab / Jupyter (nbformat 4.5, pure Python 3.9+ stdlib + optional DuckDB/Polars cell)",
-      "sha256": "04e13f82fd00ed9062e1a91f34ddd17e2ea8b631d46f4e6ae8f8198ed03ead5f",
+      "sha256": "aa17bfbf58b2b01bae804c5c4a2f321b6a150f94006801bb470cd2c5b7d46c3a",
       "sources": [
         "b2b-radar-index.json",
         "b2b-verified-coverage.csv"
@@ -1263,7 +1263,7 @@
     "archive_format": "deterministic USTAR .tar.gz (gzip mtime=0, tar mtime=1735084800, uid=0, gid=0, mode=0644)",
     "demo_archive_variants": 6,
     "doc_bytes": 79127,
-    "doc_sha256": "b35c6dd418ca356115d94409cc21f130b73c51a3352f404ccc2379a8f371f1b3",
+    "doc_sha256": "6ac153497cc7d336ba14d91fdf1a153315a6e58ac31d572c3f05d734894715b5",
     "exact_archive_members": [
       "data.csv",
       "data.jsonl",
