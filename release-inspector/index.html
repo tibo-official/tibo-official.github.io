@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.2 index (986 verified B2B domains, 125 live Polymarket cliffs). 100% in-browser, zero backend.">
+  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.2 index (986 verified B2B domains, 200 live Polymarket cliffs). 100% in-browser, zero backend.">
   <title>Release Inspector &mdash; see which of your targets are already in stock</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -26,7 +26,7 @@
     </nav>
 
     <header class="hero">
-      <p class="eyebrow">GitHub Release v0.9.2 &middot; 986 verified B2B domains &middot; 125 live Polymarket liquidity cliffs &middot; 1,111 targets &middot; 28 public Gists</p>
+      <p class="eyebrow">GitHub Release v0.9.2 &middot; 986 verified B2B domains &middot; 200 live Polymarket liquidity cliffs &middot; 1,186 targets &middot; 29 public Gists</p>
       <h1>Paste your targets. See what is already in stock.</h1>
       <p class="lede">Drop 1&ndash;100 B2B company domains or Polymarket market slugs and keywords. Matching runs
         100% in this tab against the Release v0.9.2 index &mdash; no backend, no account, no third-party request
@@ -50,7 +50,7 @@
         <p class="drop-big">Press <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>V</kbd> anywhere on this page, or drop text or a .txt / .csv file here</p>
         <p id="drop-help" class="muted">Domains (<code>stripe.com</code>), careers URLs, Polymarket slugs
           (<code>nfl-sf-kc-2026-12-27</code>), polymarket.com event links, keywords (<code>bitcoin</code>) or cliff
-          ranks (1&ndash;125), separated by commas, spaces or new lines. Wallet addresses are rejected and
+          ranks (1&ndash;200), separated by commas, spaces or new lines. Wallet addresses are rejected and
           never echoed.</p>
       </div>
       <div class="actions">
@@ -107,7 +107,7 @@
       <p class="muted">Each command runs in a fail-closed <code>( ... )</code> subshell: it downloads into a throwaway
         <code>mktemp -d</code> folder, stops unless the pinned SHA-256 matches, then runs the offline self-test.</p>
       <article class="verify-item" id="cmd-v092-box">
-        <h3>GitHub Release v0.9.2 buyer bundle (latest — 986 B2B + 125 cliffs = 1,111 targets, 28 Gists)</h3>
+        <h3>GitHub Release v0.9.2 buyer bundle (latest — 986 B2B + 125 bundled cliffs = 1,111 targets; live index expanded to 200 cliffs = 1,186 targets, 29 Gists)</h3>
         <p class="muted small"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz" target="_blank" rel="noopener noreferrer">polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz</a> &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> (113 bytes) &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">Release v0.9.2</a> &middot; 181,066 bytes &middot; 10 files &middot; SHA-256 <code>bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2</code> &middot; helper self-test 63/63</p>
         <pre id="cmd-v092" class="cmd">( set -euo pipefail
   d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT; cd "$d"
@@ -131,6 +131,17 @@
   PYTHONDONTWRITEBYTECODE=1 python3 -B bundle/inspect_and_order.py --self-test
 )</pre>
         <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-v091">Copy command</button></div>
+      </article>
+      <article class="verify-item" id="cmd-gist29-box">
+        <h3>Gist #29 inspect_and_scope_v092_release.py</h3>
+        <p class="muted small"><a href="https://gist.github.com/tibo-official/d5f91c781e67b8d7b43bae1f2e059f90" target="_blank" rel="noopener noreferrer">Gist #29</a> &middot; <code>inspect_and_scope_v092_release.py</code> &middot; SHA-256 <code>ace76c28d7d9319e2e627fd89f98c33d7ce34024cb06357913f7da20f113c385</code> &middot; self-test 121/121</p>
+        <pre id="cmd-gist29" class="cmd">( set -euo pipefail
+  d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+  curl -fsSL -o "$d/inspect_and_scope_v092_release.py" 'https://gist.githubusercontent.com/tibo-official/d5f91c781e67b8d7b43bae1f2e059f90/raw/inspect_and_scope_v092_release.py'
+  printf '%s  %s\n' ace76c28d7d9319e2e627fd89f98c33d7ce34024cb06357913f7da20f113c385 "$d/inspect_and_scope_v092_release.py" | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B "$d/inspect_and_scope_v092_release.py" --self-test --json
+)</pre>
+        <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-gist29">Copy command</button></div>
       </article>
       <article class="verify-item" id="cmd-gist28-box">
         <h3>Gist #28 inspect_and_scope_v091_release.py</h3>
@@ -178,10 +189,11 @@
 
     <footer class="muted small">
       <p>Index <code>inspector-index.json</code> &middot; schema storefront-release-inspector-index/v1 &middot; snapshot <code>2026-12-26T12:34:22Z</code>
-        &middot; Release v0.9.2 (1,111 live targets, 28 public Gists) &middot; 985
+        &middot; Release v0.9.2 (1,186 live targets, 29 public Gists) &middot; 985
         orderable of 986 B2B domains (872 verified baseline + 56 fresh live ATS +
-        58 fresh ATS AI security/infra) &middot; 125 Polymarket cliffs (50
-        Dec-27 baseline + 75 weekend expansion, 81 SEVERE_CLIFF). Your list stays in this tab:
+        58 fresh ATS AI security/infra) &middot; 200 Polymarket cliffs (50
+        Dec-27 baseline + 75 weekend expansion + 75 Q1-2027 Macro/Fed/Geopolitics/AI/Crypto,
+        149 SEVERE_CLIFF). Your list stays in this tab:
         nothing is uploaded, stored or sent until you click a button above.</p>
     </footer>
   </main>

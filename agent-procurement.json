@@ -49,7 +49,7 @@
     "skus": 5,
     "slices": 33
   },
-  "descriptor_sha256": "c09b1684f05e1b7a0d956bfa9a6c4ccd2c684e2ccc8f146a19c27b2e978683c3",
+  "descriptor_sha256": "5efdd3ca195e3e6f00d9aba65d14fcf3f32aba4568b11ab6365a9ab0c774a71b",
   "pricing": {
     "micro_per_unit": 1000000,
     "salt_formula": "1 + int(sha256(seed)[:8], 16) % 9999; nonce bumps on in-tier collision",
@@ -2909,7 +2909,7 @@
     "ai_catalog": {
       "catalog_version": "2026-12-28",
       "path": "01-market-research/campaigns/2026-12-27-sitemap-and-seo-discovery-pack/ai-catalog.json",
-      "sha256": "e635d27eee3e2caa9d19b5e1ccc36eb0aadccc548505fff42a9a857e65bcc68c"
+      "sha256": "316dbba602489e6b85d5dbcb3301b8306036b573dd56e113a32fdd35809b379a"
     },
     "sample_slices": {
       "path": "03-ops-tools/storefront/pages/checkout/sample-slices.json",

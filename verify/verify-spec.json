@@ -1985,7 +1985,7 @@
       "sample_csv_path": "../samples/ads-radar-25-sample.csv",
       "sample_csv_sha256": "4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa",
       "slice_ids": [
-        "ads-radar-25:catalog:field14_active"
+        "ads-radar-25:catalog:field14_domain_bound"
       ],
       "spot_check_cmd": "python3 -c '\nimport csv, hashlib, io, urllib.request\nurl = \"https://tibo-official.github.io/samples/ads-radar-25-sample.csv\"\nraw = urllib.request.urlopen(url, timeout=15).read()\ndigest = hashlib.sha256(raw).hexdigest()\nrows = list(csv.DictReader(io.StringIO(raw.decode(\"utf-8\"))))\nbad_f14 = [\n    r for r in rows\n    if not (r[\"matched_domain_f14\"] == r[\"target_domain\"] or r[\"matched_domain_f14\"].endswith(\".\" + r[\"target_domain\"]))\n]\nprint(f\"rows={len(rows)} cols={len(rows[0]) if rows else 0} field14_mismatches={len(bad_f14)} sha256={digest}\")\nassert digest == \"4f9049ba5d4ee8a79cabe691d6184018a0a97775ca0f380b82f8da9c8355f7fa\" and not bad_f14\n'",
       "spot_check_title": "Verify Field \"14\" Domain Binding (C_complete) \u0026 Public Sample SHA-256 (15-Line Stdlib Python)",
@@ -2267,7 +2267,7 @@
     }
   ],
   "slices": {
-    "ads-radar-25:catalog:field14_active": {
+    "ads-radar-25:catalog:field14_domain_bound": {
       "catalog_universe_rows": 454,
       "catalog_universe_unit": "Field-14 active ad domains",
       "checkout_hash": "#checkout=ads-radar-25:catalog:field14_domain_bound",
@@ -2278,7 +2278,7 @@
       "cohort_marker": null,
       "digest_basis": "full_public_sample_csv",
       "dimension": "catalog",
-      "id": "ads-radar-25:catalog:field14_active",
+      "id": "ads-radar-25:catalog:field14_domain_bound",
       "label": "Field \"14\" domain-bound US creatives (20-row public sample CSV / 454-company universe)",
       "matched_total": 454,
       "preview_rows_sha256": "c30b8f5e1da3ccc07f4c5183ea2304b5bc16a13343f34b43bbf881a64aba4abe",
@@ -2292,7 +2292,7 @@
       "sku": "ADS-RADAR-25",
       "source": "catalog",
       "ticket_request_id": "INQ-SELF-ADS-RADAR-25-ADS-F14-4F9049BA",
-      "value": "field14_active"
+      "value": "field14_domain_bound"
     },
     "ats-snapshot-25:platform:ashby": {
       "checkout_hash": "#checkout=ats-snapshot-25:platform:ashby",

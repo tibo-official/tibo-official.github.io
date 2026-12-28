@@ -79,6 +79,7 @@
       <li><strong>5</strong>-file <code>.tar.gz</code> bundle</li>
       <li><strong>5</strong> SKUs &middot; <strong>33</strong> 1-click scope tickets</li>
       <li><strong>28</strong> runnable public Gists (stdlib Python 3.9+)</li>
+      <li>Latest GitHub Release <strong>v0.9.2</strong>: <strong>1,111</strong> verified live targets</li>
       <li><strong>0</strong> static treasury addresses on this page</li>
     </ul>
 
@@ -310,25 +311,39 @@ python3 -B scripts/match_my_targets.py match-domains --domains-file my-targets.t
       <pre id="demo-release-cmd">printf &#x27;%s  %s\n&#x27; 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 polyedge_demo_preview_bundle_v0.7.0.tar.gz | shasum -a 256 -c -
 python3 -B buyer_bundle_verifier_cli.py verify-archive polyedge_demo_preview_bundle_v0.7.0.tar.gz --expect-sku POLY-AUDIT-50 --expect-sha256 2b5706e3d0c271fb02c0a01366b6f1b358384f63fbb7a78f12f2349784229c17 --json</pre>
       <div class="actions"><button type="button" class="copy" data-copy="demo-release-cmd">Copy demo verify commands</button></div>
-      <h3 id="latest-release-h">Latest buyer bundle: GitHub Release v0.9.1 (supersedes v0.9.0)</h3>
-      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz</code></a>
-        (127,729 bytes, SHA-256 <code>6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10</code>) packs 10 flat files: 928 verified B2B companies,
-        50 live Polymarket liquidity-cliff markets, three offline stdlib order scripts and an inner
+      <h3 id="latest-release-h">Latest buyer bundle: GitHub Release v0.9.2 (supersedes v0.9.1)</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz</code></a>
+        (181,066 bytes, SHA-256 <code>bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2</code>) packs 10 flat files covering 1,111
+        verified live targets: 986 verified B2B companies + 125 live Polymarket liquidity-cliff markets
+        (81 severe cliffs), three offline stdlib order scripts, a 28-Gist quick index and an inner
         <code>SHA256SUMS.txt</code>. Check it against the external
-        <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> published with the release, then run
-        <code>inspect_and_order.py</code> (56/56 offline self-test checks), which emits a zero-wallet order request
-        JSON. Closes V32-04: mixed or unmatched targets become a no-pay custom harvest. Zero wallet strings.
-        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
-      <pre id="latest-release-cmd">shasum -a 256 -c SHA256SUMS.txt
-printf &#x27;%s  %s\n&#x27; 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -
-(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/inspect_and_order.py&quot; --self-test)</pre>
-      <div class="actions"><button type="button" class="copy" data-copy="latest-release-cmd">Copy v0.9.1 verify commands</button></div>
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> (113 bytes) published
+        with the release, then run <code>inspect_and_order.py</code> (63/63 offline self-test checks), which emits a
+        zero-wallet order request JSON. Closes V32-04, V33-01, V33-02, V33-03, V33-04, V33-05: unmatched, mixed hit + miss, zero-match or zero-stock asks
+        become a no-pay custom harvest. Zero wallet strings.
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="latest-release-cmd">(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; cd &quot;$d&quot;; curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz &#x27;https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz&#x27;; printf &#x27;%s  %s\n&#x27; bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2 polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz | shasum -a 256 -c -; mkdir bundle &amp;&amp; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz -C bundle; (cd bundle &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B bundle/inspect_and_order.py --self-test)
+shasum -a 256 -c SHA256SUMS.txt
+printf &#x27;%s  %s\n&#x27; bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2 polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz | shasum -a 256 -c -</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="latest-release-cmd">Copy v0.9.2 verify commands</button></div>
       <h3 id="release-inspector-h">Browser Release Inspector (zero backend, zero login)</h3>
       <p class="muted">Prefer to check stock in your browser before downloading? Open the live
         <a href="https://tibo-official.github.io/release-inspector/" target="_blank" rel="noopener noreferrer">Release Inspector (<code>/release-inspector/</code>)</a>
         to paste 1&ndash;100 B2B domains or Polymarket market slugs locally in-tab across 986 verified B2B
         domains and 125 live Polymarket liquidity cliffs, with 1-click V32-04 quote-first links and zero
         uploads (CLI companion: Gist #28 <code>inspect_and_scope_v091_release.py</code>).</p>
+      <h3 id="v091-release-h">Predecessor buyer bundle: GitHub Release v0.9.1 (supersedes v0.9.0)</h3>
+      <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz</code></a>
+        (127,729 bytes, SHA-256 <code>6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10</code>) stays published and SHA-256 pinned: 10 flat
+        files with 928 verified B2B companies, 50 live Polymarket liquidity-cliff markets, three offline stdlib order
+        scripts and an inner <code>SHA256SUMS.txt</code> (external
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a>); <code>inspect_and_order.py</code>
+        runs 56/56 offline self-test checks. Closes V32-04. Zero wallet strings.
+        <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">Release notes</a>.</p>
+      <pre id="v091-release-cmd">shasum -a 256 -c SHA256SUMS.txt
+printf &#x27;%s  %s\n&#x27; 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -
+(set -euo pipefail; d=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C &quot;$d&quot;; (cd &quot;$d&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B &quot;$d/inspect_and_order.py&quot; --self-test)</pre>
+      <div class="actions"><button type="button" class="copy" data-copy="v091-release-cmd">Copy v0.9.1 verify commands</button></div>
       <h3 id="quickstart-release-h">Predecessor buyer quickstart bundle: GitHub Release v0.8.0</h3>
       <p class="muted"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz" target="_blank" rel="noopener noreferrer"><code>polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz</code></a>
         (34,895 bytes, SHA-256 <code>28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4</code>) packs 9 flat files: the 5 SKU preview CSVs, the

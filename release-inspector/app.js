@@ -7,7 +7,8 @@
 
   var INDEX_SCHEMA = 'storefront-release-inspector-index/v1';
   var EXPECTED = {b2b_index_total: 986, b2b_baseline: 872, b2b_fresh: 56, b2b_sec_infra: 58,
-                  poly_markets: 125, poly_baseline: 50, poly_expansion: 75, poly_severe_cliffs: 81};
+                  poly_markets: 200, poly_baseline: 50, poly_expansion: 75, poly_q1_2027: 75,
+                  poly_severe_cliffs: 149};
   var MODES = ['auto', 'b2b', 'poly'];
   var SALT_RE = /^[0-9a-z-]{1,64}$/;
   var SPLIT_RE = /[ \t\r\n\f\v,;]+/;
@@ -144,7 +145,8 @@
     if (t.b2b_index_total !== EXPECTED.b2b_index_total || t.b2b_baseline !== EXPECTED.b2b_baseline ||
         t.b2b_fresh !== EXPECTED.b2b_fresh || t.b2b_sec_infra !== EXPECTED.b2b_sec_infra ||
         t.poly_markets !== EXPECTED.poly_markets || t.poly_baseline !== EXPECTED.poly_baseline ||
-        t.poly_expansion !== EXPECTED.poly_expansion || t.poly_severe_cliffs !== EXPECTED.poly_severe_cliffs ||
+        t.poly_expansion !== EXPECTED.poly_expansion || t.poly_q1_2027 !== EXPECTED.poly_q1_2027 ||
+        t.poly_severe_cliffs !== EXPECTED.poly_severe_cliffs ||
         Object.keys(idx.b2b).length !== t.b2b_orderable ||
         t.b2b_orderable + raw.b2b_non_orderable.length !== t.b2b_index_total ||
         idx.markets.length !== t.poly_markets || severe !== t.poly_severe_cliffs) {
@@ -559,7 +561,7 @@
       $('rejected-note').textContent = notes.join(' ');
       if (!r.ok) {
         say(statusEl, r.error === 'too_many_targets' ? r.target_count + ' unique targets: the in-browser inspector takes 1-' +
-            raw.limits.max_targets + '. Split the list or run Gist #28 offline.' : (r.error === 'too_large' ?
+            raw.limits.max_targets + '. Split the list or run Gist #29 offline.' : (r.error === 'too_large' ?
             'That paste is too large; keep it under ' + raw.limits.max_input_chars + ' characters.' :
             'No valid target found. Paste domains, Polymarket slugs, keywords or ranks 1-' + raw.totals.poly_markets + '.'), true);
         $('results').hidden = false;

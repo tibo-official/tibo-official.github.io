@@ -27,7 +27,29 @@
   var TICKET_RE = /^INQ-SELF-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9A-F]{8}$/;
   var MAIL_REPLY_LINE = 'Reply channel: private email. Please send the quote by private email reply only; no GitHub account or handle needed.';
   var ISSUE_REPLY_LINE = 'Reply channel: public GitHub Issue. The quote reply will be posted on this public GitHub Issue thread, visible to anyone.';
+  // Why: V34 P1-02 — older bookmarks / cached specs may name field14_active; canonical catalog & pipeline expect field14_domain_bound.
+  var LEGACY_SLICE_ALIASES = {
+    'ads-radar-25:catalog:field14_active': 'ads-radar-25:catalog:field14_domain_bound'
+  };
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+  function canonicalSliceId(id) {
+    if (typeof id !== 'string') { return ''; }
+    return has(LEGACY_SLICE_ALIASES, id) ? LEGACY_SLICE_ALIASES[id] : id;
+  }
+
+  function resolveSliceKey(id, doc) {
+    if (!doc || !doc.slices || typeof id !== 'string') { return null; }
+    if (has(doc.slices, id)) { return id; }
+    var canon = canonicalSliceId(id);
+    if (has(doc.slices, canon)) { return canon; }
+    for (var legacy in LEGACY_SLICE_ALIASES) {
+      if (has(LEGACY_SLICE_ALIASES, legacy) && LEGACY_SLICE_ALIASES[legacy] === canon && has(doc.slices, legacy)) {
+        return legacy;
+      }
+    }
+    return null;
+  }
 
   function enc(v) { return encodeURIComponent(String(v)); }
 
@@ -50,10 +72,11 @@
   }
 
   function buildRequestText(slice, snapshot) {
+    var sid = canonicalSliceId(slice.id);
     var lines = [
       'Self-serve scope ticket: ' + slice.ticket_request_id,
       'SKU: ' + slice.sku,
-      'Scope: ' + scopeLabel(slice) + ' (' + slice.id + ')'
+      'Scope: ' + scopeLabel(slice) + ' (' + sid + ')'
     ];
     if (slice.dimension === 'sector') {
       lines.push('Sectors: ' + slice.value);
@@ -79,7 +102,7 @@
       lines.push('Row counts: preview_slice_rows=' + slice.row_count + '; slice_matched_rows=' + slice.matched_total);
       lines.push('Digests (first 16 hex): preview_rows_sha256=' + slice.rows_sha256.slice(0, 16) + ' (preview rows only)');
     }
-    lines.push('Deep link: ' + (slice.checkout_hash ? ('https://tibo-official.github.io/checkout/' + slice.checkout_hash) : ('https://tibo-official.github.io/verify/#verify=slice:' + slice.id)));
+    lines.push('Deep link: ' + (slice.checkout_hash ? ('https://tibo-official.github.io/checkout/' + slice.checkout_hash) : ('https://tibo-official.github.io/verify/#verify=slice:' + sid)));
     lines.push(slice.row_count > 0
       ? 'Request: please quote the full slice delivery for this ticket.'
       : 'Request: 0 precomputed rows in this slice; please quote a custom live harvest for this ticket.');
@@ -134,7 +157,7 @@
         "curl -fsSL https://tibo-official.github.io/checkout/sample-slices.json | python3 -c '",
         'import hashlib, json, sys',
         'doc = json.load(sys.stdin)',
-        's = doc["slices"]["' + slice.id + '"]',
+        's = doc["slices"]["' + canonicalSliceId(slice.id) + '"]',
         'payload = json.dumps({"columns": s["columns"], "rows": s["rows"]}, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")',
         'got = hashlib.sha256(payload).hexdigest()',
         'print(s["id"], s["ticket_request_id"], len(s["rows"]), s["matched_total"], got)',
@@ -183,7 +206,10 @@
       if (idx < 1) { return; }
       var k = part.slice(0, idx).trim().toLowerCase();
       var v = part.slice(idx + 1).trim();
-      if (k === 'slice' && has(doc.slices, v)) { explicitSlice = v; }
+      if (k === 'slice') {
+        var matched = resolveSliceKey(v, doc);
+        if (matched) { explicitSlice = matched; }
+      }
       if (k === 'sku') {
         var resolved = findSkuDefaultSlice(v, doc);
         if (resolved) { skuSlice = resolved; }
@@ -203,6 +229,8 @@
     ISSUE_BASE: ISSUE_BASE,
     ISSUE_TEMPLATE: ISSUE_TEMPLATE,
     ISSUE_SKU_FOR: ISSUE_SKU_FOR,
+    LEGACY_SLICE_ALIASES: LEGACY_SLICE_ALIASES,
+    canonicalSliceId: canonicalSliceId,
     safeSampleHref: safeSampleHref,
     subjectSafe: subjectSafe,
     buildRequestText: buildRequestText,
