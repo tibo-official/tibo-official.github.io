@@ -507,6 +507,14 @@
     "raw_url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841/raw/inspect_and_order_from_v090_release.py",
     "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
     "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
+   },
+   {
+    "filename": "inspect_and_scope_v091_release.py",
+    "gist_id": "ebbf3b098746075e102499a4ccdc883e",
+    "rank": 28,
+    "raw_url": "https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py",
+    "title": "Release v0.9.1 Batch Scoper & Zero-Wallet Order CLI",
+    "url": "https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e"
    }
   ],
   "latest_release": {
@@ -538,6 +546,7 @@
     "gist_id": "1d3f68205c0f38c51ef3767ee624c9b5",
     "manifest": "01-market-research/campaigns/2026-12-28-release-v080-tarball-inspector-gist25-pack/gist25-manifest.json",
     "rank": 25,
+    "readme_sha256": "bcb616365c2865778196117f478aa19ce350bd5e89b5748ef159036dc605ff9c",
     "self_test_checks": "48/48",
     "sha256": "25580392715fa52ea8ee03af671cc4f1e289e61d57067b1a079f19a184a24160",
     "title": "Release v0.8.0 / v0.7.0 In-Memory Tarball Inspector & Zero-Wallet Order CLI",
@@ -549,6 +558,7 @@
     "gist_id": "2c4e8094400e6666d33326239aa24ebb",
     "manifest": "01-market-research/campaigns/2026-12-28-active-poly-50market-cliff-gist26-pack/gist26-manifest.json",
     "rank": 26,
+    "readme_sha256": "2b4239e19c57941cb11dc7ec9bcea70e075d782c0e1323fe7c660e5b7fd6eeca",
     "self_test_checks": "41/41",
     "sha256": "ec6f4ebdbd551c5e07d0031a7ee07ff9759cef5a4e00c0b9ce58810f0ab19d4c",
     "title": "Active Polymarket 50-Market Liquidity-Cliff & 2s Copy-Drag Screener CLI",
@@ -560,9 +570,22 @@
     "gist_id": "5d454b849bafbf9b9c7ac9c79f5f1841",
     "manifest": "01-market-research/campaigns/2026-12-28-release-v090-cliff-bundle-inspector-gist27-pack/gist27-manifest.json",
     "rank": 27,
+    "readme_sha256": "a6809d5d05ec679f872dff760fa1476c9a8972ef9371ac6f4753f86c0219ba39",
     "self_test_checks": "62/62",
     "sha256": "89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b",
     "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
+    "v32_04_custom_harvest_no_pay": true
+   },
+   {
+    "bytes": 112802,
+    "filename": "inspect_and_scope_v091_release.py",
+    "gist_id": "ebbf3b098746075e102499a4ccdc883e",
+    "manifest": "01-market-research/campaigns/2026-12-28-release-v091-batch-scoper-gist28-pack/gist28-manifest.json",
+    "rank": 28,
+    "readme_sha256": "0b8381b633cdd0e9f0c09bb93c9ef5dd380e2e649f0e1d7ff39a14112d58ac70",
+    "self_test_checks": "82/82",
+    "sha256": "4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881",
+    "title": "Release v0.9.1 Batch Scoper & Zero-Wallet Order CLI",
     "v32_04_custom_harvest_no_pay": true
    }
   ],
@@ -581,6 +604,16 @@
     "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/quickstart_order.py\" --self-test --json)"
    ],
    "wallet_strings": 0
+  },
+  "release_inspector": {
+   "b2b_domains": 986,
+   "gist_rank": 28,
+   "path": "/release-inspector/",
+   "poly_cliffs": 125,
+   "release": "v0.9.1",
+   "url": "https://tibo-official.github.io/release-inspector/",
+   "zero_backend": true,
+   "zero_wallet_connect": true
   },
   "repo_matcher": {
    "commands": [
@@ -1365,7 +1398,7 @@
  "totals": {
   "assets": 8,
   "categories": 9,
-  "gists": 27,
+  "gists": 28,
   "live_count_rewrites": 1,
   "networks": 5,
   "objections": 12,

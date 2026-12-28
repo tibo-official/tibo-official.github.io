@@ -596,6 +596,12 @@
     .explorer-proof { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; }
     .explorer-proof-row { margin: 4px 0; font-size: 13px; color: var(--text-muted); }
     .explorer-proof-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+    .hero-inspector-card { background: var(--bg-card); border: 1px solid var(--border-strong); border-left: 3px solid var(--green); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 24px; }
+    .hero-inspector-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .hero-inspector-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .hero-inspector-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 8px; }
+    .hero-inspector-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .hero-inspector-foot { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
     /* explorer:end */
   </style>
 </head>
@@ -650,6 +656,21 @@
           <a class="btn btn-secondary" href="mailto:tibo95271@gmail.com?subject=Scope%20and%20Quote%20Request%20-%20Tibo%20Data%20Tools">Email Target Scope</a>
           <a class="btn btn-secondary" href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">GitHub: polyedge-audit</a>
         </div>
+        <aside class="hero-inspector-card" id="hero-release-inspector-card" aria-label="Release v0.9.1 Batch Target Matcher">
+          <div class="hero-inspector-head">
+            <span class="tag tag-open">RELEASE v0.9.1 &middot; IN-BROWSER MATCHER</span>
+            <span class="hero-inspector-meta">986 B2B domains &middot; 125 live Polymarket cliffs &middot; $0 due upfront on custom/mixed lists</span>
+          </div>
+          <div class="hero-inspector-body">
+            <a class="btn btn-primary hero-inspector-cta" id="hero-release-inspector-cta" href="./release-inspector/">Batch-Match Your Domains or Polymarket Slugs -&gt; Instant V32 Quote</a>
+            <div class="hero-inspector-presets" role="group" aria-label="Release Inspector quick presets">
+            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="all" data-inspector-href="./release-inspector/" aria-pressed="true">All v0.9.1 Targets</button>
+            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="b2b" data-inspector-href="./release-inspector/#mode=b2b&amp;targets=stripe.com,databricks.com,cloudflare.com" aria-pressed="false">Try B2B Domains</button>
+            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="poly" data-inspector-href="./release-inspector/#mode=poly&amp;targets=nfl-sf-kc-2026-12-27" aria-pressed="false">Try Polymarket Slugs</button>
+            </div>
+          </div>
+          <p class="hero-inspector-foot"><span id="hero-release-inspector-status" role="status" aria-live="polite">Opens ./release-inspector/ across 986 B2B domains + 125 live Polymarket cliffs.</span> &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">Release v0.9.1</a> &middot; <a href="https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e" target="_blank" rel="noopener noreferrer">Public Gist #28 CLI</a></p>
+        </aside>
         <div class="hero-specs">
           <span>Archive: <code>data.csv + data.jsonl + summary.json + METHODOLOGY.md + SHA256SUMS.txt</code></span>
           <span>Polymarket Basis: <code>activity_pre_fee_nominal</code></span>

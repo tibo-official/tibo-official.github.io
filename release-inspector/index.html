@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.1 index (928 verified B2B domains, 50 live Polymarket cliffs). 100% in-browser, zero backend.">
+  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.1 index (986 verified B2B domains, 125 live Polymarket cliffs). 100% in-browser, zero backend.">
   <title>Release Inspector &mdash; see which of your targets are already in stock</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -26,7 +26,7 @@
     </nav>
 
     <header class="hero">
-      <p class="eyebrow">GitHub Release v0.9.1 &middot; 928 verified B2B domains &middot; 50 live Polymarket liquidity cliffs</p>
+      <p class="eyebrow">GitHub Release v0.9.1 &middot; 986 verified B2B domains &middot; 125 live Polymarket liquidity cliffs</p>
       <h1>Paste your targets. See what is already in stock.</h1>
       <p class="lede">Drop 1&ndash;100 B2B company domains or Polymarket market slugs and keywords. Matching runs
         100% in this tab against the release index &mdash; no backend, no account, no third-party request &mdash; then
@@ -45,7 +45,7 @@
         <p class="drop-big">Press <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>V</kbd> anywhere on this page, or drop text or a .txt / .csv file here</p>
         <p id="drop-help" class="muted">Domains (<code>stripe.com</code>), careers URLs, Polymarket slugs
           (<code>nfl-sf-kc-2026-12-27</code>), polymarket.com event links, keywords (<code>bitcoin</code>) or cliff
-          ranks (1&ndash;50), separated by commas, spaces or new lines. Wallet addresses are rejected and
+          ranks (1&ndash;125), separated by commas, spaces or new lines. Wallet addresses are rejected and
           never echoed.</p>
       </div>
       <div class="actions">
@@ -114,6 +114,17 @@
 )</pre>
         <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-v091">Copy command</button></div>
       </article>
+      <article class="verify-item" id="cmd-gist28-box">
+        <h3>Gist #28 inspect_and_scope_v091_release.py</h3>
+        <p class="muted small"><a href="https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e" target="_blank" rel="noopener noreferrer">Gist #28</a> &middot; <code>inspect_and_scope_v091_release.py</code> &middot; SHA-256 <code>4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881</code> &middot; self-test 82/82</p>
+        <pre id="cmd-gist28" class="cmd">( set -euo pipefail
+  d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+  curl -fsSL -o "$d/inspect_and_scope_v091_release.py" 'https://gist.githubusercontent.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py'
+  printf '%s  %s\n' 4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881 "$d/inspect_and_scope_v091_release.py" | shasum -a 256 -c -
+  PYTHONDONTWRITEBYTECODE=1 python3 -B "$d/inspect_and_scope_v091_release.py" --self-test --json
+)</pre>
+        <div class="actions"><button type="button" class="copy-cmd" data-copy="cmd-gist28">Copy command</button></div>
+      </article>
       <article class="verify-item" id="cmd-gist27-box">
         <h3>Gist #27 inspect_and_order_from_v090_release.py</h3>
         <p class="muted small"><a href="https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841" target="_blank" rel="noopener noreferrer">Gist #27</a> &middot; <code>inspect_and_order_from_v090_release.py</code> &middot; SHA-256 <code>89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b</code> &middot; self-test 62/62</p>
@@ -140,8 +151,9 @@
 
     <footer class="muted small">
       <p>Index <code>inspector-index.json</code> &middot; schema storefront-release-inspector-index/v1 &middot; snapshot <code>2026-12-26T12:34:22Z</code>
-        &middot; 927 orderable of 928 B2B domains (872 verified baseline + 56 fresh
-        live ATS) &middot; 50 Polymarket cliffs (29 SEVERE_CLIFF). Your list stays in this tab:
+        &middot; 985 orderable of 986 B2B domains (872 verified baseline + 56 fresh
+        live ATS + 58 fresh ATS AI security/infra) &middot; 125 Polymarket cliffs (50
+        v0.9.1 + 75 weekend expansion, 81 SEVERE_CLIFF). Your list stays in this tab:
         nothing is uploaded, stored or sent until you click a button above.</p>
     </footer>
   </main>

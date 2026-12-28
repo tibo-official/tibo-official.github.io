@@ -6,7 +6,8 @@
   'use strict';
 
   var INDEX_SCHEMA = 'storefront-release-inspector-index/v1';
-  var EXPECTED = {b2b_index_total: 928, b2b_baseline: 872, b2b_fresh: 56, poly_markets: 50, poly_severe_cliffs: 29};
+  var EXPECTED = {b2b_index_total: 986, b2b_baseline: 872, b2b_fresh: 56, b2b_sec_infra: 58,
+                  poly_markets: 125, poly_baseline: 50, poly_expansion: 75, poly_severe_cliffs: 81};
   var MODES = ['auto', 'b2b', 'poly'];
   var SALT_RE = /^[0-9a-z-]{1,64}$/;
   var SPLIT_RE = /[ \t\r\n\f\v,;]+/;
@@ -141,8 +142,10 @@
     t = raw.totals;
     // Fail closed on a drifted or truncated index.
     if (t.b2b_index_total !== EXPECTED.b2b_index_total || t.b2b_baseline !== EXPECTED.b2b_baseline ||
-        t.b2b_fresh !== EXPECTED.b2b_fresh || t.poly_markets !== EXPECTED.poly_markets ||
-        t.poly_severe_cliffs !== EXPECTED.poly_severe_cliffs || Object.keys(idx.b2b).length !== t.b2b_orderable ||
+        t.b2b_fresh !== EXPECTED.b2b_fresh || t.b2b_sec_infra !== EXPECTED.b2b_sec_infra ||
+        t.poly_markets !== EXPECTED.poly_markets || t.poly_baseline !== EXPECTED.poly_baseline ||
+        t.poly_expansion !== EXPECTED.poly_expansion || t.poly_severe_cliffs !== EXPECTED.poly_severe_cliffs ||
+        Object.keys(idx.b2b).length !== t.b2b_orderable ||
         t.b2b_orderable + raw.b2b_non_orderable.length !== t.b2b_index_total ||
         idx.markets.length !== t.poly_markets || severe !== t.poly_severe_cliffs) {
       throw new InspectorError('Release index totals drifted; refusing to match.');
@@ -155,10 +158,13 @@
   function polyUrlSlug(low) {
     var rest = low.replace(SCHEME_RE, ''), hostpart = rest.split(HOST_END_RE)[0], host, segs;
     host = hostpart.slice(hostpart.lastIndexOf('@') + 1).replace(PORT_RE, '');
+    if (host.slice(-1) === '.') { host = host.slice(0, -1); }
     if (host.slice(0, 4) === 'www.') { host = host.slice(4); }
     if (host !== 'polymarket.com' && host.slice(-15) !== '.polymarket.com') { return null; }
     segs = rest.slice(hostpart.length).split(QUERY_RE)[0].split('/').filter(function (s) { return s !== ''; });
-    return segs.length ? segs[segs.length - 1] : '';
+    // V33-05: bare polymarket.com (without /event/ or /market/ slug path) is a valid B2B company domain.
+    if (!segs.length || (segs[0] !== 'event' && segs[0] !== 'market')) { return null; }
+    return segs.length >= 2 ? segs[segs.length - 1] : '';
   }
 
   function normDomain(low) {
@@ -252,11 +258,13 @@
       if (sectors.length > 1) {
         return {slice: R.poly_multi_slice, why: 'matched markets span ' + sectors.length + ' sectors (' + sectors.join(', ') + ')'};
       }
-      return {slice: R.poly_default_slice, why: '0 markets matched the 50-cliff index; the 2s-resilient cohort is the closest stocked scope'};
+      return {slice: R.poly_default_slice, why: '0 markets matched the ' + idx.raw.totals.poly_markets +
+              '-cliff index; the 2s-resilient cohort is the closest stocked scope'};
     }
     if (total > R.single_scope_cap) {
       return {slice: R.matrix_slice, why: total + ' targets exceed the ' + R.single_scope_cap +
-              '-company cap of the single-scope SKUs, so the expanded 928-domain matrix covers the list'};
+              '-company cap of the single-scope SKUs, so the expanded ' + idx.raw.totals.b2b_index_total +
+              '-domain matrix covers the list'};
     }
     if (!m.matched.length) {
       return {slice: R.b2b_default_slice, why: '0 targets matched the release index; the whole list is quoted as a custom harvest'};
@@ -277,7 +285,7 @@
     var raw = idx.raw, s = raw.slices[rec.slice], sku = s.sku, L = raw.lines, rel = raw.release.tag;
     var price = raw.skus[sku].price_usd, poly = mode === 'poly', matched = m.matched.slice(), unmatched = m.unmatched.slice();
     var total = matched.length + unmatched.length, reasons = [], noPay, fmode, stock, digest, ticket, subject, scopeLine;
-    var counts, body, mail, title, notes, values, issue, embed, order, summary;
+    var counts, lead, metaLines, body, mail, title, publicOrder, publicOrderRaw, notes, values, issue, embed, order, summary;
     if (unmatched.length > 0) { reasons.push(raw.no_pay_reasons[0]); }
     if (matched.length === 0) { reasons.push(raw.no_pay_reasons[1]); }
     if (s.preview_slice_rows === 0) { reasons.push(raw.no_pay_reasons[2]); }
@@ -290,22 +298,45 @@
                        JSON.stringify(sku) + ',"slice":' + JSON.stringify(rec.slice) + ',"unmatched":' +
                        JSON.stringify(unmatched) + '}');
     ticket = 'LM-' + (poly ? 'POLY' : 'B2B') + '-' + digest.slice(0, 10).toUpperCase();
-    subject = [ticket, 'Order request', sku, s.scope, 'release ' + rel].join(' | ');
+    // V33-03: front-load inquiry intent, SKU, slice and target summary within subject & first 100 body chars,
+    // and keep Polymarket / polyedge wording out of B2B mailto bodies.
+    subject = [ticket, 'Quote & sample scope', sku, s.scope, 'release ' + rel].join(' | ');
     scopeLine = noPay ? 'Recommended scope: ' + sku + ' - ' + s.label + ' (' + rec.slice + ') | scope ' + s.scope :
       'Recommended scope: ' + sku + ' ($' + price + ' flat) - ' + s.label + ' (' + rec.slice + ') | scope ' + s.scope;
     counts = 'Order targets: ' + total + ' submitted, ' + matched.length + ' matched, ' + unmatched.length +
       ' unmatched custom harvest';
-    body = ['Order request: ' + raw.order_schema + ' ticket ' + ticket,
-            'Source: ' + raw.page_url + ' (in-browser, zero backend) against the GitHub Release ' + rel + ' index (' +
-              raw.totals.b2b_index_total + ' B2B domains + ' + raw.totals.poly_markets + ' Polymarket cliffs), snapshot ' +
-              raw.snapshot_utc,
-            scopeLine, 'Cohort SHA-256 (salted): ' + digest, 'Cohort salt: ' + salt, counts + ' (all listed below).']
+    lead = 'Quote/sample: ' + sku + ' ' + rec.slice + ' (' + total + ': ' + matched.length + ' hit, ' +
+      unmatched.length + ' custom)';
+    metaLines = poly ? [
+      'Order request: ' + raw.order_schema + ' ticket ' + ticket,
+      'Source: ' + raw.page_url + ' (in-browser, zero backend) against the GitHub Release ' + rel +
+        ' Polymarket index (' + raw.totals.poly_markets + ' Polymarket cliffs), snapshot ' + raw.snapshot_utc
+    ] : [
+      'Order request: ticket ' + ticket + ' | scope ' + s.scope,
+      'Source: ' + raw.page_url + ' (in-browser, zero backend) against the GitHub Release ' + rel +
+        ' B2B index (' + raw.totals.b2b_index_total + ' B2B domains), snapshot ' + raw.snapshot_utc
+    ];
+    body = [lead]
       .concat(matched.map(function (x) { return raw.prefixes.target + x; }))
       .concat(unmatched.map(function (x) { return raw.prefixes.custom + x; }))
-      .concat(['Fulfillment mode: ' + fmode, 'No pay: ' + (noPay ? 'true' : 'false'), 'Stock status: ' + stock,
+      .concat(metaLines)
+      .concat([scopeLine, 'Cohort SHA-256 (salted): ' + digest, 'Cohort salt: ' + salt, counts + ' (all listed above).',
+               'Fulfillment mode: ' + fmode, 'No pay: ' + (noPay ? 'true' : 'false'), 'Stock status: ' + stock,
                noPay ? L.no_pay : L.quote_first, noPay ? L.mail_request_no_pay : L.mail_request_in_stock, L.mail_reply]);
     mail = 'mailto:' + raw.contact.email + '?subject=' + enc(subject) + '&body=' + enc(body.join('\n'));
     title = raw.issue.title_prefix + [ticket, sku, s.scope, 'targets ' + total, 'cohort ' + digest.slice(0, 12)].join(' \u00b7 ');
+    // V33-02: embed a zero-target raw order_request/v1 block inside public Issue notes so fetch_github +
+    // triage_event always see the canonical no_pay / custom_harvest payload and never fall back to _auto_quote.
+    publicOrder = {schema: raw.order_schema, tool_version: raw.tool_version, snapshot_utc: raw.snapshot_utc,
+                   mode: poly ? 'poly' : 'b2b', ticket: ticket, cohort_sha256: digest, target_count: total,
+                   recommended_sku: sku, recommended_slice: rec.slice, recommended_scope_label: s.label,
+                   price_usd: price, matched_domain_count: poly ? 0 : matched.length, matched_domains_sample: [],
+                   in_stock_or_custom_no_pay: {status: stock, slice_preview_rows: s.preview_slice_rows,
+                                               slice_matched_rows: s.matched_total,
+                                               unmatched_targets_custom_live_harvest: unmatched.length,
+                                               payment_due_now: false, wallet_connection_required: false},
+                   wallet_address_count: 0};
+    publicOrderRaw = JSON.stringify(canon(publicOrder));
     notes = ['Release inspector ticket: ' + ticket,
              'Generated in-browser on ' + raw.page_url + ' against the GitHub Release ' + rel + ' index (snapshot ' +
                raw.snapshot_utc + '); ' + L.issue_withheld,
@@ -313,6 +344,7 @@
              'Recommended scope: ' + sku + ' - ' + s.scope + ' (' + rec.slice + ')',
              'Cohort SHA-256 (salted): ' + digest,
              'Fulfillment mode: ' + fmode + ' | no_pay: ' + (noPay ? 'true' : 'false') + ' | stock: ' + stock,
+             'Order request JSON (public counts only, zero targets):', publicOrderRaw,
              noPay ? L.issue_request_no_pay : L.issue_request_in_stock, L.issue_reply, L.issue_safety];
     values = [raw.issue.template, title, raw.skus[sku].issue_option, rec.slice, raw.issue.order_source, notes.join('\n')];
     issue = raw.issue.base + '?' + raw.issue.params.map(function (k, i) { return k + '=' + enc(values[i]); }).join('&');
@@ -330,13 +362,12 @@
              free_demo_bundle_release_v070: canon(raw.free_demo_bundle_release_v070),
              public_github_issue_url: issue, wallet_address_count: 0};
     if (embed) { order.private_email_mailto_url = mail; }
-    summary = {schema: raw.summary_schema, ticket: ticket, sku: sku, slice: rec.slice, scope_request_id: s.scope,
-               price_usd: price, release: rel, fulfillment_mode: fmode, no_pay: noPay, no_pay_reasons: reasons,
-               stock_status: stock, matched_count: poly ? 0 : matched.length,
-               matched_market_count: poly ? matched.length : 0, unmatched_count: unmatched.length,
-               unmatched_targets: unmatched, target_count: total, rejected_count: rejectedCount,
-               payment_due_now: false, wallet_connection_required: false, wallet_address_count: 0,
-               private_email_mailto_url_embedded: embed, cohort_sha256: digest};
+    // V33-04: wrapper_json.order_summary must stay strictly within desk / isr / adr ORDER_SUMMARY_KEYS.
+    summary = {ticket: ticket, scope_request_id: s.scope, sku: sku, slice: rec.slice, price_usd: price,
+               stock_status: stock, fulfillment_mode: fmode, no_pay: noPay,
+               matched_count: poly ? 0 : matched.length, unmatched_count: unmatched.length,
+               unmatched_targets: unmatched, payment_due_now: false, wallet_connection_required: false,
+               cohort_sha256: digest};
     return {ok: true, mode: mode, matched: matched, unmatched: unmatched, sku: sku, slice: rec.slice, scope: s.scope,
             why: rec.why, label: s.label, price: price, no_pay: noPay, no_pay_reasons: reasons, fulfillment_mode: fmode,
             stock_status: stock, digest: digest, ticket: ticket, subject: subject, title: title, mail: mail,
@@ -528,7 +559,7 @@
       $('rejected-note').textContent = notes.join(' ');
       if (!r.ok) {
         say(statusEl, r.error === 'too_many_targets' ? r.target_count + ' unique targets: the in-browser inspector takes 1-' +
-            raw.limits.max_targets + '. Split the list or run Gist #27 offline.' : (r.error === 'too_large' ?
+            raw.limits.max_targets + '. Split the list or run Gist #28 offline.' : (r.error === 'too_large' ?
             'That paste is too large; keep it under ' + raw.limits.max_input_chars + ' characters.' :
             'No valid target found. Paste domains, Polymarket slugs, keywords or ranks 1-' + raw.totals.poly_markets + '.'), true);
         $('results').hidden = false;
