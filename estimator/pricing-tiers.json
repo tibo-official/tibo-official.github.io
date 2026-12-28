@@ -1746,27 +1746,35 @@
    }
   ],
   "latest_release": {
-   "archive": "polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
-   "b2b_companies": 928,
-   "bytes": 127729,
-   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "archive": "polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz",
+   "b2b_companies": 986,
+   "bytes": 181066,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz",
    "findings_closed": [
-    "V32-04"
+    "V32-04",
+    "V33-01",
+    "V33-02",
+    "V33-03",
+    "V33-04",
+    "V33-05"
    ],
+   "gists_count": 28,
    "helper": "inspect_and_order.py",
-   "helper_self_test_checks": "56/56",
+   "helper_self_test_checks": "63/63",
    "members": 10,
-   "poly_active_cliffs": 50,
-   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
-   "severe_cliffs": 29,
-   "sha256": "6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10",
-   "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
-   "supersedes": "v0.9.0",
-   "tag": "v0.9.1",
+   "poly_active_cliffs": 125,
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2",
+   "severe_cliffs": 81,
+   "sha256": "bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2",
+   "sha256sums_bytes": 113,
+   "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt",
+   "supersedes": "v0.9.1",
+   "tag": "v0.9.2",
+   "total_targets": 1111,
    "verify_commands": [
+    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; cd \"$d\"; curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz'; printf '%s  %s\\n' bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2 polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz | shasum -a 256 -c -; mkdir bundle && tar -xzf polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz -C bundle; (cd bundle && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B bundle/inspect_and_order.py --self-test)",
     "shasum -a 256 -c SHA256SUMS.txt",
-    "printf '%s  %s\\n' 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -",
-    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/inspect_and_order.py\" --self-test)"
+    "printf '%s  %s\\n' bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2 polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz | shasum -a 256 -c -"
    ],
    "wallet_strings": 0
   },
@@ -1841,10 +1849,35 @@
    "gist_rank": 28,
    "path": "/release-inspector/",
    "poly_cliffs": 125,
-   "release": "v0.9.1",
+   "release": "v0.9.2",
    "url": "https://tibo-official.github.io/release-inspector/",
    "zero_backend": true,
    "zero_wallet_connect": true
+  },
+  "v091_release": {
+   "archive": "polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "b2b_companies": 928,
+   "bytes": 127729,
+   "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz",
+   "findings_closed": [
+    "V32-04"
+   ],
+   "helper": "inspect_and_order.py",
+   "helper_self_test_checks": "56/56",
+   "members": 10,
+   "poly_active_cliffs": 50,
+   "release_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
+   "severe_cliffs": 29,
+   "sha256": "6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10",
+   "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
+   "supersedes": "v0.9.0",
+   "tag": "v0.9.1",
+   "verify_commands": [
+    "shasum -a 256 -c SHA256SUMS.txt",
+    "printf '%s  %s\\n' 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10 polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz | shasum -a 256 -c -",
+    "(set -euo pipefail; d=\"$(mktemp -d)\"; trap 'rm -rf \"$d\"' EXIT; tar -xzf polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz -C \"$d\"; (cd \"$d\" && shasum -a 256 -c SHA256SUMS.txt); PYTHONDONTWRITEBYTECODE=1 python3 -B \"$d/inspect_and_order.py\" --self-test)"
+   ],
+   "wallet_strings": 0
   },
   "zero_clone_sql_recipe": {
    "command": "(\n  set -euo pipefail\n  dir=\"$(mktemp -d)\"\n  trap 'rm -rf \"$dir\"' EXIT\n  curl -fsSL -o \"$dir/query_tibo_samples_sql.py\" \"https://gist.githubusercontent.com/tibo-official/cc30853c178451ef4b33be47d58bf37d/raw/query_tibo_samples_sql.py\"\n  printf '%s  %s\\n' \"abeada59d2f97824f17eaa087408098889a1a3ac75f935a65efa5a07bfb7366f\" \"$dir/query_tibo_samples_sql.py\" | shasum -a 256 -c -\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --self-test --json\n  PYTHONDONTWRITEBYTECODE=1 python3 -B \"$dir/query_tibo_samples_sql.py\" --fetch-live --query all\n)",
@@ -8228,7 +8261,7 @@
   "order_probes": 165,
   "order_targets_total": 1111,
   "rails": 8,
-  "releases": 4,
+  "releases": 5,
   "requests": 291,
   "skus": 5,
   "slices": 33,

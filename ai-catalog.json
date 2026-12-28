@@ -1337,14 +1337,14 @@
     "schema_reproducer_gists_total": 17,
     "settlement_asset_rails_total": 8,
     "settlement_networks_total": 5,
-    "verify_public_gists_total": 27
+    "verify_public_gists_total": 28
   },
   "catalog_version": "2026-12-28",
   "cloner_cookbook": {
     "checkout_preview_rows_covered": 346,
     "checkout_slices_covered": 33,
-    "doc_bytes": 210155,
-    "doc_sha256": "598609511354fa095bfd4a37ea4dcacf79eebc96b6f4678f41002a882c32ae9e",
+    "doc_bytes": 216922,
+    "doc_sha256": "cd22a135d73e44b5664bee7db9221a94f83361157b82106070c6d5cdf7faf761",
     "github_url": "https://github.com/tibo-official/polyedge-audit/blob/main/docs/CLONER_5MIN_COOKBOOK.md",
     "id": "cloner-5min-cookbook-guide",
     "linked_tools": [
@@ -1621,7 +1621,7 @@
     "llms_full_txt": "https://tibo-official.github.io/llms-full.txt",
     "llms_txt": "https://tibo-official.github.io/llms.txt"
   },
-  "feed_version": "v6.14",
+  "feed_version": "v6.15",
   "interactive_tools": [
     {
       "backing_feed": "https://tibo-official.github.io/samples/instant-preview-index.json",
@@ -1649,7 +1649,7 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/verify/verify-spec.json",
-      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 27 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
+      "description": "Offline column dictionary, 15-line stdlib live spot-check commands, all 28 live public Gists (#1-#15, incl. Gist #15 zero-clone SQLite evaluator), 5-file .tar.gz SHA-256 verification rules, and 5-chain settlement rail specifications.",
       "id": "zero-trust-verifier",
       "login_required": false,
       "name": "Verify Before You Pay (Zero-Trust Schema & Methodology Verifier)",
@@ -1705,10 +1705,10 @@
     },
     {
       "backing_feed": "https://tibo-official.github.io/release-inspector/inspector-index.json",
-      "description": "Zero-backend client-side batch target matcher pasting 1-100 B2B domains or Polymarket market slugs/keywords against 1,111 live targets from GitHub Release v0.9.1 + Dec 28 cohorts (986 verified B2B domains [872 baseline + 56 fresh ATS + 58 fresh ATS AI security/infra; 985 orderable] + 125 active Polymarket orderbook cliffs [50 v0.9.1 + 75 weekend expansion; 81 SEVERE_CLIFF]) with pinned Gist #28 (inspect_and_scope_v091_release.py, 82/82 checks) plus 1-click V32 custom-quote GitHub Issue, private mailto, and polyedge-audit-order-request/v1 JSON builder ($0 due upfront on custom/mixed lists).",
+      "description": "Zero-backend client-side batch target matcher pasting 1-100 B2B domains or Polymarket market slugs/keywords against 1,111 live targets from GitHub Release v0.9.2 + Dec 28 cohorts (986 verified B2B domains [872 baseline + 56 fresh ATS + 58 fresh ATS AI security/infra; 985 orderable] + 125 active Polymarket orderbook cliffs [50 v0.9.1 + 75 weekend expansion; 81 SEVERE_CLIFF]) with pinned Gist #28 (inspect_and_scope_v091_release.py, 82/82 checks) plus 1-click V32 custom-quote GitHub Issue, private mailto, and polyedge-audit-order-request/v1 JSON builder ($0 due upfront on custom/mixed lists).",
       "id": "release-inspector",
       "login_required": false,
-      "name": "Release Inspector: In-Browser Batch Target Matcher (v0.9.1 + 1,111 Live Targets)",
+      "name": "Release Inspector: In-Browser Batch Target Matcher (v0.9.2 + 1,111 Live Targets)",
       "url": "https://tibo-official.github.io/release-inspector/"
     }
   ],
@@ -1819,7 +1819,7 @@
     },
     {
       "id": "verify-spec",
-      "record_summary": "Complete delivery column schemas for all 5 SKUs, 27 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
+      "record_summary": "Complete delivery column schemas for all 5 SKUs, 28 live public Gists (#1-#15), 5-file deterministic .tar.gz contract, and masked 5-chain settlement rail specs",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "agent_procurement",
@@ -1989,11 +1989,11 @@
       "url": "https://tibo-official.github.io/cookbook/cookbook-recipes.json"
     },
     {
-      "bytes": 115010,
+      "bytes": 118099,
       "id": "inspector-index",
-      "record_summary": "Zero-backend Release v0.9.1 + Dec 28 client-side target index (storefront-release-inspector-index/v1): 1,111 live targets — 986 verified B2B domains (872 baseline + 56 fresh ATS + 58 fresh ATS AI security/infra; 985 orderable) + 125 active Polymarket liquidity-cliff markets (50 v0.9.1 + 75 weekend expansion; 81 SEVERE_CLIFF), 35 slices, pinned Gist #28/#27/#25 verify commands, and 1-click V32 custom-quote Issue/mailto/polyedge-audit-order-request/v1 builder metadata",
+      "record_summary": "Zero-backend Release v0.9.2 + Dec 28 client-side target index (storefront-release-inspector-index/v1): 1,111 live targets — 986 verified B2B domains (872 baseline + 56 fresh ATS + 58 fresh ATS AI security/infra; 985 orderable) + 125 active Polymarket liquidity-cliff markets (50 v0.9.1 + 75 weekend expansion; 81 SEVERE_CLIFF), 35 slices, pinned Gist #28/#27/#25 verify commands, and 1-click V32 custom-quote Issue/mailto/polyedge-audit-order-request/v1 builder metadata",
       "schema": "storefront-release-inspector-index/v1",
-      "sha256": "6f001a5df4cddbb4ef9866d992f8efba1773365502bec071de84ccaa048ba2a1",
+      "sha256": "32de76d771419b4ace54296234ee73134dab31fd7de6a586231c545a71ead0ed",
       "snapshot_utc": "2026-12-26T12:34:22Z",
       "top_level_keys": [
         "b2b",
@@ -2014,6 +2014,7 @@
         "page_url",
         "poly",
         "prefixes",
+        "prior_releases",
         "quadrants",
         "recommend",
         "reject_reasons",
@@ -2068,6 +2069,7 @@
       "url": "https://tibo-official.github.io/agent-procurement.json"
     }
   ],
+  "latest_release": "v0.9.2",
   "ordering_protocol": {
     "email_channel": {
       "address": "tibo95271@gmail.com",
@@ -2401,11 +2403,70 @@
     "sha256sums_bytes": 113,
     "sha256sums_sha256": "e998c1422fed582f393a0695a81d156c24bb9d0aa444d62808e1be03e0d49f07",
     "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt",
-    "summary": "Latest published GitHub Release v0.9.1 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz, 127,729 bytes, SHA-256 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10, verified via external SHA256SUMS.txt) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (153 self-tests, 15/15 inquiry_desk parity, V32-04 mixed hit+miss no_pay custom_live_harvest & mailto Target parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets; inspectable & batch-scopable offline in memory via companion Gist #28 (https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e, inspect_and_scope_v091_release.py, 82/82 checks) and zero-install in-browser at https://tibo-official.github.io/release-inspector/ (1,111 live targets: 986 B2B + 125 active Polymarket cliffs).",
+    "summary": "Previous published GitHub Release v0.9.1 (superseded by v0.9.2) 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz, 127,729 bytes, SHA-256 6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10, verified via external SHA256SUMS.txt) packaging 928 verified B2B companies (872 baseline + 56 fresh live ATS), 50 live active Polymarket liquidity-cliff markets (29 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (153 self-tests, 15/15 inquiry_desk parity, V32-04 mixed hit+miss no_pay custom_live_harvest & mailto Target parity), QUICK_ORDER_1CLICK.md, and 0 raw wallets; inspectable & batch-scopable offline in memory via companion Gist #28 (https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e, inspect_and_scope_v091_release.py, 82/82 checks) and zero-install in-browser at https://tibo-official.github.io/release-inspector/ (1,111 live targets: 986 B2B + 125 active Polymarket cliffs).",
     "supersedes": "v0.9.0",
     "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1",
     "title": "GitHub Release v0.9.1 Buyer Quickstart Bundle — 928 B2B Companies + 50 Live Polymarket Liquidity Cliffs + V32-04 Parity (polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz)",
     "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\"; curl -fsSL -o \"SHA256SUMS.txt\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.1/SHA256SUMS.txt\"; printf '%s  %s\\n' \"6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10\" \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" | shasum -a 256 -c -; shasum -a 256 -c \"SHA256SUMS.txt\"; tar -xzf \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" inspect_and_order.py; PYTHONDONTWRITEBYTECODE=1 python3 -B inspect_and_order.py --bundle \"polyedge_buyer_quickstart_bundle_v0.9.1.tar.gz\" --expect-sha256 \"6a5d0fb4031da1e12291c52a9939bbc3a4fbb2d620691fe70d9b10d73cb3ef10\" --tier SEVERE_CLIFF )"
+  },
+  "quickstart_release_bundle_v092": {
+    "archive_bytes": 181066,
+    "archive_name": "polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz",
+    "archive_sha256": "bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2",
+    "audit_remediation": "V32-04/V33",
+    "b2b_baseline_domains": 872,
+    "b2b_companies_total": 986,
+    "b2b_fresh_ats_companies": 56,
+    "b2b_sec_infra_companies": 58,
+    "browser_inspector_index_url": "https://tibo-official.github.io/release-inspector/inspector-index.json",
+    "browser_inspector_live_targets_total": 1111,
+    "browser_inspector_url": "https://tibo-official.github.io/release-inspector/",
+    "companion_gist_bytes": 112802,
+    "companion_gist_filename": "inspect_and_scope_v091_release.py",
+    "companion_gist_id": "ebbf3b098746075e102499a4ccdc883e",
+    "companion_gist_number": 28,
+    "companion_gist_raw_url": "https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py",
+    "companion_gist_self_tests": 82,
+    "companion_gist_sha256": "4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881",
+    "companion_gist_url": "https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e",
+    "download_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz",
+    "gists_indexed_count": 28,
+    "id": "github-release-v092-buyer-quickstart-bundle",
+    "inquiry_desk_parity": "19/19",
+    "member_count": 10,
+    "members": [
+      "QUICK_ORDER_1CLICK.md",
+      "gists_28_quick_index.json",
+      "inspect_and_order.py",
+      "match_my_targets.py",
+      "preview_b2b_986_expanded.csv",
+      "preview_b2b_986_expanded.jsonl",
+      "preview_poly_active_cliff_125.csv",
+      "preview_poly_active_cliff_125.jsonl",
+      "try_in_10_seconds.py",
+      "SHA256SUMS.txt"
+    ],
+    "offline_scripts": [
+      "try_in_10_seconds.py",
+      "match_my_targets.py",
+      "inspect_and_order.py"
+    ],
+    "offline_scripts_self_tests_total": 174,
+    "polymarket_active_markets": 125,
+    "polymarket_severe_cliff_markets": 81,
+    "preview_rows_b2b": 36,
+    "preview_rows_polymarket_cliff": 125,
+    "raw_wallet_addresses": 0,
+    "release": "v0.9.2",
+    "sha256sums_bytes": 113,
+    "sha256sums_sha256": "cbb9dcf7b618a8ae98f7579e65ae4232d96c518ee954646a0f0363c2ff4dd315",
+    "sha256sums_url": "https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt",
+    "summary": "Latest published GitHub Release v0.9.2 10-file deterministic USTAR .tar.gz buyer quickstart bundle (polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz, 181,066 bytes, SHA-256 bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2, verified via external SHA256SUMS.txt 113 bytes) packaging 1,111 offline targets: 986 verified B2B companies (872 baseline + 56 Dec-27 fresh ATS + 58 Dec-28 AI Security/Infra ATS) + 125 live active Polymarket liquidity-cliff markets (81 SEVERE_CLIFF, 0 conditionIds), 3 zero-network stdlib offline scripts (174 self-tests, 19/19 inquiry_desk parity, V32-04/V33 quote-first no_pay hardening), gists_28_quick_index.json (28 live Public Gists), QUICK_ORDER_1CLICK.md, and 0 raw wallets; zero-install browser matcher at https://tibo-official.github.io/release-inspector/.",
+    "supersedes": "v0.9.1",
+    "tag_url": "https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2",
+    "title": "GitHub Release v0.9.2 Buyer Quickstart Bundle — 986 B2B Companies + 125 Live Polymarket Liquidity Cliffs = 1,111 Offline Targets (polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz)",
+    "total_offline_targets": 1111,
+    "verify_command": "( set -euo pipefail; dir=\"$(mktemp -d)\"; trap 'rm -rf \"$dir\"' EXIT; cd \"$dir\"; curl -fsSL -o \"polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz\"; curl -fsSL -o \"SHA256SUMS.txt\" \"https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt\"; printf '%s  %s\\n' \"bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2\" \"polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz\" | shasum -a 256 -c -; shasum -a 256 -c \"SHA256SUMS.txt\"; tar -xzf \"polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz\" inspect_and_order.py; PYTHONDONTWRITEBYTECODE=1 python3 -B inspect_and_order.py --bundle \"polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz\" --sha256sums \"SHA256SUMS.txt\" --expect-sha256 \"bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2\" --tier SEVERE_CLIFF )"
   },
   "schema_version": 1,
   "sku_count": 5,
