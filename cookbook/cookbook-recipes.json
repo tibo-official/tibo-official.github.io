@@ -613,6 +613,29 @@
    "sha256": "89ebe6f665d2c991713975fc2fb7ae385ee491ba2a67470668dee1f54768e19b",
    "title": "Release v0.9.0 928-B2B + 50-Cliff Bundle Inspector & Zero-Wallet Order CLI",
    "url": "https://gist.github.com/tibo-official/5d454b849bafbf9b9c7ac9c79f5f1841"
+  },
+  {
+   "bytes": 112802,
+   "filename": "inspect_and_scope_v091_release.py",
+   "id": "ebbf3b098746075e102499a4ccdc883e",
+   "kind": "cli",
+   "number": 28,
+   "raw_url": "https://gist.githubusercontent.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py",
+   "recipes": [
+    {
+     "id": "gist-28-self-test",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_scope_v091_release.py 'https://gist.githubusercontent.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py' && \\\n  printf '%s  %s\\n' '4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881' 'inspect_and_scope_v091_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_scope_v091_release.py --self-test --json\n)",
+     "title": "Zero-network self-test (82 checks)"
+    },
+    {
+     "id": "gist-28-live",
+     "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o inspect_and_scope_v091_release.py 'https://gist.githubusercontent.com/tibo-official/ebbf3b098746075e102499a4ccdc883e/raw/inspect_and_scope_v091_release.py' && \\\n  printf '%s  %s\\n' '4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881' 'inspect_and_scope_v091_release.py' | shasum -a 256 -c - && \\\n  python3 -B inspect_and_scope_v091_release.py --demo --targets stripe.com,celonis.com,unknownxyz.example --emit-order-json\n)",
+     "title": "Batch-scope in-stock + unmatched targets offline under V32-04 and emit a zero-wallet order JSON"
+    }
+   ],
+   "sha256": "4fa74d563ebbb42a69e1bcd8aa851fc3b55883757cccfb94582851df03060881",
+   "title": "Release v0.9.1 Batch Scoper & Zero-Wallet Order CLI",
+   "url": "https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e"
   }
  ],
  "guards": {
@@ -651,6 +674,16 @@
   "shell": "( set -eu\n  work=\"$(mktemp -d)\" && cd \"$work\" && \\\n  curl -fsSL -o polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz 'https://github.com/tibo-official/polyedge-audit/releases/download/v0.8.0/polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' && \\\n  printf '%s  %s\\n' '28c08bcdd63b76cd96ea27fe637d48e1a902c9944b21e5b4206fa15559ed7bd4' 'polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz' | shasum -a 256 -c - && \\\n  tar -xzf polyedge_buyer_quickstart_bundle_v0.8.0.tar.gz && \\\n  shasum -a 256 -c SHA256SUMS.txt && \\\n  python3 -B quickstart_order.py --self-test --json && \\\n  python3 -B quickstart_order.py --list-slices && \\\n  python3 -B quickstart_order.py --sku ATS-SNAPSHOT-25 --targets stripe.com,vercel.com --emit-order-json order.json\n)",
   "tag": "v0.8.0",
   "wallet_strings": 0
+ },
+ "release_inspector": {
+  "b2b_domains": 986,
+  "gist_rank": 28,
+  "path": "/release-inspector/",
+  "poly_cliffs": 125,
+  "release": "v0.9.1",
+  "url": "https://tibo-official.github.io/release-inspector/",
+  "zero_backend": true,
+  "zero_wallet_connect": true
  },
  "repo_clis": [
   {
@@ -1300,10 +1333,10 @@
  ],
  "snapshot_utc": "2026-12-26T12:34:22Z",
  "totals": {
-  "cli_gists": 23,
+  "cli_gists": 24,
   "custom_live_harvest_slices": 3,
-  "gist_recipes": 50,
-  "gists": 27,
+  "gist_recipes": 52,
+  "gists": 28,
   "preview_rows": 346,
   "repo_cli_commands": 10,
   "repo_clis": 4,

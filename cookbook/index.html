@@ -55,13 +55,15 @@
       <code>shasum -a 256 -c</code> and only then runs <code>python3 -B</code>. Zero login, zero form fields, zero wallet
       connect, zero third-party scripts. Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong>.</p>
     <ul class="stats" aria-label="Page facts">
-      <li><strong>27</strong> public Gists (<strong>4</strong> static benchmark + <strong>23</strong>
-        executable CLI) &middot; <strong>50</strong> Gist recipes</li>
+      <li><strong>28</strong> public Gists (<strong>4</strong> static benchmark + <strong>24</strong>
+        executable CLI) &middot; <strong>52</strong> Gist recipes</li>
       <li><strong>4</strong> in-repo CLIs &middot; <strong>10</strong> clone-root commands</li>
       <li><strong>33</strong> slice recipes &middot; <strong>346</strong> preview rows</li>
       <li><strong>3</strong> zero-row slices routed to custom live harvest</li>
       <li>Latest Release <strong>v0.9.0</strong>: <strong>928</strong> B2B companies +
         <strong>50</strong> active Polymarket cliffs</li>
+      <li>Browser Inspector <a href="#release-inspector-callout"><code>/release-inspector/</code></a>: <strong>986</strong> B2B domains +
+        <strong>125</strong> active Polymarket cliffs (<strong>1,111</strong> targets)</li>
     </ul>
 
     <section class="card callout" id="repo-cli-callout" aria-labelledby="cli-h">
@@ -92,6 +94,17 @@
   python3 -B scripts/run_stdlib_sql_queries.py --self-test --json &amp;&amp; \
   python3 -B scripts/run_stdlib_sql_queries.py --query all
 )</pre>
+    </section>
+
+    <section class="card callout" id="release-inspector-callout" aria-labelledby="ri-h">
+      <h2 id="ri-h">Browser Release Inspector (<code>/release-inspector/</code>) &mdash; 986 B2B domains + 125 active
+        Polymarket cliffs, zero backend</h2>
+      <p class="muted">Want to scope 1&ndash;100 B2B domains or Polymarket liquidity cliffs without cloning? Paste your list
+        in-tab across <strong>986</strong> verified B2B domains and <strong>125</strong> active Polymarket
+        cliffs (<strong>1,111</strong> targets total, Release v0.9.1 + Dec 28 cohorts, 0 wallet connect,
+        0 uploads, V32-04 quote-first links). Offline CLI companion: <strong>Gist #28</strong>
+        <code>inspect_and_scope_v091_release.py</code> below.
+        <a class="cta" href="https://tibo-official.github.io/release-inspector/" rel="noopener noreferrer" target="_blank">Open /release-inspector/</a></p>
     </section>
 
     <section class="card callout" id="v090-release-callout" aria-labelledby="v090-h">
