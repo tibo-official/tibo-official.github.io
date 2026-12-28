@@ -218,12 +218,14 @@
     var named = matched.slice(0, cap).map(function (m) { return (poly ? P.market : P.target) + m; })
       .concat(unmatched.slice(0, cap).map(function (u) { return P.custom + u; }));
     var total = matched.length + unmatched.length;
+    var skuLine = noPay ? "Recommended SKU: " + sku.code + " - " + slice.label + " (" + slice.id + ")" :
+      "Recommended SKU: " + sku.code + " ($" + sku.price_usd + " flat) - " + slice.label + " (" + slice.id + ")";
+    var stockLine = noPay ? "Stock-Status: custom_live_harvest (no_pay=true, QUOTE_ONLY)" : "Stock-Status: " + stock;
     var head = ["Order request: " + oi.schema + " ticket " + ticket, L.estimator,
-                "Recommended SKU: " + sku.code + " ($" + sku.price_usd + " flat) - " + slice.label + " (" + slice.id + ")",
-                "Order cohort SHA-256 (salted): " + cohort];
+                skuLine, "Order cohort SHA-256 (salted): " + cohort];
     var counts = "Order targets: " + total + " submitted, " + matched.length + " matched, " + unmatched.length +
       " unmatched custom harvest";
-    var tail = ["Fulfillment mode: " + mode, "No pay: " + (noPay ? "true" : "false"), "Stock status: " + stock,
+    var tail = ["Fulfillment mode: " + mode, "No pay: " + (noPay ? "true" : "false"), stockLine,
                 noPay ? L.no_pay : L.quote_first].concat(noPay ? [] : ["Settlement network: " + rail.label]);
     var mailBody = head.concat([counts + " (" + named.length + " listed below)."], named, tail,
                                [L.mail_request, data.channels.mail_reply_line]).join("\n");

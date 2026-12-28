@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.2 index (986 verified B2B domains, 200 live Polymarket cliffs). 100% in-browser, zero backend.">
+  <meta name="description" content="Paste 1-100 B2B domains or Polymarket markets and instantly see which are already in stock in the GitHub Release v0.9.2 index (1059 verified B2B domains, 200 live Polymarket cliffs). 100% in-browser, zero backend.">
   <title>Release Inspector &mdash; see which of your targets are already in stock</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -26,7 +26,7 @@
     </nav>
 
     <header class="hero">
-      <p class="eyebrow">GitHub Release v0.9.2 &middot; 986 verified B2B domains &middot; 200 live Polymarket liquidity cliffs &middot; 1,186 targets &middot; 29 public Gists</p>
+      <p class="eyebrow">GitHub Release v0.9.2 &middot; 1059 verified B2B domains &middot; 200 live Polymarket liquidity cliffs &middot; 1,259 targets &middot; 29 public Gists</p>
       <h1>Paste your targets. See what is already in stock.</h1>
       <p class="lede">Drop 1&ndash;100 B2B company domains or Polymarket market slugs and keywords. Matching runs
         100% in this tab against the Release v0.9.2 index &mdash; no backend, no account, no third-party request
@@ -107,7 +107,7 @@
       <p class="muted">Each command runs in a fail-closed <code>( ... )</code> subshell: it downloads into a throwaway
         <code>mktemp -d</code> folder, stops unless the pinned SHA-256 matches, then runs the offline self-test.</p>
       <article class="verify-item" id="cmd-v092-box">
-        <h3>GitHub Release v0.9.2 buyer bundle (latest — 986 B2B + 125 bundled cliffs = 1,111 targets; live index expanded to 200 cliffs = 1,186 targets, 29 Gists)</h3>
+        <h3>GitHub Release v0.9.2 buyer bundle (latest — 986 B2B + 125 bundled cliffs = 1,111 targets; live index expanded to 1,059 B2B + 200 cliffs = 1,259 targets, 29 Gists)</h3>
         <p class="muted small"><a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz" target="_blank" rel="noopener noreferrer">polyedge_buyer_quickstart_bundle_v0.9.2.tar.gz</a> &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/download/v0.9.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> (113 bytes) &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">Release v0.9.2</a> &middot; 181,066 bytes &middot; 10 files &middot; SHA-256 <code>bb45f0973184c730d3adb0a315cbaed7f8c6972ee05f43b6948195bcfb9e59d2</code> &middot; helper self-test 63/63</p>
         <pre id="cmd-v092" class="cmd">( set -euo pipefail
   d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT; cd "$d"
@@ -189,9 +189,10 @@
 
     <footer class="muted small">
       <p>Index <code>inspector-index.json</code> &middot; schema storefront-release-inspector-index/v1 &middot; snapshot <code>2026-12-26T12:34:22Z</code>
-        &middot; Release v0.9.2 (1,186 live targets, 29 public Gists) &middot; 985
-        orderable of 986 B2B domains (872 verified baseline + 56 fresh live ATS +
-        58 fresh ATS AI security/infra) &middot; 200 Polymarket cliffs (50
+        &middot; Release v0.9.2 (1,259 live targets, 29 public Gists) &middot; 1058
+        orderable of 1059 B2B domains (872 verified baseline + 56 fresh live ATS +
+        58 fresh ATS AI security/infra + 73 fresh ATS Web3/Stablecoin/Fintech)
+        &middot; 200 Polymarket cliffs (50
         Dec-27 baseline + 75 weekend expansion + 75 Q1-2027 Macro/Fed/Geopolitics/AI/Crypto,
         149 SEVERE_CLIFF). Your list stays in this tab:
         nothing is uploaded, stored or sent until you click a button above.</p>

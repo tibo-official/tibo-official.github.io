@@ -6,8 +6,8 @@
   'use strict';
 
   var INDEX_SCHEMA = 'storefront-release-inspector-index/v1';
-  var EXPECTED = {b2b_index_total: 986, b2b_baseline: 872, b2b_fresh: 56, b2b_sec_infra: 58,
-                  poly_markets: 200, poly_baseline: 50, poly_expansion: 75, poly_q1_2027: 75,
+  var EXPECTED = {b2b_index_total: 1059, b2b_baseline: 872, b2b_fresh: 56, b2b_sec_infra: 58,
+                  b2b_web3_fintech: 73, poly_markets: 200, poly_baseline: 50, poly_expansion: 75, poly_q1_2027: 75,
                   poly_severe_cliffs: 149};
   var MODES = ['auto', 'b2b', 'poly'];
   var SALT_RE = /^[0-9a-z-]{1,64}$/;
@@ -144,6 +144,7 @@
     // Fail closed on a drifted or truncated index.
     if (t.b2b_index_total !== EXPECTED.b2b_index_total || t.b2b_baseline !== EXPECTED.b2b_baseline ||
         t.b2b_fresh !== EXPECTED.b2b_fresh || t.b2b_sec_infra !== EXPECTED.b2b_sec_infra ||
+        t.b2b_web3_fintech !== EXPECTED.b2b_web3_fintech ||
         t.poly_markets !== EXPECTED.poly_markets || t.poly_baseline !== EXPECTED.poly_baseline ||
         t.poly_expansion !== EXPECTED.poly_expansion || t.poly_q1_2027 !== EXPECTED.poly_q1_2027 ||
         t.poly_severe_cliffs !== EXPECTED.poly_severe_cliffs ||
@@ -286,7 +287,7 @@
   function compose(idx, mode, m, rec, salt, rejectedCount) {
     var raw = idx.raw, s = raw.slices[rec.slice], sku = s.sku, L = raw.lines, rel = raw.release.tag;
     var price = raw.skus[sku].price_usd, poly = mode === 'poly', matched = m.matched.slice(), unmatched = m.unmatched.slice();
-    var total = matched.length + unmatched.length, reasons = [], noPay, fmode, stock, digest, ticket, subject, scopeLine;
+    var total = matched.length + unmatched.length, reasons = [], noPay, fmode, stock, stockLine, digest, ticket, subject, scopeLine;
     var counts, lead, metaLines, body, mail, title, publicOrder, publicOrderRaw, notes, values, issue, embed, order, summary;
     if (unmatched.length > 0) { reasons.push(raw.no_pay_reasons[0]); }
     if (matched.length === 0) { reasons.push(raw.no_pay_reasons[1]); }
@@ -318,12 +319,14 @@
       'Source: ' + raw.page_url + ' (in-browser, zero backend) against the GitHub Release ' + rel +
         ' B2B index (' + raw.totals.b2b_index_total + ' B2B domains), snapshot ' + raw.snapshot_utc
     ];
+    // V34 P0-01: explicit Stock-Status custom_live_harvest (no_pay=true, QUOTE_ONLY) on every pure-miss / mixed mailto.
+    stockLine = noPay ? 'Stock-Status: custom_live_harvest (no_pay=true, QUOTE_ONLY)' : 'Stock-Status: ' + stock;
     body = [lead]
       .concat(matched.map(function (x) { return raw.prefixes.target + x; }))
       .concat(unmatched.map(function (x) { return raw.prefixes.custom + x; }))
       .concat(metaLines)
       .concat([scopeLine, 'Cohort SHA-256 (salted): ' + digest, 'Cohort salt: ' + salt, counts + ' (all listed above).',
-               'Fulfillment mode: ' + fmode, 'No pay: ' + (noPay ? 'true' : 'false'), 'Stock status: ' + stock,
+               'Fulfillment mode: ' + fmode, 'No pay: ' + (noPay ? 'true' : 'false'), stockLine,
                noPay ? L.no_pay : L.quote_first, noPay ? L.mail_request_no_pay : L.mail_request_in_stock, L.mail_reply]);
     mail = 'mailto:' + raw.contact.email + '?subject=' + enc(subject) + '&body=' + enc(body.join('\n'));
     title = raw.issue.title_prefix + [ticket, sku, s.scope, 'targets ' + total, 'cohort ' + digest.slice(0, 12)].join(' \u00b7 ');
