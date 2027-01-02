@@ -2,1278 +2,219 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tibo Data Tools — Zero-Private-Key Polymarket Audits &amp; Structured B2B Data Packs</title>
-  <meta name="description" content="Read-only Polymarket wallet conservation audits (activity pre-fee nominal basis), ATS hiring snapshots, and Google Ads Transparency feeds. Download verified sanitized samples before requesting a quote.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Tibo Data Tools — Structured B2B Competitor Diffs &amp; SEC Footnote Workpapers</title>
+  <meta name="description" content="Deterministic competitor pricing, offer, and storefront schema diff feeds for B2B agencies, plus citation-backed SEC EDGAR iXBRL footnote workpapers for SaaS CFO and tax practices.">
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b0f14;
       --bg-elev: #111722;
-      --bg-card: #131a26;
-      --bg-code: #0d121a;
+      --card: #131a26;
+      --code: #0d121a;
       --border: #232d3f;
-      --border-strong: #324159;
+      --border-strong: #33425c;
       --text: #e6edf3;
-      --text-muted: #9aa7b8;
-      --text-dim: #738296;
+      --muted: #9aa7b8;
       --accent: #58a6ff;
       --accent-hover: #79b8ff;
-      --accent-soft: rgba(88, 166, 255, 0.12);
       --green: #3fb950;
-      --green-soft: rgba(63, 185, 80, 0.14);
-      --amber: #d29922;
-      --amber-soft: rgba(210, 153, 34, 0.14);
-      --radius: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --green-bg: rgba(63, 185, 80, 0.12);
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background-color: var(--bg);
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 76px; }
+    nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
     }
-
-    a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11, 15, 20, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 58px;
-    }
-
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.01em;
     }
-
-    .brand:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px var(--green-soft);
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav-links a {
-      color: var(--text-muted);
-      font-size: 13px;
-      font-family: var(--font-mono);
+      color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
     }
-
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: none;
+    .nav-links a:hover, a:hover { color: var(--accent-hover); border-color: var(--border-strong); }
+    a { color: var(--accent); text-decoration: none; }
+    h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; color: #fff; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; color: #fff; }
+    h3 { font-size: 1.05rem; margin: 0 0 8px; color: #fff; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 780px; margin: 0 0 22px; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--green);
+      background: var(--green-bg); border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
     }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--bg-elev);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow strong {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(28px, 4.2vw, 40px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      font-weight: 700;
-      max-width: 820px;
-    }
-
-    .hero-sub {
-      margin: 0 0 28px;
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 720px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 26px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius);
-      font-size: 14px;
-      font-weight: 600;
-      font-family: var(--font-mono);
-      border: 1px solid var(--border-strong);
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.94rem;
+      text-decoration: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
     }
-
-    .btn:hover {
-      text-decoration: none;
+    .btn-primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+    .btn-primary:hover { background: #388bfd; color: #fff; }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 18px 0 30px;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #08101a;
+    .trust-item {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; font-size: 0.88rem; color: var(--muted);
     }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #08101a;
+    .trust-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 14px 0; }
+    .grid .card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-line { font-size: 0.92rem; color: var(--green); font-weight: 600; margin: 6px 0 10px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
     }
-
-    .btn-secondary {
-      background: var(--bg-elev);
-      color: var(--text);
+    pre {
+      background: var(--code); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; overflow-x: auto; color: #d0d7de; margin: 10px 0;
     }
-
-    .btn-secondary:hover {
-      background: #1a2333;
-      border-color: var(--accent);
-      color: var(--text);
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    footer {
+      margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }
-
-    .hero-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .hero-specs code {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    /* Sections */
-    section {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-head {
-      margin-bottom: 26px;
-    }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-
-    h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-
-    .section-desc {
-      margin: 0;
-      color: var(--text-muted);
-      max-width: 760px;
-    }
-
-    /* Grids & Cards */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      background: var(--bg-code);
-    }
-
-    .tag-open {
-      color: var(--green);
-      border-color: rgba(63, 185, 80, 0.35);
-      background: var(--green-soft);
-    }
-
-    .tag-pending {
-      color: var(--amber);
-      border-color: rgba(210, 153, 34, 0.35);
-      background: var(--amber-soft);
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      line-height: 1.3;
-    }
-
-    .price-row {
-      margin: 6px 0 14px;
-      padding: 10px 12px;
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: var(--font-mono);
-    }
-
-    .price-main {
-      display: block;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .price-sub {
-      display: block;
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .card p {
-      margin: 0 0 14px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .spec-list {
-      margin: 0 0 18px;
-      padding: 0;
-      list-style: none;
-      font-size: 13px;
-      color: var(--text-muted);
-      flex-grow: 1;
-    }
-
-    .spec-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 7px;
-    }
-
-    .spec-list li::before {
-      content: ">";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
-
-    .spec-list code,
-    .note-box code,
-    .sample-meta code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text);
-      background: var(--bg-code);
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
-
-    .card-footer {
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-
-    /* Samples List */
-    .sample-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .sample-row {
-      display: grid;
-      grid-template-columns: minmax(190px, 230px) 1fr auto;
-      align-items: center;
-      gap: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-
-    .sample-sku {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      display: block;
-    }
-
-    .sample-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    .sample-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      word-break: break-word;
-    }
-
-    /* Steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .step {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .step-num {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(88, 166, 255, 0.3);
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .step h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-    }
-
-    .step p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .note-box {
-      margin-top: 18px;
-      padding: 15px 18px;
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .note-box strong {
-      color: var(--text);
-    }
-
-    /* Footer */
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-    }
-
-    .site-footer {
-      padding: 28px 0 40px;
-      border-top: 1px solid var(--border);
-      color: var(--text-dim);
-      font-size: 12px;
-      font-family: var(--font-mono);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px 24px;
-    }
-
-    @media (max-width: 900px) {
-      .cards-grid,
-      .two-col-grid,
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sample-row {
-        grid-template-columns: 1fr;
-        align-items: stretch;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 44px 0 36px;
-      }
-
-      section {
-        padding: 40px 0;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-    }
-    /* explorer:begin (generated by storefront_preview_builder.py) */
-    #explorer [hidden] { display: none !important; }
-    .explorer-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .explorer-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
-    .explorer-stat-num { display: block; font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--green); }
-    .explorer-stat-label { display: block; font-size: 12px; color: var(--text-muted); }
-    .explorer-app, .explorer-order { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
-    .explorer-tabs, .explorer-pills, .explorer-selects, .explorer-ctas, .explorer-chain-bar, .explorer-basket { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .explorer-tab, .explorer-pill, .explorer-add { font-family: var(--font-mono); font-size: 12px; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-    .explorer-tab { border-radius: var(--radius); font-size: 13px; padding: 8px 14px; }
-    .explorer-tab[aria-selected="true"], .explorer-pill[aria-pressed="true"], .explorer-add[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .explorer-tab:hover, .explorer-pill:hover, .explorer-add:hover { border-color: var(--accent); }
-    .explorer-tab:focus-visible, .explorer-pill:focus-visible, .explorer-add:focus-visible, .explorer-select:focus-visible, .explorer-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .explorer-add[disabled] { opacity: 0.45; cursor: not-allowed; }
-    .explorer-field { display: inline-flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted); }
-    .explorer-select { font-family: var(--font-mono); font-size: 13px; color: var(--text); background: var(--bg-code); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 7px 10px; }
-    .explorer-status { font-size: 13px; color: var(--text-muted); margin: 4px 0 10px; }
-    .explorer-prefix-readout { font-family: var(--font-mono); font-size: 12px; color: var(--green); margin: 0 0 12px; }
-    .explorer-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
-    .explorer-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .explorer-table th, .explorer-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    .explorer-table th { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elev); }
-    .explorer-table code { font-family: var(--font-mono); color: var(--text); }
-    .explorer-num { text-align: right !important; font-family: var(--font-mono); }
-    .explorer-row { cursor: pointer; }
-    .explorer-row:hover { background: var(--accent-soft); }
-    .explorer-more { margin-top: 12px; }
-    .explorer-detail { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--green); background: var(--green-soft); border-radius: var(--radius); font-size: 13px; }
-    .explorer-detail p { margin: 4px 0 0; }
-    .explorer-chain-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
-    .explorer-chain { font-family: var(--font-mono); font-size: 12px; color: var(--green); background: var(--green-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }
-    .explorer-basket-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-    .explorer-basket-pills { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-    .explorer-order-note { font-size: 12px; color: var(--text-dim); margin: 6px 0 10px; }
-    .explorer-static-ctas { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-muted); }
-    .explorer-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
-    .explorer-quick-actions .btn { cursor: pointer; }
-    .explorer-action-status { font-family: var(--font-mono); font-size: 12px; color: var(--green); white-space: pre-wrap; margin: 0 0 10px; }
-    .explorer-pub-toggle { cursor: pointer; }
-    .explorer-pub-toggle[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .explorer-pub-toggle[disabled] { opacity: 0.45; cursor: not-allowed; }
-    .microapp-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 10px; }
-    .microapp-nav a { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 10px; }
-    .microapp-nav a:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
-    .microapp-nav a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    @media (max-width: 640px) { .microapp-nav { flex-wrap: nowrap; overflow-x: auto; } .microapp-nav a { white-space: nowrap; } }
-    .explorer-proof { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; }
-    .explorer-proof-row { margin: 4px 0; font-size: 13px; color: var(--text-muted); }
-    .explorer-proof-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
-    .hero-inspector-card { background: var(--bg-card); border: 1px solid var(--border-strong); border-left: 3px solid var(--green); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 24px; }
-    .hero-inspector-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .hero-inspector-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-    .hero-inspector-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 8px; }
-    .hero-inspector-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .hero-inspector-foot { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
-    /* explorer:end */
-  </style>
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>tibo-official</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#catalog">SKUs</a>
-        <a href="#samples">Samples</a>
-        <a href="#reports">Reports</a>
-        <a href="#explorer">Explorer</a>
-        <a href="#coverage">11.0k Coverage</a>
-        <a href="#settlement">Ordering</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-    <nav class="container microapp-nav" id="microapp-nav" aria-label="Storefront apps">
-      <a href="/" aria-current="page">Catalog</a>
-      <a href="/simulator/">Simulator</a>
-      <a href="/b2b-radar/">B2B Radar</a>
-      <a href="/verify/">Verify</a>
-      <a href="/compare/">Compare &amp; ROI</a>
-      <a href="/schema/">Schema &amp; Feeds</a>
-      <a href="/checkout/">Checkout</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/estimator/">Estimator</a>
-      <a href="/cookbook/">Cookbook</a>
+  <main>
+    
+    <nav aria-label="Site navigation">
+      <a class="brand" href="/"><span class="dot"></span>Tibo Data Tools</a>
+      <div class="nav-links">
+        <a href="/">Home &amp; Catalog</a>
+        <a href="/checkout/">Pilot Checkout</a>
+        <a href="/verify/">Schema &amp; QA</a>
+        <a href="/faq/">Procurement FAQ</a>
+        <a href="/terms/">Terms &amp; Refunds</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
     </nav>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">
-          <strong>ZERO PRIVATE KEYS</strong>
-          <span>Read-only public endpoints &middot; Deterministic 5-file .tar.gz &middot; Sample-first</span>
-        </div>
-        <h1>Tibo Data Tools</h1>
-        <p class="hero-sub">
-          Reproducible Polymarket wallet conservation audits, normalized multi-ATS hiring snapshots,
-          and strict domain-bound Google Ads Transparency feeds. Download real sanitized samples directly
-          before scoping a batch delivery.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" id="hero-checkout-cta" href="/checkout/">Instant 33-Slice Checkout &amp; Quote Builder</a>
-          <a class="btn btn-secondary" id="hero-private-email-cta" href="mailto:tibo95271@gmail.com?subject=Private%20Email%20Sample%20Request%20%E2%80%94%20Tibo%20Data%20Tools%20(no%20GitHub%20handle)&amp;body=Request%3A%20instant%20sanitized%20sample%20%2B%20private%20USDC%2FUSDT%20quote%0AInterested%20in%3A%20POLY-AUDIT-50%20%2F%20ATS-SNAPSHOT-25%20%2F%20ADS-RADAR-25%20(keep%20the%20ones%20you%20want)%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">1-Click Private Email Sample (&lt;5m Auto-Reply · No GitHub Handle)</a>
-          <a class="btn btn-primary" href="#samples">Download Sanitized Samples</a>
-          <a class="btn btn-secondary" href="mailto:tibo95271@gmail.com?subject=Scope%20and%20Quote%20Request%20-%20Tibo%20Data%20Tools">Email Target Scope</a>
-          <a class="btn btn-secondary" href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">GitHub: polyedge-audit</a>
-        </div>
-        <aside class="hero-inspector-card" id="hero-release-inspector-card" aria-label="Release v0.9.2 Batch Target Matcher">
-          <div class="hero-inspector-head">
-            <span class="tag tag-open">RELEASE v0.9.2 &middot; IN-BROWSER MATCHER</span>
-            <span class="hero-inspector-meta">986 B2B domains &middot; 125 live Polymarket cliffs &middot; 1,111 targets &middot; $0 due upfront on custom/mixed lists</span>
-          </div>
-          <div class="hero-inspector-body">
-            <a class="btn btn-primary hero-inspector-cta" id="hero-release-inspector-cta" href="./release-inspector/">Batch-Match Your Domains or Polymarket Slugs -&gt; Instant Sample &amp; Scope</a>
-            <div class="hero-inspector-presets" role="group" aria-label="Release Inspector quick presets">
-            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="all" data-inspector-href="./release-inspector/" aria-pressed="true">All v0.9.2 Targets</button>
-            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="b2b" data-inspector-href="./release-inspector/#mode=b2b&amp;targets=stripe.com,databricks.com,cloudflare.com" aria-pressed="false">Try B2B Domains</button>
-            <button type="button" class="explorer-pill hero-inspector-pill" data-inspector-preset="poly" data-inspector-href="./release-inspector/#mode=poly&amp;targets=nfl-sf-kc-2026-12-27" aria-pressed="false">Try Polymarket Slugs</button>
-            </div>
-          </div>
-          <p class="hero-inspector-foot"><span id="hero-release-inspector-status" role="status" aria-live="polite">Opens ./release-inspector/ across 986 B2B domains + 125 live Polymarket cliffs.</span> &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">Release v0.9.2</a> &middot; <a href="https://github.com/tibo-official/polyedge-audit/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">Prior Release v0.9.1</a> &middot; <a href="https://gist.github.com/tibo-official/ebbf3b098746075e102499a4ccdc883e" target="_blank" rel="noopener noreferrer">Public Gist #28 CLI</a></p>
-        </aside>
-        <div class="hero-specs">
-          <span>Archive: <code>data.csv + data.jsonl + summary.json + METHODOLOGY.md + SHA256SUMS.txt</code></span>
-          <span>Polymarket Basis: <code>activity_pre_fee_nominal</code></span>
-          <span>Custody: <code>Zero private keys, zero wallet signing</code></span>
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">01 / Fixed-Scope Data Audit SKUs</p>
-          <h2>Three Reproducible Read-Only Delivery Packs</h2>
-          <p class="section-desc">
-            Every pack ships as a single deterministic 5-file <code>.tar.gz</code> archive verified by
-            <code>SHA256SUMS.txt</code>. Inspect the live sanitized sample files below before sending any target list.
-          </p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">POLY-AUDIT-50</span>
-              <span class="tag">32 Columns</span>
-            </div>
-            <h3>Polymarket Wallet Conservation Audit</h3>
-            <div class="price-row">
-              <span class="price-main">$49 flat</span>
-              <span class="price-sub">Up to 50 wallets &middot; 32-column CSV + JSONL</span>
-            </div>
-            <p>
-              Pure-stdlib cursor-paginated <code>/v2/activity</code> audit screening directional wallets on an
-              explicit <strong>activity pre-fee nominal basis</strong>.
-            </p>
-            <ul class="spec-list">
-              <li>Verifies <code>TRADE.usdc_size</code> vs <code>round(size * price, 6)</code> with no invented fee deductions; discloses missing fee rates at a conservative <code>0.05</code> upper bound separately.</li>
-              <li>Fail-closed conservation ledger: any <code>CONVERSION</code> or pre-window share deficit enters the conservation-unknown set.</li>
-              <li>Wallets with <code>conservation_unknown_ratio &gt; 20%</code> are automatically excluded from clean rows and documented in <code>summary.json</code>.</li>
-              <li>Read-only public APIs only; companion open-source CLI available on GitHub.</li>
-            </ul>
-            <div class="card-footer">
-              <a href="samples/poly-audit-50-sample.csv" download>Download 32-col Sample</a>
-              <a href="mailto:tibo95271@gmail.com?subject=POLY-AUDIT-50%20Scope%20Request">Lock Scope &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">ATS-SNAPSHOT-25</span>
-              <span class="tag">15 Columns</span>
-            </div>
-            <h3>Multi-ATS Hiring Signal Snapshot</h3>
-            <div class="price-row">
-              <span class="price-main">$39 flat</span>
-              <span class="price-sub">Up to 25 companies &middot; 15-column CSV + JSONL</span>
-            </div>
-            <p>
-              Normalized public job-board extraction across Greenhouse, Lever, Ashby, and Workday with
-              SSRF-hardened public-IP verification and deterministic deduplication.
-            </p>
-            <ul class="spec-list">
-              <li>Unified 15-column schema: domain, ATS platform, slug, dedup key, raw job ID, title, department, team, location, remote flag, employment type, timestamps, URL, and SHA-256 <code>content_hash</code>.</li>
-              <li>Deterministic deduplication checks <code>raw_job_id is None</code> before falling back to canonical job URL (never drops numeric ID <code>0</code>).</li>
-              <li>CSV formula-injection neutralization and strict RFC 8259 JSONL output.</li>
-              <li>Public job-board endpoints only; no login walls or private HR portals.</li>
-            </ul>
-            <div class="card-footer">
-              <a href="samples/ats-snapshot-25-sample.csv" download>Download 15-col Sample</a>
-              <a href="mailto:tibo95271@gmail.com?subject=ATS-SNAPSHOT-25%20Scope%20Request">Lock Scope &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">ADS-RADAR-25</span>
-              <span class="tag">13 Columns</span>
-            </div>
-            <h3>Google Ads Transparency Domain Pack</h3>
-            <div class="price-row">
-              <span class="price-main">$59 flat</span>
-              <span class="price-sub">Up to 25 target domains &middot; 13-column CSV + JSONL</span>
-            </div>
-            <p>
-              Public Google Ads Transparency Center creative snapshots with strict RPC field <code>"14"</code>
-              target-domain binding for clean brand-level analysis.
-            </p>
-            <ul class="spec-list">
-              <li>Normalized 13-column schema: target domain, matched domain (<code>field "14"</code>), advertiser ID/name/region, creative ID/format, first/last shown UTC, preview &amp; transparency URLs, <code>content_hash</code>.</li>
-              <li>Strict domain binding: only creatives where field <code>"14"</code> matches the target domain enter primary rows (<code>C_complete</code>).</li>
-              <li>Advertiser-ID reverse lookups return field <code>"14" = None</code> and are always disclosed separately, never mixed into domain rows.</li>
-              <li>Public Transparency Center disclosures only (no private spend, bids, or CTR).</li>
-            </ul>
-            <div class="card-footer">
-              <a href="samples/ads-radar-25-sample.csv" download>Download 13-col Sample</a>
-              <a href="mailto:tibo95271@gmail.com?subject=ADS-RADAR-25%20Scope%20Request">Lock Scope &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="samples">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">02 / Direct Public Samples (HTTP 200)</p>
-          <h2>Inspect Real Sanitized Schema Samples Before Ordering</h2>
-          <p class="section-desc">
-            Every sample file below is generated directly from live public endpoints using our production packager,
-            sanitized for public distribution, and scanned clean before publication.
-          </p>
-        </div>
-
-        <div class="sample-list">
-          <div class="sample-row">
-            <div>
-              <span class="sample-sku">poly-audit-50-sample.csv</span>
-              <span class="sample-sub">32 columns &middot; 15 conserved wallets</span>
-            </div>
-            <div class="sample-meta">
-              Live multi-board Polymarket audit on <code>activity_pre_fee_nominal</code> basis (10 copy-eligible + 5 disqualified conserved wallets; handles anonymized; wallets with &gt;20% conservation-unknown filtered out).
-              <br>SHA-256: <code>92b55d43d1032e8d...85088b7d</code>
-            </div>
-            <a class="btn btn-secondary" href="samples/poly-audit-50-sample.csv" download>Download CSV</a>
-          </div>
-
-          <div class="sample-row">
-            <div>
-              <span class="sample-sku">ats-snapshot-25-sample.csv</span>
-              <span class="sample-sub">15 columns &middot; 20 live roles</span>
-            </div>
-            <div class="sample-meta">
-              Live normalized postings across Greenhouse, Ashby, and Lever with deterministic <code>dedup_key</code> and recomputed SHA-256 <code>content_hash</code>.
-              <br>SHA-256: <code>164a8da598fedea2...74846a64</code>
-            </div>
-            <a class="btn btn-secondary" href="samples/ats-snapshot-25-sample.csv" download>Download CSV</a>
-          </div>
-
-          <div class="sample-row">
-            <div>
-              <span class="sample-sku">ads-radar-25-sample.csv</span>
-              <span class="sample-sub">13 columns &middot; 20 US creatives</span>
-            </div>
-            <div class="sample-meta">
-              Live Google Ads Transparency Center creatives across B2B SaaS domains, strictly bound on RPC field <code>"14"</code> domain match with recomputed <code>content_hash</code>.
-              <br>SHA-256: <code>4f9049ba5d4ee8a7...8355f7fa</code>
-            </div>
-            <a class="btn btn-secondary" href="samples/ads-radar-25-sample.csv" download>Download CSV</a>
-          </div>
-
-          <div class="sample-row">
-            <div>
-              <span class="sample-sku">b2b-verified-coverage.csv</span>
-              <span class="sample-sub">9 columns &middot; 872 verified B2B domains</span>
-            </div>
-            <div class="sample-meta">
-              Domain-level union of first-party bound ATS boards (<code>evidence_version = 4</code>) and field <code>"14"</code> probed Ads domains: pool flags, ATS platform &amp; binding method, open/remote role counts, and domain-bound creative counts (zero advertiser IDs, wallets, or handles). Aggregate metrics: <a href="samples/catalog-coverage.json">catalog-coverage.json</a>.
-              <br>SHA-256: <code>df27e7d2339c9da4...72f79ef7</code>
-            </div>
-            <a class="btn btn-secondary" href="samples/b2b-verified-coverage.csv" download>Download CSV</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reports">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">03 / Public Benchmark Reports &amp; Recompute Bundles</p>
-          <h2>Open Methodology Benchmarks (Zero-Dependency Recompute)</h2>
-          <p class="section-desc">
-            Public empirical studies published with zero-dependency Python standard-library recompute bundles so anyone
-            can verify every metric offline from raw public snapshots.
-          </p>
-        </div>
-
-        <div class="two-col-grid">
-          <article class="card" data-report-slug="polymarket-top200-audit">
-            <div class="card-top">
-              <span class="tag">Benchmark Report A</span>
-              <span class="tag tag-open">Published &middot; Verified Live</span>
-            </div>
-            <h3>polymarket-top200-audit</h3>
-            <p>
-              Monthly Top-200 Polymarket wallets on the <code>activity_pre_fee_nominal</code> basis: 14 of 200 wallets
-              conservation-ok, 8 copy-eligible, 512 <code>CONVERSION</code> events fail-closed; median
-              <code>$500</code> slippage 364.94 bps across 30 live books.
-            </p>
-            <div class="card-footer">
-              <a href="reports/polymarket-top200-audit/">Read Report &rarr;</a>
-              <a href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/polymarket-top200-audit">Recompute Bundle &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card" data-report-slug="ai-saas-signals-2026q4">
-            <div class="card-top">
-              <span class="tag">Benchmark Report B</span>
-              <span class="tag tag-open">Published &middot; Verified Live</span>
-            </div>
-            <h3>ai-saas-signals-2026q4</h3>
-            <p>
-              261 YC B2B AI companies (<code>team_size &ge; 25</code>) &rarr; pinned 70-company ATS-bound seed with
-              1,640 open roles; 53 run field <code>"14"</code> domain-bound US ads (7d), 5
-              <code>ZERO_ADS_VERIFIED</code>, legal-entity reverse lookups disclosed separately.
-            </p>
-            <div class="card-footer">
-              <a href="reports/ai-saas-signals-2026q4/">Read Report &rarr;</a>
-              <a href="https://github.com/tibo-official/polyedge-audit/tree/main/reports/ai-saas-signals-2026q4">Recompute Bundle &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="explorer">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">03b / Instant Preview Explorer (2026-12-26 Snapshot)</p>
-          <h2>Explore 872 Verified B2B Domains &amp; 120 Audited Wallet Profiles Before You Order</h2>
-          <p class="section-desc">
-            Zero-input, read-only explorer: filter with buttons and dropdowns, add up to 25 domains to your scope, then request an instant sample through the GitHub Issue Form or by email. Deep links via
-            <code>#explore=...</code> &middot; data: <a href="samples/instant-preview-index.json"><code>instant-preview-index.json</code></a> (anonymized profile IDs, zero wallets or handles).
-          </p>
-        </div>
-
-        <div class="explorer-summary">
-          <div class="explorer-stat"><span class="explorer-stat-num">872</span><span class="explorer-stat-label">verified B2B domains</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">13,598</span><span class="explorer-stat-label">open roles across 412 ATS boards</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">454</span><span class="explorer-stat-label">domains running US ads (13,253 creatives)</span></div>
-          <div class="explorer-stat"><span class="explorer-stat-num">10,216</span><span class="explorer-stat-label">Polymarket wallets audited (169 copy-eligible)</span></div>
-          <div class="explorer-stat" title="Explorer traps cohort (cohort_traps): sample profiles disqualified as two-sided MM, arb/conversion noise or sub-180s holds; neither the fee-illusion nor the rebate-dependent audit count."><span class="explorer-stat-num">70 / 30</span><span class="explorer-stat-label">sample profiles: copy-eligible / MM-arb-HFT disqualified (500ms / 2s copy-decay replay metrics included)</span></div>
-          <div class="explorer-stat" title="Fee-illusion trap: conservation-clean pre-fee winner whose post-fee net PnL flips to $0 or below (fee_illusion_flag)."><span class="explorer-stat-num">154</span><span class="explorer-stat-label">fee-illusion traps: pre-fee winners (26.88% of 573) flipping to &le;$0 post-fee, across 10,216 audited wallets</span></div>
-          <div class="explorer-stat" title="Maker-rebate-dependent wallet: headline PnL leans on maker rebates / liquidity rewards (maker_rebate_dependent_flag); a separate flag, not a fee-illusion trap."><span class="explorer-stat-num">1,531</span><span class="explorer-stat-label">maker-rebate-dependent wallets (14.99% of 10,216 audited) &mdash; separate flag, not fee-illusion traps</span></div>
-        </div>
-
-        <div class="explorer-app" id="explorer-app" data-explorer-state="static">
-          <div class="explorer-tabs" id="explorer-tabs" role="tablist" aria-label="Explorer dataset" hidden>
-            <button type="button" class="explorer-tab" role="tab" data-mode="b2b" data-value="b2b" aria-selected="true">B2B Domain Signals (ATS + Google Ads)</button>
-            <button type="button" class="explorer-tab" role="tab" data-mode="poly" data-value="poly" aria-selected="false">Polymarket Copy-Decay &amp; Conservation Cohorts</button>
-          </div>
-          <div class="explorer-filterbar" id="explorer-b2b-filterbar" hidden>
-            <div class="explorer-pills" role="group" aria-label="Alphabet bucket quick jump">
-              <button type="button" class="explorer-pill" data-group="all" data-value="all" aria-pressed="true">All</button>
-              <button type="button" class="explorer-pill" data-group="A-D" data-value="A-D" aria-pressed="false">A–D</button>
-              <button type="button" class="explorer-pill" data-group="E-H" data-value="E-H" aria-pressed="false">E–H</button>
-              <button type="button" class="explorer-pill" data-group="I-L" data-value="I-L" aria-pressed="false">I–L</button>
-              <button type="button" class="explorer-pill" data-group="M-P" data-value="M-P" aria-pressed="false">M–P</button>
-              <button type="button" class="explorer-pill" data-group="Q-T" data-value="Q-T" aria-pressed="false">Q–T</button>
-              <button type="button" class="explorer-pill" data-group="U-Z" data-value="U-Z" aria-pressed="false">U–Z</button>
-              <button type="button" class="explorer-pill" data-group="0-9" data-value="0-9" aria-pressed="false">0–9</button>
-            </div>
-            <div class="explorer-selects">
-              <label class="explorer-field">Signal
-                <select id="explorer-signal" class="explorer-select">
-                  <option value="all" selected>All Verified Domains</option>
-                  <option value="dual">Dual Active (Hiring + Google Ads)</option>
-                  <option value="hiring25">Hiring 25+ Open Roles</option>
-                  <option value="remote10">Remote-Heavy (10+ Remote)</option>
-                  <option value="ads">Active Google Ads (Field &quot;14&quot;)</option>
-                  <option value="zeroads">Verified Zero-Ads (0 Creatives)</option>
-                </select>
-              </label>
-              <label class="explorer-field">ATS Platform
-                <select id="explorer-platform" class="explorer-select">
-                  <option value="all" selected>All Platforms</option>
-                  <option value="ashby">Ashby</option>
-                  <option value="greenhouse">Greenhouse</option>
-                  <option value="lever">Lever</option>
-                  <option value="workday">Workday</option>
-                </select>
-              </label>
-              <label class="explorer-field">Sort
-                <select id="explorer-sort" class="explorer-select">
-                  <option value="open" selected>Open Roles (High → Low)</option>
-                  <option value="ads">US Ad Creatives (High → Low)</option>
-                  <option value="remote">Remote Roles (High → Low)</option>
-                  <option value="domain">Domain (A → Z)</option>
-                </select>
-              </label>
-            </div>
-          </div>
-          <div class="explorer-filterbar" id="explorer-poly-filterbar" hidden>
-            <div class="explorer-pills" role="group" aria-label="Audit cohort">
-              <button type="button" class="explorer-pill" data-cohort="all" data-value="all" aria-pressed="true">All Audited Profiles</button>
-              <button type="button" class="explorer-pill" data-cohort="copy" data-value="copy" aria-pressed="false">6-Check Copy-Eligible</button>
-              <button type="button" class="explorer-pill" data-cohort="c500" data-value="c500" aria-pressed="false">Survives 500ms Copy</button>
-              <button type="button" class="explorer-pill" data-cohort="c2000" data-value="c2000" aria-pressed="false">Survives 2s Copy</button>
-              <button type="button" class="explorer-pill" data-cohort="deep" data-value="deep" aria-pressed="false">Ranks #201+ Uncrowded</button>
-              <button type="button" class="explorer-pill" data-cohort="traps" data-value="traps" aria-pressed="false" title="Explorer traps cohort (cohort_traps): sample profiles disqualified as two-sided MM, arb/conversion noise or sub-180s holds; neither the fee-illusion nor the rebate-dependent audit count.">MM / Arb / HFT Disqualified</button>
-            </div>
-            <div class="explorer-selects">
-              <label class="explorer-field">Sort
-                <select id="explorer-poly-sort" class="explorer-select">
-                  <option value="pre_pnl" selected>Pre-Fee Realized PnL</option>
-                  <option value="net">Post-Fee / 500ms Net PnL</option>
-                  <option value="vol">Reported Volume</option>
-                  <option value="hold">Median Hold Duration</option>
-                </select>
-              </label>
-              <label class="explorer-field">Market Sector
-                <select id="explorer-poly-sector" class="explorer-select">
-                  <option value="all" selected>All Sectors</option>
-                  <option value="sports">Sports</option>
-                  <option value="crypto">Crypto</option>
-                  <option value="politics">Politics</option>
-                  <option value="macro">Macro / Fed</option>
-                  <option value="tech_ai">Tech &amp; AI</option>
-                  <option value="culture">Culture</option>
-                  <option value="multi_sector">Multi-Sector</option>
-                  <option value="unclassified">Unclassified</option>
-                </select>
-              </label>
-              <label class="explorer-field">Wallet Prefix High Nibble
-                <select id="explorer-prefix-hi" class="explorer-select">
-                  <option value="all" selected>All (0x00–0xff)</option>
-                  <option value="0">0x0·</option>
-                  <option value="1">0x1·</option>
-                  <option value="2">0x2·</option>
-                  <option value="3">0x3·</option>
-                  <option value="4">0x4·</option>
-                  <option value="5">0x5·</option>
-                  <option value="6">0x6·</option>
-                  <option value="7">0x7·</option>
-                  <option value="8">0x8·</option>
-                  <option value="9">0x9·</option>
-                  <option value="a">0xa·</option>
-                  <option value="b">0xb·</option>
-                  <option value="c">0xc·</option>
-                  <option value="d">0xd·</option>
-                  <option value="e">0xe·</option>
-                  <option value="f">0xf·</option>
-                </select>
-              </label>
-              <label class="explorer-field">Wallet Prefix Low Nibble
-                <select id="explorer-prefix-lo" class="explorer-select">
-                  <option value="all" selected>Any 2nd hex (0–f)</option>
-                  <option value="0">·0</option>
-                  <option value="1">·1</option>
-                  <option value="2">·2</option>
-                  <option value="3">·3</option>
-                  <option value="4">·4</option>
-                  <option value="5">·5</option>
-                  <option value="6">·6</option>
-                  <option value="7">·7</option>
-                  <option value="8">·8</option>
-                  <option value="9">·9</option>
-                  <option value="a">·a</option>
-                  <option value="b">·b</option>
-                  <option value="c">·c</option>
-                  <option value="d">·d</option>
-                  <option value="e">·e</option>
-                  <option value="f">·f</option>
-                </select>
-              </label>
-            </div>
-            <p class="explorer-prefix-readout" id="explorer-prefix-readout" role="status" aria-live="polite" hidden></p>
-          </div>
-          <div class="explorer-basket" id="explorer-basket" hidden>
-            <span class="explorer-basket-label">Scope (<span id="explorer-basket-count">0</span>/25):</span>
-            <span class="explorer-basket-pills" id="explorer-basket-pills"></span>
-            <button type="button" class="explorer-pill" id="explorer-basket-clear">Clear Scope</button>
-          </div>
-          <p class="explorer-status" id="explorer-status" role="status" aria-live="polite">Static preview: top 15 of 872 verified B2B domains by open roles. Enable JavaScript to filter every listed domain and 120 audited wallet profiles.</p>
-          <div class="explorer-table-wrap">
-            <table class="explorer-table" id="explorer-table">
-              <thead id="explorer-thead"><tr><th scope="col">Domain</th><th scope="col">Bucket</th><th scope="col">ATS Platform</th><th scope="col" class="explorer-num">Open Roles</th><th scope="col" class="explorer-num">Remote</th><th scope="col" class="explorer-num">US Ad Creatives</th><th scope="col">Scope</th></tr></thead>
-              <tbody id="explorer-tbody">
-                <tr class="explorer-row"><td><code>anthropic.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">736</td><td class="explorer-num">62</td><td class="explorer-num">7</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>stripe.com</code></td><td>Q&ndash;T</td><td>Greenhouse</td><td class="explorer-num">721</td><td class="explorer-num">110</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>databricks.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">719</td><td class="explorer-num">70</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>cloudflare.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">542</td><td class="explorer-num">2</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>mongodb.com</code></td><td>M&ndash;P</td><td>Greenhouse</td><td class="explorer-num">441</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>datadoghq.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">375</td><td class="explorer-num">70</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>coreweave.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">332</td><td class="explorer-num">5</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>elastic.co</code></td><td>E&ndash;H</td><td>Greenhouse</td><td class="explorer-num">316</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>okta.com</code></td><td>M&ndash;P</td><td>Greenhouse</td><td class="explorer-num">314</td><td class="explorer-num">19</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>brex.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">283</td><td class="explorer-num">0</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>flexport.com</code></td><td>E&ndash;H</td><td>Greenhouse</td><td class="explorer-num">231</td><td class="explorer-num">4</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>coinbase.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">214</td><td class="explorer-num">190</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>qualtrics.com</code></td><td>Q&ndash;T</td><td>Greenhouse</td><td class="explorer-num">207</td><td class="explorer-num">50</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>airbnb.com</code></td><td>A&ndash;D</td><td>Greenhouse</td><td class="explorer-num">198</td><td class="explorer-num">11</td><td class="explorer-num">not probed</td><td>&mdash;</td></tr>
-                <tr class="explorer-row"><td><code>sierra.ai</code></td><td>Q&ndash;T</td><td>Ashby</td><td class="explorer-num">195</td><td class="explorer-num">23</td><td class="explorer-num">40</td><td>&mdash;</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <button type="button" class="btn btn-secondary explorer-more" id="explorer-more" hidden>Show 50 More</button>
-          <div class="explorer-detail" id="explorer-detail" role="region" aria-label="Row detail" hidden></div>
-        </div>
-
-        <div class="explorer-order" id="explorer-order">
-          <div class="explorer-chain-bar" role="list" aria-label="Accepted settlement networks">
-            <span class="explorer-chain-title">5-Chain USDC/USDT Settlement:</span>
-            <span class="explorer-chain">Base — USDC</span>
-            <span class="explorer-chain">Base — USDT</span>
-            <span class="explorer-chain">Arbitrum — USDC</span>
-            <span class="explorer-chain">Arbitrum — USDT</span>
-            <span class="explorer-chain">Polygon — USDC</span>
-            <span class="explorer-chain">Solana — USDC</span>
-            <span class="explorer-chain">Tron — USDT</span>
-          </div>
-          <div class="explorer-selects" id="explorer-order-filterbar" hidden>
-            <label class="explorer-field">SKU
-              <select id="explorer-sku" class="explorer-select">
-                <option value="ATS-SNAPSHOT-25" selected>ATS-SNAPSHOT-25 ($39 flat · up to 25 companies)</option>
-                <option value="ADS-RADAR-25">ADS-RADAR-25 ($59 flat · up to 25 domains)</option>
-                <option value="POLY-AUDIT-50">POLY-AUDIT-50 ($49 flat · up to 50 wallets)</option>
-              </select>
-            </label>
-            <label class="explorer-field">Preferred 5-Chain Settlement
-              <select id="explorer-network" class="explorer-select">
-                <option value="base-usdc" selected>Base — USDC</option>
-                <option value="base-usdt">Base — USDT</option>
-                <option value="arbitrum-usdc">Arbitrum — USDC</option>
-                <option value="arbitrum-usdt">Arbitrum — USDT</option>
-                <option value="polygon-usdc">Polygon — USDC</option>
-                <option value="solana-usdc">Solana — USDC</option>
-                <option value="tron-usdt">Tron — USDT</option>
-              </select>
-            </label>
-          </div>
-          <div class="explorer-ctas">
-            <button type="button" class="btn btn-secondary explorer-pub-toggle" id="explorer-pub-toggle" aria-pressed="false" disabled hidden>Public Issue Targets: Private — Click to Opt In</button>
-            <a class="btn btn-primary" id="explorer-issue-link" href="https://github.com/tibo-official/polyedge-audit/issues/new?template=00-free-10-row-sample.yml" target="_blank" rel="noopener noreferrer">Request Instant Sample via GitHub Issue Form &rarr;</a>
-            <a class="btn btn-secondary" id="explorer-mail-link" href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20coreweave.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20qualtrics.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20astranis.com%2C%20cohere.com%2C%20baseten.co%2C%20finnihealth.com%2C%20asana.com%2C%20sonarsource.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope for Point-to-Point USDC/USDT Quote &rarr;</a>
-          </div>
-          <div class="explorer-quick-actions" id="explorer-quick-actions">
-            <button type="button" class="btn btn-secondary" id="explorer-copy-request-btn" hidden>Copy Pre-Filled Request</button>
-            <button type="button" class="btn btn-secondary" id="explorer-download-csv-btn" hidden>Download Filtered 15 Rows (.csv)</button>
-            <a class="btn btn-primary" id="explorer-checkout-link" href="/checkout/">Instant 33-Slice Checkout &amp; Quote Builder &rarr;</a>
-            <a class="btn btn-secondary" id="explorer-simulator-link" href="/simulator/">Copy-Decay Simulator &rarr;</a>
-            <a class="btn btn-secondary" id="explorer-b2b-radar-link" href="/b2b-radar/">B2B Intent Radar &rarr;</a>
-            <a class="btn btn-secondary" id="explorer-cookbook-link" href="/cookbook/">5-Min Cloner Terminal Cookbook &rarr;</a>
-          </div>
-          <p class="explorer-action-status" id="explorer-action-status" role="status" aria-live="polite" hidden></p>
-          <p class="explorer-order-note" id="explorer-order-note">Scope: ATS-SNAPSHOT-25 &middot; top 25 visible domains &middot; Base — USDC. Receive addresses are sent point-to-point inside your confirmed quote; this page never shows one.</p>
-          <ul class="explorer-static-ctas">
-            <li><strong>ATS-SNAPSHOT-25 ($39 flat · up to 25 companies)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=00-free-10-row-sample.yml" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ATS-SNAPSHOT-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ATS-SNAPSHOT-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20coreweave.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20qualtrics.com%2C%20airbnb.com%2C%20sierra.ai%2C%20fivetran.com%2C%20redditinc.com%2C%20legionhealth.com%2C%20figma.com%2C%20astranis.com%2C%20cohere.com%2C%20baseten.co%2C%20finnihealth.com%2C%20asana.com%2C%20sonarsource.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
-            <li><strong>ADS-RADAR-25 ($59 flat · up to 25 domains)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=00-free-10-row-sample.yml" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20ADS-RADAR-25%20(25%20targets%2C%20Base%20%E2%80%94%20USDC)&amp;body=SKU%3A%20ADS-RADAR-25%0ATargets%3A%20anthropic.com%2C%20stripe.com%2C%20databricks.com%2C%20cloudflare.com%2C%20mongodb.com%2C%20datadoghq.com%2C%20elastic.co%2C%20okta.com%2C%20brex.com%2C%20flexport.com%2C%20coinbase.com%2C%20sierra.ai%2C%20fivetran.com%2C%20legionhealth.com%2C%20figma.com%2C%20cohere.com%2C%20baseten.co%2C%20asana.com%2C%20tailscale.com%2C%20fireworks.ai%2C%20langchain.com%2C%20temporal.io%2C%20grafana.com%2C%20jfrog.com%2C%20trmlabs.com%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC">Email Scope</a></li>
-            <li><strong>POLY-AUDIT-50 ($49 flat · up to 50 wallets)</strong> &middot; <a href="https://github.com/tibo-official/polyedge-audit/issues/new?template=00-free-10-row-sample.yml" target="_blank" rel="noopener noreferrer">GitHub Issue Form</a> &middot; <a href="mailto:tibo95271@gmail.com?subject=Instant%20Sample%20%2B%20Quote%20Request%20%E2%80%94%20POLY-AUDIT-50%20(top%20catalog%20rows%2C%20Base%20%E2%80%94%20USDC%2C%20cohort_all)&amp;body=SKU%3A%20POLY-AUDIT-50%0ATargets%3A%20(none%20%E2%80%94%20preview%20top%20pre-audited%20catalog%20rows)%0ASettlement%20Network%3A%20Base%20%E2%80%94%20USDC%0ACopy-Eligible%20Only%3A%20No%0ACohort%3A%20cohort_all">Email Scope</a></li>
-          </ul>
-        </div>
-        <div class="explorer-proof" id="explorer-proof">
-          <p class="explorer-proof-row" id="explorer-proof-poly"><span class="explorer-proof-title">Polymarket Audit Proof:</span> <a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/polymarket_slippage_and_fee_audit.ipynb" target="_blank" rel="noopener noreferrer">Polymarket Slippage &amp; Fee-Illusion Audit Notebook (Jupyter / Colab)</a> &middot; <a href="https://github.com/tibo-official/polyedge-audit/blob/main/docs/PAID_BUNDLE_ANATOMY.md" target="_blank" rel="noopener noreferrer">Paid Bundle Anatomy (PAID_BUNDLE_ANATOMY.md)</a> &middot; <a href="/faq/">Procurement FAQ</a></p>
-          <p class="explorer-proof-row" id="explorer-proof-b2b"><span class="explorer-proof-title">B2B Intent Proof:</span> <a href="https://github.com/tibo-official/polyedge-audit/blob/main/notebooks/b2b_hiring_x_google_ads_quadrants.ipynb" target="_blank" rel="noopener noreferrer">B2B Hiring x Google Ads Quadrants Notebook (Jupyter / Colab)</a> &middot; <a href="https://gist.github.com/tibo-official/e7c08ac7c05326ce2a2e78b96aa6d03d" target="_blank" rel="noopener noreferrer">Gist #7: B2B Intent Quadrant Explorer CLI</a> &middot; <a href="https://gist.github.com/tibo-official/0df665aa8f1d24114ab6ad8bb2d71109" target="_blank" rel="noopener noreferrer">Gist #8: ATS Hiring Velocity Benchmark CLI</a> &middot; <a href="/checkout/">33-Slice Self-Serve Checkout</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="coverage">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">04 / Precomputed Instant-Sample Catalog (2026-12-26 Snapshot)</p>
-          <h2>11,088 Pre-Verified Targets Ready for Fast 15-Row Sample Replies</h2>
-          <p class="section-desc">
-            Emailing a target list that intersects our pre-indexed read-only catalog produces a validated, sanitized
-            15-row CSV preview directly from verified public snapshots, alongside live refreshes for newly requested targets.
-            Domain-level coverage: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> &middot; aggregate metrics: <a href="samples/catalog-coverage.json"><code>catalog-coverage.json</code></a>.
-          </p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">10,216 Wallets Audited</span>
-              <span class="tag">8 Leaderboards</span>
-            </div>
-            <h3>Polymarket Multi-Board Pool</h3>
-            <p>
-              Distinct wallets audited across <code>day</code>, <code>week</code>, <code>month</code>, and <code>all</code> Data API v2 boards (<code>PNL</code> &amp; <code>VOLUME</code> cursor-paginated):
-            </p>
-            <ul class="spec-list">
-              <li><strong>977 / 10,216 (9.56%)</strong> pass pre-fee cash-flow conservation without unresolved <code>CONVERSION</code> gaps.</li>
-              <li><strong>169 / 10,216 (1.65%)</strong> pass all six directional copy-eligibility checks.</li>
-              <li>Multi-page rank depth: ranks <code>#1&ndash;200</code> <strong>34 / 1,149</strong> copy-eligible (2.96%) &middot; <strong>103 / 1,149</strong> conserved (8.96%); ranks <code>#201+</code> <strong>135 / 9,067</strong> copy-eligible (1.49%) &middot; <strong>874 / 9,067</strong> conserved (9.64%).</li>
-              <li>Highest copy-eligible density on <code>day:PNL</code> (<strong>82 / 3,006</strong>, 2.73%); highest conservation rate on <code>all:PNL</code> (<strong>310 / 2,582</strong>, 12.01%).</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">412 Verified Companies</span>
-              <span class="tag">13,598 Open Roles</span>
-            </div>
-            <h3>First-Party Bound ATS Pool</h3>
-            <p>
-              B2B &amp; AI engineering job boards bound strictly via first-party HTML link attributes or job-URL domain ownership (<code>evidence_version = 4</code>):
-            </p>
-            <ul class="spec-list">
-              <li>Zero unverified slug-collision guesses: bare slug matches without first-party domain proof fail closed.</li>
-              <li>Normalized 15-column postings across Ashby (<strong>275</strong>), Greenhouse (<strong>107</strong>), Lever (<strong>21</strong>), and Workday (<strong>9</strong>) boards with SHA-256 <code>content_hash</code>; <strong>4,161</strong> remote roles.</li>
-              <li>Binding evidence: <code>first_party_job_id_url</code> <strong>15</strong> &middot; <code>job_url_domain</code> <strong>43</strong> &middot; <code>seed_bundle</code> <strong>4</strong> &middot; <code>website_board_link</code> <strong>332</strong> &middot; <code>website_redirect</code> <strong>9</strong> &middot; <code>website_script_json_url</code> <strong>9</strong>.</li>
-              <li>Highest-volume bound boards: <code>anthropic.com</code> (<strong>736</strong>), <code>stripe.com</code> (<strong>721</strong>), <code>databricks.com</code> (<strong>719</strong>), <code>cloudflare.com</code> (<strong>542</strong>), <code>mongodb.com</code> (<strong>441</strong>), <code>datadoghq.com</code> (<strong>375</strong>).</li>
-              <li>Domain-level export: <a href="samples/b2b-verified-coverage.csv" download><code>b2b-verified-coverage.csv</code></a> (<strong>872</strong> verified B2B domains, 9 columns).</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <span class="tag tag-open">768 Probed Domains</span>
-              <span class="tag">13,253 US Creatives</span>
-            </div>
-            <h3>Domain-Bound Ads Pool</h3>
-            <p>
-              Public Google Ads Transparency Center snapshots with strict RPC field <code>"14"</code> target-domain verification:
-            </p>
-            <ul class="spec-list">
-              <li><strong>454 active B2B SaaS domains</strong> with verified domain-bound creatives; <strong>314</strong> zero-ad domains explicitly recorded.</li>
-              <li>Most active domain-bound creative sets: <code>campfire.ai</code> (<strong>120</strong>), <code>deepgram.com</code> (<strong>120</strong>), <code>ironcladapp.com</code> (<strong>120</strong>), <code>juicebox.ai</code> (<strong>120</strong>), <code>legora.com</code> (<strong>120</strong>), <code>numeral.com</code> (<strong>120</strong>), <code>posthog.com</code> (<strong>120</strong>).</li>
-              <li>Entity-level reverse lookups kept strictly separate from primary domain rows.</li>
-              <li>Aggregate pool, board &amp; rank-tier metrics: <a href="samples/catalog-coverage.json"><code>catalog-coverage.json</code></a>.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="settlement">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">05 / Scope-First Ordering &amp; Point-to-Point Settlement</p>
-          <h2>No Public Static Wallet Reuse &middot; No Automated Checkout Daemon</h2>
-          <p class="section-desc">
-            Verify data structure with our public samples first, then email your target list so coverage, edge cases,
-            and exact pricing are confirmed before any payment instructions are issued.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step">
-            <span class="step-num">STEP 01</span>
-            <h3>Inspect Samples &amp; Email Scope</h3>
-            <p>
-              Download the sanitized CSV samples above, then email your SKU choice and target list (wallets, company
-              domains, or advertiser domains) to
-              <a href="mailto:tibo95271@gmail.com">tibo95271@gmail.com</a>.
-            </p>
-          </div>
-
-          <div class="step">
-            <span class="step-num">STEP 02</span>
-            <h3>Confirm Coverage &amp; Flat Quote</h3>
-            <p>
-              We verify public endpoint reachability on your targets and reply with a scoped summary, a targeted
-              preview snippet when applicable, and a confirmed flat quote (<code>$39</code> / <code>$49</code> / <code>$59</code>).
-            </p>
-          </div>
-
-          <div class="step">
-            <span class="step-num">STEP 03</span>
-            <h3>Point-to-Point Settlement &amp; Delivery</h3>
-            <p>
-              Settlement instructions (USDC/USDT receive address for your preferred network) are provided point-to-point
-              inside your confirmed quote email. Full 5-file <code>.tar.gz</code> + <code>SHA256SUMS.txt</code> ships
-              once settlement confirms.
-            </p>
-          </div>
-        </div>
-
-        <div class="note-box">
-          <strong>Strict Zero-Private-Key Boundary:</strong> This storefront never displays reusable cold-wallet
-          addresses, never runs browser wallet connections, and never accepts or requests private keys, seed phrases,
-          API trading secrets, or login credentials. All data pipelines are strictly read-only against public endpoints.
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-label">06 / Direct Channels &amp; Operational Boundaries</p>
-          <h2>Contact &amp; Verification</h2>
-        </div>
-
-        <div class="two-col-grid">
-          <div class="card">
-            <h3>Direct Contact</h3>
-            <p>Send target lists, schema inquiries, or custom read-only audit scopes directly by email.</p>
-            <div class="contact-links">
-              <a href="mailto:hello@tibohq.com">Email: hello@tibohq.com</a>
-              <a href="mailto:tibo95271@gmail.com">Backup Email: tibo95271@gmail.com</a>
-              <a href="https://github.com/tibo-official" target="_blank" rel="noopener noreferrer">GitHub: github.com/tibo-official</a>
-              <a href="https://github.com/tibo-official/polyedge-audit" target="_blank" rel="noopener noreferrer">CLI Repo: github.com/tibo-official/polyedge-audit</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Read-Only Guarantees</h3>
-            <p>
-              All deliverables come exclusively from publicly accessible HTTP endpoints without CAPTCHA bypass,
-              authenticated scraping, or private-key custody. Unavailable endpoints and conservation-unknown wallets
-              are reported transparently in <code>summary.json</code> rather than silently imputed.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Tibo Data Tools &mdash; Read-only data engineering &amp; microstructure auditing.</span>
-      <span>Zero private keys &middot; <a href="/terms/" style="color:inherit;text-decoration:underline;">Terms &amp; Refund Policy</a> &middot; <a href="/privacy/" style="color:inherit;text-decoration:underline;">Privacy Policy</a> &middot; <a href="mailto:hello@tibohq.com" style="color:inherit;text-decoration:underline;">hello@tibohq.com</a></span>
+    <span class="badge">Sample-First B2B Data Engineering &middot; Corporate Card Checkout</span>
+    <h1>Deterministic Competitor Diff Feeds &amp; SEC Footnote Workpapers</h1>
+    <p class="lead">
+      We build reproducible, citation-backed public-web and SEC EDGAR datasets for boutique agencies, B2B product marketing teams, fractional SaaS CFOs, and cross-border tax practices. Every delivery ships as clean CSV + JSON with exact source URLs, HTTP status receipts, and SHA-256 checksums.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:hello@tibohq.com?subject=Free%203-Target%20Baseline%20Sample%20Request">Request Free 3-Target Sample (hello@tibohq.com)</a>
+      <a class="btn" href="/checkout/">Order One-Time Pilot ($99&ndash;$199)</a>
+      <a class="btn" href="/verify/">Inspect CSV Schemas &amp; QA</a>
     </div>
-  </footer>
-<script src="explorer.js" defer></script>
+
+    <div class="trust-grid">
+      <div class="trust-item"><strong>Zero Auto-Renewal Pilots</strong>Start with a one-time $99&ndash;$199 pilot via Visa, Mastercard, or corporate card (Creem).</div>
+      <div class="trust-item"><strong>24-Hour Delivery SLA</strong>Custom domain or ticker baselines delivered privately to your inbox within 24 hours.</div>
+      <div class="trust-item"><strong>Transparent Gap Receipts</strong>Rate-limited or unauthenticated walls are flagged honestly, never misreported as zeros.</div>
+      <div class="trust-item"><strong>7-Day Refund Guarantee</strong>Full refund within 7 days if any delivered bundle fails its documented schema or checksum spec.</div>
+    </div>
+
+    <h2 id="offers">Active Data Feeds &amp; Audit Workpapers</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>1. Paid Social Offer &amp; Landing-Page Diff</h3>
+          <div class="price-line">$129 One-Time Pilot &middot; $129&ndash;$249/mo Weekly Feed</div>
+          <p class="muted">For performance &amp; DTC growth agencies. Tracks competitor hero offers, promo slash-through pricing, landing-page hooks, and public catalog baselines across up to 15 named domains.</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_1oGmVEtvINjxVuY2dwVao2">Order 1x Pilot ($129)</a>
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Free%20Sample%3A%20Paid%20Social%20Offer%20Diff">Free 3-Domain Sample</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>2. B2B SaaS Pricing &amp; Changelog Diff</h3>
+          <div class="price-line">$149 One-Time Pilot &middot; $149/mo Battlecard Feed</div>
+          <p class="muted">For B2B PMM consultants &amp; GTM advisors. Captures competitor /pricing tier limits, seat/usage packaging shifts, and 14-day /changelog releases across up to 15 SaaS vendors.</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3Q3hFLmJs2zsxrizaloP9e">Order 1x Pilot ($149)</a>
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Free%20Sample%3A%20B2B%20PMM%20Pricing%20Diff">Free 3-Vendor Sample</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>3. Local SEO Storefront Schema &amp; NAP Diff</h3>
+          <div class="price-line">$99 One-Time Pilot &middot; $99&ndash;$199/mo Agency Pack</div>
+          <p class="muted">For local SEO &amp; multi-location agencies. Monitors competitor page titles, LocalBusiness JSON-LD schema, aggregateRating markup, NAP consistency, and first-party review pages (up to 20 URLs).</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3QBFXlOLl7he7KDkTmzbP5">Order 1x Pilot ($99)</a>
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Free%20Sample%3A%20Local%20SEO%20Schema%20Diff">Free 3-URL Sample</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>4. SaaS CFO ASC 606 &amp; 12m cRPO Footnote Pack</h3>
+          <div class="price-line">$149 One-Time Pilot &middot; $149&ndash;$199/quarter</div>
+          <p class="muted">For fractional SaaS CFO boutiques. Extracts deferred revenue, total RPO, 12-month current RPO splits, and silent comparative 10-K/10-Q revisions directly from SEC iXBRL R*.htm footnotes across 40 public SaaS peers.</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3YUM54IgUJ4hRo8EYy4ehn">Order 1x Pilot ($149)</a>
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Free%20Sample%3A%20ASC%20606%20cRPO%20Pack">Free 3-Ticker Proof</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>5. SEC 10-K ASU 2023-09 Tax Footnote Benchmark</h3>
+          <div class="price-line">$199 One-Time Pilot &middot; $199&ndash;$299/quarter (10-K Season)</div>
+          <p class="muted">For independent ASC 740 &amp; transfer-pricing tax practices. Normalizes statutory-to-effective ETR reconciliations, UTB rollforwards, and ASU 2023-09 cash taxes paid by &ge;5% jurisdiction across 40 multinationals.</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_6Z59WLo8Pl6X0qZAp0ywrH">Order 1x Pilot ($199)</a>
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Free%20Sample%3A%20ASU%202023-09%20Tax%20Pack">Free 3-Ticker Proof</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Custom Public-Web &amp; Filing Scope</h3>
+          <div class="price-line">Scoped Quote ($99&ndash;$299) &middot; Zero Upfront Retainer</div>
+          <p class="muted">Need a bespoke peer universe (such as ASC 718 / 409A equity valuation volatility assumptions or public ATS hiring velocity)? Email 3&ndash;5 sample targets and we will return a live baseline proof first.</p>
+        </div>
+        <div class="cta-row" style="margin:14px 0 0;">
+          <a class="btn" href="mailto:hello@tibohq.com?subject=Custom%20Data%20Scope%20Inquiry">Email hello@tibohq.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <h2 style="margin-top:0;">How Delivery Works</h2>
+      <ul>
+        <li><strong>Step 1 &mdash; Free Proof or One-Time Pilot:</strong> Reply to our note or email 3&ndash;5 competitor domains / stock tickers to <a href="mailto:hello@tibohq.com">hello@tibohq.com</a> for a free baseline check, or purchase a one-time pilot pack directly via card checkout.</li>
+        <li><strong>Step 2 &mdash; Deterministic Extraction &amp; QA:</strong> Every row is tied to a live HTTP-200 capture timestamp or official SEC EDGAR accession <code>R*.htm</code> schedule, verified against accounting and schema invariants.</li>
+        <li><strong>Step 3 &mdash; Private Inbox Fulfillment (&lt;24h):</strong> You receive a self-contained ZIP/CSV + JSON workpaper bundle with <code>SHA256SUMS.txt</code> and an itemized tax/invoice receipt from Creem. No dashboard login or call required.</li>
+      </ul>
+    </div>
+
+    
+    <footer>
+      <span>&copy; 2027 Tibo Data Tools (tibohq.com) &middot; Direct inquiries &amp; custom scopes: <a href="mailto:hello@tibohq.com">hello@tibohq.com</a></span>
+      <span><a href="/checkout/">Card Checkout</a> &middot; <a href="/terms/">Terms &amp; 7-Day Refund Policy</a> &middot; <a href="/privacy/">Privacy Policy</a></span>
+    </footer>
+
+  </main>
 </body>
 </html>

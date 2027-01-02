@@ -3,118 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Self-Serve Checkout — Instant Slice Preview (up to 12 rows)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Self-Serve Pilot Checkout — Tibo Data Tools (tibohq.com)</title>
   <style>
-    :root { color-scheme: light dark; --fg: #14171f; --muted: #5b6474; --line: #d9dee7; --bg: #ffffff; --card: #f6f8fb; --accent: #1f5eff; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #e8ebf2; --muted: #9aa3b5; --line: #2c3342; --bg: #0f131b; --card: #171d29; --accent: #6f9bff; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --bg-elev: #111722;
+      --card: #131a26;
+      --code: #0d121a;
+      --border: #232d3f;
+      --border-strong: #33425c;
+      --text: #e6edf3;
+      --muted: #9aa7b8;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --green: #3fb950;
+      --green-bg: rgba(63, 185, 80, 0.12);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); }
-    main { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
-    h1 { font-size: 1.6rem; margin: 0 0 6px; }
-    h2 { font-size: 1.1rem; margin: 0 0 10px; }
-    .muted { color: var(--muted); }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
-    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
-    select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
-    select { width: 100%; }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
-    table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
-    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { position: sticky; top: 0; background: var(--card); }
-    .ticket { font: 600 1.05rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
-    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.82rem; user-select: all; }
-    .status { min-height: 1.5em; font-weight: 600; }
-    .topnav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .topnav a { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
-    .topnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-  </style>
+    body {
+      margin: 0;
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 76px; }
+    nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; margin-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: 0.01em;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a {
+      color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    }
+    .nav-links a:hover, a:hover { color: var(--accent-hover); border-color: var(--border-strong); }
+    a { color: var(--accent); text-decoration: none; }
+    h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; color: #fff; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; color: #fff; }
+    h3 { font-size: 1.05rem; margin: 0 0 8px; color: #fff; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 780px; margin: 0 0 22px; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--green);
+      background: var(--green-bg); border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 26px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.94rem;
+      text-decoration: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+    }
+    .btn-primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+    .btn-primary:hover { background: #388bfd; color: #fff; }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 18px 0 30px;
+    }
+    .trust-item {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; font-size: 0.88rem; color: var(--muted);
+    }
+    .trust-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 14px 0; }
+    .grid .card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-line { font-size: 0.92rem; color: var(--green); font-weight: 600; margin: 6px 0 10px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    pre {
+      background: var(--code); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; overflow-x: auto; color: #d0d7de; margin: 10px 0;
+    }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    footer {
+      margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+</style>
 </head>
 <body>
-  <main id="checkout">
-    <nav class="topnav" id="microapp-nav" aria-label="Storefront apps">
-      <a href="/">Catalog</a>
-      <a href="/simulator/">Simulator</a>
-      <a href="/b2b-radar/">B2B Radar</a>
-      <a href="/verify/">Verify</a>
-      <a href="/compare/">Compare &amp; ROI</a>
-      <a href="/schema/">Schema &amp; Feeds</a>
-      <a href="/checkout/" aria-current="page">Checkout</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/estimator/">Estimator</a>
-      <a href="/cookbook/">Cookbook</a>
+  <main>
+    
+    <nav aria-label="Site navigation">
+      <a class="brand" href="/"><span class="dot"></span>Tibo Data Tools</a>
+      <div class="nav-links">
+        <a href="/">Home &amp; Catalog</a>
+        <a href="/checkout/">Pilot Checkout</a>
+        <a href="/verify/">Schema &amp; QA</a>
+        <a href="/faq/">Procurement FAQ</a>
+        <a href="/terms/">Terms &amp; Refunds</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
     </nav>
-    <h1>Self-Serve Checkout</h1>
-    <p class="muted">Pick a slice, preview up to 12 verified rows in your browser, download them as CSV or JSON, then
-      request the full delivery with one click. No login, no account, nothing to type.
-      Catalog snapshot: <strong>2026-12-26T12:34:22Z</strong> · 33 slices.</p>
 
-    <section class="card" aria-labelledby="pick-h">
-      <h2 id="pick-h">1. Pick a slice</h2>
-      <div class="pickers">
-        <div>
-          <label for="sku-select">Product</label>
-          <select id="sku-select">
-          <option value="POLY-AUDIT-50">POLY-AUDIT-50 — Polymarket copy-decay wallet audit · $49 flat</option>
-          <option value="B2B-INTENT-25">B2B-INTENT-25 — hiring x Google Ads GTM intent matrix · $59 flat</option>
-          <option value="ATS-SNAPSHOT-25">ATS-SNAPSHOT-25 — verified ATS job-board snapshot · $39 flat</option>
-          <option value="ADS-RADAR-25">ADS-RADAR-25 — Field 14 domain-bound US Paid Search Ads creative radar · $59 flat</option>
-          <option value="B2B-INTENT-MATRIX">B2B-INTENT-MATRIX — full 872-domain hiring x US Paid Search Ads GTM matrix · $149 flat</option>
-          </select>
-        </div>
-        <div>
-          <label for="dim-select">Slice by</label>
-          <select id="dim-select"></select>
-        </div>
-        <div>
-          <label for="slice-select">Slice</label>
-          <select id="slice-select"></select>
-        </div>
-      </div>
-      <p id="sku-blurb" class="muted"></p>
-    </section>
+    <span class="badge">Creem Hosted Corporate Card Checkout &middot; One-Time Payment (Zero Auto-Renewal)</span>
+    <h1>Self-Serve One-Time Pilot Checkout</h1>
+    <p class="lead">All pilot packages below are single, non-recurring payments processed securely via Creem (Visa, Mastercard, American Express, Apple Pay, Google Pay) with an instant invoice receipt. After checkout, simply reply to your receipt or email your target list to <a href="mailto:hello@tibohq.com">hello@tibohq.com</a> for 24-hour delivery.</p>
 
-    <section class="card" aria-labelledby="preview-h">
-      <h2 id="preview-h">2. Instant preview (up to 12 rows)</h2>
-      <p id="slice-note" class="muted">Loading verified slices…</p>
-      <div class="table-wrap"><table id="preview-table"><thead></thead><tbody></tbody></table></div>
-      <div class="actions">
-        <button type="button" id="dl-csv" class="primary" disabled>Download CSV slice</button>
-        <button type="button" id="dl-json" disabled>Download JSON slice</button>
-      </div>
-    </section>
+    <div class="card">
+      <h3>Local SEO Storefront Schema &amp; NAP Diff &mdash; One-Time Pilot ($99 USD)</h3>
+      <p class="muted">Up to 20 buyer-named competitor storefront URLs: page titles, LocalBusiness JSON-LD schema, aggregateRating, NAP consistency, and first-party review page baseline (CSV + JSON + SHA-256 + README).</p>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3QBFXlOLl7he7KDkTmzbP5">Checkout via Card &mdash; $99 USD (One-Time)</a>
+    </div>
 
-    <section class="card" aria-labelledby="ticket-h">
-      <h2 id="ticket-h">3. Your scope ticket</h2>
-      <p class="ticket" id="ticket">—</p>
-      <div class="actions">
-        <button type="button" id="btn-mail" class="primary" disabled>Private Email Quote (auto-reply under 5 minutes)</button>
-        <button type="button" id="btn-copy" disabled>Copy request text to clipboard</button>
-        <button type="button" id="btn-issue" disabled>Public GitHub Issue Form (reply posted publicly)</button>
-      </div>
-      <p class="muted">Private email goes to <strong>tibo95271@gmail.com</strong> and needs no GitHub account, so your handle is
-        never exposed; the quote comes back by private email only. If your browser has no mail app configured, copy the
-        request text and paste it into any mail client. The Issue Form is public: its quote reply is posted on that
-        public GitHub Issue thread, so use Private Email Quote for private wallet / domain cohorts.</p>
-      <p class="muted">Provenance labels: <code>preview_slice_rows</code> / <code>preview_rows_sha256</code> cover only
-        <span id="preview-row-scope">up to 12 preview rows shown above</span>.
-        Catalog-wide slices also cite <code>public_sample_csv_rows</code> / <code>public_sample_csv_sha256</code>
-        (the full public sample CSV file) and <code>catalog_universe_rows</code>.</p>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-      <pre id="request-text"></pre>
-    </section>
+    <div class="card">
+      <h3>Paid Social Offer &amp; Landing-Page Diff &mdash; One-Time Pilot ($129 USD)</h3>
+      <p class="muted">Up to 15 DTC / paid-social competitor domains: hero offers, promo framing, slash-through discounts, landing page structure, and public catalog price baseline (CSV + JSON + SHA-256 + README).</p>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_1oGmVEtvINjxVuY2dwVao2">Checkout via Card &mdash; $129 USD (One-Time)</a>
+    </div>
 
-    <noscript><p>The in-browser preview needs JavaScript. All slices are available as
-      <a href="sample-slices.json">sample-slices.json</a>.</p></noscript>
-    <p class="muted" id="llms-footer">Machine-readable catalog for AI agents and crawlers:
-      <a href="/llms.txt">llms.txt</a>.</p>
+    <div class="card">
+      <h3>B2B PMM Competitor Pricing &amp; Changelog &mdash; One-Time Pilot ($149 USD)</h3>
+      <p class="muted">Up to 15 B2B SaaS competitors: /pricing tier structure, seat vs usage packaging, enterprise gating, and 14-day /changelog battlecard baseline (CSV + JSON + SHA-256 + README).</p>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3Q3hFLmJs2zsxrizaloP9e">Checkout via Card &mdash; $149 USD (One-Time)</a>
+    </div>
+
+    <div class="card">
+      <h3>SaaS CFO ASC 606 cRPO &amp; Silent Revision Pack &mdash; One-Time Pilot ($149 USD)</h3>
+      <p class="muted">40 active public SaaS peers (or your custom ticker subset): deferred revenue, total RPO, 12-month current RPO footnote extraction, and 10-K/10-Q comparative revision audit ledger with SEC R*.htm citations.</p>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_3YUM54IgUJ4hRo8EYy4ehn">Checkout via Card &mdash; $149 USD (One-Time)</a>
+    </div>
+
+    <div class="card">
+      <h3>SEC 10-K ASU 2023-09 Tax Reconciliation &amp; Cash Taxes &mdash; One-Time Pilot ($199 USD)</h3>
+      <p class="muted">40 multinational issuers (or custom peer list): statutory-to-effective ETR reconciliation, UTB rollforward, and ASU 2023-09 disaggregated cash taxes paid (&ge;5% jurisdictions) with SEC R*.htm citations.</p>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_6Z59WLo8Pl6X0qZAp0ywrH">Checkout via Card &mdash; $199 USD (One-Time)</a>
+    </div>
+
+    
+    <footer>
+      <span>&copy; 2027 Tibo Data Tools (tibohq.com) &middot; Direct inquiries &amp; custom scopes: <a href="mailto:hello@tibohq.com">hello@tibohq.com</a></span>
+      <span><a href="/checkout/">Card Checkout</a> &middot; <a href="/terms/">Terms &amp; 7-Day Refund Policy</a> &middot; <a href="/privacy/">Privacy Policy</a></span>
+    </footer>
+
   </main>
-  <script src="checkout.js" defer></script>
 </body>
 </html>
